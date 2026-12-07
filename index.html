@@ -193,7 +193,7 @@
             <input type="file" id="itemImageFile" accept="image/*" />
           </div>
           <div class="fld" style="display:flex;align-items:flex-end">
-            <div class="meta">تسجيل الدخول عبر جيميل اختياري بالكامل.</div>
+            <div class="meta">تسجيل الدخول عبر جيميل اختياري بالكامل • يتم ضبط صور الكاميرا تلقائياً.</div>
           </div>
         </div>
         <img id="imagePreview" alt="معاينة" class="prev-img" />
@@ -252,6 +252,7 @@
     const DEVELOPER_EMAIL = "ahmadalkadi154@gmail.com";
     const DEVELOPER_VERIFIED_LABEL = "المطور حصل على توثيق رسمي من شركة Google";
     const ALWAYS_VERIFIED_EMAILS = ["ahmadalkadi154@gmail.com"];
+    const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024;
     const PROTECTED_ADMIN_NAMES = [
       "أحمد القاضي",
       "احمد القاضي",
@@ -349,6 +350,75 @@
             allowed: false,
             reason: "تعذر قراءة الصورة أو التحقق منها."
           });
+        };
+
+        img.src = url;
+      });
+    }
+
+    async function prepareImageFile(file) {
+      if (!file) return null;
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+
+        img.onload = () => {
+          try {
+            const maxDim = 1280;
+            let width = img.naturalWidth || img.width;
+            let height = img.naturalHeight || img.height;
+
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              URL.revokeObjectURL(url);
+              resolve(file);
+              return;
+            }
+
+            ctx.drawImage(img, 0, 0, width, height);
+            let quality = 0.82;
+
+            const tryCompress = () => {
+              canvas.toBlob((blob) => {
+                if (!blob) {
+                  URL.revokeObjectURL(url);
+                  resolve(file);
+                  return;
+                }
+                if (blob.size > 1.5 * 1024 * 1024 && quality > 0.45) {
+                  quality = Number((quality - 0.12).toFixed(2));
+                  tryCompress();
+                  return;
+                }
+                URL.revokeObjectURL(url);
+                const cleanBaseName = (file.name || "photo").replace(/\.[^.]+$/, "");
+                resolve(new File([blob], `${cleanBaseName}.jpg`, { type: "image/jpeg" }));
+              }, "image/jpeg", quality);
+            };
+
+            tryCompress();
+          } catch (_) {
+            URL.revokeObjectURL(url);
+            resolve(file);
+          }
+        };
+
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
         };
 
         img.src = url;
@@ -734,20 +804,21 @@
       if (!f) return "";
       const mod = await checkImageBeforePublish(f);
       if (!mod.allowed) {
-        const err = new Error(mod.reason || "تم رفض الصورة لأنها تحتوي على محتوى جنسي غير لائق.");
-        throw err;
+        throw new Error(mod.reason || "تم رفض الصورة لأنها تحتوي على محتوى غير لائق.");
       }
 
+      const readyFile = await prepareImageFile(f);
+
       try {
-        const ext = (f.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
+        const ext = (readyFile.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
         const path = `posts/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const { error } = await db.storage.from("market-images").upload(path, f, { cacheControl: "3600", upsert: false });
+        const { error } = await db.storage.from("market-images").upload(path, readyFile, { cacheControl: "3600", upsert: false });
         if (!error) {
           const { data } = db.storage.from("market-images").getPublicUrl(path);
           if (data?.publicUrl) return data.publicUrl;
         }
       } catch (_) {}
-      return await readDataUrl(f);
+      return await readDataUrl(readyFile);
     }
 
     googleLoginBtn.onclick = async () => {
@@ -882,9 +953,9 @@
       const description = document.getElementById("itemDesc").value.trim();
       const chk = scanContent(`${rawAuthorInput} ${title} ${phone} ${description}`, price, true);
       if (!chk.safe) { setStatus(chk.reason, true); addLog(`حظر نشر "${title}": ${chk.reason}`); return; }
-      if (file && file.size > 2 * 1024 * 1024) { setStatus("حجم الصورة أكبر من 2MB.", true); return; }
+      if (file && file.size > MAX_RAW_FILE_BYTES) { setStatus("حجم ملف الصورة كبير جداً (الحد الأقصى 15MB).", true); return; }
       publishBtn.disabled = true;
-      setStatus("جاري الفحص والنشر...");
+      setStatus("جاري الفحص وتجهيز الصورة والنشر...");
       let image_url = "";
       try {
         image_url = await uploadImg(file);
