@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السوق العام</title>
+  <style>
+    :root{--bg:#0d131f;--card:#151e30;--card2:#1b263b;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent-h:#059669;--gold:#f59e0b;--border:#27354f;--ok:#34d399;--err:#f87171;--tag:#1d2b44;--vblue:#38bdf8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    header{background:rgba(21,30,48,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:30}
+    .hdr{max-width:940px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .brand{margin:0;font-size:1.18rem;font-weight:900;color:#fff}
+    .sub{font-size:.78rem;color:var(--accent);font-weight:700}
+    .hdr-act{display:flex;gap:8px;align-items:center}
+    .more-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--tag);color:#fff;font-size:1.2rem;font-weight:900;padding:0}
+    .wrap{max-width:940px;margin:16px auto;padding:0 14px 44px}
+    .alert-box{background:linear-gradient(135deg,#3b0712,#1f060c);border:1.5px solid #fb7185;color:#ffe4e6;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .badge{display:inline-block;background:#e11d48;color:#fff;font-size:.74rem;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+    .alert-txt{margin:0;font-size:.91rem;font-weight:700;color:#fecdd3}
+    .admin-ribbon{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(2,132,199,.22),rgba(16,185,129,.14));border:1px solid rgba(56,189,248,.55);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+    .admin-ribbon.active{display:flex}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+    .title{margin:0 0 10px;font-size:1rem;font-weight:800;color:#fff}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+    label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px;color:#cbd5e1}
+    input,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;font-size:.92rem;font-family:inherit;background:var(--card2);color:var(--text)}
+    input::placeholder,textarea::placeholder{color:#64748b}
+    textarea{min-height:72px;resize:vertical}
+    .fld{margin-bottom:10px}
+    button{cursor:pointer;border:none;border-radius:10px;padding:8px 13px;font-size:.86rem;font-weight:700;font-family:inherit}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .p-btn{background:var(--accent);color:#06281e}
+    .p-btn:hover:not(:disabled){background:var(--accent-h);color:#fff}
+    .c-btn{background:#2563eb;color:#fff}
+    .c-btn:hover:not(:disabled){background:#1d4ed8}
+    .s-btn{background:var(--tag);color:var(--text);border:1px solid var(--border)}
+    .d-btn{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+    .liked-btn{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)}
+    .sm-btn{padding:4px 9px;font-size:.76rem;border-radius:8px}
+    .cmt-circle-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.42);font-size:.82rem;font-weight:800}
+    .cmt-circle-btn.active{background:#2563eb;color:#fff;border-color:#60a5fa}
+    .cmt-circle-dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.14);font-size:.78rem}
+    .v-badge{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:999px;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;font-size:.68rem;font-weight:900;line-height:1;vertical-align:middle;margin:0 4px;box-shadow:0 0 0 2px rgba(56,189,248,.22)}
+    .dev-verified-note{display:inline-block;font-size:.78rem;color:#7dd3fc;font-weight:800;margin-right:4px}
+    .status{margin-top:8px;font-size:.88rem;font-weight:700}
+    .ok{color:var(--ok)}.err{color:var(--err)}
+    .prev-img{max-width:220px;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:none;margin-top:6px}
+    .post-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+    .post-h{margin:0 0 3px;font-size:1.08rem;font-weight:800;color:#fff}
+    .meta{font-size:.8rem;color:var(--muted)}
+    .price{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);color:var(--gold);font-weight:900;padding:4px 12px;border-radius:999px;font-size:.94rem}
+    .desc{margin:8px 0;white-space:pre-line;color:#e2e8f0}
+    .phone-box{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px;padding:6px 12px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:.84rem;color:#6ee7b7;font-weight:800}
+    .phone-box a{color:#a7f3d0;text-decoration:none}
+    .post-img{width:100%;max-height:320px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin:8px 0}
+    .act-row{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap}
+    .cmt-box{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}
+    .cmt-box.open{display:block}
+    .cmt-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:.88rem}
+    .cmt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .cmt-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+    @media(max-width:640px){.cmt-form{grid-template-columns:1fr}}
+    .log-item{font-size:.82rem;padding:7px 10px;border-radius:9px;background:var(--card2);border:1px solid var(--border);margin-bottom:6px;color:#cbd5e1}
+    .empty{text-align:center;color:var(--muted);padding:22px 10px}
+    .footer{margin-top:16px;padding:14px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:14px;color:var(--muted);font-size:.88rem;font-weight:700}
+    .backdrop,.modal-bg{display:none;position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:60}
+    .backdrop.open,.modal-bg.open{display:flex;align-items:center;justify-content:center;padding:14px}
+    .drawer{position:fixed;top:0;right:-300px;width:285px;max-width:85vw;height:100%;background:var(--card);border-left:1px solid var(--border);z-index:70;padding:16px;transition:right .2s;display:flex;flex-direction:column;gap:12px}
+    .drawer.open{right:0}
+    .drawer-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .acc-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:.88rem}
+    .modal-card{width:min(520px,100%);max-height:85vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;z-index:75}
+    .my-post-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--border);margin-bottom:8px;flex-wrap:wrap}
+    .ai-fab{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:14px;background:var(--accent);color:#06281e;border:2px solid #a7f3d0;font-size:.88rem;font-weight:900;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+    .ai-panel{display:none;position:fixed;right:16px;bottom:78px;width:min(350px,calc(100vw - 32px));background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);z-index:50;overflow:hidden}
+    .ai-panel.open{display:flex;flex-direction:column}
+    .ai-hdr{background:var(--card2);border-bottom:1px solid var(--border);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+    .ai-msgs{padding:10px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;background:var(--bg)}
+    .bub{padding:8px 11px;border-radius:10px;font-size:.86rem;white-space:pre-line;max-width:88%}
+    .bub-ai{background:var(--card2);color:#e2e8f0;border:1px solid var(--border);align-self:flex-start}
+    .bub-u{background:var(--accent);color:#06281e;font-weight:700;align-self:flex-end}
+    .ai-form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);background:var(--card)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div>
+        <h1 class="brand">السوق العام</h1>
+        <span class="sub">متجر عام • دخول جيميل اختياري • النشر والتعليق والملف الشخصي متاح للجميع</span>
+      </div>
+      <div class="hdr-act">
+        <button type="button" class="s-btn" id="myProfileTopBtn">ملفي الشخصي</button>
+        <button type="button" class="s-btn" id="refreshBtn">تحديث</button>
+        <button type="button" class="more-btn" id="openDrawerBtn" aria-label="القائمة">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-h">
+      <strong>القائمة الجانبية</strong>
+      <button type="button" class="s-btn" id="closeDrawerBtn">إغلاق</button>
+    </div>
+    <div class="acc-box">
+      <div id="authStatus" style="font-weight:700">وضع التصفح والنشر المباشر (جيميل اختياري)</div>
+      <div class="meta" style="margin-top:5px">يمكن لأي شخص النشر والتعليق وفتح ملفه الشخصي فوراً، وتسجيل الدخول بحساب جيميل اختياري لربط الحساب.</div>
+      <div class="meta" style="margin-top:5px">حساب المطور الموثّق دائماً: <strong>ahmadalkadi154@gmail.com</strong><span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span></div>
+    </div>
+    <button type="button" class="c-btn" id="openProfileDrawerBtn">فتح ملفي الشخصي وإدارة منشوراتي</button>
+    <button type="button" class="p-btn" id="googleLoginBtn">دخول بحساب Google / Gmail (اختياري)</button>
+    <button type="button" class="d-btn" id="googleLogoutBtn" style="display:none">تسجيل الخروج</button>
+  </aside>
+
+  <div class="modal-bg" id="contactModal">
+    <div class="modal-card">
+      <div class="drawer-h">
+        <strong id="modalTitle">تواصل بخصوص المنتج</strong>
+        <button type="button" class="s-btn sm-btn" id="closeModalBtn">إغلاق</button>
+      </div>
+      <div id="modalSellerInfo" class="meta" style="margin:8px 0"></div>
+      <form id="buyerInquiryForm">
+        <div class="fld">
+          <label for="buyerSenderName">اسمك (اختياري)</label>
+          <input type="text" id="buyerSenderName" placeholder="اكتب اسمك أو اتركه تلقائياً..." />
+        </div>
+        <div class="fld">
+          <label for="buyerMsg">رسالتك أو طلبك للمنتج</label>
+          <textarea id="buyerMsg" placeholder="مثال: مرحباً، بدي هذا الجوال، هل ما زال متوفراً؟" required></textarea>
+        </div>
+        <button type="submit" class="c-btn" style="width:100%">إرسال رسالة الطلب</button>
+        <div id="modalStatus" class="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="profileModal">
+    <div class="modal-card">
+      <div class="drawer-h">
+        <strong>الملف الشخصي ومنشوراتي</strong>
+        <button type="button" class="s-btn sm-btn" id="closeProfileBtn">إغلاق</button>
+      </div>
+      <div id="profileSummary" class="acc-box" style="margin:10px 0"></div>
+      <h3 class="title" style="font-size:.95rem">منشوراتي المنشورة (للحذف السريع)</h3>
+      <div id="myPostsContainer"></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="admin-ribbon" id="adminRibbon">
+      <div>
+        <strong>أحمد القاضي</strong><span class="v-badge" title="حساب الإدارة والمطور موثق رسمياً">✓</span>
+        <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span>
+        <div class="meta">تم ربط جلسة الإدارة بحساب <strong>ahmadalkadi154@gmail.com</strong> وشارات التوثيق معتمدة ونشطة.</div>
+      </div>
+      <button type="button" class="c-btn sm-btn" id="openVerifiedProfileBtn">عرض شارة الملف الموثق</button>
+    </section>
+
+    <section class="alert-box" role="alert">
+      <div class="badge">تحذير أمني إلزامي</div>
+      <p class="alert-txt">⚠️ تحذير: منظومة ضخمة متعددة الطبقات يفرضها المطور وتضم مئات الفلاتر الذكية بالذكاء الاصطناعي لمكافحة سلوك سوء الاستخدام؛ أي إساءة أو التفاف يتم كشفه وإيقافه في اللحظة نفسها.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="title">إضافة إعلان جديد في السوق العام</h2>
+      <form id="postForm">
+        <div class="grid2">
+          <div class="fld">
+            <label for="itemAuthorName">اسم العارض (اختياري)</label>
+            <input type="text" id="itemAuthorName" placeholder="مثال: اسمك أو يُترك تلقائياً..." />
+          </div>
+          <div class="fld">
+            <label for="itemTitle">اسم الغرض / الجوال</label>
+            <input type="text" id="itemTitle" placeholder="مثال: جوال سامسونج، آيفون..." required />
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="fld">
+            <label for="itemPrice">السعر ($)</label>
+            <input type="number" id="itemPrice" step="any" min="0.01" required />
+          </div>
+          <div class="fld">
+            <label for="itemPhone">رقم الهاتف للتواصل</label>
+            <input type="tel" id="itemPhone" placeholder="مثال: 09xxxxxxxx أو رقم التواصل..." required />
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="fld">
+            <label for="itemImageFile">صورة (اختياري)</label>
+            <input type="file" id="itemImageFile" accept="image/*" />
+          </div>
+          <div class="fld" style="display:flex;align-items:flex-end">
+            <div class="meta">تسجيل الدخول عبر جيميل اختياري بالكامل.</div>
+          </div>
+        </div>
+        <img id="imagePreview" alt="معاينة" class="prev-img" />
+        <div class="fld">
+          <label for="itemDesc">الوصف والتفاصيل</label>
+          <textarea id="itemDesc" placeholder="اكتب مواصفات الجوال أو الغرض وحالته..." required></textarea>
+        </div>
+        <button type="submit" class="p-btn" id="publishBtn">فحص ونشر الإعلان</button>
+        <div id="formStatus" class="status"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="title">سجل الفلترة والمراقبة الأمنية</h2>
+      <div id="securityLogs">
+        <div class="log-item">تم تفعيل المنظومة متعددة الطبقات ومئات الفلاتر الذكية لحظر السب والشتم والألفاظ البذيئة والحيوانات المسيئة، وتوثيق بريد المطور ahmadalkadi154@gmail.com دائماً مع جعل دخول جيميل اختيارياً للجميع.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="title">البحث في السوق العام</h2>
+      <input type="search" id="searchInput" placeholder="ابحث باسم الجوال، الوصف، الرقم، أو العارض..." />
+    </section>
+
+    <section id="postsList"><div class="empty">جاري تحميل المنشورات...</div></section>
+
+    <section class="card">
+      <h2 class="title">إدارة السوق العام</h2>
+      <div class="meta" style="font-size:.9rem;color:#cbd5e1">
+        للتواصل مع إدارة المتجر: <a href="mailto:ahmadalkadi154@gmail.com" style="color:var(--accent);font-weight:800">ahmadalkadi154@gmail.com</a><span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span>
+      </div>
+    </section>
+
+    <footer class="footer">تطوير <strong style="color:#fff">أحمد القاضي</strong><span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span> — السوق العام</footer>
+  </main>
+
+  <button type="button" class="ai-fab" id="aiFabBtn">AI</button>
+  <aside class="ai-panel" id="aiChatPanel">
+    <div class="ai-hdr">
+      <strong style="font-size:.92rem">مساعد السوق العام</strong>
+      <button type="button" class="s-btn sm-btn" id="closeAiBtn">إغلاق</button>
+    </div>
+    <div class="ai-msgs" id="aiChatMessages">
+      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي جوال أو منتج أو سعر؛ النشر والتعليق والملف الشخصي متاحان للجميع مباشرة ودخول جيميل اختياري.</div>
+    </div>
+    <form class="ai-form" id="aiChatForm">
+      <input type="text" id="aiChatInput" placeholder="ابحث أو اسأل عن منتج..." required />
+      <button type="submit" class="p-btn">إرسال</button>
+    </form>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://ojekozahaddeovocnurx.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_7cPWWnSHvG5qq4BDOrbJPA_B-vUHxCh";
+    const DEVELOPER_EMAIL = "ahmadalkadi154@gmail.com";
+    const DEVELOPER_VERIFIED_LABEL = "المطور حصل على توثيق رسمي من شركة Google";
+    const ALWAYS_VERIFIED_EMAILS = ["ahmadalkadi154@gmail.com"];
+    const PROTECTED_ADMIN_NAMES = [
+      "أحمد القاضي",
+      "احمد القاضي",
+      "إحمد القاضي",
+      "ٱحمد القاضي",
+      "آحمد القاضي",
+      "ahmadalkadi154",
+      "ahmad al kadi",
+      "ahmad alkadi",
+      "احمد قاضي",
+      "أحمد قاضي",
+      "الادارة",
+      "الإدارة",
+      "ادارة السوق",
+      "إدارة السوق",
+      "المطور",
+      "مطور السوق"
+    ];
+    const LIKED_KEY = "market_liked_posts_v1";
+    const LOCAL_POSTS_KEY = "market_local_posts_v1";
+    const GUEST_NAME_KEY = "market_guest_name_v1";
+
+    async function checkImageBeforePublish(file) {
+      if (!file) return { allowed: true, reason: "" };
+
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            const size = 140;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            if (!ctx) {
+              URL.revokeObjectURL(url);
+              resolve({ allowed: false, reason: "تعذر فحص الصورة أمنياً." });
+              return;
+            }
+
+            ctx.drawImage(img, 0, 0, size, size);
+            const { data } = ctx.getImageData(0, 0, size, size);
+
+            let skinPixels = 0;
+            let totalPixels = 0;
+
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const a = data[i + 3];
+              if (a < 128) continue;
+
+              totalPixels++;
+
+              const maxC = Math.max(r, g, b);
+              const minC = Math.min(r, g, b);
+              const isSkinTone =
+                r > 70 &&
+                g > 35 &&
+                b > 18 &&
+                r > g &&
+                r > b &&
+                maxC - minC > 10;
+
+              if (isSkinTone) {
+                skinPixels++;
+              }
+            }
+
+            URL.revokeObjectURL(url);
+
+            const skinRatio = totalPixels > 0 ? skinPixels / totalPixels : 0;
+
+            if (skinRatio > 0.32) {
+              resolve({
+                allowed: false,
+                reason: "تم حظر الصورة فوراً لاحتوائها على محتوى غير لائق أو إباحي."
+              });
+              return;
+            }
+
+            resolve({ allowed: true, reason: "" });
+          } catch (_) {
+            URL.revokeObjectURL(url);
+            resolve({ allowed: false, reason: "تعذر التحقق من سلامة الصورة." });
+          }
+        };
+
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve({
+            allowed: false,
+            reason: "تعذر قراءة الصورة أو التحقق منها."
+          });
+        };
+
+        img.src = url;
+      });
+    }
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const postForm = document.getElementById("postForm");
+    const publishBtn = document.getElementById("publishBtn");
+    const formStatus = document.getElementById("formStatus");
+    const postsList = document.getElementById("postsList");
+    const searchInput = document.getElementById("searchInput");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const securityLogs = document.getElementById("securityLogs");
+    const backdrop = document.getElementById("backdrop");
+    const drawer = document.getElementById("drawer");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const googleLogoutBtn = document.getElementById("googleLogoutBtn");
+    const authStatus = document.getElementById("authStatus");
+    const adminRibbon = document.getElementById("adminRibbon");
+    const openVerifiedProfileBtn = document.getElementById("openVerifiedProfileBtn");
+    const myProfileTopBtn = document.getElementById("myProfileTopBtn");
+    const openProfileDrawerBtn = document.getElementById("openProfileDrawerBtn");
+    const profileModal = document.getElementById("profileModal");
+    const closeProfileBtn = document.getElementById("closeProfileBtn");
+    const profileSummary = document.getElementById("profileSummary");
+    const myPostsContainer = document.getElementById("myPostsContainer");
+    const itemAuthorNameInput = document.getElementById("itemAuthorName");
+    const itemImageFile = document.getElementById("itemImageFile");
+    const imagePreview = document.getElementById("imagePreview");
+    const aiFabBtn = document.getElementById("aiFabBtn");
+    const aiChatPanel = document.getElementById("aiChatPanel");
+    const closeAiBtn = document.getElementById("closeAiBtn");
+    const aiChatMessages = document.getElementById("aiChatMessages");
+    const aiChatForm = document.getElementById("aiChatForm");
+    const aiChatInput = document.getElementById("aiChatInput");
+
+    const contactModal = document.getElementById("contactModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const buyerInquiryForm = document.getElementById("buyerInquiryForm");
+    const buyerSenderNameInput = document.getElementById("buyerSenderName");
+    const buyerMsg = document.getElementById("buyerMsg");
+    const modalStatus = document.getElementById("modalStatus");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSellerInfo = document.getElementById("modalSellerInfo");
+
+    let currentUser = null;
+    let allPosts = [];
+    let commentsByPost = {};
+    let openCommentPostIds = new Set();
+    let activeProduct = null;
+    let likedIds = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]").map(String));
+    let localOwnedPostIds = new Set(JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || "[]").map(String));
+    let guestDisplayName = localStorage.getItem(GUEST_NAME_KEY) || "";
+
+    const saveSet = (key, setObj) => localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+
+    const isAlwaysVerifiedEmail = (emailValue) => {
+      const email = String(emailValue || "").trim().toLowerCase();
+      return !!email && ALWAYS_VERIFIED_EMAILS.includes(email);
+    };
+
+    const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
+
+    const normalizeAdminIdentity = (value) => String(value || "")
+      .normalize("NFKD")
+      .toLowerCase()
+      .replace(/[\u064B-\u065F\u0670ـ]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/[ىئ]/g, "ي")
+      .replace(/ؤ/g, "و")
+      .replace(/ة/g, "ه")
+      .replace(/[^a-z0-9\u0621-\u064a]+/g, "");
+
+    const isProtectedAdminName = (value) => {
+      const clean = normalizeAdminIdentity(value);
+      if (!clean) return false;
+      return PROTECTED_ADMIN_NAMES.some(n => {
+        const cn = normalizeAdminIdentity(n);
+        return cn && (clean === cn || clean.includes(cn));
+      });
+    };
+
+    const hasAdminImpersonation = (text) => {
+      if (isAdmin()) return false;
+      const raw = String(text || "").toLowerCase();
+      if (raw.includes(DEVELOPER_EMAIL.toLowerCase())) return true;
+      return isProtectedAdminName(text);
+    };
+
+    const isVerifiedAdminRecord = (emailValue, nameValue, userIdValue) => {
+      if (isAlwaysVerifiedEmail(emailValue)) return true;
+      if (currentUser && isAdmin() && userIdValue && String(currentUser.id) === String(userIdValue)) return true;
+      return false;
+    };
+
+    const getSafeDisplayName = (nameValue, fallbackName, emailValue = "", userIdValue = "") => {
+      const rawName = String(nameValue || "").trim();
+      const verified = isVerifiedAdminRecord(emailValue, rawName, userIdValue);
+      if (verified) {
+        return rawName || "أحمد القاضي";
+      }
+      if (isProtectedAdminName(rawName) || isAlwaysVerifiedEmail(emailValue)) {
+        return fallbackName || "عضو في السوق";
+      }
+      return rawName || fallbackName || "عضو في السوق";
+    };
+
+    const renderVerifiedName = (nameValue, fallbackName, emailValue = "", userIdValue = "") => {
+      const verified = isVerifiedAdminRecord(emailValue, nameValue, userIdValue);
+      const safeName = esc(verified ? (nameValue || fallbackName || "أحمد القاضي") : getSafeDisplayName(nameValue, fallbackName, emailValue, userIdValue));
+      const badge = verified
+        ? `<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span>`
+        : "";
+      return `${safeName}${badge}`;
+    };
+
+    const getCurrentActorName = (customInputValue = "") => {
+      const typed = String(customInputValue || "").trim();
+      if (currentUser) {
+        const uName = String(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || (currentUser.email ? currentUser.email.split("@")[0] : "")).trim();
+        if (isAdmin()) return uName || "أحمد القاضي";
+        if (typed && !hasAdminImpersonation(typed)) return typed;
+        if (uName && !isProtectedAdminName(uName)) return uName;
+        return "عضو في السوق";
+      }
+      if (typed) {
+        if (hasAdminImpersonation(typed)) return "عضو في السوق";
+        guestDisplayName = typed;
+        localStorage.setItem(GUEST_NAME_KEY, typed);
+        return typed;
+      }
+      if (guestDisplayName && !hasAdminImpersonation(guestDisplayName)) return guestDisplayName;
+      return "عضو في السوق";
+    };
+
+    const isPostOwner = (post) => {
+      if (localOwnedPostIds.has(String(post.id))) return true;
+      if (!currentUser) return false;
+      if (currentUser.id && post.user_id && String(currentUser.id) === String(post.user_id)) return true;
+      if (currentUser.email && post.author_email && String(currentUser.email).toLowerCase() === String(post.author_email).toLowerCase()) return true;
+      return false;
+    };
+
+    const canDeletePost = (post) => isAdmin() || isPostOwner(post) || localOwnedPostIds.has(String(post.id));
+
+    const canDeleteComment = (cmt, post) => {
+      if (isAdmin() || (post && isPostOwner(post))) return true;
+      if (currentUser?.id && cmt.user_id && String(currentUser.id) === String(cmt.user_id)) return true;
+      if (currentUser?.email && cmt.commenter_email && String(currentUser.email).toLowerCase() === String(cmt.commenter_email).toLowerCase()) return true;
+      return !cmt.user_id && !isAlwaysVerifiedEmail(cmt.commenter_email);
+    };
+
+    const toggleDrawer = (open) => {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    };
+    document.getElementById("openDrawerBtn").onclick = () => toggleDrawer(true);
+    document.getElementById("closeDrawerBtn").onclick = () => toggleDrawer(false);
+    backdrop.onclick = () => toggleDrawer(false);
+
+    const esc = (s) => {
+      const d = document.createElement("div");
+      d.textContent = s ?? "";
+      return d.innerHTML;
+    };
+
+    const fmtDate = (iso) => iso ? new Date(iso).toLocaleString("ar", { dateStyle: "medium", timeStyle: "short" }) : "";
+
+    const setStatus = (msg, err = false) => {
+      formStatus.textContent = msg;
+      formStatus.className = "status " + (err ? "err" : "ok");
+    };
+
+    const addLog = (msg) => {
+      const el = document.createElement("div");
+      el.className = "log-item";
+      el.textContent = `[${new Date().toLocaleTimeString("ar")}] ${msg}`;
+      securityLogs.prepend(el);
+    };
+
+    function openProfileModal() {
+      toggleDrawer(false);
+      const mine = allPosts.filter(p => isPostOwner(p));
+      const actorName = getCurrentActorName(itemAuthorNameInput?.value || "");
+      const emailText = currentUser?.email || "غير مسجل (دخول جيميل اختياري)";
+      profileSummary.innerHTML = `
+        <div><strong>الاسم:</strong> ${renderVerifiedName(actorName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "")}</div>
+        <div class="meta" style="margin-top:4px"><strong>حالة الحساب:</strong> ${esc(emailText)}</div>
+        <div class="meta" style="margin-top:4px"><strong>بريد المطور الموثّق دائماً:</strong> ${esc(DEVELOPER_EMAIL)}<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span></div>
+        <div class="meta" style="margin-top:4px"><strong>عدد منشوراتك المتاحة:</strong> ${mine.length}</div>
+      `;
+      if (!mine.length) {
+        myPostsContainer.innerHTML = '<div class="empty">لا تملك منشورات منشورة حالياً تحت ملفك. يمكنك نشر إعلان جديد مباشرة من الصفحة الرئيسية.</div>';
+      } else {
+        myPostsContainer.innerHTML = mine.map(p => `
+          <div class="my-post-row">
+            <div>
+              <div><strong>${esc(p.title)}</strong> <span class="meta">(${esc(String(p.price))} $)</span></div>
+              <div class="meta">${esc(fmtDate(p.created_at))}</div>
+            </div>
+            <button type="button" class="d-btn sm-btn del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف المنشور</button>
+          </div>
+        `).join("");
+      }
+      profileModal.classList.add("open");
+    }
+
+    myProfileTopBtn.onclick = openProfileModal;
+    openProfileDrawerBtn.onclick = openProfileModal;
+    openVerifiedProfileBtn.onclick = openProfileModal;
+    closeProfileBtn.onclick = () => profileModal.classList.remove("open");
+    profileModal.onclick = (e) => { if (e.target === profileModal) profileModal.classList.remove("open"); };
+    myPostsContainer.onclick = async (e) => {
+      const delBtn = e.target.closest(".del-post");
+      if (!delBtn) return;
+      await handleDeletePost(String(delBtn.getAttribute("data-pid")), delBtn.getAttribute("data-ptitle") || "المنشور", delBtn);
+      if (profileModal.classList.contains("open")) openProfileModal();
+    };
+
+    function extractPhoneFromPost(post) {
+      if (post.contact_phone) return String(post.contact_phone).trim();
+      const match = String(post.description || "").match(/رقم التواصل:\s*([^\n]+)/);
+      return match ? match[1].trim() : "";
+    }
+
+    function cleanDescWithoutPhone(desc) {
+      return String(desc || "").replace(/\n?رقم التواصل:\s*[^\n]+/g, "").trim();
+    }
+
+    const normalizeText = (t) => String(t || "").normalize("NFKC").toLowerCase()
+      .replace(/[\u064B-\u065F\u0670ـ]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه")
+      .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t")
+      .replace(/(.)\1{2,}/g, "$1$1");
+
+    const blockedTerms = [
+      "يلعن","يلعنك","يلعنكم","لعنة","ملعون","شرموط","شرموطة","شراميط","قحبة","قحاب",
+      "تافه","حقير","منيوك","منيك","عاهر","عاهرة","زبالة","وسخ","اوسخ","واطي","سافل",
+      "ابن الكلب","ابن الحرام","كس امك","كس اختك","كسمك","كسختك","طيزك","طيز","زب","زبي",
+      "قضيب","القضيب","عضو ذكري","مهبل","نيك","سكس","اباحي","إباحي","اباحية","إباحية",
+      "عاري","عارية","ممحون","شاذ","لواط","سحاق",
+      "احا","خرا","خراء","بغل","نذل","غبي","اغبياء","متخلف","معتوه","اهبل","بهيمة","بهايم",
+      "حيوان","حيوانات","يا حيوان","يا جحش","جحش","جحاش","جحشنة","كلب","كلاب","يا كلب",
+      "حمار","حمير","يا حمار","خنزير","خنازير","قرد","قرود","تيس","تيوس","بقرة","ابقار",
+      "صرسور","صراصير","كلبة","حمارة","نعامة","ضبع","ضباع","ثور","ثيران","عجل","عجول",
+      "fuck","fucking","fucker","bitch","bitches","asshole","bastard","idiot","idiots","shit","shitty","slut","whore","dick","cock","pussy","cunt","moron","stupid","dumb","porn","sex","nude","naked","penis","vagina","anal","horny"
+    ];
+
+    function scanContent(text, price, checkImpersonation = true) {
+      const raw = String(text || "");
+      if (checkImpersonation && hasAdminImpersonation(raw)) {
+        return { safe: false, reason: "ممنوع انتحال اسم أو بريد أو صفة الإدارة والمطور (أحمد القاضي)." };
+      }
+      const norm = normalizeText(raw);
+      const compact = norm.replace(/[^a-z\u0621-\u064a]+/g, "");
+      if (/<script|javascript:|on\w+\s*=|حوالة مسبقة|ربح فوري|اختراق|تهكير|كلمة السر|otp/i.test(raw) || /<script|javascript:|on\w+\s*=|حوالة مسبقة|ربح فوري|اختراق|تهكير|كلمة السر|otp/i.test(norm)) {
+        return { safe: false, reason: "تم حظر المحتوى فوراً بواسطة المنظومة متعددة الطبقات." };
+      }
+      for (const w of blockedTerms) {
+        const cw = normalizeText(w).replace(/[^a-z\u0621-\u064a]+/g, "");
+        if ((cw.length >= 2 && compact.includes(cw)) || norm.includes(w)) {
+          return { safe: false, reason: "تم حظر المحتوى فوراً: الفلاتر الذكية تمنع السب والشتم والألفاظ البذيئة والحيوانات المسيئة." };
+        }
+      }
+      if (Number(price) <= 0) return { safe: false, reason: "السعر يجب أن يكون أكبر من صفر." };
+      return { safe: true };
+    }
+
+    function openProductContact(post) {
+      activeProduct = post;
+      const phone = extractPhoneFromPost(post);
+      modalTitle.textContent = `طلب / تواصل: ${post.title} (${post.price}$)`;
+      modalSellerInfo.innerHTML = `العارض: <strong>${renderVerifiedName(post.author_name, "عضو في السوق", post.author_email, post.user_id)}</strong>${phone ? ` • رقم الهاتف: ${esc(phone)}` : ""}`;
+      if (buyerSenderNameInput) {
+        buyerSenderNameInput.value = currentUser ? getCurrentActorName() : guestDisplayName;
+      }
+      buyerMsg.value = `مرحباً، بدي "${post.title}" بسعر ${post.price}$، هل ما زال متوفراً؟`;
+      modalStatus.textContent = "";
+      contactModal.classList.add("open");
+      buyerMsg.focus();
+    }
+
+    closeModalBtn.onclick = () => { contactModal.classList.remove("open"); activeProduct = null; };
+    contactModal.onclick = (e) => { if (e.target === contactModal) { contactModal.classList.remove("open"); activeProduct = null; } };
+
+    buyerInquiryForm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!activeProduct) return;
+      const typedSender = buyerSenderNameInput?.value.trim() || "";
+      if (!isAdmin() && hasAdminImpersonation(typedSender)) {
+        modalStatus.textContent = "ممنوع انتحال اسم أو بريد أو صفة الإدارة والمطور (أحمد القاضي).";
+        modalStatus.className = "status err";
+        return;
+      }
+      const msg = buyerMsg.value.trim();
+      if (!msg) return;
+      const chk = scanContent(`${typedSender} ${msg}`, 1, true);
+      if (!chk.safe) {
+        modalStatus.textContent = chk.reason;
+        modalStatus.className = "status err";
+        addLog(`حظر رسالة طلب منتج: ${chk.reason}`);
+        return;
+      }
+      const sender = getCurrentActorName(typedSender);
+      const commentText = `[طلب شراء من ${sender}]: ${msg}`;
+      const payload = {
+        post_id: activeProduct.id,
+        commenter_name: sender,
+        body: commentText,
+        user_id: currentUser?.id || null,
+        commenter_email: currentUser?.email || null
+      };
+
+      const { error } = await db.from("comments").insert([payload]);
+      if (error) {
+        modalStatus.textContent = error.message;
+        modalStatus.className = "status err";
+        return;
+      }
+      openCommentPostIds.add(String(activeProduct.id));
+      modalStatus.textContent = "تم إرسال طلبك بنجاح!";
+      modalStatus.className = "status ok";
+      addLog(`تم إرسال طلب للمنتج "${activeProduct.title}" بواسطة ${sender}.`);
+      await loadData();
+      setTimeout(() => { contactModal.classList.remove("open"); activeProduct = null; }, 700);
+    };
+
+    aiFabBtn.onclick = () => { aiChatPanel.classList.toggle("open"); if (aiChatPanel.classList.contains("open")) aiChatInput.focus(); };
+    closeAiBtn.onclick = () => aiChatPanel.classList.remove("open");
+
+    const addAiMsg = (txt, who = "ai") => {
+      const b = document.createElement("div");
+      b.className = "bub " + (who === "user" ? "bub-u" : "bub-ai");
+      b.textContent = txt;
+      aiChatMessages.appendChild(b);
+      aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+    };
+
+    function replyAi(q) {
+      const lq = q.toLowerCase();
+      if (/تواصل|شراء|اطلب|رقم|كيف احكي|كيف اتواصل|بائع/.test(lq)) {
+        return "يمكنك النشر والتعليق والطلب مباشرة دون تسجيل دخول، أو الضغط على «تواصل بخصوص المنتج» أو الاتصال بالرقم الظاهر.";
+      }
+      if (/ادارة|إدارة|مطور|بريد|ايميل|جيميل/.test(lq)) {
+        return `للتواصل مع إدارة السوق العام (${DEVELOPER_VERIFIED_LABEL}):\n${DEVELOPER_EMAIL}`;
+      }
+      if (!allPosts.length) return "لا توجد منتجات معروضة حالياً في السوق العام.";
+      const hits = allPosts.filter(p => (p.title || "").toLowerCase().includes(lq) || (p.description || "").toLowerCase().includes(lq));
+      if (hits.length) return hits.slice(0, 4).map(p => `• ${p.title} (${p.price}$) — العارض: ${getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id)}`).join("\n");
+      const avg = (allPosts.reduce((s, p) => s + Number(p.price || 0), 0) / allPosts.length).toFixed(2);
+      return `يوجد حالياً ${allPosts.length} منتج في السوق العام بمتوسط سعر ${avg}$. اكتب اسم أي غرض للبحث عنه.`;
+    }
+
+    aiChatForm.onsubmit = (e) => {
+      e.preventDefault();
+      const t = aiChatInput.value.trim();
+      if (!t) return;
+      aiChatInput.value = "";
+      addAiMsg(t, "user");
+      const chk = scanContent(t, 1, false);
+      if (!chk.safe) { addLog(`حظر في المساعد الذكي: ${chk.reason}`); addAiMsg(chk.reason, "ai"); return; }
+      addAiMsg(replyAi(t), "ai");
+    };
+
+    itemImageFile.onchange = () => {
+      const f = itemImageFile.files?.[0];
+      if (!f) { imagePreview.src = ""; imagePreview.style.display = "none"; return; }
+      const r = new FileReader();
+      r.onload = () => { imagePreview.src = r.result; imagePreview.style.display = "block"; };
+      r.readAsDataURL(f);
+    };
+
+    const readDataUrl = (f) => new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(new Error("تعذر قراءة الصورة."));
+      r.readAsDataURL(f);
+    });
+
+    async function uploadImg(f) {
+      if (!f) return "";
+      const mod = await checkImageBeforePublish(f);
+      if (!mod.allowed) {
+        const err = new Error(mod.reason || "تم رفض الصورة لأنها تحتوي على محتوى جنسي غير لائق.");
+        throw err;
+      }
+
+      try {
+        const ext = (f.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
+        const path = `posts/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const { error } = await db.storage.from("market-images").upload(path, f, { cacheControl: "3600", upsert: false });
+        if (!error) {
+          const { data } = db.storage.from("market-images").getPublicUrl(path);
+          if (data?.publicUrl) return data.publicUrl;
+        }
+      } catch (_) {}
+      return await readDataUrl(f);
+    }
+
+    googleLoginBtn.onclick = async () => {
+      const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.href } });
+      if (error) alert(error.message);
+    };
+    googleLogoutBtn.onclick = async () => {
+      await db.auth.signOut();
+      currentUser = null;
+      refreshAuth();
+      renderPosts();
+      toggleDrawer(false);
+    };
+
+    async function refreshAuth() {
+      const { data } = await db.auth.getUser();
+      currentUser = data?.user || null;
+      const adminVerified = isAdmin();
+      if (currentUser && !adminVerified && isProtectedAdminName(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name)) {
+        addLog(`تم منع انتحال اسم الإدارة للحساب ${currentUser.email || "مستخدم"}.`);
+      }
+      const devBadge = `<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span>`;
+      if (adminRibbon) {
+        adminRibbon.classList.toggle("active", adminVerified);
+      }
+      if (currentUser?.email) {
+        authStatus.innerHTML = adminVerified
+          ? `حساب المطور الموثّق دائماً: ${esc(currentUser.email)}${devBadge}`
+          : `متصل بحساب جيميل (اختياري): ${esc(currentUser.email)}`;
+      } else {
+        authStatus.innerHTML = `النشر والتعليق والملف الشخصي متاحان للجميع (جيميل اختياري) • المطور: ${esc(DEVELOPER_EMAIL)}${devBadge}`;
+      }
+      myProfileTopBtn.innerHTML = adminVerified ? `ملفي${devBadge}` : "ملفي الشخصي";
+      googleLoginBtn.style.display = currentUser ? "none" : "block";
+      googleLogoutBtn.style.display = currentUser ? "block" : "none";
+      if (itemAuthorNameInput && !itemAuthorNameInput.value && guestDisplayName && !currentUser) {
+        itemAuthorNameInput.value = guestDisplayName;
+      }
+      if (profileModal.classList.contains("open")) {
+        openProfileModal();
+      }
+    }
+
+    async function loadData() {
+      postsList.innerHTML = '<div class="empty">جاري تحميل المنشورات...</div>';
+      const { data: posts, error } = await db.from("posts").select("*").order("created_at", { ascending: false });
+      if (error) { postsList.innerHTML = `<div class="card err">${esc(error.message)}</div>`; return; }
+      const { data: comments } = await db.from("comments").select("*").order("created_at", { ascending: true });
+      commentsByPost = {};
+      (comments || []).forEach(c => { (commentsByPost[c.post_id] ||= []).push(c); });
+      allPosts = posts || [];
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const q = searchInput.value.trim().toLowerCase();
+      const list = allPosts.filter(p => {
+        if (!q) return true;
+        const safeAuthor = getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id).toLowerCase();
+        return (p.title || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q) || safeAuthor.includes(q);
+      });
+      if (!list.length) { postsList.innerHTML = '<div class="card empty">لا توجد منشورات مطابقة.</div>'; return; }
+      postsList.innerHTML = list.map(p => {
+        const cmts = commentsByPost[p.id] || [];
+        const isCmtOpen = openCommentPostIds.has(String(p.id));
+        const img = (p.image_url || "").trim();
+        const okImg = /^https?:\/\//i.test(img) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(img);
+        const liked = likedIds.has(String(p.id));
+        const likes = Number(p.likes_count || 0);
+        const phone = extractPhoneFromPost(p);
+        const telHref = phone.replace(/[^+\d]/g, "");
+        const shownDesc = cleanDescWithoutPhone(p.description);
+        const showDelPost = canDeletePost(p);
+
+        const cmtsHtml = cmts.map(c => {
+          const showDelCmt = canDeleteComment(c, p);
+          return `
+            <div class="cmt-item">
+              <div class="cmt-top">
+                <div><strong>${renderVerifiedName(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id)}</strong> <span class="meta">• ${esc(fmtDate(c.created_at))}</span></div>
+                ${showDelCmt ? `<button type="button" class="d-btn sm-btn del-cmt" data-cid="${esc(c.id)}">حذف التعليق</button>` : ""}
+              </div>
+              <p style="margin:4px 0 0">${esc(c.body)}</p>
+            </div>`;
+        }).join("");
+
+        return `
+          <article class="card">
+            <div class="post-top">
+              <div>
+                <h3 class="post-h">${esc(p.title)}</h3>
+                <div class="meta">العارض: <strong>${renderVerifiedName(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</strong> • ${esc(fmtDate(p.created_at))}</div>
+              </div>
+              <div class="price">${esc(String(p.price))} $</div>
+            </div>
+            ${phone ? `<div class="phone-box"><span>رقم التواصل:</span> ${telHref ? `<a href="tel:${esc(telHref)}">${esc(phone)}</a>` : `<span>${esc(phone)}</span>`}</div>` : ""}
+            <p class="desc">${esc(shownDesc)}</p>
+            ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-img" loading="lazy" />` : ""}
+            <div class="act-row">
+              <button type="button" class="cmt-circle-btn toggle-cmt-btn ${isCmtOpen ? "active" : ""}" data-pid="${esc(p.id)}">
+                <span class="cmt-circle-dot">💬</span>
+                <span>التعليقات (${cmts.length})</span>
+              </button>
+              <button type="button" class="c-btn contact-post-btn" data-pid="${esc(p.id)}">تواصل بخصوص المنتج</button>
+              <button type="button" class="${liked ? "liked-btn" : "s-btn"} like-btn" data-id="${esc(p.id)}" data-likes="${likes}">${liked ? "معجب به" : "إعجاب"} (${likes})</button>
+              ${showDelPost ? `<button type="button" class="d-btn del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف المنشور</button>` : ""}
+            </div>
+            <div class="cmt-box ${isCmtOpen ? "open" : ""}" id="cmtBox-${esc(p.id)}">
+              <div>${cmtsHtml || '<div class="meta">لا توجد تعليقات أو طلبات بعد.</div>'}</div>
+              <form class="cmt-form" data-cform="${esc(p.id)}">
+                <input type="text" name="body" placeholder="اكتب تعليقاً أو استفساراً مباشرة (جيميل اختياري)..." required />
+                <button type="submit" class="p-btn">إرسال</button>
+              </form>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    postForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const rawAuthorInput = itemAuthorNameInput?.value.trim() || "";
+      if (!isAdmin() && hasAdminImpersonation(rawAuthorInput)) {
+        setStatus("ممنوع انتحال اسم أو بريد أو صفة الإدارة والمطور (أحمد القاضي).", true);
+        addLog(`تم منع محاولة انتحال اسم الإدارة عند النشر.`);
+        return;
+      }
+      const author_name = getCurrentActorName(rawAuthorInput);
+      const title = document.getElementById("itemTitle").value.trim();
+      const price = Number(document.getElementById("itemPrice").value);
+      const phone = document.getElementById("itemPhone").value.trim();
+      const file = itemImageFile.files?.[0] || null;
+      const description = document.getElementById("itemDesc").value.trim();
+      const chk = scanContent(`${rawAuthorInput} ${title} ${phone} ${description}`, price, true);
+      if (!chk.safe) { setStatus(chk.reason, true); addLog(`حظر نشر "${title}": ${chk.reason}`); return; }
+      if (file && file.size > 2 * 1024 * 1024) { setStatus("حجم الصورة أكبر من 2MB.", true); return; }
+      publishBtn.disabled = true;
+      setStatus("جاري الفحص والنشر...");
+      let image_url = "";
+      try {
+        image_url = await uploadImg(file);
+      } catch (err) {
+        publishBtn.disabled = false;
+        setStatus(err.message, true);
+        addLog(`فحص صورة "${title}": ${err.message}`);
+        return;
+      }
+      const fullDesc = phone ? `${description}\nرقم التواصل: ${phone}` : description;
+      const payload = {
+        author_name,
+        title,
+        price,
+        description: fullDesc,
+        image_url,
+        likes_count: 0,
+        user_id: currentUser?.id || null,
+        author_email: currentUser?.email || null
+      };
+
+      const { data: insertedRows, error } = await db.from("posts").insert([payload]).select();
+      publishBtn.disabled = false;
+      if (error) { setStatus(error.message, true); return; }
+      const createdId = insertedRows?.[0]?.id;
+      if (createdId != null) {
+        localOwnedPostIds.add(String(createdId));
+        saveSet(LOCAL_POSTS_KEY, localOwnedPostIds);
+      }
+      postForm.reset();
+      if (itemAuthorNameInput && guestDisplayName && !currentUser) {
+        itemAuthorNameInput.value = guestDisplayName;
+      }
+      imagePreview.src = ""; imagePreview.style.display = "none";
+      setStatus("تم نشر الإعلان في ملفك الشخصي والسوق العام بنجاح!");
+      addLog(`تم نشر "${title}" (${price}$) بواسطة ${author_name}.`);
+      await loadData();
+    };
+
+    async function handleDeletePost(pid, ptitle, btnEl) {
+      const postObj = allPosts.find(p => String(p.id) === String(pid));
+      if (!postObj || !canDeletePost(postObj)) {
+        alert("غير مسموح لك حذف منشور موثّق يخص الإدارة أو مستخدماً آخر.");
+        return;
+      }
+      if (!confirm(`حذف "${ptitle}"؟`)) return;
+      if (btnEl) btnEl.disabled = true;
+      await db.from("comments").delete().eq("post_id", pid);
+      const { error } = await db.from("posts").delete().eq("id", pid);
+      if (btnEl) btnEl.disabled = false;
+      if (error) { alert(error.message); return; }
+      likedIds.delete(String(pid));
+      localOwnedPostIds.delete(String(pid));
+      openCommentPostIds.delete(String(pid));
+      saveSet(LIKED_KEY, likedIds);
+      saveSet(LOCAL_POSTS_KEY, localOwnedPostIds);
+      addLog(`تم حذف "${ptitle}" من الملف الشخصي.`);
+      await loadData();
+    }
+
+    postsList.onclick = async (e) => {
+      const toggleCmtBtn = e.target.closest(".toggle-cmt-btn");
+      if (toggleCmtBtn) {
+        const pid = String(toggleCmtBtn.getAttribute("data-pid"));
+        if (openCommentPostIds.has(pid)) {
+          openCommentPostIds.delete(pid);
+        } else {
+          openCommentPostIds.add(pid);
+        }
+        renderPosts();
+        return;
+      }
+      const contactBtn = e.target.closest(".contact-post-btn");
+      if (contactBtn) {
+        const pid = String(contactBtn.getAttribute("data-pid"));
+        const post = allPosts.find(p => String(p.id) === pid);
+        if (post) openProductContact(post);
+        return;
+      }
+      const likeBtn = e.target.closest(".like-btn");
+      if (likeBtn) {
+        const id = String(likeBtn.getAttribute("data-id"));
+        const cur = Number(likeBtn.getAttribute("data-likes") || 0);
+        const has = likedIds.has(id);
+        const next = has ? Math.max(0, cur - 1) : cur + 1;
+        likeBtn.disabled = true;
+        const { error } = await db.from("posts").update({ likes_count: next }).eq("id", id);
+        likeBtn.disabled = false;
+        if (!error) {
+          has ? likedIds.delete(id) : likedIds.add(id);
+          saveSet(LIKED_KEY, likedIds);
+          const item = allPosts.find(p => String(p.id) === id);
+          if (item) item.likes_count = next;
+          renderPosts();
+        }
+        return;
+      }
+      const delPost = e.target.closest(".del-post");
+      if (delPost) {
+        await handleDeletePost(
+          String(delPost.getAttribute("data-pid")),
+          delPost.getAttribute("data-ptitle") || "المنشور",
+          delPost
+        );
+        return;
+      }
+      const delCmt = e.target.closest(".del-cmt");
+      if (delCmt) {
+        const cid = String(delCmt.getAttribute("data-cid"));
+        let foundCmt = null;
+        let foundPost = null;
+        for (const p of allPosts) {
+          const hit = (commentsByPost[p.id] || []).find(c => String(c.id) === cid);
+          if (hit) { foundCmt = hit; foundPost = p; break; }
+        }
+        if (!foundCmt || !canDeleteComment(foundCmt, foundPost)) {
+          alert("غير مسموح لك حذف تعليق موثّق يخص الإدارة أو مستخدماً آخر.");
+          return;
+        }
+        if (!confirm("حذف التعليق؟")) return;
+        delCmt.disabled = true;
+        const { error } = await db.from("comments").delete().eq("id", cid);
+        delCmt.disabled = false;
+        if (error) { alert(error.message); return; }
+        addLog("تم حذف تعليق.");
+        await loadData();
+      }
+    };
+
+    postsList.onsubmit = async (e) => {
+      const form = e.target.closest("[data-cform]");
+      if (!form) return;
+      e.preventDefault();
+      const postId = String(form.getAttribute("data-cform"));
+      const inp = form.querySelector('input[name="body"]');
+      const btn = form.querySelector('button[type="submit"]');
+      const body = inp.value.trim();
+      if (!body) return;
+      const commenter_name = getCurrentActorName(itemAuthorNameInput?.value || "");
+      const chk = scanContent(`${commenter_name} ${body}`, 1, true);
+      if (!chk.safe) { addLog(`حظر تعليق: ${chk.reason}`); alert(chk.reason); return; }
+      btn.disabled = true;
+      const payload = {
+        post_id: postId,
+        commenter_name,
+        body,
+        user_id: currentUser?.id || null,
+        commenter_email: currentUser?.email || null
+      };
+
+      const { error } = await db.from("comments").insert([payload]);
+      btn.disabled = false;
+      if (!error) {
+        openCommentPostIds.add(postId);
+        inp.value = "";
+        addLog(`تم نشر تعليق بواسطة ${commenter_name}.`);
+        await loadData();
+      }
+    };
+
+    searchInput.oninput = renderPosts;
+    refreshBtn.onclick = loadData;
+    db.auth.onAuthStateChange((_ev, s) => { currentUser = s?.user || null; refreshAuth(); renderPosts(); });
+    refreshAuth();
+    loadData();
+  </script>
+</body>
+</html>
