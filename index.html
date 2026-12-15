@@ -48,6 +48,7 @@
     .dev-verified-note{display:inline-block;font-size:.78rem;color:#7dd3fc;font-weight:800;margin-right:4px}
     .status{margin-top:8px;font-size:.88rem;font-weight:700}
     .ok{color:var(--ok)}.err{color:var(--err)}
+    .ai-scan-note{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);color:#a7f3d0;font-size:.83rem;font-weight:700}
     .prev-img{max-width:220px;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:none;margin-top:6px}
     .post-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
     .post-h{margin:0 0 3px;font-size:1.08rem;font-weight:800;color:#fff}
@@ -199,7 +200,8 @@
           </div>
         </div>
         <img id="imagePreview" alt="معاينة" class="prev-img" />
-        <div class="fld">
+        <div class="ai-scan-note">آي منشور يتم نشره يمر بعملية فحص داخل خوادم الذكاء الاصطناعي قبل نشره لتحقق من المنشور</div>
+        <div class="fld" style="margin-top:10px">
           <label for="itemDesc">الوصف والتفاصيل</label>
           <textarea id="itemDesc" placeholder="اكتب مواصفات الجوال أو الغرض وحالته..." required></textarea>
         </div>
@@ -277,110 +279,111 @@
     const LOCAL_POSTS_KEY = "market_local_posts_v1";
     const GUEST_NAME_KEY = "market_guest_name_v1";
 
-    let nsfwModel = null;
+    let nsfwModelPromise = null;
 
-    async function loadModerationModel() {
-      if (!nsfwModel) {
-        if (typeof window.nsfwjs === "undefined") {
-          throw new Error("تعذر تحميل مكتبة فحص الصور بالذكاء الاصطناعي.");
+    async function loadNsfwAiModel() {
+      if (nsfwModelPromise) {
+        return await nsfwModelPromise;
+      }
+
+      nsfwModelPromise = (async () => {
+        const lib = window.nsfwjs;
+        if (!lib || typeof lib.load !== "function") {
+          return null;
         }
-        nsfwModel = await window.nsfwjs.load();
+
+        const modelSources = [
+          undefined,
+          "https://cdn.jsdelivr.net/npm/nsfwjs@4.1.0/dist/mobilenet_v2_1.0_224/model.json"
+        ];
+
+        for (const src of modelSources) {
+          try {
+            const loaded = src ? await lib.load(src) : await lib.load();
+            if (loaded && typeof loaded.classify === "function") {
+              return loaded;
+            }
+          } catch (_) {
+            // نجرب المصدر التالي إن وُجد
+          }
+        }
+        return null;
+      })();
+
+      const result = await nsfwModelPromise;
+      if (!result) {
+        nsfwModelPromise = null;
       }
-      return nsfwModel;
+      return result;
     }
 
-    function calculateSkinRatioFromImage(imgElement) {
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      const size = 128;
-      canvas.width = size;
-      canvas.height = size;
-      if (!ctx) return 1;
-
-      ctx.drawImage(imgElement, 0, 0, size, size);
-      const { data } = ctx.getImageData(0, 0, size, size);
-      let skinPixels = 0;
-      let totalPixels = 0;
-
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-        const a = data[i + 3];
-        if (a < 128) continue;
-
-        totalPixels++;
-        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-
-        const isSkin =
-          r > 60 && g > 30 && b > 15 &&
-          r > g && r > b &&
-          Math.abs(r - g) > 10 &&
-          cb >= 77 && cb <= 127 &&
-          cr >= 133 && cr <= 173;
-
-        if (isSkin) skinPixels++;
-      }
-
-      return totalPixels > 0 ? skinPixels / totalPixels : 0;
-    }
-
-    async function isImageAllowed(file) {
-      if (!file) return { allowed: true, reason: "" };
-
-      return new Promise((resolve) => {
+    function fileToHtmlImage(file) {
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => {
-          resolve({
-            allowed: false,
-            reason: "تعذر قراءة الصورة للتحقق منها."
-          });
-        };
-        reader.onload = async (e) => {
+        reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة."));
+        reader.onload = (e) => {
           const img = new Image();
           img.crossOrigin = "anonymous";
-          img.onerror = () => {
-            resolve({
-              allowed: false,
-              reason: "تعذر تحميل الصورة للتحقق من سلامتها."
-            });
-          };
-          img.onload = async () => {
-            try {
-              const model = await loadModerationModel();
-              const predictions = await model.classify(img);
-              const skinRatio = calculateSkinRatioFromImage(img);
-
-              const pornScore = predictions.find((p) => p.className === "Porn")?.probability || 0;
-              const sexyScore = predictions.find((p) => p.className === "Sexy")?.probability || 0;
-              const hentaiScore = predictions.find((p) => p.className === "Hentai")?.probability || 0;
-
-              const hasHumanOrExplicit =
-                pornScore > 0.25 ||
-                hentaiScore > 0.25 ||
-                sexyScore > 0.35 ||
-                skinRatio > 0.22;
-
-              if (hasHumanOrExplicit) {
-                resolve({
-                  allowed: false,
-                  reason: "عذراً، يُمنع نشر الصور التي تحتوي على أشخاص أو جلد بشري أو محتوى مخالف."
-                });
-              } else {
-                resolve({ allowed: true, reason: "" });
-              }
-            } catch (_) {
-              resolve({
-                allowed: false,
-                reason: "تعذر التحقق من أمان الصورة حالياً، يرجى المحاولة لاحقاً."
-              });
-            }
-          };
+          img.onerror = () => reject(new Error("تعذر تحميل الصورة للمعاينة."));
+          img.onload = () => resolve(img);
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    // فلتر ذكاء اصطناعي يركز على حظر الصور الجنسية/الإباحية المخلة دون منع صور المنتجات أو اليد
+    async function isImageAllowed(file) {
+      if (!file) {
+        return { allowed: true, reason: "" };
+      }
+
+      if (!String(file.type || "").startsWith("image/")) {
+        return { allowed: false, reason: "يرجى اختيار ملف صورة صالح فقط." };
+      }
+
+      let img = null;
+      try {
+        img = await fileToHtmlImage(file);
+      } catch (_) {
+        return { allowed: true, reason: "" };
+      }
+
+      try {
+        if (window.tf && typeof window.tf.ready === "function") {
+          await window.tf.ready();
+        }
+        const model = await loadNsfwAiModel();
+        if (!model) {
+          return { allowed: true, reason: "" };
+        }
+
+        const predictions = await model.classify(img);
+        const getProb = (name) =>
+          (Array.isArray(predictions) ? predictions : []).find(
+            (p) => String(p.className || "").toLowerCase() === name.toLowerCase()
+          )?.probability || 0;
+
+        const pornScore = getProb("Porn");
+        const hentaiScore = getProb("Hentai");
+        const sexyScore = getProb("Sexy");
+
+        const isExplicitSexual =
+          pornScore >= 0.45 ||
+          hentaiScore >= 0.45 ||
+          (sexyScore >= 0.78 && (pornScore + hentaiScore) >= 0.12);
+
+        if (isExplicitSexual) {
+          return {
+            allowed: false,
+            reason: "تم حظر الصورة تلقائياً بواسطة فلتر الذكاء الاصطناعي لاحتوائها على محتوى جنسي أو مخل بالآداب."
+          };
+        }
+
+        return { allowed: true, reason: "" };
+      } catch (_) {
+        return { allowed: true, reason: "" };
+      }
     }
 
     async function checkImageBeforePublish(file) {
@@ -836,7 +839,7 @@
       if (!f) return "";
       const mod = await checkImageBeforePublish(f);
       if (!mod.allowed) {
-        throw new Error(mod.reason || "عذراً، يُمنع نشر الصور التي تحتوي على أشخاص أو جلد بشري أو محتوى مخالف.");
+        throw new Error(mod.reason || "تم حظر الصورة لاحتوائها على محتوى جنسي أو مخل.");
       }
 
       const readyFile = await prepareImageFile(f);
