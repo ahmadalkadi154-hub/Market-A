@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/nsfwjs@4.1.0/dist/nsfwjs.min.js"></script>
   <title>السوق العام</title>
   <style>
     :root{--bg:#0d131f;--card:#151e30;--card2:#1b263b;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent-h:#059669;--gold:#f59e0b;--border:#27354f;--ok:#34d399;--err:#f87171;--tag:#1d2b44;--vblue:#38bdf8}
@@ -275,85 +277,115 @@
     const LOCAL_POSTS_KEY = "market_local_posts_v1";
     const GUEST_NAME_KEY = "market_guest_name_v1";
 
-    async function checkImageBeforePublish(file) {
+    let nsfwModel = null;
+
+    async function loadModerationModel() {
+      if (!nsfwModel) {
+        if (typeof window.nsfwjs === "undefined") {
+          throw new Error("تعذر تحميل مكتبة فحص الصور بالذكاء الاصطناعي.");
+        }
+        nsfwModel = await window.nsfwjs.load();
+      }
+      return nsfwModel;
+    }
+
+    function calculateSkinRatioFromImage(imgElement) {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const size = 128;
+      canvas.width = size;
+      canvas.height = size;
+      if (!ctx) return 1;
+
+      ctx.drawImage(imgElement, 0, 0, size, size);
+      const { data } = ctx.getImageData(0, 0, size, size);
+      let skinPixels = 0;
+      let totalPixels = 0;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
+        if (a < 128) continue;
+
+        totalPixels++;
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+
+        const isSkin =
+          r > 60 && g > 30 && b > 15 &&
+          r > g && r > b &&
+          Math.abs(r - g) > 10 &&
+          cb >= 77 && cb <= 127 &&
+          cr >= 133 && cr <= 173;
+
+        if (isSkin) skinPixels++;
+      }
+
+      return totalPixels > 0 ? skinPixels / totalPixels : 0;
+    }
+
+    async function isImageAllowed(file) {
       if (!file) return { allowed: true, reason: "" };
 
       return new Promise((resolve) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-
-        img.onload = () => {
-          try {
-            const canvas = document.createElement("canvas");
-            const size = 140;
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext("2d", { willReadFrequently: true });
-            if (!ctx) {
-              URL.revokeObjectURL(url);
-              resolve({ allowed: false, reason: "تعذر فحص الصورة أمنياً." });
-              return;
-            }
-
-            ctx.drawImage(img, 0, 0, size, size);
-            const { data } = ctx.getImageData(0, 0, size, size);
-
-            let skinPixels = 0;
-            let totalPixels = 0;
-
-            for (let i = 0; i < data.length; i += 4) {
-              const r = data[i];
-              const g = data[i + 1];
-              const b = data[i + 2];
-              const a = data[i + 3];
-              if (a < 128) continue;
-
-              totalPixels++;
-
-              const maxC = Math.max(r, g, b);
-              const minC = Math.min(r, g, b);
-              const isSkinTone =
-                r > 70 &&
-                g > 35 &&
-                b > 18 &&
-                r > g &&
-                r > b &&
-                maxC - minC > 10;
-
-              if (isSkinTone) {
-                skinPixels++;
-              }
-            }
-
-            URL.revokeObjectURL(url);
-
-            const skinRatio = totalPixels > 0 ? skinPixels / totalPixels : 0;
-
-            if (skinRatio > 0.32) {
-              resolve({
-                allowed: false,
-                reason: "تم حظر الصورة فوراً لاحتوائها على محتوى غير لائق أو إباحي."
-              });
-              return;
-            }
-
-            resolve({ allowed: true, reason: "" });
-          } catch (_) {
-            URL.revokeObjectURL(url);
-            resolve({ allowed: false, reason: "تعذر التحقق من سلامة الصورة." });
-          }
-        };
-
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
+        const reader = new FileReader();
+        reader.onerror = () => {
           resolve({
             allowed: false,
-            reason: "تعذر قراءة الصورة أو التحقق منها."
+            reason: "تعذر قراءة الصورة للتحقق منها."
           });
         };
+        reader.onload = async (e) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onerror = () => {
+            resolve({
+              allowed: false,
+              reason: "تعذر تحميل الصورة للتحقق من سلامتها."
+            });
+          };
+          img.onload = async () => {
+            try {
+              const model = await loadModerationModel();
+              const predictions = await model.classify(img);
+              const skinRatio = calculateSkinRatioFromImage(img);
 
-        img.src = url;
+              const pornScore = predictions.find((p) => p.className === "Porn")?.probability || 0;
+              const sexyScore = predictions.find((p) => p.className === "Sexy")?.probability || 0;
+              const hentaiScore = predictions.find((p) => p.className === "Hentai")?.probability || 0;
+
+              const hasHumanOrExplicit =
+                pornScore > 0.25 ||
+                hentaiScore > 0.25 ||
+                sexyScore > 0.35 ||
+                skinRatio > 0.22;
+
+              if (hasHumanOrExplicit) {
+                resolve({
+                  allowed: false,
+                  reason: "عذراً، يُمنع نشر الصور التي تحتوي على أشخاص أو جلد بشري أو محتوى مخالف."
+                });
+              } else {
+                resolve({ allowed: true, reason: "" });
+              }
+            } catch (_) {
+              resolve({
+                allowed: false,
+                reason: "تعذر التحقق من أمان الصورة حالياً، يرجى المحاولة لاحقاً."
+              });
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
       });
+    }
+
+    async function checkImageBeforePublish(file) {
+      if (!file) return { allowed: true, reason: "" };
+      return await isImageAllowed(file);
     }
 
     async function prepareImageFile(file) {
@@ -804,7 +836,7 @@
       if (!f) return "";
       const mod = await checkImageBeforePublish(f);
       if (!mod.allowed) {
-        throw new Error(mod.reason || "تم رفض الصورة لأنها تحتوي على محتوى غير لائق.");
+        throw new Error(mod.reason || "عذراً، يُمنع نشر الصور التي تحتوي على أشخاص أو جلد بشري أو محتوى مخالف.");
       }
 
       const readyFile = await prepareImageFile(f);
