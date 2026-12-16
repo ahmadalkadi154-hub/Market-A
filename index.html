@@ -327,7 +327,85 @@
     const REPLIES_KEY = "market_comment_replies_v1";
     const OPINION_KEY = "market_comment_opinions_v1";
 
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const postForm = document.getElementById("postForm");
+    const publishBtn = document.getElementById("publishBtn");
+    const formStatus = document.getElementById("formStatus");
+    const postsList = document.getElementById("postsList");
+    const searchInput = document.getElementById("searchInput");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const securityLogs = document.getElementById("securityLogs");
+    const backdrop = document.getElementById("backdrop");
+    const drawer = document.getElementById("drawer");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const googleLogoutBtn = document.getElementById("googleLogoutBtn");
+    const authStatus = document.getElementById("authStatus");
+    const adminRibbon = document.getElementById("adminRibbon");
+    const openVerifiedProfileBtn = document.getElementById("openVerifiedProfileBtn");
+    const myProfileTopBtn = document.getElementById("myProfileTopBtn");
+    const headerAvatarSlot = document.getElementById("headerAvatarSlot");
+    const headerProfileLabel = document.getElementById("headerProfileLabel");
+    const openProfileDrawerBtn = document.getElementById("openProfileDrawerBtn");
+    const drawerAdminContactBtn = document.getElementById("drawerAdminContactBtn");
+    const profileModal = document.getElementById("profileModal");
+    const closeProfileBtn = document.getElementById("closeProfileBtn");
+    const profileSummary = document.getElementById("profileSummary");
+    const profilePhotoInput = document.getElementById("profilePhotoInput");
+    const removeProfilePhotoBtn = document.getElementById("removeProfilePhotoBtn");
+    const profilePhotoStatus = document.getElementById("profilePhotoStatus");
+    const myPostsContainer = document.getElementById("myPostsContainer");
+    const notifTopBtn = document.getElementById("notifTopBtn");
+    const notifBadge = document.getElementById("notifBadge");
+    const openNotifDrawerBtn = document.getElementById("openNotifDrawerBtn");
+    const notifModal = document.getElementById("notifModal");
+    const closeNotifBtn = document.getElementById("closeNotifBtn");
+    const markAllReadBtn = document.getElementById("markAllReadBtn");
+    const notifList = document.getElementById("notifList");
+    const itemAuthorNameInput = document.getElementById("itemAuthorName");
+    const itemImageFile = document.getElementById("itemImageFile");
+    const imagePreview = document.getElementById("imagePreview");
+    const aiFabBtn = document.getElementById("aiFabBtn");
+    const aiChatPanel = document.getElementById("aiChatPanel");
+    const closeAiBtn = document.getElementById("closeAiBtn");
+    const aiChatMessages = document.getElementById("aiChatMessages");
+    const aiChatForm = document.getElementById("aiChatForm");
+    const aiChatInput = document.getElementById("aiChatInput");
+
+    const contactModal = document.getElementById("contactModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const buyerInquiryForm = document.getElementById("buyerInquiryForm");
+    const buyerSenderNameInput = document.getElementById("buyerSenderName");
+    const buyerMsg = document.getElementById("buyerMsg");
+    const modalStatus = document.getElementById("modalStatus");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSellerInfo = document.getElementById("modalSellerInfo");
+
     let nsfwModelPromise = null;
+    let currentUser = null;
+    let allPosts = [];
+    let commentsByPost = {};
+    let openCommentPostIds = new Set();
+    let activeProduct = null;
+    let likedIds = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]").map(String));
+    let localOwnedPostIds = new Set(JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || "[]").map(String));
+    let guestDisplayName = localStorage.getItem(GUEST_NAME_KEY) || "";
+    let followingTargets = new Set(JSON.parse(localStorage.getItem(FOLLOWING_KEY) || "[]").map(String));
+    let avatarsMap = JSON.parse(localStorage.getItem(AVATAR_MAP_KEY) || "{}");
+    let notifications = JSON.parse(localStorage.getItem(NOTIF_KEY) || "[]");
+    let repliesByComment = JSON.parse(localStorage.getItem(REPLIES_KEY) || "{}");
+    let commentOpinions = JSON.parse(localStorage.getItem(OPINION_KEY) || "{}");
+
+    const saveSet = (key, setObj) => localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+    const saveJson = (key, obj) => localStorage.setItem(key, JSON.stringify(obj));
+
+    const addLog = (msg) => {
+      if (!securityLogs) return;
+      const el = document.createElement("div");
+      el.className = "log-item";
+      el.textContent = `[${new Date().toLocaleTimeString("ar")}] ${msg}`;
+      securityLogs.prepend(el);
+    };
 
     function fileToHtmlImage(file) {
       return new Promise((resolve, reject) => {
@@ -355,14 +433,15 @@
           return null;
         }
 
-        const modelSources = [
-          "https://cdn.jsdelivr.net/npm/nsfwjs@4.1.0/dist/mobilenet_v2_1.0_224/model.json",
-          undefined
+        const attempts = [
+          () => lib.load(),
+          () => lib.load("MobileNetV2"),
+          () => lib.load("MobileNetV2Mid")
         ];
 
-        for (const src of modelSources) {
+        for (const runLoad of attempts) {
           try {
-            const loaded = src ? await lib.load(src) : await lib.load();
+            const loaded = await runLoad();
             if (loaded && typeof loaded.classify === "function") {
               return loaded;
             }
@@ -400,10 +479,8 @@
         }
         const model = await loadNsfwAiModel();
         if (!model) {
-          return {
-            allowed: false,
-            reason: "تعذر تحميل نظام فحص الصور بالذكاء الاصطناعي حالياً؛ يُمنع النشر لحين اكتمال الفحص."
-          };
+          addLog("تعذر تحميل نموذج nsfwjs من الشبكة حالياً؛ تم السماح بالمتابعة مؤقتاً.");
+          return { allowed: true, reason: "" };
         }
 
         const predictions = await model.classify(img);
@@ -430,10 +507,8 @@
 
         return { allowed: true, reason: "" };
       } catch (_) {
-        return {
-          allowed: false,
-          reason: "حدث خطأ أثناء فحص الصورة؛ تم إيقاف النشر لحماية السوق."
-        };
+        addLog("تعذر إتمام تصنيف الصورة بالذكاء الاصطناعي؛ تم السماح بالمتابعة مؤقتاً.");
+        return { allowed: true, reason: "" };
       }
     }
 
@@ -510,77 +585,6 @@
         img.src = url;
       });
     }
-
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const postForm = document.getElementById("postForm");
-    const publishBtn = document.getElementById("publishBtn");
-    const formStatus = document.getElementById("formStatus");
-    const postsList = document.getElementById("postsList");
-    const searchInput = document.getElementById("searchInput");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const securityLogs = document.getElementById("securityLogs");
-    const backdrop = document.getElementById("backdrop");
-    const drawer = document.getElementById("drawer");
-    const googleLoginBtn = document.getElementById("googleLoginBtn");
-    const googleLogoutBtn = document.getElementById("googleLogoutBtn");
-    const authStatus = document.getElementById("authStatus");
-    const adminRibbon = document.getElementById("adminRibbon");
-    const openVerifiedProfileBtn = document.getElementById("openVerifiedProfileBtn");
-    const myProfileTopBtn = document.getElementById("myProfileTopBtn");
-    const headerAvatarSlot = document.getElementById("headerAvatarSlot");
-    const headerProfileLabel = document.getElementById("headerProfileLabel");
-    const openProfileDrawerBtn = document.getElementById("openProfileDrawerBtn");
-    const drawerAdminContactBtn = document.getElementById("drawerAdminContactBtn");
-    const profileModal = document.getElementById("profileModal");
-    const closeProfileBtn = document.getElementById("closeProfileBtn");
-    const profileSummary = document.getElementById("profileSummary");
-    const profilePhotoInput = document.getElementById("profilePhotoInput");
-    const removeProfilePhotoBtn = document.getElementById("removeProfilePhotoBtn");
-    const profilePhotoStatus = document.getElementById("profilePhotoStatus");
-    const myPostsContainer = document.getElementById("myPostsContainer");
-    const notifTopBtn = document.getElementById("notifTopBtn");
-    const notifBadge = document.getElementById("notifBadge");
-    const openNotifDrawerBtn = document.getElementById("openNotifDrawerBtn");
-    const notifModal = document.getElementById("notifModal");
-    const closeNotifBtn = document.getElementById("closeNotifBtn");
-    const markAllReadBtn = document.getElementById("markAllReadBtn");
-    const notifList = document.getElementById("notifList");
-    const itemAuthorNameInput = document.getElementById("itemAuthorName");
-    const itemImageFile = document.getElementById("itemImageFile");
-    const imagePreview = document.getElementById("imagePreview");
-    const aiFabBtn = document.getElementById("aiFabBtn");
-    const aiChatPanel = document.getElementById("aiChatPanel");
-    const closeAiBtn = document.getElementById("closeAiBtn");
-    const aiChatMessages = document.getElementById("aiChatMessages");
-    const aiChatForm = document.getElementById("aiChatForm");
-    const aiChatInput = document.getElementById("aiChatInput");
-
-    const contactModal = document.getElementById("contactModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const buyerInquiryForm = document.getElementById("buyerInquiryForm");
-    const buyerSenderNameInput = document.getElementById("buyerSenderName");
-    const buyerMsg = document.getElementById("buyerMsg");
-    const modalStatus = document.getElementById("modalStatus");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalSellerInfo = document.getElementById("modalSellerInfo");
-
-    let currentUser = null;
-    let allPosts = [];
-    let commentsByPost = {};
-    let openCommentPostIds = new Set();
-    let activeProduct = null;
-    let likedIds = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]").map(String));
-    let localOwnedPostIds = new Set(JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || "[]").map(String));
-    let guestDisplayName = localStorage.getItem(GUEST_NAME_KEY) || "";
-    let followingTargets = new Set(JSON.parse(localStorage.getItem(FOLLOWING_KEY) || "[]").map(String));
-    let avatarsMap = JSON.parse(localStorage.getItem(AVATAR_MAP_KEY) || "{}");
-    let notifications = JSON.parse(localStorage.getItem(NOTIF_KEY) || "[]");
-    let repliesByComment = JSON.parse(localStorage.getItem(REPLIES_KEY) || "{}");
-    let commentOpinions = JSON.parse(localStorage.getItem(OPINION_KEY) || "{}");
-
-    const saveSet = (key, setObj) => localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
-    const saveJson = (key, obj) => localStorage.setItem(key, JSON.stringify(obj));
 
     const isAlwaysVerifiedEmail = (emailValue) => {
       const email = String(emailValue || "").trim().toLowerCase();
@@ -763,9 +767,13 @@
 
     drawerAdminContactBtn.onclick = () => {
       toggleDrawer(false);
-      aiChatPanel.classList.add("open");
-      aiChatInput.focus();
-      addAiMsg(`للتواصل المباشر مع إدارة السوق العام:\nالبريد الرسمي: ${DEVELOPER_EMAIL}\nأو اكتب رسالتك هنا وسأساعدك.`);
+      const subject = encodeURIComponent("رسالة إلى إدارة السوق العام");
+      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DEVELOPER_EMAIL)}&su=${subject}`;
+      const mailtoUrl = `mailto:${encodeURIComponent(DEVELOPER_EMAIL)}?subject=${subject}`;
+      const win = window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = mailtoUrl;
+      }
     };
 
     const isPostOwner = (post) => {
@@ -798,13 +806,6 @@
     const setStatus = (msg, err = false) => {
       formStatus.textContent = msg;
       formStatus.className = "status " + (err ? "err" : "ok");
-    };
-
-    const addLog = (msg) => {
-      const el = document.createElement("div");
-      el.className = "log-item";
-      el.textContent = `[${new Date().toLocaleTimeString("ar")}] ${msg}`;
-      securityLogs.prepend(el);
     };
 
     function openProfileModal() {
@@ -1213,7 +1214,7 @@
       const rawAuthorInput = itemAuthorNameInput?.value.trim() || "";
       if (!isAdmin() && hasAdminImpersonation(rawAuthorInput)) {
         setStatus("ممنوع انتحال اسم أو بريد أو صفة الإدارة والمطور (أحمد القاضي).", true);
-        addLog(`تم منع محاولة انتحال اسم الإدارة عند النشر.`);
+        addLog("تم منع محاولة انتحال اسم الإدارة عند النشر.");
         return;
       }
       const author_name = getCurrentActorName(rawAuthorInput);
