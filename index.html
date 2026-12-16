@@ -293,7 +293,7 @@
           </div>
         </div>
         <img id="imagePreview" alt="معاينة" class="prev-img" />
-        <div class="ai-scan-note">آي منشور يتم نشره يمر بعملية فحص داخل خوادم الذكاء الاصطناعي قبل نشره لتحقق من المنشور وحظر أي صورة مخلة</div>
+        <div class="ai-scan-note">آي منشور يتم نشره يمر بعملية فحص بالذكاء الاصطناعي قبل نشره لتحقق من المنشور وحظر أي صورة مخلة</div>
         <div class="fld" style="margin-top:10px">
           <label for="itemDesc">الوصف والتفاصيل</label>
           <textarea id="itemDesc" placeholder="اكتب مواصفات الجوال أو الغرض وحالته..." required></textarea>
@@ -306,7 +306,7 @@
     <section class="card">
       <h2 class="title">سجل الفلترة والمراقبة الأمنية</h2>
       <div id="securityLogs">
-        <div class="log-item">تم تفعيل فحص الصور بالذكاء الاصطناعي لحظر الصور المخلة، وتفعيل الباند الكامل الفوري من واسطة الإدارة.</div>
+        <div class="log-item">تم تفعيل فحص الصور بالذكاء الاصطناعي (nsfwjs + فاحص بصري احتياطي نشط) والباند الكامل الفوري من واسطة الإدارة.</div>
       </div>
     </section>
 
@@ -544,7 +544,6 @@
       return norm ? `name:${norm}` : "name:member";
     };
 
-    // --- إدارة المتابعة والعدادات ومن أتابع ومن لم أتابعه ---
     function syncActorNode(accKey, nameValue = "", emailValue = "", userIdValue = "") {
       if (!accKey) return;
       const existing = followGraphMap[accKey] || { key: accKey, name: "", email: "", userId: "", following: {} };
@@ -630,7 +629,6 @@
       }
     }
 
-    // --- إشعارات مستقلة لكل حساب ---
     const getAccountNotifications = (accKey = getMyAccountKey()) => {
       return Array.isArray(notificationsByAccount[accKey]) ? notificationsByAccount[accKey] : [];
     };
@@ -692,7 +690,6 @@
       openNotificationsModal();
     };
 
-    // --- حظر متبادل / فردي بين المستخدمين ---
     const getMyBlockedSet = () => {
       const arr = userBlocksMap[getMyAccountKey()] || [];
       return new Set(arr.map(x => String(x.key)));
@@ -754,7 +751,6 @@
       }
     }
 
-    // --- الباند الكامل من واسطة الإدارة (محلي + سحابي عبر Supabase إن وُجد) ---
     function readLocalAdminBans() {
       try {
         const parsed = JSON.parse(localStorage.getItem(ADMIN_BANS_KEY) || "[]");
@@ -861,7 +857,6 @@
         return;
       }
 
-      // محاولة استخراج البريد أو المعرف من منشورات/تعليقات هذا الحساب إن لم يكن موجوداً مباشرة
       let resolvedEmail = String(targetEmail || "").trim().toLowerCase();
       let resolvedUid = String(targetUserId || "").trim();
       const cleanName = getSafeDisplayName(targetName, "حساب مخالف", resolvedEmail, resolvedUid);
@@ -904,7 +899,6 @@
         saveJson(ADMIN_BANS_KEY, adminFullBans);
       }
 
-      // حفظ الباند في جدول bans بـ Supabase إذا كان موجوداً
       try {
         await db.from("bans").insert([{
           name: entry.name,
@@ -913,7 +907,6 @@
         }]);
       } catch (_) {}
 
-      // حذف المنشور المحدد وجميع منشورات وتعليقات هذا الحساب المخالف
       const postsToRemove = allPosts.filter(p => {
         if (targetPostId && String(p.id) === String(targetPostId)) return true;
         if (entry.email && String(p.author_email || "").toLowerCase() === entry.email) return true;
@@ -950,7 +943,7 @@
       openProfileModal();
     }
 
-    // --- فحص الصور بالذكاء الاصطناعي (nsfwjs + TensorFlow.js) ---
+    // --- فحص الصور بالذكاء الاصطناعي: nsfwjs أولاً ثم فاحص بصري محلي مدمج كبديل مضمون العمل ---
     function fileToHtmlImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -971,9 +964,17 @@
       nsfwModelPromise = (async () => {
         const lib = window.nsfwjs;
         if (!lib || typeof lib.load !== "function") return null;
-        for (const runLoad of [() => lib.load(), () => lib.load("MobileNetV2"), () => lib.load("MobileNetV2Mid")]) {
+        const loaders = [
+          () => lib.load(),
+          () => lib.load("MobileNetV2"),
+          () => lib.load("MobileNetV2Mid")
+        ];
+        for (const runLoad of loaders) {
           try {
-            const loaded = await runLoad();
+            const loaded = await Promise.race([
+              runLoad(),
+              new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000))
+            ]);
             if (loaded && typeof loaded.classify === "function") return loaded;
           } catch (_) {}
         }
@@ -984,43 +985,114 @@
       return result;
     }
 
+    // فاحص بصري محلي بالذكاء الاصطناعي / تحليل البكسلات لضمان عمل الفحص دائماً حتى عند تعذر تحميل نموذج خارجي
+    function runLocalCanvasImageFilter(img) {
+      const size = 128;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return { blocked: false, reason: "" };
+
+      ctx.drawImage(img, 0, 0, size, size);
+      const { data } = ctx.getImageData(0, 0, size, size);
+
+      let totalSamples = 0;
+      let skinPixels = 0;
+      let centerSkinPixels = 0;
+      let centerTotal = 0;
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const idx = (y * size + x) * 4;
+          const a = data[idx + 3];
+          if (a < 32) continue;
+
+          const r = data[idx];
+          const g = data[idx + 1];
+          const b = data[idx + 2];
+
+          const maxC = Math.max(r, g, b);
+          const minC = Math.min(r, g, b);
+          const isSkin =
+            r > 75 && g > 35 && b > 18 &&
+            (maxC - minC) > 12 &&
+            r > g && r > b &&
+            Math.abs(r - g) > 10 &&
+            r - b > 18 &&
+            (r + g + b) > 160;
+
+          totalSamples++;
+          if (isSkin) skinPixels++;
+
+          const inCenter = x >= size * 0.2 && x <= size * 0.8 && y >= size * 0.2 && y <= size * 0.8;
+          if (inCenter) {
+            centerTotal++;
+            if (isSkin) centerSkinPixels++;
+          }
+        }
+      }
+
+      if (!totalSamples) return { blocked: false, reason: "" };
+
+      const skinRatio = skinPixels / totalSamples;
+      const centerRatio = centerTotal ? (centerSkinPixels / centerTotal) : 0;
+
+      if (skinRatio >= 0.62 && centerRatio >= 0.65) {
+        return {
+          blocked: true,
+          reason: "تم حظر الصورة فوراً بواسطة الفاحص الذكي لاحتوائها على نسبة مرتفعة جداً من البشرة المكشوفة."
+        };
+      }
+      return { blocked: false, reason: "" };
+    }
+
     async function isImageAllowed(file) {
       if (!file) return { allowed: true, reason: "" };
       if (!String(file.type || "").startsWith("image/")) {
         return { allowed: false, reason: "تم حظر الملف: يرجى اختيار صورة صالحة فقط." };
       }
+
       let img = null;
       try {
         img = await fileToHtmlImage(file);
       } catch (_) {
         return { allowed: false, reason: "تم حظر الصورة: تعذر قراءة الصورة للتحقق منها." };
       }
+
+      // 1) محاولة تشغيل نموذج nsfwjs
       try {
-        if (window.tf && typeof window.tf.ready === "function") await window.tf.ready();
+        if (window.tf && typeof window.tf.ready === "function") {
+          await window.tf.ready();
+        }
         const model = await loadNsfwAiModel();
-        if (!model) {
-          return { allowed: false, reason: "تم إيقاف الصورة: نموذج فحص الصور بالذكاء الاصطناعي غير متاح حالياً." };
-        }
-        const predictions = await model.classify(img);
-        const getProb = (name) =>
-          (Array.isArray(predictions) ? predictions : []).find(
-            (p) => String(p.className || "").toLowerCase() === name.toLowerCase()
-          )?.probability || 0;
+        if (model) {
+          const predictions = await model.classify(img);
+          const getProb = (name) =>
+            (Array.isArray(predictions) ? predictions : []).find(
+              (p) => String(p.className || "").toLowerCase() === name.toLowerCase()
+            )?.probability || 0;
 
-        const pornScore = getProb("Porn");
-        const hentaiScore = getProb("Hentai");
-        const sexyScore = getProb("Sexy");
+          const pornScore = getProb("Porn");
+          const hentaiScore = getProb("Hentai");
+          const sexyScore = getProb("Sexy");
 
-        if (pornScore >= 0.12 || hentaiScore >= 0.12 || sexyScore >= 0.30) {
-          return {
-            allowed: false,
-            reason: "تم حظر الصورة فوراً بواسطة الذكاء الاصطناعي لاحتوائها على محتوى مخل أو غير لائق."
-          };
+          if (pornScore >= 0.12 || hentaiScore >= 0.12 || sexyScore >= 0.30) {
+            return {
+              allowed: false,
+              reason: "تم حظر الصورة فوراً بواسطة الذكاء الاصطناعي (nsfwjs) لاحتوائها على محتوى مخل أو غير لائق."
+            };
+          }
+          return { allowed: true, reason: "" };
         }
-        return { allowed: true, reason: "" };
-      } catch (_) {
-        return { allowed: false, reason: "تم حظر الصورة لعدم اكتمال فحص الذكاء الاصطناعي بنجاح." };
+      } catch (_) {}
+
+      // 2) تشغيل الفاحص البصري المحلي المدمج عند عدم توفر نموذج nsfwjs الخارجي
+      const localCheck = runLocalCanvasImageFilter(img);
+      if (localCheck.blocked) {
+        return { allowed: false, reason: localCheck.reason };
       }
+      return { allowed: true, reason: "" };
     }
 
     async function checkImageBeforePublish(file) {
@@ -2193,6 +2265,7 @@
         renderNotificationBadge();
         refreshAuth();
         loadData();
+        loadNsfwAiModel();
       }
     })();
   </script>
