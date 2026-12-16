@@ -39,6 +39,8 @@
     .c-btn:hover:not(:disabled){background:#1d4ed8}
     .s-btn{background:var(--tag);color:var(--text);border:1px solid var(--border)}
     .d-btn{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+    .ban-btn{background:#991b1b;color:#fff;border:1px solid #f87171}
+    .ban-btn:hover:not(:disabled){background:#7f1d1d}
     .liked-btn{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)}
     .follow-btn{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.42)}
     .follow-btn.following{background:var(--accent);color:#06281e;border-color:var(--accent)}
@@ -50,7 +52,6 @@
     .dev-verified-note{display:inline-block;font-size:.78rem;color:#7dd3fc;font-weight:800;margin-right:4px}
     .hdr-act .dev-verified-note{display:none}
     .avatar{width:28px;height:28px;border-radius:999px;object-fit:cover;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;background:var(--tag);color:#e2e8f0;font-size:.78rem;font-weight:800;vertical-align:middle;flex-shrink:0}
-    .avatar-lg{width:54px;height:54px;font-size:1.1rem}
     .author-line{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
     .notif-pill{position:relative;display:inline-flex;align-items:center;gap:6px}
     .notif-count{background:#e11d48;color:#fff;font-size:.72rem;font-weight:900;padding:1px 6px;border-radius:999px}
@@ -102,14 +103,27 @@
     .bub-ai{background:var(--card2);color:#e2e8f0;border:1px solid var(--border);align-self:flex-start}
     .bub-u{background:var(--accent);color:#06281e;font-weight:700;align-self:flex-end}
     .ai-form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);background:var(--card)}
+    .ban-lock-screen{display:none;position:fixed;inset:0;background:#070b14;z-index:99999;align-items:center;justify-content:center;padding:20px;text-align:center}
+    .ban-lock-screen.active{display:flex}
+    .ban-lock-card{max-width:480px;width:100%;background:#18090e;border:2px solid #ef4444;border-radius:18px;padding:26px 20px;box-shadow:0 20px 50px rgba(0,0,0,.75)}
+    .ban-lock-title{margin:0 0 10px;font-size:1.35rem;font-weight:900;color:#fca5a5}
+    .ban-lock-msg{margin:0;font-size:1rem;font-weight:800;color:#ffe4e6}
   </style>
 </head>
 <body>
+  <div class="ban-lock-screen" id="adminBanLockScreen" aria-live="assertive">
+    <div class="ban-lock-card">
+      <div class="badge" style="margin-bottom:10px">إجراء إداري نهائي</div>
+      <h2 class="ban-lock-title">تم حظرك من واسطة الإدارة</h2>
+      <p class="ban-lock-msg" id="adminBanLockDetails">تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.</p>
+    </div>
+  </div>
+
   <header>
     <div class="hdr">
       <div>
         <h1 class="brand">السوق العام</h1>
-        <span class="sub">متجر عام • دخول جيميل اختياري • النشر والتعليق والملف الشخصي متاح للجميع</span>
+        <span class="sub">متجر عام • دخول جيميل اختياري • إشعارات مستقلة لكل حساب</span>
       </div>
       <div class="hdr-act">
         <button type="button" class="s-btn notif-pill" id="notifTopBtn">
@@ -141,8 +155,8 @@
         <button type="button" class="c-btn sm-btn" id="drawerAdminContactBtn">التواصل مع الإدارة</button>
       </div>
     </div>
-    <button type="button" class="s-btn" id="openNotifDrawerBtn">الإشعارات والتنبيهات</button>
-    <button type="button" class="c-btn" id="openProfileDrawerBtn">فتح ملفي الشخصي وإدارة منشوراتي</button>
+    <button type="button" class="s-btn" id="openNotifDrawerBtn">إشعاراتي الخاصة</button>
+    <button type="button" class="c-btn" id="openProfileDrawerBtn">فتح ملفي الشخصي والمحظورون</button>
     <button type="button" class="p-btn" id="googleLoginBtn">دخول بحساب Google / Gmail (اختياري)</button>
     <button type="button" class="d-btn" id="googleLogoutBtn" style="display:none">تسجيل الخروج</button>
   </aside>
@@ -172,12 +186,13 @@
   <div class="modal-bg" id="notifModal">
     <div class="modal-card">
       <div class="drawer-h">
-        <strong>الإشعارات</strong>
+        <strong>إشعاراتي الخاصة</strong>
         <div style="display:flex;gap:6px">
           <button type="button" class="s-btn sm-btn" id="markAllReadBtn">تحديد الكل كمقروء</button>
           <button type="button" class="s-btn sm-btn" id="closeNotifBtn">إغلاق</button>
         </div>
       </div>
+      <div id="notifAccountLabel" class="meta" style="margin-top:8px"></div>
       <div id="notifList" style="margin-top:10px"></div>
     </div>
   </div>
@@ -197,6 +212,14 @@
         </div>
         <div id="profilePhotoStatus" class="status"></div>
       </div>
+      <div class="acc-box" style="margin-bottom:12px">
+        <h3 class="title" style="font-size:.95rem;margin-bottom:6px">الحسابات التي قمت بحظرها</h3>
+        <div id="blockedUsersContainer"></div>
+      </div>
+      <div class="acc-box" id="adminBannedListBox" style="display:none;margin-bottom:12px">
+        <h3 class="title" style="font-size:.95rem;margin-bottom:6px">سجل الباند الكامل للإدارة</h3>
+        <div id="adminBannedUsersContainer"></div>
+      </div>
       <h3 class="title" style="font-size:.95rem">منشوراتي المنشورة (للحذف السريع)</h3>
       <div id="myPostsContainer"></div>
     </div>
@@ -207,9 +230,9 @@
       <div>
         <strong>أحمد القاضي</strong><span class="v-badge" title="حساب الإدارة والمطور موثق رسمياً">✓</span>
         <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span>
-        <div class="meta">تم ربط جلسة الإدارة بحساب <strong>ahmadalkadi154@gmail.com</strong> وشارات التوثيق معتمدة ونشطة.</div>
+        <div class="meta">تم ربط جلسة الإدارة بحساب <strong>ahmadalkadi154@gmail.com</strong> — يمكنك إعطاء باند كامل لأي حساب مخالف فوراً.</div>
       </div>
-      <button type="button" class="c-btn sm-btn" id="openVerifiedProfileBtn">عرض شارة الملف الموثق</button>
+      <button type="button" class="c-btn sm-btn" id="openVerifiedProfileBtn">إدارة الباند والملف الموثق</button>
     </section>
 
     <section class="alert-box" role="alert">
@@ -263,7 +286,7 @@
     <section class="card">
       <h2 class="title">سجل الفلترة والمراقبة الأمنية</h2>
       <div id="securityLogs">
-        <div class="log-item">تم تفعيل المنظومة متعددة الطبقات ومئات الفلاتر الذكية لحظر السب والشتم والألفاظ البذيئة والحيوانات المسيئة، وتوثيق بريد المطور ahmadalkadi154@gmail.com دائماً مع جعل دخول جيميل اختيارياً للجميع.</div>
+        <div class="log-item">تم تفعيل الحظر الفردي بين المستخدمين، وباند الإدارة الكامل، وفصل إشعارات كل حساب بشكل مستقل.</div>
       </div>
     </section>
 
@@ -301,34 +324,26 @@
     const ALWAYS_VERIFIED_EMAILS = ["ahmadalkadi154@gmail.com"];
     const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024;
     const PROTECTED_ADMIN_NAMES = [
-      "أحمد القاضي",
-      "احمد القاضي",
-      "إحمد القاضي",
-      "ٱحمد القاضي",
-      "آحمد القاضي",
-      "ahmadalkadi154",
-      "ahmad al kadi",
-      "ahmad alkadi",
-      "احمد قاضي",
-      "أحمد قاضي",
-      "الادارة",
-      "الإدارة",
-      "ادارة السوق",
-      "إدارة السوق",
-      "المطور",
-      "مطور السوق"
+      "أحمد القاضي", "احمد القاضي", "إحمد القاضي", "ٱحمد القاضي", "آحمد القاضي",
+      "ahmadalkadi154", "ahmad al kadi", "ahmad alkadi", "احمد قاضي", "أحمد قاضي",
+      "الادارة", "الإدارة", "ادارة السوق", "إدارة السوق", "المطور", "مطور السوق"
     ];
+
     const LIKED_KEY = "market_liked_posts_v1";
     const LOCAL_POSTS_KEY = "market_local_posts_v1";
     const GUEST_NAME_KEY = "market_guest_name_v1";
     const FOLLOWING_KEY = "market_following_v1";
     const AVATAR_MAP_KEY = "market_avatars_v1";
-    const NOTIF_KEY = "market_notifications_v1";
+    const NOTIF_BY_ACC_KEY = "market_notifications_by_account_v1";
     const REPLIES_KEY = "market_comment_replies_v1";
     const OPINION_KEY = "market_comment_opinions_v1";
+    const USER_BLOCKS_KEY = "market_user_blocks_v1";
+    const ADMIN_BANS_KEY = "market_admin_full_bans_v1";
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const adminBanLockScreen = document.getElementById("adminBanLockScreen");
+    const adminBanLockDetails = document.getElementById("adminBanLockDetails");
     const postForm = document.getElementById("postForm");
     const publishBtn = document.getElementById("publishBtn");
     const formStatus = document.getElementById("formStatus");
@@ -354,6 +369,9 @@
     const profilePhotoInput = document.getElementById("profilePhotoInput");
     const removeProfilePhotoBtn = document.getElementById("removeProfilePhotoBtn");
     const profilePhotoStatus = document.getElementById("profilePhotoStatus");
+    const blockedUsersContainer = document.getElementById("blockedUsersContainer");
+    const adminBannedListBox = document.getElementById("adminBannedListBox");
+    const adminBannedUsersContainer = document.getElementById("adminBannedUsersContainer");
     const myPostsContainer = document.getElementById("myPostsContainer");
     const notifTopBtn = document.getElementById("notifTopBtn");
     const notifBadge = document.getElementById("notifBadge");
@@ -361,6 +379,7 @@
     const notifModal = document.getElementById("notifModal");
     const closeNotifBtn = document.getElementById("closeNotifBtn");
     const markAllReadBtn = document.getElementById("markAllReadBtn");
+    const notifAccountLabel = document.getElementById("notifAccountLabel");
     const notifList = document.getElementById("notifList");
     const itemAuthorNameInput = document.getElementById("itemAuthorName");
     const itemImageFile = document.getElementById("itemImageFile");
@@ -392,9 +411,11 @@
     let guestDisplayName = localStorage.getItem(GUEST_NAME_KEY) || "";
     let followingTargets = new Set(JSON.parse(localStorage.getItem(FOLLOWING_KEY) || "[]").map(String));
     let avatarsMap = JSON.parse(localStorage.getItem(AVATAR_MAP_KEY) || "{}");
-    let notifications = JSON.parse(localStorage.getItem(NOTIF_KEY) || "[]");
+    let notificationsByAccount = JSON.parse(localStorage.getItem(NOTIF_BY_ACC_KEY) || "{}");
     let repliesByComment = JSON.parse(localStorage.getItem(REPLIES_KEY) || "{}");
     let commentOpinions = JSON.parse(localStorage.getItem(OPINION_KEY) || "{}");
+    let userBlocksMap = JSON.parse(localStorage.getItem(USER_BLOCKS_KEY) || "{}");
+    let adminFullBans = JSON.parse(localStorage.getItem(ADMIN_BANS_KEY) || "[]");
 
     const saveSet = (key, setObj) => localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
     const saveJson = (key, obj) => localStorage.setItem(key, JSON.stringify(obj));
@@ -406,185 +427,6 @@
       el.textContent = `[${new Date().toLocaleTimeString("ar")}] ${msg}`;
       securityLogs.prepend(el);
     };
-
-    function fileToHtmlImage(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة."));
-        reader.onload = (e) => {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onerror = () => reject(new Error("تعذر تحميل الصورة للمعاينة."));
-          img.onload = () => resolve(img);
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function loadNsfwAiModel() {
-      if (nsfwModelPromise) {
-        return await nsfwModelPromise;
-      }
-
-      nsfwModelPromise = (async () => {
-        const lib = window.nsfwjs;
-        if (!lib || typeof lib.load !== "function") {
-          return null;
-        }
-
-        const attempts = [
-          () => lib.load(),
-          () => lib.load("MobileNetV2"),
-          () => lib.load("MobileNetV2Mid")
-        ];
-
-        for (const runLoad of attempts) {
-          try {
-            const loaded = await runLoad();
-            if (loaded && typeof loaded.classify === "function") {
-              return loaded;
-            }
-          } catch (_) {}
-        }
-        return null;
-      })();
-
-      const result = await nsfwModelPromise;
-      if (!result) {
-        nsfwModelPromise = null;
-      }
-      return result;
-    }
-
-    async function isImageAllowed(file) {
-      if (!file) {
-        return { allowed: true, reason: "" };
-      }
-
-      if (!String(file.type || "").startsWith("image/")) {
-        return { allowed: false, reason: "يرجى اختيار ملف صورة صالح فقط." };
-      }
-
-      let img = null;
-      try {
-        img = await fileToHtmlImage(file);
-      } catch (_) {
-        return { allowed: false, reason: "تعذر قراءة الصورة للتحقق منها، يرجى اختيار صورة أخرى." };
-      }
-
-      try {
-        if (window.tf && typeof window.tf.ready === "function") {
-          await window.tf.ready();
-        }
-        const model = await loadNsfwAiModel();
-        if (!model) {
-          addLog("تعذر تحميل نموذج nsfwjs من الشبكة حالياً؛ تم السماح بالمتابعة مؤقتاً.");
-          return { allowed: true, reason: "" };
-        }
-
-        const predictions = await model.classify(img);
-        const getProb = (name) =>
-          (Array.isArray(predictions) ? predictions : []).find(
-            (p) => String(p.className || "").toLowerCase() === name.toLowerCase()
-          )?.probability || 0;
-
-        const pornScore = getProb("Porn");
-        const hentaiScore = getProb("Hentai");
-        const sexyScore = getProb("Sexy");
-
-        const isExplicitSexual =
-          pornScore >= 0.25 ||
-          hentaiScore >= 0.25 ||
-          sexyScore >= 0.55;
-
-        if (isExplicitSexual) {
-          return {
-            allowed: false,
-            reason: "تم حظر الصورة فوراً لاحتوائها على محتوى جنسي أو مخل بالآداب."
-          };
-        }
-
-        return { allowed: true, reason: "" };
-      } catch (_) {
-        addLog("تعذر إتمام تصنيف الصورة بالذكاء الاصطناعي؛ تم السماح بالمتابعة مؤقتاً.");
-        return { allowed: true, reason: "" };
-      }
-    }
-
-    async function checkImageBeforePublish(file) {
-      if (!file) return { allowed: true, reason: "" };
-      return await isImageAllowed(file);
-    }
-
-    async function prepareImageFile(file) {
-      if (!file) return null;
-      return new Promise((resolve) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-
-        img.onload = () => {
-          try {
-            const maxDim = 1280;
-            let width = img.naturalWidth || img.width;
-            let height = img.naturalHeight || img.height;
-
-            if (width > maxDim || height > maxDim) {
-              if (width >= height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
-            }
-
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) {
-              URL.revokeObjectURL(url);
-              resolve(file);
-              return;
-            }
-
-            ctx.drawImage(img, 0, 0, width, height);
-            let quality = 0.82;
-
-            const tryCompress = () => {
-              canvas.toBlob((blob) => {
-                if (!blob) {
-                  URL.revokeObjectURL(url);
-                  resolve(file);
-                  return;
-                }
-                if (blob.size > 1.5 * 1024 * 1024 && quality > 0.45) {
-                  quality = Number((quality - 0.12).toFixed(2));
-                  tryCompress();
-                  return;
-                }
-                URL.revokeObjectURL(url);
-                const cleanBaseName = (file.name || "photo").replace(/\.[^.]+$/, "");
-                resolve(new File([blob], `${cleanBaseName}.jpg`, { type: "image/jpeg" }));
-              }, "image/jpeg", quality);
-            };
-
-            tryCompress();
-          } catch (_) {
-            URL.revokeObjectURL(url);
-            resolve(file);
-          }
-        };
-
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          resolve(file);
-        };
-
-        img.src = url;
-      });
-    }
 
     const isAlwaysVerifiedEmail = (emailValue) => {
       const email = String(emailValue || "").trim().toLowerCase();
@@ -628,12 +470,8 @@
     const getSafeDisplayName = (nameValue, fallbackName, emailValue = "", userIdValue = "") => {
       const rawName = String(nameValue || "").trim();
       const verified = isVerifiedAdminRecord(emailValue, rawName, userIdValue);
-      if (verified) {
-        return rawName || "أحمد القاضي";
-      }
-      if (isProtectedAdminName(rawName) || isAlwaysVerifiedEmail(emailValue)) {
-        return fallbackName || "عضو في السوق";
-      }
+      if (verified) return rawName || "أحمد القاضي";
+      if (isProtectedAdminName(rawName) || isAlwaysVerifiedEmail(emailValue)) return fallbackName || "عضو في السوق";
       return rawName || fallbackName || "عضو في السوق";
     };
 
@@ -662,23 +500,354 @@
       return "عضو في السوق";
     };
 
-    const getMyProfileKey = () => {
+    const getMyAccountKey = () => {
       if (currentUser?.email) return `email:${String(currentUser.email).toLowerCase()}`;
       if (currentUser?.id) return `uid:${String(currentUser.id)}`;
       const name = getCurrentActorName(itemAuthorNameInput?.value || "");
-      return `guest:${normalizeAdminIdentity(name) || "member"}`;
+      const norm = normalizeAdminIdentity(name);
+      return norm ? `guest:${norm}` : "guest:default_visitor";
     };
 
-    const getTargetFollowKey = (nameValue, emailValue = "", userIdValue = "") => {
-      if (emailValue) return `email:${String(emailValue).toLowerCase()}`;
-      if (userIdValue) return `uid:${String(userIdValue)}`;
+    const getPeerAccountKey = (nameValue, emailValue = "", userIdValue = "") => {
+      if (emailValue && String(emailValue).trim()) return `email:${String(emailValue).trim().toLowerCase()}`;
+      if (userIdValue && String(userIdValue).trim()) return `uid:${String(userIdValue).trim()}`;
       const cleanName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
-      return `name:${normalizeAdminIdentity(cleanName) || "member"}`;
+      const norm = normalizeAdminIdentity(cleanName);
+      return norm ? `name:${norm}` : "name:member";
     };
+
+    // --- إشعارات مستقلة لكل حساب ---
+    const getAccountNotifications = (accKey = getMyAccountKey()) => {
+      return Array.isArray(notificationsByAccount[accKey]) ? notificationsByAccount[accKey] : [];
+    };
+
+    const pushNotificationForAccount = (targetAccKey, message) => {
+      const key = targetAccKey || getMyAccountKey();
+      const entry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        text: String(message || ""),
+        time: new Date().toLocaleString("ar", { dateStyle: "short", timeStyle: "short" }),
+        read: false
+      };
+      const list = Array.isArray(notificationsByAccount[key]) ? notificationsByAccount[key] : [];
+      notificationsByAccount[key] = [entry, ...list].slice(0, 60);
+      saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
+      renderNotificationBadge();
+    };
+
+    const pushMyNotification = (message) => {
+      pushNotificationForAccount(getMyAccountKey(), message);
+    };
+
+    const renderNotificationBadge = () => {
+      const unread = getAccountNotifications().filter(n => !n.read).length;
+      if (!notifBadge) return;
+      notifBadge.textContent = String(unread);
+      notifBadge.classList.toggle("zero", unread === 0);
+    };
+
+    const openNotificationsModal = () => {
+      toggleDrawer(false);
+      const myKey = getMyAccountKey();
+      const list = getAccountNotifications(myKey);
+      notifAccountLabel.textContent = `صندوق الإشعارات الخاص بالحساب: ${currentUser?.email || getCurrentActorName(itemAuthorNameInput?.value || "")}`;
+      if (!list.length) {
+        notifList.innerHTML = '<div class="empty">لا توجد إشعارات خاصة بهذا الحساب حالياً.</div>';
+      } else {
+        notifList.innerHTML = list.map(n => `
+          <div class="notif-item ${n.read ? "" : "unread"}">
+            <div>${esc(n.text)}</div>
+            <div class="meta" style="margin-top:4px">${esc(n.time)}</div>
+          </div>
+        `).join("");
+      }
+      notifModal.classList.add("open");
+    };
+
+    notifTopBtn.onclick = openNotificationsModal;
+    openNotifDrawerBtn.onclick = openNotificationsModal;
+    closeNotifBtn.onclick = () => notifModal.classList.remove("open");
+    notifModal.onclick = (e) => { if (e.target === notifModal) notifModal.classList.remove("open"); };
+    markAllReadBtn.onclick = () => {
+      const myKey = getMyAccountKey();
+      notificationsByAccount[myKey] = getAccountNotifications(myKey).map(n => ({ ...n, read: true }));
+      saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
+      renderNotificationBadge();
+      openNotificationsModal();
+    };
+
+    // --- حظر متبادل / فردي بين المستخدمين ---
+    const getMyBlockedSet = () => {
+      const arr = userBlocksMap[getMyAccountKey()] || [];
+      return new Set(arr.map(x => String(x.key)));
+    };
+
+    const getMyBlockedEntries = () => {
+      return Array.isArray(userBlocksMap[getMyAccountKey()]) ? userBlocksMap[getMyAccountKey()] : [];
+    };
+
+    const isBlockedByPeer = (peerKey) => {
+      if (!peerKey || isAdmin()) return false;
+      const peerList = Array.isArray(userBlocksMap[peerKey]) ? userBlocksMap[peerKey] : [];
+      const meKey = getMyAccountKey();
+      const meNameNorm = normalizeAdminIdentity(getCurrentActorName(itemAuthorNameInput?.value || ""));
+      return peerList.some(b => {
+        if (String(b.key) === meKey) return true;
+        if (meNameNorm && b.nameNorm && b.nameNorm === meNameNorm) return true;
+        return false;
+      });
+    };
+
+    const isHiddenDueToBlock = (nameValue, emailValue = "", userIdValue = "") => {
+      if (isAdmin()) return false;
+      const peerKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
+      return getMyBlockedSet().has(peerKey) || isBlockedByPeer(peerKey);
+    };
+
+    function toggleUserBlock(nameValue, emailValue = "", userIdValue = "") {
+      const peerKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
+      const myKey = getMyAccountKey();
+      if (!peerKey || peerKey === myKey || isAlwaysVerifiedEmail(emailValue)) return;
+      const safeName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
+      const currentList = getMyBlockedEntries();
+      const exists = currentList.some(item => String(item.key) === peerKey);
+      if (exists) {
+        userBlocksMap[myKey] = currentList.filter(item => String(item.key) !== peerKey);
+        saveJson(USER_BLOCKS_KEY, userBlocksMap);
+        pushMyNotification(`قمت بإلغاء حظر ${safeName}.`);
+        addLog(`تم إلغاء حظر المستخدم ${safeName}.`);
+      } else {
+        userBlocksMap[myKey] = [
+          ...currentList,
+          {
+            key: peerKey,
+            name: safeName,
+            email: emailValue || "",
+            userId: userIdValue || "",
+            nameNorm: normalizeAdminIdentity(safeName)
+          }
+        ];
+        saveJson(USER_BLOCKS_KEY, userBlocksMap);
+        pushMyNotification(`قمت بحظر ${safeName}؛ لن يظهر محتواه لك ولن يظهر محتواك له.`);
+        addLog(`تم حظر المستخدم ${safeName} بواسطة ${getCurrentActorName(itemAuthorNameInput?.value || "")}.`);
+      }
+      renderPosts();
+      if (profileModal.classList.contains("open")) openProfileModal();
+    }
+
+    // --- الباند الكامل من واسطة الإدارة ---
+    function isAccountAdminBanned() {
+      if (isAdmin()) return false;
+      const emailsToCheck = [];
+      const idsToCheck = [];
+      const namesToCheck = [];
+
+      if (currentUser?.email) emailsToCheck.push(String(currentUser.email).toLowerCase());
+      if (currentUser?.id) idsToCheck.push(String(currentUser.id));
+
+      const typedName = String(itemAuthorNameInput?.value || "").trim();
+      const actorName = getCurrentActorName(typedName);
+      if (typedName) namesToCheck.push(normalizeAdminIdentity(typedName));
+      if (actorName) namesToCheck.push(normalizeAdminIdentity(actorName));
+      if (guestDisplayName) namesToCheck.push(normalizeAdminIdentity(guestDisplayName));
+
+      return adminFullBans.some(ban => {
+        const bEmail = String(ban.email || "").toLowerCase();
+        const bUid = String(ban.userId || "");
+        const bNameNorm = String(ban.nameNorm || "");
+        if (bEmail && emailsToCheck.includes(bEmail)) return true;
+        if (bUid && idsToCheck.includes(bUid)) return true;
+        if (bNameNorm && namesToCheck.includes(bNameNorm)) return true;
+        return false;
+      });
+    }
+
+    function enforceAdminBanScreen() {
+      const banned = isAccountAdminBanned();
+      if (banned) {
+        if (drawer) drawer.classList.remove("open");
+        if (backdrop) backdrop.classList.remove("open");
+        if (contactModal) contactModal.classList.remove("open");
+        if (notifModal) notifModal.classList.remove("open");
+        if (profileModal) profileModal.classList.remove("open");
+        if (aiChatPanel) aiChatPanel.classList.remove("open");
+        adminBanLockDetails.textContent = "تم حظرك من واسطة الإدارة بشكل كامل ولا يفتح التطبيق عندك بأي شكل.";
+        adminBanLockScreen.classList.add("active");
+        return true;
+      }
+      adminBanLockScreen.classList.remove("active");
+      return false;
+    }
+
+    async function applyAdminFullBan(targetName, targetEmail = "", targetUserId = "", targetPostId = "") {
+      if (!isAdmin()) {
+        alert("هذا الإجراء متاح لحساب الإدارة والمطور فقط.");
+        return;
+      }
+      if (isAlwaysVerifiedEmail(targetEmail)) {
+        alert("لا يمكن حظر حساب المطور الرئيسي.");
+        return;
+      }
+      const cleanName = getSafeDisplayName(targetName, "حساب مخالف", targetEmail, targetUserId);
+      const confirmMsg = `هل تريد إعطاء باند كامل من التطبيق بالكامل للحساب "${cleanName}"${targetEmail ? ` (${targetEmail})` : ""} بحيث يتم طرده ولا يفتح التطبيق عنده بأي شكل؟`;
+      if (!confirm(confirmMsg)) return;
+
+      const entry = {
+        id: `${Date.now()}`,
+        name: cleanName,
+        email: String(targetEmail || "").trim().toLowerCase(),
+        userId: String(targetUserId || "").trim(),
+        nameNorm: normalizeAdminIdentity(cleanName),
+        bannedAt: new Date().toLocaleString("ar", { dateStyle: "medium", timeStyle: "short" })
+      };
+
+      const exists = adminFullBans.some(b =>
+        (entry.email && b.email === entry.email) ||
+        (entry.userId && b.userId === entry.userId) ||
+        (entry.nameNorm && b.nameNorm === entry.nameNorm)
+      );
+      if (!exists) {
+        adminFullBans = [entry, ...adminFullBans];
+        saveJson(ADMIN_BANS_KEY, adminFullBans);
+      }
+
+      if (targetPostId) {
+        await db.from("comments").delete().eq("post_id", targetPostId);
+        await db.from("posts").delete().eq("id", targetPostId);
+      }
+
+      pushMyNotification(`تم إعطاء باند كامل من واسطة الإدارة للحساب "${cleanName}".`);
+      addLog(`باند كامل من الإدارة على الحساب "${cleanName}"${targetEmail ? ` (${targetEmail})` : ""}.`);
+      await loadData();
+      if (profileModal.classList.contains("open")) openProfileModal();
+      alert(`تم إعطاء الباند الكامل للحساب "${cleanName}".`);
+    }
+
+    function removeAdminFullBan(banId) {
+      if (!isAdmin()) return;
+      adminFullBans = adminFullBans.filter(b => String(b.id) !== String(banId));
+      saveJson(ADMIN_BANS_KEY, adminFullBans);
+      addLog("تم فك الباند الكامل عن أحد الحسابات من قِبل الإدارة.");
+      openProfileModal();
+    }
+
+    function fileToHtmlImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة."));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onerror = () => reject(new Error("تعذر تحميل الصورة للمعاينة."));
+          img.onload = () => resolve(img);
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadNsfwAiModel() {
+      if (nsfwModelPromise) return await nsfwModelPromise;
+      nsfwModelPromise = (async () => {
+        const lib = window.nsfwjs;
+        if (!lib || typeof lib.load !== "function") return null;
+        for (const runLoad of [() => lib.load(), () => lib.load("MobileNetV2"), () => lib.load("MobileNetV2Mid")]) {
+          try {
+            const loaded = await runLoad();
+            if (loaded && typeof loaded.classify === "function") return loaded;
+          } catch (_) {}
+        }
+        return null;
+      })();
+      const result = await nsfwModelPromise;
+      if (!result) nsfwModelPromise = null;
+      return result;
+    }
+
+    async function isImageAllowed(file) {
+      if (!file) return { allowed: true, reason: "" };
+      if (!String(file.type || "").startsWith("image/")) {
+        return { allowed: false, reason: "يرجى اختيار ملف صورة صالح فقط." };
+      }
+      let img = null;
+      try {
+        img = await fileToHtmlImage(file);
+      } catch (_) {
+        return { allowed: false, reason: "تعذر قراءة الصورة للتحقق منها، يرجى اختيار صورة أخرى." };
+      }
+      try {
+        if (window.tf && typeof window.tf.ready === "function") await window.tf.ready();
+        const model = await loadNsfwAiModel();
+        if (!model) {
+          return { allowed: false, reason: "تم إيقاف نشر الصورة لأن نموذج فحص الصور بالذكاء الاصطناعي غير متاح حالياً." };
+        }
+        const predictions = await model.classify(img);
+        const getProb = (name) =>
+          (Array.isArray(predictions) ? predictions : []).find(
+            (p) => String(p.className || "").toLowerCase() === name.toLowerCase()
+          )?.probability || 0;
+        const pornScore = getProb("Porn");
+        const hentaiScore = getProb("Hentai");
+        const sexyScore = getProb("Sexy");
+        if (pornScore >= 0.15 || hentaiScore >= 0.15 || sexyScore >= 0.35) {
+          return { allowed: false, reason: "تم حظر الصورة فوراً لاحتوائها على محتوى جنسي أو مخل بالآداب." };
+        }
+        return { allowed: true, reason: "" };
+      } catch (_) {
+        return { allowed: false, reason: "تم إيقاف نشر الصورة لعدم اكتمال فحص الذكاء الاصطناعي بنجاح." };
+      }
+    }
+
+    async function checkImageBeforePublish(file) {
+      if (!file) return { allowed: true, reason: "" };
+      return await isImageAllowed(file);
+    }
+
+    async function prepareImageFile(file) {
+      if (!file) return null;
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          try {
+            const maxDim = 1280;
+            let width = img.naturalWidth || img.width;
+            let height = img.naturalHeight || img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+              else { width = Math.round((width * maxDim) / height); height = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) { URL.revokeObjectURL(url); resolve(file); return; }
+            ctx.drawImage(img, 0, 0, width, height);
+            let quality = 0.82;
+            const tryCompress = () => {
+              canvas.toBlob((blob) => {
+                if (!blob) { URL.revokeObjectURL(url); resolve(file); return; }
+                if (blob.size > 1.5 * 1024 * 1024 && quality > 0.45) {
+                  quality = Number((quality - 0.12).toFixed(2));
+                  tryCompress();
+                  return;
+                }
+                URL.revokeObjectURL(url);
+                const cleanBaseName = (file.name || "photo").replace(/\.[^.]+$/, "");
+                resolve(new File([blob], `${cleanBaseName}.jpg`, { type: "image/jpeg" }));
+              }, "image/jpeg", quality);
+            };
+            tryCompress();
+          } catch (_) { URL.revokeObjectURL(url); resolve(file); }
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
+    }
 
     const getAvatarSrc = (nameValue, emailValue = "", userIdValue = "", isSelf = false) => {
       if (isSelf) {
-        const selfKey = getMyProfileKey();
+        const selfKey = getMyAccountKey();
         if (avatarsMap[selfKey]) return avatarsMap[selfKey];
       }
       const candidates = [
@@ -712,57 +881,25 @@
     };
 
     const renderFollowButton = (nameValue, emailValue = "", userIdValue = "") => {
-      const targetKey = getTargetFollowKey(nameValue, emailValue, userIdValue);
-      const selfKey = getMyProfileKey();
+      const targetKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
+      const selfKey = getMyAccountKey();
       if (!targetKey || targetKey === selfKey) return "";
       const active = followingTargets.has(targetKey);
       const safeLabel = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
       return `<button type="button" class="follow-btn sm-btn toggle-follow-btn ${active ? "following" : ""}" data-fkey="${esc(targetKey)}" data-fname="${esc(safeLabel)}">${active ? "متابَع ✓" : "متابعة"}</button>`;
     };
 
-    const pushNotification = (message) => {
-      const entry = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        text: String(message || ""),
-        time: new Date().toLocaleString("ar", { dateStyle: "short", timeStyle: "short" }),
-        read: false
-      };
-      notifications = [entry, ...notifications].slice(0, 60);
-      saveJson(NOTIF_KEY, notifications);
-      renderNotificationBadge();
-    };
-
-    const renderNotificationBadge = () => {
-      const unread = notifications.filter(n => !n.read).length;
-      if (!notifBadge) return;
-      notifBadge.textContent = String(unread);
-      notifBadge.classList.toggle("zero", unread === 0);
-    };
-
-    const openNotificationsModal = () => {
-      toggleDrawer(false);
-      if (!notifications.length) {
-        notifList.innerHTML = '<div class="empty">لا توجد إشعارات حالياً. ستصلك هنا تنبيهات النشر والتعليقات والردود والمتابعات.</div>';
-      } else {
-        notifList.innerHTML = notifications.map(n => `
-          <div class="notif-item ${n.read ? "" : "unread"}">
-            <div>${esc(n.text)}</div>
-            <div class="meta" style="margin-top:4px">${esc(n.time)}</div>
-          </div>
-        `).join("");
-      }
-      notifModal.classList.add("open");
-    };
-
-    notifTopBtn.onclick = openNotificationsModal;
-    openNotifDrawerBtn.onclick = openNotificationsModal;
-    closeNotifBtn.onclick = () => notifModal.classList.remove("open");
-    notifModal.onclick = (e) => { if (e.target === notifModal) notifModal.classList.remove("open"); };
-    markAllReadBtn.onclick = () => {
-      notifications = notifications.map(n => ({ ...n, read: true }));
-      saveJson(NOTIF_KEY, notifications);
-      renderNotificationBadge();
-      openNotificationsModal();
+    const renderPeerActionButtons = (nameValue, emailValue = "", userIdValue = "", postId = "") => {
+      const peerKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
+      const selfKey = getMyAccountKey();
+      if (!peerKey || peerKey === selfKey || isAlwaysVerifiedEmail(emailValue)) return "";
+      const safeName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
+      const blockedByMe = getMyBlockedSet().has(peerKey);
+      const blockBtnHtml = `<button type="button" class="${blockedByMe ? "p-btn" : "s-btn"} sm-btn toggle-block-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}">${blockedByMe ? "فك الحظر" : "حظر"}</button>`;
+      const adminBanHtml = isAdmin()
+        ? `<button type="button" class="ban-btn sm-btn admin-full-ban-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}" data-pid="${esc(postId || "")}">باند كامل من الإدارة</button>`
+        : "";
+      return `${blockBtnHtml}${adminBanHtml}`;
     };
 
     drawerAdminContactBtn.onclick = () => {
@@ -771,9 +908,7 @@
       const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DEVELOPER_EMAIL)}&su=${subject}`;
       const mailtoUrl = `mailto:${encodeURIComponent(DEVELOPER_EMAIL)}?subject=${subject}`;
       const win = window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = mailtoUrl;
-      }
+      if (!win) window.location.href = mailtoUrl;
     };
 
     const isPostOwner = (post) => {
@@ -794,6 +929,7 @@
     };
 
     const toggleDrawer = (open) => {
+      if (enforceAdminBanScreen()) return;
       drawer.classList.toggle("open", open);
       backdrop.classList.toggle("open", open);
     };
@@ -809,6 +945,7 @@
     };
 
     function openProfileModal() {
+      if (enforceAdminBanScreen()) return;
       toggleDrawer(false);
       const mine = allPosts.filter(p => isPostOwner(p));
       const actorName = getCurrentActorName(itemAuthorNameInput?.value || "");
@@ -820,6 +957,41 @@
         <div class="meta" style="margin-top:4px"><strong>بريد المطور الموثّق دائماً:</strong> ${esc(DEVELOPER_EMAIL)}<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span></div>
         <div class="meta" style="margin-top:4px"><strong>عدد المتابَعين من قبلك:</strong> ${followingTargets.size} • <strong>منشوراتك:</strong> ${mine.length}</div>
       `;
+
+      const myBlocked = getMyBlockedEntries();
+      if (!myBlocked.length) {
+        blockedUsersContainer.innerHTML = '<div class="meta">لم تقم بحظر أي حساب حتى الآن.</div>';
+      } else {
+        blockedUsersContainer.innerHTML = myBlocked.map(b => `
+          <div class="my-post-row">
+            <div>
+              <strong>${esc(b.name)}</strong>
+              ${b.email ? `<div class="meta">${esc(b.email)}</div>` : ""}
+            </div>
+            <button type="button" class="p-btn sm-btn unban-peer-btn" data-pkey="${esc(b.key)}" data-pname="${esc(b.name)}">فك الحظر</button>
+          </div>
+        `).join("");
+      }
+
+      if (isAdmin()) {
+        adminBannedListBox.style.display = "block";
+        if (!adminFullBans.length) {
+          adminBannedUsersContainer.innerHTML = '<div class="meta">لا توجد حسابات موقوفة بباند كامل حالياً.</div>';
+        } else {
+          adminBannedUsersContainer.innerHTML = adminFullBans.map(b => `
+            <div class="my-post-row">
+              <div>
+                <strong>${esc(b.name)}</strong>
+                <div class="meta">${esc(b.email || "بدون بريد")} • ${esc(b.bannedAt || "")}</div>
+              </div>
+              <button type="button" class="s-btn sm-btn remove-admin-ban-btn" data-bid="${esc(b.id)}">إلغاء الباند</button>
+            </div>
+          `).join("");
+        }
+      } else {
+        adminBannedListBox.style.display = "none";
+      }
+
       if (!mine.length) {
         myPostsContainer.innerHTML = '<div class="empty">لا تملك منشورات منشورة حالياً تحت ملفك. يمكنك نشر إعلان جديد مباشرة من الصفحة الرئيسية.</div>';
       } else {
@@ -836,7 +1008,26 @@
       profileModal.classList.add("open");
     }
 
+    blockedUsersContainer.onclick = (e) => {
+      const btn = e.target.closest(".unban-peer-btn");
+      if (!btn) return;
+      const pkey = btn.getAttribute("data-pkey");
+      const myKey = getMyAccountKey();
+      userBlocksMap[myKey] = getMyBlockedEntries().filter(x => String(x.key) !== String(pkey));
+      saveJson(USER_BLOCKS_KEY, userBlocksMap);
+      pushMyNotification(`قمت بفك الحظر عن ${btn.getAttribute("data-pname") || "الحساب"}.`);
+      renderPosts();
+      openProfileModal();
+    };
+
+    adminBannedUsersContainer.onclick = (e) => {
+      const btn = e.target.closest(".remove-admin-ban-btn");
+      if (!btn) return;
+      removeAdminFullBan(btn.getAttribute("data-bid"));
+    };
+
     profilePhotoInput.onchange = async () => {
+      if (enforceAdminBanScreen()) return;
       const f = profilePhotoInput.files?.[0];
       if (!f) return;
       const mod = await checkImageBeforePublish(f);
@@ -848,7 +1039,7 @@
       }
       const ready = await prepareImageFile(f);
       const dataUrl = await readDataUrl(ready);
-      avatarsMap[getMyProfileKey()] = dataUrl;
+      avatarsMap[getMyAccountKey()] = dataUrl;
       saveJson(AVATAR_MAP_KEY, avatarsMap);
       profilePhotoStatus.textContent = "تم تحديث صورة ملفك الشخصي بنجاح.";
       profilePhotoStatus.className = "status ok";
@@ -858,7 +1049,7 @@
     };
 
     removeProfilePhotoBtn.onclick = () => {
-      delete avatarsMap[getMyProfileKey()];
+      delete avatarsMap[getMyAccountKey()];
       saveJson(AVATAR_MAP_KEY, avatarsMap);
       profilePhotoInput.value = "";
       profilePhotoStatus.textContent = "تمت إزالة صورة الملف الشخصي.";
@@ -930,6 +1121,7 @@
     }
 
     function openProductContact(post) {
+      if (enforceAdminBanScreen()) return;
       activeProduct = post;
       const phone = extractPhoneFromPost(post);
       modalTitle.textContent = `طلب / تواصل: ${post.title} (${post.price}$)`;
@@ -948,7 +1140,7 @@
 
     buyerInquiryForm.onsubmit = async (e) => {
       e.preventDefault();
-      if (!activeProduct) return;
+      if (enforceAdminBanScreen() || !activeProduct) return;
       const typedSender = buyerSenderNameInput?.value.trim() || "";
       if (!isAdmin() && hasAdminImpersonation(typedSender)) {
         modalStatus.textContent = "ممنوع انتحال اسم أو بريد أو صفة الإدارة والمطور (أحمد القاضي).";
@@ -983,13 +1175,14 @@
       openCommentPostIds.add(String(activeProduct.id));
       modalStatus.textContent = "تم إرسال طلبك بنجاح!";
       modalStatus.className = "status ok";
-      pushNotification(`طلب جديد من ${sender} على المنتج "${activeProduct.title}".`);
+      const sellerKey = getPeerAccountKey(activeProduct.author_name, activeProduct.author_email, activeProduct.user_id);
+      pushNotificationForAccount(sellerKey, `طلب جديد من ${sender} على منتجك "${activeProduct.title}".`);
       addLog(`تم إرسال طلب للمنتج "${activeProduct.title}" بواسطة ${sender}.`);
       await loadData();
       setTimeout(() => { contactModal.classList.remove("open"); activeProduct = null; }, 700);
     };
 
-    aiFabBtn.onclick = () => { aiChatPanel.classList.toggle("open"); if (aiChatPanel.classList.contains("open")) aiChatInput.focus(); };
+    aiFabBtn.onclick = () => { if (!enforceAdminBanScreen()) { aiChatPanel.classList.toggle("open"); if (aiChatPanel.classList.contains("open")) aiChatInput.focus(); } };
     closeAiBtn.onclick = () => aiChatPanel.classList.remove("open");
 
     const addAiMsg = (txt, who = "ai") => {
@@ -1008,15 +1201,17 @@
       if (/ادارة|إدارة|مطور|بريد|ايميل|جيميل/.test(lq)) {
         return `للتواصل مع إدارة السوق العام (${DEVELOPER_VERIFIED_LABEL}):\n${DEVELOPER_EMAIL}`;
       }
-      if (!allPosts.length) return "لا توجد منتجات معروضة حالياً في السوق العام.";
-      const hits = allPosts.filter(p => (p.title || "").toLowerCase().includes(lq) || (p.description || "").toLowerCase().includes(lq));
+      const visiblePosts = allPosts.filter(p => !isHiddenDueToBlock(p.author_name, p.author_email, p.user_id));
+      if (!visiblePosts.length) return "لا توجد منتجات معروضة حالياً في السوق العام.";
+      const hits = visiblePosts.filter(p => (p.title || "").toLowerCase().includes(lq) || (p.description || "").toLowerCase().includes(lq));
       if (hits.length) return hits.slice(0, 4).map(p => `• ${p.title} (${p.price}$) — العارض: ${getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id)}`).join("\n");
-      const avg = (allPosts.reduce((s, p) => s + Number(p.price || 0), 0) / allPosts.length).toFixed(2);
-      return `يوجد حالياً ${allPosts.length} منتج في السوق العام بمتوسط سعر ${avg}$. اكتب اسم أي غرض للبحث عنه.`;
+      const avg = (visiblePosts.reduce((s, p) => s + Number(p.price || 0), 0) / visiblePosts.length).toFixed(2);
+      return `يوجد حالياً ${visiblePosts.length} منتج في السوق العام بمتوسط سعر ${avg}$. اكتب اسم أي غرض للبحث عنه.`;
     }
 
     aiChatForm.onsubmit = (e) => {
       e.preventDefault();
+      if (enforceAdminBanScreen()) return;
       const t = aiChatInput.value.trim();
       if (!t) return;
       aiChatInput.value = "";
@@ -1047,9 +1242,7 @@
       if (!mod.allowed) {
         throw new Error(mod.reason || "تم حظر الصورة لاحتوائها على محتوى جنسي أو مخل.");
       }
-
       const readyFile = await prepareImageFile(f);
-
       try {
         const ext = (readyFile.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
         const path = `posts/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -1069,6 +1262,7 @@
     googleLogoutBtn.onclick = async () => {
       await db.auth.signOut();
       currentUser = null;
+      enforceAdminBanScreen();
       refreshAuth();
       renderPosts();
       toggleDrawer(false);
@@ -1077,18 +1271,19 @@
     async function refreshAuth() {
       const { data } = await db.auth.getUser();
       currentUser = data?.user || null;
+      if (enforceAdminBanScreen()) return;
+
       const adminVerified = isAdmin();
       if (currentUser && !adminVerified && isProtectedAdminName(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name)) {
         addLog(`تم منع انتحال اسم الإدارة للحساب ${currentUser.email || "مستخدم"}.`);
       }
       const devBadge = `<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span>`;
-      if (adminRibbon) {
-        adminRibbon.classList.toggle("active", adminVerified);
-      }
+      if (adminRibbon) adminRibbon.classList.toggle("active", adminVerified);
+
       if (currentUser?.email) {
         authStatus.innerHTML = adminVerified
           ? `حساب المطور الموثّق دائماً: ${esc(currentUser.email)}${devBadge}`
-          : `متصل بحساب جيميل (اختياري): ${esc(currentUser.email)}`;
+          : `متصل بحساب جيميل: ${esc(currentUser.email)}`;
       } else {
         authStatus.innerHTML = `النشر والتعليق والملف الشخصي متاحان للجميع (جيميل اختياري) • المطور: ${esc(DEVELOPER_EMAIL)}${devBadge}`;
       }
@@ -1100,12 +1295,12 @@
       if (itemAuthorNameInput && !itemAuthorNameInput.value && guestDisplayName && !currentUser) {
         itemAuthorNameInput.value = guestDisplayName;
       }
-      if (profileModal.classList.contains("open")) {
-        openProfileModal();
-      }
+      renderNotificationBadge();
+      if (profileModal.classList.contains("open")) openProfileModal();
     }
 
     async function loadData() {
+      if (enforceAdminBanScreen()) return;
       postsList.innerHTML = '<div class="empty">جاري تحميل المنشورات...</div>';
       const { data: posts, error } = await db.from("posts").select("*").order("created_at", { ascending: false });
       if (error) { postsList.innerHTML = `<div class="card err">${esc(error.message)}</div>`; return; }
@@ -1141,15 +1336,17 @@
     }
 
     function renderPosts() {
+      if (enforceAdminBanScreen()) return;
       const q = searchInput.value.trim().toLowerCase();
       const list = allPosts.filter(p => {
+        if (isHiddenDueToBlock(p.author_name, p.author_email, p.user_id)) return false;
         if (!q) return true;
         const safeAuthor = getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id).toLowerCase();
         return (p.title || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q) || safeAuthor.includes(q);
       });
       if (!list.length) { postsList.innerHTML = '<div class="card empty">لا توجد منشورات مطابقة.</div>'; return; }
       postsList.innerHTML = list.map(p => {
-        const cmts = commentsByPost[p.id] || [];
+        const visibleCmts = (commentsByPost[p.id] || []).filter(c => !isHiddenDueToBlock(c.commenter_name, c.commenter_email, c.user_id));
         const isCmtOpen = openCommentPostIds.has(String(p.id));
         const img = (p.image_url || "").trim();
         const okImg = /^https?:\/\//i.test(img) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(img);
@@ -1160,12 +1357,16 @@
         const shownDesc = cleanDescWithoutPhone(p.description);
         const showDelPost = canDeletePost(p);
 
-        const cmtsHtml = cmts.map(c => {
+        const cmtsHtml = visibleCmts.map(c => {
           const showDelCmt = canDeleteComment(c, p);
           return `
             <div class="cmt-item">
               <div class="cmt-top">
-                <div><strong>${renderVerifiedName(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id)}</strong> <span class="meta">• ${esc(fmtDate(c.created_at))}</span></div>
+                <div class="author-line">
+                  <strong>${renderVerifiedName(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id)}</strong>
+                  ${renderPeerActionButtons(c.commenter_name, c.commenter_email, c.user_id, p.id)}
+                  <span class="meta">• ${esc(fmtDate(c.created_at))}</span>
+                </div>
                 ${showDelCmt ? `<button type="button" class="d-btn sm-btn del-cmt" data-cid="${esc(c.id)}">حذف التعليق</button>` : ""}
               </div>
               <p style="margin:4px 0 0">${esc(c.body)}</p>
@@ -1181,6 +1382,7 @@
                 <div class="meta author-line">
                   <span>العارض: <strong>${renderVerifiedName(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</strong></span>
                   ${renderFollowButton(p.author_name, p.author_email, p.user_id)}
+                  ${renderPeerActionButtons(p.author_name, p.author_email, p.user_id, p.id)}
                   <span>• ${esc(fmtDate(p.created_at))}</span>
                 </div>
               </div>
@@ -1192,7 +1394,7 @@
             <div class="act-row">
               <button type="button" class="cmt-circle-btn toggle-cmt-btn ${isCmtOpen ? "active" : ""}" data-pid="${esc(p.id)}">
                 <span class="cmt-circle-dot">💬</span>
-                <span>التعليقات (${cmts.length})</span>
+                <span>التعليقات (${visibleCmts.length})</span>
               </button>
               <button type="button" class="c-btn contact-post-btn" data-pid="${esc(p.id)}">تواصل بخصوص المنتج</button>
               <button type="button" class="${liked ? "liked-btn" : "s-btn"} like-btn" data-id="${esc(p.id)}" data-likes="${likes}">${liked ? "معجب به" : "إعجاب"} (${likes})</button>
@@ -1211,6 +1413,7 @@
 
     postForm.onsubmit = async (e) => {
       e.preventDefault();
+      if (enforceAdminBanScreen()) return;
       const rawAuthorInput = itemAuthorNameInput?.value.trim() || "";
       if (!isAdmin() && hasAdminImpersonation(rawAuthorInput)) {
         setStatus("ممنوع انتحال اسم أو بريد أو صفة الإدارة والمطور (أحمد القاضي).", true);
@@ -1263,12 +1466,13 @@
       }
       imagePreview.src = ""; imagePreview.style.display = "none";
       setStatus("تم نشر الإعلان في ملفك الشخصي والسوق العام بنجاح!");
-      pushNotification(`نشر ${author_name} إعلاناً جديداً: "${title}" (${price}$).`);
+      pushMyNotification(`تم نشر إعلانك "${title}" (${price}$) بنجاح.`);
       addLog(`تم نشر "${title}" (${price}$) بواسطة ${author_name}.`);
       await loadData();
     };
 
     async function handleDeletePost(pid, ptitle, btnEl) {
+      if (enforceAdminBanScreen()) return;
       const postObj = allPosts.find(p => String(p.id) === String(pid));
       if (!postObj || !canDeletePost(postObj)) {
         alert("غير مسموح لك حذف منشور موثّق يخص الإدارة أو مستخدماً آخر.");
@@ -1285,23 +1489,46 @@
       openCommentPostIds.delete(String(pid));
       saveSet(LIKED_KEY, likedIds);
       saveSet(LOCAL_POSTS_KEY, localOwnedPostIds);
+      pushMyNotification(`تم حذف المنشور "${ptitle}".`);
       addLog(`تم حذف "${ptitle}" من الملف الشخصي.`);
       await loadData();
     }
 
     postsList.onclick = async (e) => {
+      if (enforceAdminBanScreen()) return;
+
+      const adminBanBtn = e.target.closest(".admin-full-ban-btn");
+      if (adminBanBtn) {
+        await applyAdminFullBan(
+          adminBanBtn.getAttribute("data-pname") || "",
+          adminBanBtn.getAttribute("data-pemail") || "",
+          adminBanBtn.getAttribute("data-puid") || "",
+          adminBanBtn.getAttribute("data-pid") || ""
+        );
+        return;
+      }
+
+      const blockBtn = e.target.closest(".toggle-block-btn");
+      if (blockBtn) {
+        toggleUserBlock(
+          blockBtn.getAttribute("data-pname") || "",
+          blockBtn.getAttribute("data-pemail") || "",
+          blockBtn.getAttribute("data-puid") || ""
+        );
+        return;
+      }
+
       const followBtn = e.target.closest(".toggle-follow-btn");
       if (followBtn) {
         const fkey = String(followBtn.getAttribute("data-fkey") || "");
         const fname = String(followBtn.getAttribute("data-fname") || "عضو");
         if (!fkey) return;
-        const actor = getCurrentActorName(itemAuthorNameInput?.value || "");
         if (followingTargets.has(fkey)) {
           followingTargets.delete(fkey);
-          pushNotification(`ألغى ${actor} متابعة ${fname}.`);
+          pushMyNotification(`ألغيت متابعة ${fname}.`);
         } else {
           followingTargets.add(fkey);
-          pushNotification(`بدأ ${actor} بمتابعة ${fname}.`);
+          pushMyNotification(`بدأت بمتابعة ${fname}.`);
         }
         saveSet(FOLLOWING_KEY, followingTargets);
         renderPosts();
@@ -1339,14 +1566,12 @@
       const toggleCmtBtn = e.target.closest(".toggle-cmt-btn");
       if (toggleCmtBtn) {
         const pid = String(toggleCmtBtn.getAttribute("data-pid"));
-        if (openCommentPostIds.has(pid)) {
-          openCommentPostIds.delete(pid);
-        } else {
-          openCommentPostIds.add(pid);
-        }
+        if (openCommentPostIds.has(pid)) openCommentPostIds.delete(pid);
+        else openCommentPostIds.add(pid);
         renderPosts();
         return;
       }
+
       const contactBtn = e.target.closest(".contact-post-btn");
       if (contactBtn) {
         const pid = String(contactBtn.getAttribute("data-pid"));
@@ -1354,6 +1579,7 @@
         if (post) openProductContact(post);
         return;
       }
+
       const likeBtn = e.target.closest(".like-btn");
       if (likeBtn) {
         const id = String(likeBtn.getAttribute("data-id"));
@@ -1367,14 +1593,19 @@
           has ? likedIds.delete(id) : likedIds.add(id);
           saveSet(LIKED_KEY, likedIds);
           const item = allPosts.find(p => String(p.id) === id);
-          if (item) item.likes_count = next;
-          if (!has && item) {
-            pushNotification(`أعجب ${getCurrentActorName(itemAuthorNameInput?.value || "")} بالمنشور "${item.title}".`);
+          if (item) {
+            item.likes_count = next;
+            if (!has) {
+              const actor = getCurrentActorName(itemAuthorNameInput?.value || "");
+              const ownerKey = getPeerAccountKey(item.author_name, item.author_email, item.user_id);
+              pushNotificationForAccount(ownerKey, `أعجب ${actor} بمنشورك "${item.title}".`);
+            }
           }
           renderPosts();
         }
         return;
       }
+
       const delPost = e.target.closest(".del-post");
       if (delPost) {
         await handleDeletePost(
@@ -1384,6 +1615,7 @@
         );
         return;
       }
+
       const delCmt = e.target.closest(".del-cmt");
       if (delCmt) {
         const cid = String(delCmt.getAttribute("data-cid"));
@@ -1402,12 +1634,15 @@
         const { error } = await db.from("comments").delete().eq("id", cid);
         delCmt.disabled = false;
         if (error) { alert(error.message); return; }
+        pushMyNotification("تم حذف تعليق.");
         addLog("تم حذف تعليق.");
         await loadData();
       }
     };
 
     postsList.onsubmit = async (e) => {
+      if (enforceAdminBanScreen()) return;
+
       const rform = e.target.closest("[data-rform]");
       if (rform) {
         e.preventDefault();
@@ -1432,7 +1667,7 @@
         ];
         saveJson(REPLIES_KEY, repliesByComment);
         inp.value = "";
-        pushNotification(`ردّ ${author} على تعليق: "${body}".`);
+        pushMyNotification(`قمت بالرد على تعليق: "${body}".`);
         renderPosts();
         return;
       }
@@ -1463,18 +1698,38 @@
         openCommentPostIds.add(postId);
         inp.value = "";
         const targetPost = allPosts.find(p => String(p.id) === postId);
-        pushNotification(`علّق ${commenter_name} على "${targetPost?.title || "منشور"}": "${body}".`);
+        const ownerKey = targetPost ? getPeerAccountKey(targetPost.author_name, targetPost.author_email, targetPost.user_id) : "";
+        const myKey = getMyAccountKey();
+        if (ownerKey && ownerKey !== myKey) {
+          pushNotificationForAccount(ownerKey, `علّق ${commenter_name} على منشورك "${targetPost?.title || "منشور"}": "${body}".`);
+        }
+        pushMyNotification(`أضفت تعليقاً على "${targetPost?.title || "منشور"}".`);
         addLog(`تم نشر تعليق بواسطة ${commenter_name}.`);
         await loadData();
       }
     };
 
+    if (itemAuthorNameInput) {
+      itemAuthorNameInput.addEventListener("input", () => {
+        enforceAdminBanScreen();
+        renderNotificationBadge();
+      });
+    }
+
     searchInput.oninput = renderPosts;
     refreshBtn.onclick = loadData;
-    db.auth.onAuthStateChange((_ev, s) => { currentUser = s?.user || null; refreshAuth(); renderPosts(); });
-    renderNotificationBadge();
-    refreshAuth();
-    loadData();
+    db.auth.onAuthStateChange((_ev, s) => {
+      currentUser = s?.user || null;
+      enforceAdminBanScreen();
+      refreshAuth();
+      renderPosts();
+    });
+
+    if (!enforceAdminBanScreen()) {
+      renderNotificationBadge();
+      refreshAuth();
+      loadData();
+    }
   </script>
 </body>
 </html>
