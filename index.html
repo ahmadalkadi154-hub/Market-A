@@ -2270,5 +2270,101 @@
       }
     })();
   </script>
+<style>
+  #devMaintenanceOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    color: #0f172a;
+    z-index: 2147483647;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  #devMaintenanceOverlay.active {
+    display: flex;
+  }
+  #devMaintenanceBox {
+    max-width: 440px;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 20px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+  #devMaintenanceTitle {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  #devMaintenanceSub {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #475569;
+  }
+</style>
+
+<div id="devMaintenanceOverlay" aria-live="assertive" role="dialog">
+  <div id="devMaintenanceBox">
+    <p id="devMaintenanceTitle">حاول لاحقاً، التطبيق تحت الصيانة الآن</p>
+    <p id="devMaintenanceSub">نعمل حالياً على إصلاح خلل وتحسين الخدمة.</p>
+  </div>
+</div>
+
+<script>
+  (() => {
+    // غيّرها إلى true عند وجود خلل وإلى false عند إنهاء الصيانة
+    const MAINTENANCE_MODE = true;
+    const DEV_EMAIL = "ahmadalkadi154@gmail.com";
+
+    const overlay = document.getElementById("devMaintenanceOverlay");
+
+    async function checkMaintenanceAccess() {
+      if (!overlay) return;
+      if (!MAINTENANCE_MODE) {
+        overlay.classList.remove("active");
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+        return;
+      }
+
+      let isDeveloper = false;
+      try {
+        if (typeof db !== "undefined" && db?.auth?.getUser) {
+          const { data } = await db.auth.getUser();
+          const email = String(data?.user?.email || "").trim().toLowerCase();
+          if (email && email === DEV_EMAIL.toLowerCase()) {
+            isDeveloper = true;
+          }
+        }
+      } catch (_) {}
+
+      if (isDeveloper) {
+        overlay.classList.remove("active");
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+      } else {
+        overlay.classList.add("active");
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    checkMaintenanceAccess();
+
+    if (typeof db !== "undefined" && db?.auth?.onAuthStateChange) {
+      db.auth.onAuthStateChange(() => {
+        checkMaintenanceAccess();
+      });
+    }
+  })();
+</script>
+
 </body>
 </html>
