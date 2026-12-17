@@ -130,7 +130,7 @@
     <div class="hdr">
       <div>
         <h1 class="brand">السوق العام</h1>
-        <span class="sub">متجر عام • دخول جيميل اختياري • فحص صور بالذكاء الاصطناعي وباند كامل فوري</span>
+        <span class="sub">متجر عام • دخول جيميل إجباري لرفع الصور • فحص خادمي بالذكاء الاصطناعي وباند كامل فوري</span>
       </div>
       <div class="hdr-act">
         <button type="button" class="s-btn notif-pill" id="notifTopBtn">
@@ -154,8 +154,8 @@
       <button type="button" class="s-btn" id="closeDrawerBtn">إغلاق</button>
     </div>
     <div class="acc-box">
-      <div id="authStatus" style="font-weight:700">وضع التصفح والنشر المباشر (جيميل اختياري)</div>
-      <div class="meta" style="margin-top:5px">يمكن لأي شخص النشر والتعليق وفتح ملفه الشخصي فوراً، وتسجيل الدخول بحساب جيميل اختياري لربط الحساب.</div>
+      <div id="authStatus" style="font-weight:700">وضع التصفح والنشر النصي المباشر (دخول جيميل مطلوب لرفع الصور)</div>
+      <div class="meta" style="margin-top:5px">النشر النصي والتعليق متاحان للجميع، بينما يتطلب رفع أي صورة تسجيل الدخول بحساب Google / Gmail لتمريرها عبر الخادم.</div>
       <div class="meta" style="margin-top:6px">حساب المطور الموثّق دائماً: <strong>ahmadalkadi154@gmail.com</strong><span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span></div>
       <div class="admin-contact-row">
         <a href="mailto:ahmadalkadi154@gmail.com" style="color:var(--accent);font-weight:800;font-size:.82rem;text-decoration:none">ahmadalkadi154@gmail.com</a>
@@ -164,7 +164,7 @@
     </div>
     <button type="button" class="s-btn" id="openNotifDrawerBtn">إشعاراتي الخاصة</button>
     <button type="button" class="c-btn" id="openProfileDrawerBtn">فتح ملفي الشخصي ومتابعيني</button>
-    <button type="button" class="p-btn" id="googleLoginBtn">دخول بحساب Google / Gmail (اختياري)</button>
+    <button type="button" class="p-btn" id="googleLoginBtn">دخول بحساب Google / Gmail</button>
     <button type="button" class="d-btn" id="googleLogoutBtn" style="display:none">تسجيل الخروج</button>
   </aside>
 
@@ -213,8 +213,8 @@
       <div id="profileSummary" class="acc-box" style="margin:10px 0"></div>
       <div id="followingInspectBox" class="acc-box" style="display:none;margin-bottom:12px"></div>
       <div class="acc-box" style="margin-bottom:12px">
-        <label for="profilePhotoInput">صورة الملف الشخصي (يتم فحصها بالذكاء الاصطناعي قبل اعتمادها)</label>
-        <input type="file" id="profilePhotoInput" accept="image/*" />
+        <label for="profilePhotoInput">صورة الملف الشخصي (يتطلب دخول جيميل وتمر عبر الخادم)</label>
+        <input type="file" id="profilePhotoInput" accept="image/jpeg,image/png,image/webp" />
         <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
           <button type="button" class="d-btn sm-btn" id="removeProfilePhotoBtn">إزالة صورة الملف</button>
         </div>
@@ -285,15 +285,15 @@
         </div>
         <div class="grid2">
           <div class="fld">
-            <label for="itemImageFile">صورة (اختياري)</label>
-            <input type="file" id="itemImageFile" accept="image/*" />
+            <label for="itemImageFile">صورة (اختياري — تتطلب تسجيل دخول جيميل لفحصها عبر الخادم)</label>
+            <input type="file" id="itemImageFile" accept="image/jpeg,image/png,image/webp" />
           </div>
           <div class="fld" style="display:flex;align-items:flex-end">
-            <div class="meta">تسجيل الدخول عبر جيميل اختياري بالكامل • يتم ضبط صور الكاميرا وفحصها بالذكاء الاصطناعي.</div>
+            <div class="meta">كل صورة مرفوعة تمر عبر الخادم (`moderate-product-image`) بعد تسجيل الدخول بحساب جيميل.</div>
           </div>
         </div>
         <img id="imagePreview" alt="معاينة" class="prev-img" />
-        <div class="ai-scan-note">آي منشور يتم نشره يمر بعملية فحص بالذكاء الاصطناعي قبل نشره لتحقق من المنشور وحظر أي صورة مخلة</div>
+        <div class="ai-scan-note">كل صورة يتم رفعها تمر عبر خادم الفحص بالذكاء الاصطناعي (`moderate-product-image`) لحظر أي صورة مخلة قبل اعتمادها</div>
         <div class="fld" style="margin-top:10px">
           <label for="itemDesc">الوصف والتفاصيل</label>
           <textarea id="itemDesc" placeholder="اكتب مواصفات الجوال أو الغرض وحالته..." required></textarea>
@@ -306,7 +306,7 @@
     <section class="card">
       <h2 class="title">سجل الفلترة والمراقبة الأمنية</h2>
       <div id="securityLogs">
-        <div class="log-item">تم تفعيل فحص الصور بالذكاء الاصطناعي (nsfwjs + فاحص بصري احتياطي نشط) والباند الكامل الفوري من واسطة الإدارة.</div>
+        <div class="log-item">تم تفعيل الفحص الخادمي الإلزامي عبر moderate-product-image لكل صورة مرفوعة مع اشتراط تسجيل دخول جيميل لرفع الصور.</div>
       </div>
     </section>
 
@@ -327,7 +327,7 @@
       <button type="button" class="s-btn sm-btn" id="closeAiBtn">إغلاق</button>
     </div>
     <div class="ai-msgs" id="aiChatMessages">
-      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي جوال أو منتج أو سعر؛ النشر والتعليق والملف الشخصي متاحان للجميع مباشرة ودخول جيميل اختياري.</div>
+      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي جوال أو منتج أو سعر؛ النشر النصي والتعليق متاحان مباشرة، ورفع الصور يمر عبر الخادم بعد تسجيل الدخول بحساب جيميل.</div>
     </div>
     <form class="ai-form" id="aiChatForm">
       <input type="text" id="aiChatInput" placeholder="ابحث أو اسأل عن منتج..." required />
@@ -342,7 +342,7 @@
     const DEVELOPER_EMAIL = "ahmadalkadi154@gmail.com";
     const DEVELOPER_VERIFIED_LABEL = "المطور حصل على توثيق رسمي من شركة Google";
     const ALWAYS_VERIFIED_EMAILS = ["ahmadalkadi154@gmail.com"];
-    const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024;
+    const MAX_RAW_FILE_BYTES = 8 * 1024 * 1024;
     const PROTECTED_ADMIN_NAMES = [
       "أحمد القاضي", "احمد القاضي", "إحمد القاضي", "ٱحمد القاضي", "آحمد القاضي",
       "ahmadalkadi154", "ahmad al kadi", "ahmad alkadi", "احمد قاضي", "أحمد قاضي",
@@ -360,7 +360,8 @@
     const USER_BLOCKS_KEY = "market_user_blocks_v1";
     const ADMIN_BANS_KEY = "market_admin_full_bans_v1";
 
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const db = supabase;
 
     const adminBanLockScreen = document.getElementById("adminBanLockScreen");
     const adminBanLockDetails = document.getElementById("adminBanLockDetails");
@@ -943,7 +944,6 @@
       openProfileModal();
     }
 
-    // --- فحص الصور بالذكاء الاصطناعي: nsfwjs أولاً ثم فاحص بصري محلي مدمج كبديل مضمون العمل ---
     function fileToHtmlImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -985,7 +985,6 @@
       return result;
     }
 
-    // فاحص بصري محلي بالذكاء الاصطناعي / تحليل البكسلات لضمان عمل الفحص دائماً حتى عند تعذر تحميل نموذج خارجي
     function runLocalCanvasImageFilter(img) {
       const size = 128;
       const canvas = document.createElement("canvas");
@@ -1060,7 +1059,6 @@
         return { allowed: false, reason: "تم حظر الصورة: تعذر قراءة الصورة للتحقق منها." };
       }
 
-      // 1) محاولة تشغيل نموذج nsfwjs
       try {
         if (window.tf && typeof window.tf.ready === "function") {
           await window.tf.ready();
@@ -1087,7 +1085,6 @@
         }
       } catch (_) {}
 
-      // 2) تشغيل الفاحص البصري المحلي المدمج عند عدم توفر نموذج nsfwjs الخارجي
       const localCheck = runLocalCanvasImageFilter(img);
       if (localCheck.blocked) {
         return { allowed: false, reason: localCheck.reason };
@@ -1140,6 +1137,90 @@
         img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
         img.src = url;
       });
+    }
+
+    async function requireGoogleSignInForImageUpload() {
+      const { data: { user } } = await supabase.auth.getUser();
+      currentUser = user || null;
+      if (!currentUser) {
+        throw new Error("يجب تسجيل الدخول بحساب Google / Gmail أولاً لتمرير الصورة عبر الخادم وفحصها.");
+      }
+      return currentUser;
+    }
+
+    async function uploadProductImage(file) {
+      const user = await requireGoogleSignInForImageUpload();
+
+      const extensions = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+      };
+
+      const extension = extensions[file.type];
+
+      if (!extension) {
+        throw new Error("صيغة الصورة غير مدعومة (يُسمح بـ JPEG و PNG و WEBP فقط)");
+      }
+
+      const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("pending-images")
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) {
+        throw new Error("تعذر رفع الصورة إلى مخزن الفحص المؤقت");
+      }
+
+      const { data, error } = await supabase.functions.invoke(
+        "moderate-product-image",
+        {
+          body: { path }
+        }
+      );
+
+      if (error) {
+        throw new Error("تعذر إكمال فحص الصورة عبر الخادم");
+      }
+
+      if (data?.status === "approved" && data?.imageUrl) {
+        return {
+          success: true,
+          imageUrl: data.imageUrl
+        };
+      }
+
+      if (data?.status === "blocked") {
+        return {
+          success: false,
+          message: data.message || "تم رفض الصورة لمخالفتها سياسة المحتوى"
+        };
+      }
+
+      return {
+        success: false,
+        review: true,
+        message: data?.message || "الصورة معلقة بانتظار المراجعة"
+      };
+    }
+
+    async function uploadImg(f) {
+      if (!f) return "";
+      await requireGoogleSignInForImageUpload();
+      const mod = await checkImageBeforePublish(f);
+      if (!mod.allowed) {
+        throw new Error(mod.reason || "تم حظر الصورة لاحتوائها على محتوى جنسي أو مخل.");
+      }
+      const readyFile = await prepareImageFile(f);
+      const serverRes = await uploadProductImage(readyFile);
+      if (serverRes.success && serverRes.imageUrl) {
+        return serverRes.imageUrl;
+      }
+      throw new Error(serverRes.message || "تعذر اعتماد الصورة بعد الفحص الخادمي.");
     }
 
     const getAvatarSrc = (nameValue, emailValue = "", userIdValue = "", isSelf = false) => {
@@ -1321,7 +1402,7 @@
       const meKey = getMyAccountKey();
       const mine = allPosts.filter(p => isPostOwner(p));
       const actorName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const emailText = currentUser?.email || "غير مسجل (دخول جيميل اختياري)";
+      const emailText = currentUser?.email || "غير مسجل (مطلوب تسجيل دخول جيميل لرفع صورة)";
       const followersCount = getFollowersList(meKey).length;
       const followingCount = getFollowingList(meKey).length;
       profilePhotoStatus.textContent = "";
@@ -1521,25 +1602,38 @@
       if (enforceAdminBanScreen()) return;
       const f = profilePhotoInput.files?.[0];
       if (!f) return;
-      profilePhotoStatus.textContent = "جاري فحص الصورة بالذكاء الاصطناعي...";
+      profilePhotoStatus.textContent = "جاري التحقق من الحساب وفحص الصورة عبر الخادم...";
       profilePhotoStatus.className = "status";
-      const mod = await checkImageBeforePublish(f);
-      if (!mod.allowed) {
-        profilePhotoStatus.textContent = mod.reason || "تم رفض الصورة.";
+      try {
+        await requireGoogleSignInForImageUpload();
+        const mod = await checkImageBeforePublish(f);
+        if (!mod.allowed) {
+          profilePhotoStatus.textContent = mod.reason || "تم رفض الصورة.";
+          profilePhotoStatus.className = "status err";
+          profilePhotoInput.value = "";
+          addLog(`فحص صورة الملف الشخصي: ${mod.reason}`);
+          return;
+        }
+        const ready = await prepareImageFile(f);
+        const uploaded = await uploadProductImage(ready);
+        if (!uploaded.success || !uploaded.imageUrl) {
+          profilePhotoStatus.textContent = uploaded.message || "تعذر اعتماد الصورة بعد الفحص الخادمي.";
+          profilePhotoStatus.className = "status err";
+          profilePhotoInput.value = "";
+          return;
+        }
+        avatarsMap[getMyAccountKey()] = uploaded.imageUrl;
+        saveJson(AVATAR_MAP_KEY, avatarsMap);
+        profilePhotoStatus.textContent = "تم فحص الصورة عبر الخادم وتحديث صورة ملفك الشخصي بنجاح.";
+        profilePhotoStatus.className = "status ok";
+        refreshAuth();
+        renderPosts();
+        openProfileModal();
+      } catch (err) {
+        profilePhotoStatus.textContent = err.message || "تعذر رفع صورة الملف الشخصي.";
         profilePhotoStatus.className = "status err";
         profilePhotoInput.value = "";
-        addLog(`فحص صورة الملف الشخصي: ${mod.reason}`);
-        return;
       }
-      const ready = await prepareImageFile(f);
-      const dataUrl = await readDataUrl(ready);
-      avatarsMap[getMyAccountKey()] = dataUrl;
-      saveJson(AVATAR_MAP_KEY, avatarsMap);
-      profilePhotoStatus.textContent = "تم فحص الصورة وتحديث صورة ملفك الشخصي بنجاح.";
-      profilePhotoStatus.className = "status ok";
-      refreshAuth();
-      renderPosts();
-      openProfileModal();
     };
 
     removeProfilePhotoBtn.onclick = () => {
@@ -1690,7 +1784,7 @@
     function replyAi(q) {
       const lq = q.toLowerCase();
       if (/تواصل|شراء|اطلب|رقم|كيف احكي|كيف اتواصل|بائع/.test(lq)) {
-        return "يمكنك النشر والتعليق والطلب مباشرة دون تسجيل دخول، أو الضغط على «تواصل بخصوص المنتج» أو الاتصال بالرقم الظاهر.";
+        return "يمكنك النشر النصي والتعليق والطلب مباشرة، بينما يتطلب رفع أي صورة تسجيل الدخول بحساب جيميل لفحصها عبر الخادم.";
       }
       if (/ادارة|إدارة|مطور|بريد|ايميل|جيميل/.test(lq)) {
         return `للتواصل مع إدارة السوق العام (${DEVELOPER_VERIFIED_LABEL}):\n${DEVELOPER_EMAIL}`;
@@ -1719,7 +1813,16 @@
       if (enforceAdminBanScreen()) return;
       const f = itemImageFile.files?.[0];
       if (!f) { imagePreview.src = ""; imagePreview.style.display = "none"; return; }
-      setStatus("جاري فحص الصورة بالذكاء الاصطناعي...");
+      try {
+        await requireGoogleSignInForImageUpload();
+      } catch (err) {
+        itemImageFile.value = "";
+        imagePreview.src = "";
+        imagePreview.style.display = "none";
+        setStatus(err.message, true);
+        return;
+      }
+      setStatus("جاري فحص الصورة أولياً قبل رفعها للخادم...");
       const mod = await checkImageBeforePublish(f);
       if (!mod.allowed) {
         itemImageFile.value = "";
@@ -1729,37 +1832,11 @@
         addLog(`فحص صورة قبل المعاينة: ${mod.reason}`);
         return;
       }
-      setStatus("الصورة آمنة ومجتازة لفحص الذكاء الاصطناعي.");
+      setStatus("تم التحقق الأولي؛ ستُفحص الصورة عبر الخادم عند النشر.");
       const r = new FileReader();
       r.onload = () => { imagePreview.src = r.result; imagePreview.style.display = "block"; };
       r.readAsDataURL(f);
     };
-
-    const readDataUrl = (f) => new Promise((res, rej) => {
-      const r = new FileReader();
-      r.onload = () => res(r.result);
-      r.onerror = () => rej(new Error("تعذر قراءة الصورة."));
-      r.readAsDataURL(f);
-    });
-
-    async function uploadImg(f) {
-      if (!f) return "";
-      const mod = await checkImageBeforePublish(f);
-      if (!mod.allowed) {
-        throw new Error(mod.reason || "تم حظر الصورة لاحتوائها على محتوى جنسي أو مخل.");
-      }
-      const readyFile = await prepareImageFile(f);
-      try {
-        const ext = (readyFile.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
-        const path = `posts/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const { error } = await db.storage.from("market-images").upload(path, readyFile, { cacheControl: "3600", upsert: false });
-        if (!error) {
-          const { data } = db.storage.from("market-images").getPublicUrl(path);
-          if (data?.publicUrl) return data.publicUrl;
-        }
-      } catch (_) {}
-      return await readDataUrl(readyFile);
-    }
 
     googleLoginBtn.onclick = async () => {
       const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.href } });
@@ -1791,9 +1868,9 @@
       if (currentUser?.email) {
         authStatus.innerHTML = adminVerified
           ? `حساب المطور الموثّق دائماً: ${esc(currentUser.email)}${devBadge}`
-          : `متصل بحساب جيميل: ${esc(currentUser.email)}`;
+          : `متصل بحساب جيميل: ${esc(currentUser.email)} (مفعّل لرفع الصور عبر الخادم)`;
       } else {
-        authStatus.innerHTML = `النشر والتعليق والملف الشخصي متاحان للجميع (جيميل اختياري) • المطور: ${esc(DEVELOPER_EMAIL)}${devBadge}`;
+        authStatus.innerHTML = `النشر النصي متاح للجميع، ودخول جيميل مطلوب لرفع الصور عبر الخادم • المطور: ${esc(DEVELOPER_EMAIL)}${devBadge}`;
       }
       const actorName = getCurrentActorName(itemAuthorNameInput?.value || "");
       headerAvatarSlot.innerHTML = renderAvatar(actorName, currentUser?.email || "", currentUser?.id || "", true);
@@ -1920,7 +1997,7 @@
             <div class="cmt-box ${isCmtOpen ? "open" : ""}" id="cmtBox-${esc(p.id)}">
               <div>${cmtsHtml || '<div class="meta">لا توجد تعليقات أو طلبات بعد.</div>'}</div>
               <form class="cmt-form" data-cform="${esc(p.id)}">
-                <input type="text" name="body" placeholder="اكتب تعليقاً أو استفساراً مباشرة (جيميل اختياري)..." required />
+                <input type="text" name="body" placeholder="اكتب تعليقاً أو استفساراً مباشرة..." required />
                 <button type="submit" class="p-btn">إرسال</button>
               </form>
             </div>
@@ -1946,9 +2023,19 @@
       const description = document.getElementById("itemDesc").value.trim();
       const chk = scanContent(`${rawAuthorInput} ${title} ${phone} ${description}`, price, true);
       if (!chk.safe) { setStatus(chk.reason, true); addLog(`حظر نشر "${title}": ${chk.reason}`); return; }
-      if (file && file.size > MAX_RAW_FILE_BYTES) { setStatus("حجم ملف الصورة كبير جداً (الحد الأقصى 15MB).", true); return; }
+      if (file && file.size > MAX_RAW_FILE_BYTES) { setStatus("حجم ملف الصورة كبير جداً (الحد الأقصى 8MB).", true); return; }
+
+      if (file) {
+        try {
+          await requireGoogleSignInForImageUpload();
+        } catch (err) {
+          setStatus(err.message, true);
+          return;
+        }
+      }
+
       publishBtn.disabled = true;
-      setStatus("جاري فحص الصورة بالذكاء الاصطناعي وتجهيزها للنشر...");
+      setStatus(file ? "جاري رفع الصورة وفحصها عبر الخادم..." : "جاري نشر الإعلان...");
       let image_url = "";
       try {
         image_url = await uploadImg(file);
@@ -1983,7 +2070,7 @@
         itemAuthorNameInput.value = guestDisplayName;
       }
       imagePreview.src = ""; imagePreview.style.display = "none";
-      setStatus("تم فحص ونشر الإعلان في ملفك الشخصي والسوق العام بنجاح!");
+      setStatus("تم نشر الإعلان في ملفك الشخصي والسوق العام بنجاح!");
       pushMyNotification(`تم نشر إعلانك "${title}" (${price}$) بنجاح.`);
       addLog(`تم نشر "${title}" (${price}$) بواسطة ${author_name}.`);
       await loadData();
