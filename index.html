@@ -240,6 +240,7 @@
         <button type="button" class="s-btn sm-btn" id="closeUserPageBtn">إغلاق</button>
       </div>
       <div id="userPageHeader" class="acc-box" style="margin:10px 0"></div>
+      <div id="userPageFollowersBox" class="acc-box" style="display:none;margin-bottom:12px"></div>
       <h3 class="title" style="font-size:.95rem">منشورات هذا الحساب</h3>
       <div id="userPagePosts"></div>
     </div>
@@ -361,6 +362,7 @@
     const ADMIN_BANS_KEY = "market_admin_full_bans_v1";
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("market_realtime_sync_v1") : null;
 
     const adminBanLockScreen = document.getElementById("adminBanLockScreen");
     const adminBanLockDetails = document.getElementById("adminBanLockDetails");
@@ -398,6 +400,7 @@
     const closeUserPageBtn = document.getElementById("closeUserPageBtn");
     const userPageTitle = document.getElementById("userPageTitle");
     const userPageHeader = document.getElementById("userPageHeader");
+    const userPageFollowersBox = document.getElementById("userPageFollowersBox");
     const userPagePosts = document.getElementById("userPagePosts");
     const notifTopBtn = document.getElementById("notifTopBtn");
     const notifBadge = document.getElementById("notifBadge");
@@ -442,7 +445,7 @@
     let openCommentPostIds = new Set();
     let activeProduct = null;
     let activeViewedUser = null;
-    let followingTabMode = "all";
+    let followingTabMode = "followers";
     let likedIds = new Set(safeParseJson(LIKED_KEY, []).map(String));
     let localOwnedPostIds = new Set(safeParseJson(LOCAL_POSTS_KEY, []).map(String));
     let guestDisplayName = localStorage.getItem(GUEST_NAME_KEY) || "";
@@ -455,7 +458,15 @@
     let adminFullBans = safeParseJson(ADMIN_BANS_KEY, []);
 
     const saveSet = (key, setObj) => localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
-    const saveJson = (key, obj) => localStorage.setItem(key, JSON.stringify(obj));
+    const saveJson = (key, obj) => {
+      localStorage.setItem(key, JSON.stringify(obj));
+    };
+
+    const broadcastStateChange = () => {
+      if (syncChannel) {
+        try { syncChannel.postMessage({ type: "sync", at: Date.now() }); } catch (_) {}
+      }
+    };
 
     const addLog = (msg) => {
       if (!securityLogs) return;
@@ -550,7 +561,27 @@
       if (userIdValue && String(userIdValue).trim()) return `uid:${String(userIdValue).trim()}`;
       const cleanName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
       const norm = normalizeAdminIdentity(cleanName);
-      return norm ? `name:${norm}` : "name:member";
+      return norm ? `guest:${norm}` : "guest:default_visitor";
+    };
+
+    const getEquivalentKeysForAccount = (accKey, nameValue = "", emailValue = "", userIdValue = "") => {
+      const keys = new Set([accKey]);
+      if (emailValue) keys.add(`email:${String(emailValue).trim().toLowerCase()}`);
+      if (userIdValue) keys.add(`uid:${String(userIdValue).trim()}`);
+      const norm = normalizeAdminIdentity(nameValue);
+      if (norm) {
+        keys.add(`guest:${norm}`);
+        keys.add(`name:${norm}`);
+      }
+      if (accKey === getMyAccountKey()) {
+        keys.add("guest:default_visitor");
+        const curNameNorm = normalizeAdminIdentity(getCurrentActorName(itemAuthorNameInput?.value || ""));
+        if (curNameNorm) {
+          keys.add(`guest:${curNameNorm}`);
+          keys.add(`name:${curNameNorm}`);
+        }
+      }
+      return keys;
     };
 
     function syncActorNode(accKey, nameValue = "", emailValue = "", userIdValue = "") {
@@ -570,6 +601,10 @@
       const meKey = getMyAccountKey();
       const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
       syncActorNode(meKey, meName, currentUser?.email || "", currentUser?.id || "");
+      if (meKey !== "guest:default_visitor" && followGraphMap["guest:default_visitor"]?.following) {
+        const curNode = followGraphMap[meKey];
+        curNode.following = { ...(followGraphMap["guest:default_visitor"].following || {}), ...(curNode.following || {}) };
+      }
       saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
     }
 
@@ -582,23 +617,44 @@
       return Object.values(getFollowingMap(accKey));
     }
 
-    function getFollowersList(targetAccKey = getMyAccountKey()) {
-      const result = [];
+    function getFollowersList(targetAccKey = getMyAccountKey(), targetName = "", targetEmail = "", targetUserId = "") {
+      const targetAliases = getEquivalentKeysForAccount(targetAccKey, targetName, targetEmail, targetUserId);
+      const targetNorm = normalizeAdminIdentity(targetName || followGraphMap[targetAccKey]?.name || "");
+      const resultMap = new Map();
+
       Object.entries(followGraphMap).forEach(([followerKey, node]) => {
-        if (node && node.following && node.following[targetAccKey]) {
-          result.push({
-            key: followerKey,
-            name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId),
-            email: node.email || "",
-            userId: node.userId || ""
-          });
+        if (!node || !node.following || typeof node.following !== "object") return;
+        const followingEntries = Object.entries(node.following);
+        const matched = followingEntries.some(([fTargetKey, fTargetObj]) => {
+          if (targetAliases.has(String(fTargetKey))) return true;
+          if (fTargetObj?.key && targetAliases.has(String(fTargetObj.key))) return true;
+          if (fTargetObj?.email && targetEmail && String(fTargetObj.email).toLowerCase() === String(targetEmail).toLowerCase()) return true;
+          if (fTargetObj?.userId && targetUserId && String(fTargetObj.userId) === String(targetUserId)) return true;
+          const fNorm = normalizeAdminIdentity(fTargetObj?.name || "");
+          return !!(targetNorm && fNorm && targetNorm === fNorm);
+        });
+
+        if (matched) {
+          const canonicalFollowerKey = getPeerAccountKey(node.name, node.email, node.userId) || followerKey;
+          if (!resultMap.has(canonicalFollowerKey)) {
+            resultMap.set(canonicalFollowerKey, {
+              key: canonicalFollowerKey,
+              name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId),
+              email: node.email || "",
+              userId: node.userId || ""
+            });
+          }
         }
       });
-      return result;
+      return Array.from(resultMap.values());
     }
 
     function isFollowingTarget(targetKey, followerKey = getMyAccountKey()) {
-      return !!getFollowingMap(followerKey)[targetKey];
+      const myFollowing = getFollowingMap(followerKey);
+      if (myFollowing[targetKey]) return true;
+      const targetNode = followGraphMap[targetKey];
+      const aliases = getEquivalentKeysForAccount(targetKey, targetNode?.name || "", targetNode?.email || "", targetNode?.userId || "");
+      return Object.keys(myFollowing).some(k => aliases.has(String(k)));
     }
 
     function toggleFollowUser(targetKey, targetName = "عضو في السوق", targetEmail = "", targetUserId = "") {
@@ -609,28 +665,34 @@
 
       syncActorNode(targetKey, targetName, targetEmail, targetUserId);
       const myFollowing = getFollowingMap(meKey);
-      const alreadyFollowing = !!myFollowing[targetKey];
+      const alreadyFollowing = isFollowingTarget(targetKey, meKey);
 
       if (alreadyFollowing) {
-        delete myFollowing[targetKey];
+        const aliases = getEquivalentKeysForAccount(targetKey, targetName, targetEmail, targetUserId);
+        Object.keys(myFollowing).forEach(k => {
+          if (aliases.has(String(k))) delete myFollowing[k];
+        });
         followGraphMap[meKey].following = myFollowing;
         saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
         pushMyNotification(`ألغيت متابعة ${followGraphMap[targetKey].name}.`);
-        pushNotificationForAccount(targetKey, `قام ${meName} بإلغاء متابعة حسابك.`);
+        pushNotificationForAccount(targetKey, `قام ${meName} بإلغاء متابعة حسابك.`, meName, currentUser?.email || "", currentUser?.id || "");
+        addLog(`قام ${meName} بإلغاء متابعة ${followGraphMap[targetKey].name}.`);
       } else {
         myFollowing[targetKey] = {
           key: targetKey,
           name: followGraphMap[targetKey].name,
           email: targetEmail || followGraphMap[targetKey].email || "",
-          userId: targetUserId || followGraphMap[targetKey].userId || ""
+          userId: targetUserId || followGraphMap[targetKey].userId || "",
+          followedAt: new Date().toLocaleString("ar", { dateStyle: "short", timeStyle: "short" })
         };
         followGraphMap[meKey].following = myFollowing;
         saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
         pushMyNotification(`بدأت بمتابعة ${followGraphMap[targetKey].name}.`);
-        pushNotificationForAccount(targetKey, `قام ${meName} بمتابعة حسابك.`);
+        pushNotificationForAccount(targetKey, `قام ${meName} بمتابعة حسابك الآن!`, meName, currentUser?.email || "", currentUser?.id || "");
         addLog(`قام ${meName} بمتابعة ${followGraphMap[targetKey].name}.`);
       }
 
+      broadcastStateChange();
       renderPosts();
       if (profileModal.classList.contains("open")) openProfileModal();
       if (userPageModal.classList.contains("open") && activeViewedUser) {
@@ -639,21 +701,45 @@
     }
 
     const getAccountNotifications = (accKey = getMyAccountKey()) => {
-      return Array.isArray(notificationsByAccount[accKey]) ? notificationsByAccount[accKey] : [];
+      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
+      const aliases = getEquivalentKeysForAccount(accKey, meName, currentUser?.email || "", currentUser?.id || "");
+      const merged = [];
+      const seenIds = new Set();
+      aliases.forEach(k => {
+        const arr = Array.isArray(notificationsByAccount[k]) ? notificationsByAccount[k] : [];
+        arr.forEach(item => {
+          if (item && !seenIds.has(item.id)) {
+            seenIds.add(item.id);
+            merged.push(item);
+          }
+        });
+      });
+      return merged.sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
     };
 
-    const pushNotificationForAccount = (targetAccKey, message) => {
+    const pushNotificationForAccount = (targetAccKey, message, actorName = "", actorEmail = "", actorUserId = "") => {
+      const targetNode = followGraphMap[targetAccKey];
       const key = targetAccKey || getMyAccountKey();
       const entry = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        ts: Date.now(),
         text: String(message || ""),
+        actorName: actorName || "",
+        actorEmail: actorEmail || "",
+        actorUserId: actorUserId || "",
         time: new Date().toLocaleString("ar", { dateStyle: "short", timeStyle: "short" }),
         read: false
       };
-      const list = Array.isArray(notificationsByAccount[key]) ? notificationsByAccount[key] : [];
-      notificationsByAccount[key] = [entry, ...list].slice(0, 60);
+      const aliases = getEquivalentKeysForAccount(key, targetNode?.name || "", targetNode?.email || "", targetNode?.userId || "");
+      aliases.forEach(aliasKey => {
+        const list = Array.isArray(notificationsByAccount[aliasKey]) ? notificationsByAccount[aliasKey] : [];
+        if (!list.some(x => x.id === entry.id)) {
+          notificationsByAccount[aliasKey] = [entry, ...list].slice(0, 60);
+        }
+      });
       saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
       renderNotificationBadge();
+      broadcastStateChange();
     };
 
     const pushMyNotification = (message) => {
@@ -693,7 +779,13 @@
     notifModal.onclick = (e) => { if (e.target === notifModal) notifModal.classList.remove("open"); };
     markAllReadBtn.onclick = () => {
       const myKey = getMyAccountKey();
-      notificationsByAccount[myKey] = getAccountNotifications(myKey).map(n => ({ ...n, read: true }));
+      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
+      const aliases = getEquivalentKeysForAccount(myKey, meName, currentUser?.email || "", currentUser?.id || "");
+      aliases.forEach(aliasKey => {
+        if (Array.isArray(notificationsByAccount[aliasKey])) {
+          notificationsByAccount[aliasKey] = notificationsByAccount[aliasKey].map(n => ({ ...n, read: true }));
+        }
+      });
       saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
       renderNotificationBadge();
       openNotificationsModal();
@@ -1247,23 +1339,23 @@
       formStatus.className = "status " + (err ? "err" : "ok");
     };
 
-    function renderFollowingInspector(accKey = getMyAccountKey(), mode = followingTabMode) {
+    function renderFollowingInspector(accKey = getMyAccountKey(), mode = followingTabMode, accName = "", accEmail = "", accUserId = "") {
       followingTabMode = mode;
       const myFollowingList = getFollowingList(accKey);
-      const followersOfAcc = getFollowersList(accKey);
+      const followersOfAcc = getFollowersList(accKey, accName, accEmail, accUserId);
       const followersSet = new Set(followersOfAcc.map(f => String(f.key)));
       const followingNotFollowingBack = myFollowingList.filter(item => !followersSet.has(String(item.key)));
 
       followingInspectBox.style.display = "block";
       followingInspectBox.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <strong>تفاصيل المتابعة</strong>
+          <strong>تفاصيل المتابعة ومن تابعك</strong>
           <button type="button" class="s-btn sm-btn" id="closeFollowingInspectBtn">إخفاء</button>
         </div>
         <div class="tab-row">
+          <button type="button" class="${mode === "followers" ? "c-btn" : "s-btn"} sm-btn following-tab-btn" data-fmode="followers">المتابعون / من تابعني (${followersOfAcc.length})</button>
           <button type="button" class="${mode === "all" ? "c-btn" : "s-btn"} sm-btn following-tab-btn" data-fmode="all">أتابعهم (${myFollowingList.length})</button>
           <button type="button" class="${mode === "not_back" ? "c-btn" : "s-btn"} sm-btn following-tab-btn" data-fmode="not_back">لا يتابعونني بالمقابل (${followingNotFollowingBack.length})</button>
-          <button type="button" class="${mode === "followers" ? "c-btn" : "s-btn"} sm-btn following-tab-btn" data-fmode="followers">متابعوني (${followersOfAcc.length})</button>
         </div>
         <div id="followingInspectList"></div>
       `;
@@ -1276,12 +1368,16 @@
           : myFollowingList;
 
       if (!itemsToShow.length) {
-        listTarget.innerHTML = '<div class="meta">لا توجد حسابات في هذا القسم حالياً.</div>';
+        listTarget.innerHTML = mode === "followers"
+          ? '<div class="meta">لا يوجد متابعون يظهرون لهذا الحساب حتى الآن.</div>'
+          : '<div class="meta">لا توجد حسابات في هذا القسم حالياً.</div>';
       } else {
         listTarget.innerHTML = itemsToShow.map(person => {
           const followsMeBack = followersSet.has(String(person.key));
           const iFollowHim = isFollowingTarget(person.key, accKey);
-          const relationBadge = followsMeBack ? "يتابعك" : "لا يتابعك بالمقابل";
+          const relationBadge = mode === "followers"
+            ? `قام بمتابعتك${iFollowHim ? " • وأنت تتابعه" : ""}`
+            : (followsMeBack ? "يتابعك" : "لا يتابعك بالمقابل");
           return `
             <div class="my-post-row">
               <div>
@@ -1300,7 +1396,7 @@
         followingInspectBox.style.display = "none";
       };
       followingInspectBox.querySelectorAll(".following-tab-btn").forEach(btn => {
-        btn.onclick = () => renderFollowingInspector(accKey, btn.getAttribute("data-fmode"));
+        btn.onclick = () => renderFollowingInspector(accKey, btn.getAttribute("data-fmode"), accName, accEmail, accUserId);
       });
       followingInspectBox.querySelectorAll(".inspect-follow-btn").forEach(btn => {
         btn.onclick = () => {
@@ -1310,7 +1406,7 @@
             btn.getAttribute("data-femail"),
             btn.getAttribute("data-fuid")
           );
-          renderFollowingInspector(accKey, followingTabMode);
+          renderFollowingInspector(accKey, followingTabMode, accName, accEmail, accUserId);
         };
       });
     }
@@ -1323,13 +1419,14 @@
       const mine = allPosts.filter(p => isPostOwner(p));
       const actorName = getCurrentActorName(itemAuthorNameInput?.value || "");
       const emailText = currentUser?.email || "غير مسجل (دخول جيميل اختياري)";
-      const followersCount = getFollowersList(meKey).length;
+      const followersList = getFollowersList(meKey, actorName, currentUser?.email || "", currentUser?.id || "");
+      const followersCount = followersList.length;
       const followingCount = getFollowingList(meKey).length;
       profilePhotoStatus.textContent = "";
       profileSummary.innerHTML = `
         <div><strong>الاسم:</strong> ${renderVerifiedName(actorName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true)}</div>
         <div class="stats-strip">
-          <span class="stat-chip">المتابعون: <strong>${followersCount}</strong></span>
+          <button type="button" class="stat-chip clickable" id="openMyFollowersListBtn">المتابعون / من تابعني: <strong>${followersCount}</strong> (عرض)</button>
           <button type="button" class="stat-chip clickable" id="openMyFollowingListBtn">أتابع: <strong>${followingCount}</strong> (عرض القائمة)</button>
           <span class="stat-chip">منشوراتي: <strong>${mine.length}</strong></span>
         </div>
@@ -1337,9 +1434,14 @@
         <div class="meta" style="margin-top:4px"><strong>بريد المطور الموثّق دائماً:</strong> ${esc(DEVELOPER_EMAIL)}<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span></div>
       `;
 
+      const openFollowersBtn = profileSummary.querySelector("#openMyFollowersListBtn");
+      if (openFollowersBtn) {
+        openFollowersBtn.onclick = () => renderFollowingInspector(meKey, "followers", actorName, currentUser?.email || "", currentUser?.id || "");
+      }
+
       const openFollowingBtn = profileSummary.querySelector("#openMyFollowingListBtn");
       if (openFollowingBtn) {
-        openFollowingBtn.onclick = () => renderFollowingInspector(meKey, "all");
+        openFollowingBtn.onclick = () => renderFollowingInspector(meKey, "all", actorName, currentUser?.email || "", currentUser?.id || "");
       }
 
       const myBlocked = getMyBlockedEntries();
@@ -1398,7 +1500,8 @@
       const safeName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
       activeViewedUser = { key: targetKey, name: safeName, email: emailValue || "", userId: userIdValue || "", isSelf };
 
-      const followersCount = getFollowersList(targetKey).length;
+      const followersList = getFollowersList(targetKey, safeName, emailValue, userIdValue);
+      const followersCount = followersList.length;
       const followingCount = getFollowingList(targetKey).length;
       const userPosts = allPosts.filter(p => {
         if (isHiddenDueToBlock(p.author_name, p.author_email, p.user_id)) return false;
@@ -1406,6 +1509,7 @@
       });
 
       userPageTitle.textContent = `صفحة ${safeName}`;
+      userPageFollowersBox.style.display = "none";
       userPageHeader.innerHTML = `
         <div class="post-top">
           <div>${renderVerifiedName(safeName, "عضو في السوق", emailValue, userIdValue, isSelf)}</div>
@@ -1415,11 +1519,41 @@
           </div>
         </div>
         <div class="stats-strip">
-          <span class="stat-chip">المتابعون: <strong>${followersCount}</strong></span>
+          <button type="button" class="stat-chip clickable" id="openViewedUserFollowersBtn">المتابعون: <strong>${followersCount}</strong> (عرض)</button>
           <span class="stat-chip">يتابع: <strong>${followingCount}</strong></span>
           <span class="stat-chip">المنشورات: <strong>${userPosts.length}</strong></span>
         </div>
       `;
+
+      const openFollowersBtn = userPageHeader.querySelector("#openViewedUserFollowersBtn");
+      if (openFollowersBtn) {
+        openFollowersBtn.onclick = () => {
+          const isOpen = userPageFollowersBox.style.display === "block";
+          if (isOpen) {
+            userPageFollowersBox.style.display = "none";
+            return;
+          }
+          userPageFollowersBox.style.display = "block";
+          userPageFollowersBox.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>قائمة المتابعين لـ ${esc(safeName)} (${followersList.length})</strong>
+              <button type="button" class="s-btn sm-btn" id="closeViewedFollowersBtn">إخفاء</button>
+            </div>
+            ${!followersList.length
+              ? '<div class="meta">لا يوجد متابعون لهذا الحساب حالياً.</div>'
+              : followersList.map(f => `
+                  <div class="my-post-row">
+                    <div>${renderUserProfileTrigger(f.name, "عضو في السوق", f.email, f.userId)}</div>
+                    <div>${renderFollowButton(f.name, f.email, f.userId)}</div>
+                  </div>
+                `).join("")
+            }
+          `;
+          userPageFollowersBox.querySelector("#closeViewedFollowersBtn")?.addEventListener("click", () => {
+            userPageFollowersBox.style.display = "none";
+          });
+        };
+      }
 
       if (!userPosts.length) {
         userPagePosts.innerHTML = '<div class="empty">لا توجد منشورات معروضة لهذا الحساب حالياً.</div>';
@@ -1671,7 +1805,7 @@
       modalStatus.textContent = "تم إرسال طلبك بنجاح!";
       modalStatus.className = "status ok";
       const sellerKey = getPeerAccountKey(activeProduct.author_name, activeProduct.author_email, activeProduct.user_id);
-      pushNotificationForAccount(sellerKey, `طلب جديد من ${sender} على منتجك "${activeProduct.title}".`);
+      pushNotificationForAccount(sellerKey, `طلب جديد من ${sender} على منتجك "${activeProduct.title}".`, sender, currentUser?.email || "", currentUser?.id || "");
       addLog(`تم إرسال طلب للمنتج "${activeProduct.title}" بواسطة ${sender}.`);
       await loadData();
       setTimeout(() => { contactModal.classList.remove("open"); activeProduct = null; }, 700);
@@ -1872,7 +2006,7 @@
         const shownDesc = cleanDescWithoutPhone(p.description);
         const showDelPost = canDeletePost(p);
         const authorKey = getPeerAccountKey(p.author_name, p.author_email, p.user_id);
-        const authorFollowersCount = getFollowersList(authorKey).length;
+        const authorFollowersCount = getFollowersList(authorKey, p.author_name, p.author_email, p.user_id).length;
 
         const cmtsHtml = visibleCmts.map(c => {
           const showDelCmt = canDeleteComment(c, p);
@@ -2112,7 +2246,7 @@
             if (!has) {
               const actor = getCurrentActorName(itemAuthorNameInput?.value || "");
               const ownerKey = getPeerAccountKey(item.author_name, item.author_email, item.user_id);
-              pushNotificationForAccount(ownerKey, `أعجب ${actor} بمنشورك "${item.title}".`);
+              pushNotificationForAccount(ownerKey, `أعجب ${actor} بمنشورك "${item.title}".`, actor, currentUser?.email || "", currentUser?.id || "");
             }
           }
           renderPosts();
@@ -2216,7 +2350,7 @@
         const ownerKey = targetPost ? getPeerAccountKey(targetPost.author_name, targetPost.author_email, targetPost.user_id) : "";
         const myKey = getMyAccountKey();
         if (ownerKey && ownerKey !== myKey) {
-          pushNotificationForAccount(ownerKey, `علّق ${commenter_name} على منشورك "${targetPost?.title || "منشور"}": "${body}".`);
+          pushNotificationForAccount(ownerKey, `علّق ${commenter_name} على منشورك "${targetPost?.title || "منشور"}": "${body}".`, commenter_name, currentUser?.email || "", currentUser?.id || "");
         }
         pushMyNotification(`أضفت تعليقاً على "${targetPost?.title || "منشور"}".`);
         addLog(`تم نشر تعليق بواسطة ${commenter_name}.`);
@@ -2233,7 +2367,7 @@
       });
     }
 
-    window.addEventListener("storage", () => {
+    const reloadSyncedState = () => {
       adminFullBans = readLocalAdminBans();
       userBlocksMap = safeParseJson(USER_BLOCKS_KEY, {});
       notificationsByAccount = safeParseJson(NOTIF_BY_ACC_KEY, {});
@@ -2241,8 +2375,18 @@
       if (!enforceAdminBanScreen()) {
         renderNotificationBadge();
         renderPosts();
+        if (profileModal.classList.contains("open")) openProfileModal();
+        if (notifModal.classList.contains("open")) openNotificationsModal();
+        if (userPageModal.classList.contains("open") && activeViewedUser) {
+          openUserProfilePage(activeViewedUser.name, activeViewedUser.email, activeViewedUser.userId, activeViewedUser.isSelf);
+        }
       }
-    });
+    };
+
+    window.addEventListener("storage", reloadSyncedState);
+    if (syncChannel) {
+      syncChannel.onmessage = reloadSyncedState;
+    }
 
     setInterval(async () => {
       await syncAdminBansFromCloud();
