@@ -7,174 +7,676 @@
   <script src="https://cdn.jsdelivr.net/npm/nsfwjs@4.1.0/dist/nsfwjs.min.js"></script>
   <title>السوق العام</title>
   <style>
-    :root{--bg:#0d131f;--card:#151e30;--card2:#1b263b;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent-h:#059669;--gold:#f59e0b;--border:#27354f;--ok:#34d399;--err:#f87171;--tag:#1d2b44;--vblue:#38bdf8}
+    :root{
+      --bg:#f0f2f5;
+      --surface:#ffffff;
+      --surface2:#f7f8fa;
+      --hover:#e4e6eb;
+      --text:#050505;
+      --muted:#65676b;
+      --fb:#1877f2;
+      --fb-dark:#166fe5;
+      --fb-soft:#e7f3ff;
+      --accent:#10b981;
+      --gold:#b45309;
+      --gold-bg:#fef3c7;
+      --border:#dddfe2;
+      --err:#dc2626;
+      --ok:#059669;
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-    header{background:rgba(21,30,48,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:30}
-    .hdr{max-width:940px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    .brand{margin:0;font-size:1.18rem;font-weight:900;color:#fff}
-    .sub{font-size:.78rem;color:var(--accent);font-weight:700}
-    .hdr-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    .more-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--tag);color:#fff;font-size:1.2rem;font-weight:900;padding:0}
-    .wrap{max-width:940px;margin:16px auto;padding:0 14px 44px}
-    .alert-box{background:linear-gradient(135deg,#3b0712,#1f060c);border:1.5px solid #fb7185;color:#ffe4e6;border-radius:14px;padding:14px 16px;margin-bottom:14px}
-    .badge{display:inline-block;background:#e11d48;color:#fff;font-size:.74rem;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:6px}
-    .alert-txt{margin:0;font-size:.91rem;font-weight:700;color:#fecdd3}
-    .admin-ribbon{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(2,132,199,.22),rgba(16,185,129,.14));border:1px solid rgba(56,189,248,.55);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    /* Top Facebook-style Header & Tabs */
+    .fb-top-wrap{
+      position:sticky;
+      top:0;
+      z-index:40;
+      background:var(--surface);
+      box-shadow:0 2px 4px rgba(0,0,0,.08);
+    }
+    .fb-brand-bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      padding:8px 12px;
+      max-width:760px;
+      margin:0 auto;
+    }
+    .fb-logo{
+      margin:0;
+      font-size:1.42rem;
+      font-weight:900;
+      color:var(--fb);
+      letter-spacing:-.4px;
+    }
+    .fb-top-actions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .fb-circle-btn{
+      width:38px;
+      height:38px;
+      border-radius:999px;
+      background:var(--hover);
+      color:var(--text);
+      border:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.05rem;
+      font-weight:800;
+      cursor:pointer;
+      position:relative;
+    }
+    .fb-circle-btn:hover{background:#d8dadf}
+
+    .fb-nav-tabs{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      max-width:760px;
+      margin:0 auto;
+      border-top:1px solid #ebedf0;
+    }
+    .fb-tab-btn{
+      background:transparent;
+      border:none;
+      border-bottom:3px solid transparent;
+      border-radius:0;
+      padding:9px 4px;
+      color:var(--muted);
+      font-size:.76rem;
+      font-weight:800;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2px;
+      cursor:pointer;
+      position:relative;
+    }
+    .fb-tab-btn.active{
+      color:var(--fb);
+      border-bottom-color:var(--fb);
+    }
+    .fb-tab-icon{font-size:1.12rem;line-height:1.1}
+    .badge-dot{
+      position:absolute;
+      top:4px;
+      right:calc(50% - 18px);
+      background:#e41e3f;
+      color:#fff;
+      font-size:.66rem;
+      font-weight:900;
+      min-width:17px;
+      height:17px;
+      padding:0 4px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .badge-dot.zero{display:none}
+
+    /* Main Wide Feed Container */
+    .feed-container{
+      max-width:680px;
+      margin:0 auto;
+      padding:10px 0 64px;
+    }
+    @media(min-width:720px){
+      .feed-container{padding:14px 12px 64px}
+    }
+
+    .fb-card{
+      background:var(--surface);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      margin-bottom:10px;
+      padding:12px 14px;
+    }
+    @media(min-width:720px){
+      .fb-card{
+        border:1px solid var(--border);
+        border-radius:10px;
+      }
+    }
+
+    .alert-strip{
+      background:#fff1f2;
+      border:1px solid #fecdd3;
+      color:#9f1239;
+      padding:10px 14px;
+      margin-bottom:10px;
+      font-size:.84rem;
+      font-weight:700;
+    }
+    @media(min-width:720px){.alert-strip{border-radius:10px}}
+
+    .admin-ribbon{
+      display:none;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      background:var(--fb-soft);
+      border:1px solid #bfdbfe;
+      padding:10px 14px;
+      margin-bottom:10px;
+    }
     .admin-ribbon.active{display:flex}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-    .title{margin:0 0 10px;font-size:1rem;font-weight:800;color:#fff}
+    @media(min-width:720px){.admin-ribbon{border-radius:10px}}
+
+    .section-h{
+      margin:0 0 10px;
+      font-size:1.02rem;
+      font-weight:800;
+      color:var(--text);
+    }
     .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    @media(max-width:640px){.grid2{grid-template-columns:1fr}}
-    label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px;color:#cbd5e1}
-    input,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;font-size:.92rem;font-family:inherit;background:var(--card2);color:var(--text)}
-    input::placeholder,textarea::placeholder{color:#64748b}
-    textarea{min-height:72px;resize:vertical}
+    @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+    label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+    input,textarea{
+      width:100%;
+      padding:9px 12px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      font-size:.92rem;
+      font-family:inherit;
+      background:var(--surface2);
+      color:var(--text);
+    }
+    input:focus,textarea:focus{
+      outline:none;
+      border-color:var(--fb);
+      background:#fff;
+    }
+    textarea{min-height:78px;resize:vertical}
     .fld{margin-bottom:10px}
-    button{cursor:pointer;border:none;border-radius:10px;padding:8px 13px;font-size:.86rem;font-weight:700;font-family:inherit}
+
+    button{
+      font-family:inherit;
+      font-weight:700;
+      border:none;
+      border-radius:8px;
+      padding:8px 12px;
+      font-size:.86rem;
+      cursor:pointer;
+    }
     button:disabled{opacity:.55;cursor:not-allowed}
-    .p-btn{background:var(--accent);color:#06281e}
-    .p-btn:hover:not(:disabled){background:var(--accent-h);color:#fff}
-    .c-btn{background:#2563eb;color:#fff}
-    .c-btn:hover:not(:disabled){background:#1d4ed8}
-    .s-btn{background:var(--tag);color:var(--text);border:1px solid var(--border)}
-    .d-btn{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
-    .ban-btn{background:#991b1b;color:#fff;border:1px solid #f87171}
-    .ban-btn:hover:not(:disabled){background:#7f1d1d}
-    .liked-btn{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)}
-    .follow-btn{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.42)}
-    .follow-btn.following{background:var(--accent);color:#06281e;border-color:var(--accent)}
-    .sm-btn{padding:4px 9px;font-size:.76rem;border-radius:8px}
-    .user-link-btn{background:transparent;color:#fff;padding:0;font-size:inherit;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-align:right}
-    .user-link-btn:hover{color:var(--vblue);text-decoration:underline}
-    .stats-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .stat-chip{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:.82rem;font-weight:700;color:#e2e8f0;display:inline-flex;align-items:center;gap:6px}
-    .stat-chip.clickable{cursor:pointer;border-color:rgba(56,189,248,.5);color:#7dd3fc}
-    .stat-chip.clickable:hover{background:rgba(56,189,248,.14)}
-    .tab-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-    .cmt-circle-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.42);font-size:.82rem;font-weight:800}
-    .cmt-circle-btn.active{background:#2563eb;color:#fff;border-color:#60a5fa}
-    .cmt-circle-dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.14);font-size:.78rem}
-    .v-badge{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:999px;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;font-size:.68rem;font-weight:900;line-height:1;vertical-align:middle;margin:0 4px;box-shadow:0 0 0 2px rgba(56,189,248,.22)}
-    .dev-verified-note{display:inline-block;font-size:.78rem;color:#7dd3fc;font-weight:800;margin-right:4px}
-    .hdr-act .dev-verified-note{display:none}
-    .avatar{width:28px;height:28px;border-radius:999px;object-fit:cover;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;background:var(--tag);color:#e2e8f0;font-size:.78rem;font-weight:800;vertical-align:middle;flex-shrink:0}
-    .author-line{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-    .notif-pill{position:relative;display:inline-flex;align-items:center;gap:6px}
-    .notif-count{background:#e11d48;color:#fff;font-size:.72rem;font-weight:900;padding:1px 6px;border-radius:999px}
-    .notif-count.zero{display:none}
-    .notif-item{padding:9px 11px;border-radius:10px;background:var(--card2);border:1px solid var(--border);margin-bottom:8px;font-size:.86rem}
-    .notif-item.unread{border-color:rgba(16,185,129,.65);background:rgba(16,185,129,.08)}
-    .status{margin-top:8px;font-size:.88rem;font-weight:700}
-    .ok{color:var(--ok)}.err{color:var(--err)}
-    .ai-scan-note{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);color:#a7f3d0;font-size:.83rem;font-weight:700}
-    .prev-img{max-width:220px;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:none;margin-top:6px}
-    .post-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-    .post-h{margin:0 0 3px;font-size:1.08rem;font-weight:800;color:#fff}
-    .meta{font-size:.8rem;color:var(--muted)}
-    .price{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);color:var(--gold);font-weight:900;padding:4px 12px;border-radius:999px;font-size:.94rem}
-    .desc{margin:8px 0;white-space:pre-line;color:#e2e8f0}
-    .phone-box{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px;padding:6px 12px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:.84rem;color:#6ee7b7;font-weight:800}
-    .phone-box a{color:#a7f3d0;text-decoration:none}
-    .post-img{width:100%;max-height:320px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin:8px 0}
-    .act-row{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap}
-    .cmt-box{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}
-    .cmt-box.open{display:block}
-    .cmt-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:.88rem}
-    .cmt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    .cmt-actions{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
-    .replies-wrap{margin-top:8px;padding-right:10px;border-right:2px solid var(--border);display:flex;flex-direction:column;gap:6px}
-    .reply-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:.83rem}
-    .reply-form{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:7px}
-    @media(max-width:640px){.reply-form{grid-template-columns:1fr}}
-    .cmt-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
-    @media(max-width:640px){.cmt-form{grid-template-columns:1fr}}
-    .log-item{font-size:.82rem;padding:7px 10px;border-radius:9px;background:var(--card2);border:1px solid var(--border);margin-bottom:6px;color:#cbd5e1}
-    .empty{text-align:center;color:var(--muted);padding:22px 10px}
-    .footer{margin-top:16px;padding:14px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:14px;color:var(--muted);font-size:.88rem;font-weight:700}
-    .backdrop,.modal-bg{display:none;position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:60}
-    .backdrop.open,.modal-bg.open{display:flex;align-items:center;justify-content:center;padding:14px}
-    .drawer{position:fixed;top:0;right:-320px;width:305px;max-width:88vw;height:100%;background:var(--card);border-left:1px solid var(--border);z-index:70;padding:16px;transition:right .2s;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+    .btn-fb{background:var(--fb);color:#fff}
+    .btn-fb:hover:not(:disabled){background:var(--fb-dark)}
+    .btn-soft{background:var(--hover);color:var(--text)}
+    .btn-soft:hover:not(:disabled){background:#d8dadf}
+    .btn-green{background:#e6f4ea;color:#137333}
+    .btn-red{background:#fce8e6;color:#c5221f}
+    .btn-ban{background:#b91c1c;color:#fff}
+    .btn-sm{padding:5px 10px;font-size:.78rem;border-radius:6px}
+
+    .user-trigger{
+      background:transparent;
+      padding:0;
+      color:var(--text);
+      font-size:.92rem;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      text-align:right;
+    }
+    .user-trigger:hover{text-decoration:underline}
+
+    .avatar{
+      width:38px;
+      height:38px;
+      border-radius:999px;
+      object-fit:cover;
+      background:#dbeafe;
+      color:#1d4ed8;
+      border:1px solid var(--border);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      font-size:.95rem;
+      flex-shrink:0;
+    }
+    .avatar-sm{width:28px;height:28px;font-size:.78rem}
+
+    .v-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:16px;
+      height:16px;
+      border-radius:999px;
+      background:var(--fb);
+      color:#fff;
+      font-size:.66rem;
+      font-weight:900;
+      margin:0 3px;
+    }
+    .dev-note{font-size:.74rem;color:var(--fb);font-weight:800}
+    .fb-top-wrap .dev-note{display:none}
+
+    /* Post Card Layout (Facebook style) */
+    .post-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:8px;
+    }
+    .post-author-wrap{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .post-title-line{
+      margin:4px 0 4px;
+      font-size:1.06rem;
+      font-weight:800;
+      color:var(--text);
+    }
+    .price-pill{
+      background:var(--gold-bg);
+      color:var(--gold);
+      border:1px solid #fde68a;
+      font-weight:900;
+      font-size:.92rem;
+      padding:3px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .meta{font-size:.78rem;color:var(--muted)}
+    .post-desc{
+      margin:6px 0 8px;
+      white-space:pre-line;
+      font-size:.94rem;
+      color:var(--text);
+    }
+    .phone-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:#ecfdf5;
+      color:#065f46;
+      border:1px solid #a7f3d0;
+      padding:4px 10px;
+      border-radius:8px;
+      font-size:.82rem;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    .phone-chip a{color:#047857;text-decoration:none}
+
+    .post-photo{
+      display:block;
+      width:100%;
+      max-height:460px;
+      object-fit:cover;
+      background:#f0f2f5;
+      margin:8px -14px;
+      width:calc(100% + 28px);
+    }
+    @media(min-width:720px){
+      .post-photo{
+        margin:8px 0;
+        width:100%;
+        border-radius:8px;
+      }
+    }
+
+    /* Counts Row like screenshot bottom bar */
+    .counts-bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:8px 2px;
+      font-size:.84rem;
+      color:var(--muted);
+      border-bottom:1px solid #ebedf0;
+    }
+    .like-badge-icon{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:19px;
+      height:19px;
+      border-radius:999px;
+      background:var(--fb);
+      color:#fff;
+      font-size:.7rem;
+    }
+    .counts-right{display:flex;align-items:center;gap:6px}
+    .counts-left{display:flex;align-items:center;gap:10px}
+    .link-stat{
+      background:transparent;
+      color:var(--muted);
+      padding:2px 4px;
+      font-size:.83rem;
+      font-weight:700;
+    }
+    .link-stat:hover{text-decoration:underline;color:var(--text)}
+
+    /* Action Buttons Row */
+    .fb-actions-row{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:4px;
+      padding-top:4px;
+    }
+    .fb-act-btn{
+      background:transparent;
+      color:var(--muted);
+      padding:7px 6px;
+      border-radius:6px;
+      font-size:.86rem;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+    }
+    .fb-act-btn:hover{background:var(--surface2)}
+    .fb-act-btn.liked{color:var(--fb)}
+    .fb-act-btn.active-cmt{color:var(--fb);background:var(--fb-soft)}
+
+    .secondary-post-bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:8px;
+      padding-top:8px;
+      border-top:1px dashed #ebedf0;
+    }
+
+    /* Comments Section */
+    .comments-section{
+      display:none;
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid #ebedf0;
+    }
+    .comments-section.open{display:block}
+    .cmt-row{
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .cmt-bubble{
+      background:var(--surface2);
+      border-radius:14px;
+      padding:8px 12px;
+      flex:1;
+    }
+    .cmt-author{font-size:.82rem;font-weight:800;color:var(--text)}
+    .cmt-body{font-size:.88rem;color:var(--text);margin-top:2px;white-space:pre-line}
+    .cmt-meta-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:4px;
+      padding-right:6px;
+      font-size:.76rem;
+      color:var(--muted);
+      font-weight:700;
+    }
+    .cmt-mini-link{
+      background:transparent;
+      padding:0;
+      font-size:.76rem;
+      font-weight:800;
+      color:var(--muted);
+    }
+    .cmt-mini-link:hover{text-decoration:underline;color:var(--fb)}
+    .cmt-mini-link.active{color:var(--fb)}
+    .replies-box{
+      margin-top:6px;
+      padding-right:10px;
+      border-right:2px solid var(--border);
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .reply-pill{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:10px;
+      padding:6px 10px;
+      font-size:.82rem;
+    }
+    .cmt-composer{
+      display:flex;
+      gap:6px;
+      align-items:center;
+      margin-top:8px;
+    }
+    .cmt-composer input{border-radius:999px;padding:8px 14px}
+
+    /* Friends / Followers / Following / Notifications / Profile Lists */
+    .list-item-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      flex-wrap:wrap;
+      padding:10px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:var(--surface2);
+      margin-bottom:8px;
+    }
+    .notif-card{
+      padding:10px 12px;
+      border-radius:10px;
+      background:var(--surface2);
+      border:1px solid var(--border);
+      margin-bottom:8px;
+      font-size:.88rem;
+    }
+    .notif-card.unread{
+      background:var(--fb-soft);
+      border-color:#93c5fd;
+    }
+    .status-msg{margin-top:8px;font-size:.85rem;font-weight:700}
+    .status-msg.ok{color:var(--ok)}
+    .status-msg.err{color:var(--err)}
+    .ai-note{
+      margin-top:8px;
+      padding:8px 12px;
+      border-radius:8px;
+      background:#ecfdf5;
+      border:1px solid #a7f3d0;
+      color:#065f46;
+      font-size:.8rem;
+      font-weight:700;
+    }
+    .prev-img{max-width:220px;max-height:150px;border-radius:8px;border:1px solid var(--border);display:none;margin-top:6px}
+    .empty-box{text-align:center;color:var(--muted);padding:24px 12px;font-size:.92rem}
+    .fb-footer{text-align:center;color:var(--muted);font-size:.84rem;font-weight:700;padding:14px}
+
+    /* Modals & Drawer */
+    .backdrop,.modal-bg{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      z-index:70;
+    }
+    .backdrop.open,.modal-bg.open{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px;
+    }
+    .drawer{
+      position:fixed;
+      top:0;
+      right:-320px;
+      width:305px;
+      max-width:88vw;
+      height:100%;
+      background:var(--surface);
+      border-left:1px solid var(--border);
+      z-index:80;
+      padding:16px;
+      transition:right .2s;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow-y:auto;
+    }
     .drawer.open{right:0}
-    .drawer-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border)}
-    .acc-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:.88rem}
-    .admin-contact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
-    .modal-card{width:min(560px,100%);max-height:85vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;z-index:75}
-    .my-post-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--border);margin-bottom:8px;flex-wrap:wrap}
-    .ai-fab{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:14px;background:var(--accent);color:#06281e;border:2px solid #a7f3d0;font-size:.88rem;font-weight:900;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-    .ai-panel{display:none;position:fixed;right:16px;bottom:78px;width:min(350px,calc(100vw - 32px));background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);z-index:50;overflow:hidden}
-    .ai-panel.open{display:flex;flex-direction:column}
-    .ai-hdr{background:var(--card2);border-bottom:1px solid var(--border);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
-    .ai-msgs{padding:10px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;background:var(--bg)}
-    .bub{padding:8px 11px;border-radius:10px;font-size:.86rem;white-space:pre-line;max-width:88%}
-    .bub-ai{background:var(--card2);color:#e2e8f0;border:1px solid var(--border);align-self:flex-start}
-    .bub-u{background:var(--accent);color:#06281e;font-weight:700;align-self:flex-end}
-    .ai-form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);background:var(--card)}
-    .ban-lock-screen{display:none;position:fixed;inset:0;background:#070b14;z-index:999999;align-items:center;justify-content:center;padding:20px;text-align:center}
+    .modal-box{
+      width:min(560px,100%);
+      max-height:86vh;
+      overflow-y:auto;
+      background:var(--surface);
+      border-radius:12px;
+      padding:16px;
+      box-shadow:0 12px 32px rgba(0,0,0,.25);
+    }
+    .modal-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      padding-bottom:10px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:10px;
+    }
+
+    /* Floating AI Helper */
+    .ai-fab{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      width:52px;
+      height:52px;
+      border-radius:999px;
+      background:var(--fb);
+      color:#fff;
+      font-weight:900;
+      font-size:.88rem;
+      box-shadow:0 6px 18px rgba(24,119,242,.38);
+      z-index:55;
+    }
+    .ai-panel{
+      display:none;
+      position:fixed;
+      left:16px;
+      bottom:76px;
+      width:min(340px,calc(100vw - 32px));
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:12px;
+      box-shadow:0 12px 28px rgba(0,0,0,.22);
+      z-index:55;
+      overflow:hidden;
+      flex-direction:column;
+    }
+    .ai-panel.open{display:flex}
+    .ai-hdr{background:var(--fb);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+    .ai-msgs{padding:10px;max-height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;background:var(--bg)}
+    .bub{padding:8px 11px;border-radius:12px;font-size:.85rem;white-space:pre-line;max-width:86%}
+    .bub-ai{background:#fff;color:var(--text);border:1px solid var(--border);align-self:flex-start}
+    .bub-u{background:var(--fb);color:#fff;font-weight:700;align-self:flex-end}
+    .ai-form{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid var(--border)}
+
+    .ban-lock-screen{display:none;position:fixed;inset:0;background:#111827;z-index:999999;align-items:center;justify-content:center;padding:20px;text-align:center}
     .ban-lock-screen.active{display:flex}
-    .ban-lock-card{max-width:480px;width:100%;background:#18090e;border:2px solid #ef4444;border-radius:18px;padding:26px 20px;box-shadow:0 20px 50px rgba(0,0,0,.75)}
-    .ban-lock-title{margin:0 0 10px;font-size:1.35rem;font-weight:900;color:#fca5a5}
-    .ban-lock-msg{margin:0;font-size:1rem;font-weight:800;color:#ffe4e6}
+    .ban-lock-card{max-width:460px;width:100%;background:#1f0910;border:2px solid #ef4444;border-radius:14px;padding:24px 18px;color:#ffe4e6}
   </style>
 </head>
 <body>
   <div class="ban-lock-screen" id="adminBanLockScreen" aria-live="assertive">
     <div class="ban-lock-card">
-      <div class="badge" style="margin-bottom:10px">إجراء إداري نهائي</div>
-      <h2 class="ban-lock-title">تم حظرك من واسطة الإدارة</h2>
-      <p class="ban-lock-msg" id="adminBanLockDetails">تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.</p>
+      <h2 style="margin:0 0 8px;color:#fca5a5">تم حظرك من واسطة الإدارة</h2>
+      <p id="adminBanLockDetails" style="margin:0;font-weight:700">تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.</p>
     </div>
   </div>
 
-  <header>
-    <div class="hdr">
-      <div>
-        <h1 class="brand">السوق العام</h1>
-        <span class="sub">متجر عام • دخول جيميل اختياري • فحص صور بالذكاء الاصطناعي وباند كامل فوري</span>
-      </div>
-      <div class="hdr-act">
-        <button type="button" class="s-btn notif-pill" id="notifTopBtn">
-          <span>الإشعارات</span>
-          <span class="notif-count zero" id="notifBadge">0</span>
-        </button>
-        <button type="button" class="s-btn author-line" id="myProfileTopBtn">
-          <span id="headerAvatarSlot"></span>
-          <span id="headerProfileLabel">ملفي الشخصي</span>
-        </button>
-        <button type="button" class="s-btn" id="refreshBtn">تحديث</button>
-        <button type="button" class="more-btn" id="openDrawerBtn" aria-label="القائمة">⋮</button>
+  <!-- Top Facebook-Style Navigation -->
+  <div class="fb-top-wrap">
+    <div class="fb-brand-bar">
+      <h1 class="fb-logo">السوق العام</h1>
+      <div class="fb-top-actions">
+        <button type="button" class="fb-circle-btn" id="topQuickPostBtn" title="إضافة منشور جديد">＋</button>
+        <button type="button" class="fb-circle-btn" id="topSearchToggleBtn" title="بحث">🔍</button>
+        <button type="button" class="fb-circle-btn" id="refreshBtn" title="تحديث">↻</button>
+        <button type="button" class="fb-circle-btn" id="openDrawerBtn" title="القائمة">☰</button>
       </div>
     </div>
-  </header>
 
+    <nav class="fb-nav-tabs" aria-label="التنقل العلوي">
+      <button type="button" class="fb-tab-btn active" data-nav="feed" id="navFeedBtn">
+        <span class="fb-tab-icon">🏠</span>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="social" id="navSocialBtn">
+        <span class="fb-tab-icon">👥</span>
+        <span>المتابعون</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="create" id="navCreateBtn">
+        <span class="fb-tab-icon">🛒</span>
+        <span>نشر إعلان</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="notifs" id="navNotifsBtn">
+        <span class="fb-tab-icon">🔔</span>
+        <span>الإشعارات</span>
+        <span class="badge-dot zero" id="notifBadge">0</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="profile" id="navProfileBtn">
+        <span class="fb-tab-icon" id="headerAvatarSlot">👤</span>
+        <span id="headerProfileLabel">ملفي</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Side Drawer -->
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer">
-    <div class="drawer-h">
+    <div class="modal-head">
       <strong>القائمة الجانبية</strong>
-      <button type="button" class="s-btn" id="closeDrawerBtn">إغلاق</button>
+      <button type="button" class="btn-soft btn-sm" id="closeDrawerBtn">إغلاق</button>
     </div>
-    <div class="acc-box">
-      <div id="authStatus" style="font-weight:700">وضع التصفح والنشر المباشر (جيميل اختياري)</div>
-      <div class="meta" style="margin-top:5px">يمكن لأي شخص النشر والتعليق وفتح ملفه الشخصي فوراً، وتسجيل الدخول بحساب جيميل اختياري لربط الحساب.</div>
-      <div class="meta" style="margin-top:6px">حساب المطور الموثّق دائماً: <strong>ahmadalkadi154@gmail.com</strong><span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span></div>
-      <div class="admin-contact-row">
-        <a href="mailto:ahmadalkadi154@gmail.com" style="color:var(--accent);font-weight:800;font-size:.82rem;text-decoration:none">ahmadalkadi154@gmail.com</a>
-        <button type="button" class="c-btn sm-btn" id="drawerAdminContactBtn">التواصل مع الإدارة</button>
+    <div class="list-item-row" style="display:block">
+      <div id="authStatus" style="font-weight:800">وضع التصفح والنشر المباشر (جيميل اختياري)</div>
+      <div class="meta" style="margin-top:4px">يمكن لأي شخص النشر والتعليق والمتابعة وفتح ملفه الشخصي فوراً.</div>
+      <div class="meta" style="margin-top:6px">المطور الموثّق دائماً: <strong>ahmadalkadi154@gmail.com</strong><span class="v-badge">✓</span> <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span></div>
+      <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <a href="mailto:ahmadalkadi154@gmail.com" style="color:var(--fb);font-weight:800;font-size:.82rem;text-decoration:none">ahmadalkadi154@gmail.com</a>
+        <button type="button" class="btn-fb btn-sm" id="drawerAdminContactBtn">تواصل مع الإدارة</button>
       </div>
     </div>
-    <button type="button" class="s-btn" id="openNotifDrawerBtn">إشعاراتي الخاصة</button>
-    <button type="button" class="c-btn" id="openProfileDrawerBtn">فتح ملفي الشخصي ومتابعيني</button>
-    <button type="button" class="p-btn" id="googleLoginBtn">دخول بحساب Google / Gmail (اختياري)</button>
-    <button type="button" class="d-btn" id="googleLogoutBtn" style="display:none">تسجيل الخروج</button>
+    <button type="button" class="btn-soft" id="openNotifDrawerBtn">إشعاراتي الخاصة</button>
+    <button type="button" class="btn-fb" id="openProfileDrawerBtn">فتح ملفي الشخصي ومتابعيني</button>
+    <button type="button" class="btn-green" id="googleLoginBtn">دخول بحساب Google / Gmail (اختياري)</button>
+    <button type="button" class="btn-red" id="googleLogoutBtn" style="display:none">تسجيل الخروج</button>
   </aside>
 
+  <!-- Contact / Order Modal -->
   <div class="modal-bg" id="contactModal">
-    <div class="modal-card">
-      <div class="drawer-h">
+    <div class="modal-box">
+      <div class="modal-head">
         <strong id="modalTitle">تواصل بخصوص المنتج</strong>
-        <button type="button" class="s-btn sm-btn" id="closeModalBtn">إغلاق</button>
+        <button type="button" class="btn-soft btn-sm" id="closeModalBtn">إغلاق</button>
       </div>
-      <div id="modalSellerInfo" class="meta" style="margin:8px 0"></div>
+      <div id="modalSellerInfo" class="meta" style="margin-bottom:10px"></div>
       <form id="buyerInquiryForm">
         <div class="fld">
           <label for="buyerSenderName">اسمك (اختياري)</label>
@@ -184,90 +686,113 @@
           <label for="buyerMsg">رسالتك أو طلبك للمنتج</label>
           <textarea id="buyerMsg" placeholder="مثال: مرحباً، بدي هذا الجوال، هل ما زال متوفراً؟" required></textarea>
         </div>
-        <button type="submit" class="c-btn" style="width:100%">إرسال رسالة الطلب</button>
-        <div id="modalStatus" class="status"></div>
+        <button type="submit" class="btn-fb" style="width:100%">إرسال رسالة الطلب</button>
+        <div id="modalStatus" class="status-msg"></div>
       </form>
     </div>
   </div>
 
+  <!-- Notifications Modal -->
   <div class="modal-bg" id="notifModal">
-    <div class="modal-card">
-      <div class="drawer-h">
+    <div class="modal-box">
+      <div class="modal-head">
         <strong>إشعاراتي الخاصة</strong>
         <div style="display:flex;gap:6px">
-          <button type="button" class="s-btn sm-btn" id="markAllReadBtn">تحديد الكل كمقروء</button>
-          <button type="button" class="s-btn sm-btn" id="closeNotifBtn">إغلاق</button>
+          <button type="button" class="btn-soft btn-sm" id="markAllReadBtn">تحديد الكل كمقروء</button>
+          <button type="button" class="btn-soft btn-sm" id="closeNotifBtn">إغلاق</button>
         </div>
       </div>
-      <div id="notifAccountLabel" class="meta" style="margin-top:8px"></div>
-      <div id="notifList" style="margin-top:10px"></div>
+      <div id="notifAccountLabel" class="meta" style="margin-bottom:8px"></div>
+      <div id="notifList"></div>
     </div>
   </div>
 
+  <!-- Profile Modal -->
   <div class="modal-bg" id="profileModal">
-    <div class="modal-card">
-      <div class="drawer-h">
+    <div class="modal-box">
+      <div class="modal-head">
         <strong>الملف الشخصي ومنشوراتي</strong>
-        <button type="button" class="s-btn sm-btn" id="closeProfileBtn">إغلاق</button>
+        <button type="button" class="btn-soft btn-sm" id="closeProfileBtn">إغلاق</button>
       </div>
-      <div id="profileSummary" class="acc-box" style="margin:10px 0"></div>
-      <div id="followingInspectBox" class="acc-box" style="display:none;margin-bottom:12px"></div>
-      <div class="acc-box" style="margin-bottom:12px">
+      <div id="profileSummary" class="list-item-row" style="display:block"></div>
+      <div id="followingInspectBox" class="list-item-row" style="display:none"></div>
+      <div class="list-item-row" style="display:block">
         <label for="profilePhotoInput">صورة الملف الشخصي (يتم فحصها بالذكاء الاصطناعي قبل اعتمادها)</label>
         <input type="file" id="profilePhotoInput" accept="image/*" />
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-          <button type="button" class="d-btn sm-btn" id="removeProfilePhotoBtn">إزالة صورة الملف</button>
+        <div style="margin-top:8px">
+          <button type="button" class="btn-red btn-sm" id="removeProfilePhotoBtn">إزالة صورة الملف</button>
         </div>
-        <div id="profilePhotoStatus" class="status"></div>
+        <div id="profilePhotoStatus" class="status-msg"></div>
       </div>
-      <div class="acc-box" style="margin-bottom:12px">
-        <h3 class="title" style="font-size:.95rem;margin-bottom:6px">الحسابات التي قمت بحظرها</h3>
+      <div class="list-item-row" style="display:block">
+        <h3 class="section-h" style="font-size:.92rem">الحسابات التي قمت بحظرها</h3>
         <div id="blockedUsersContainer"></div>
       </div>
-      <div class="acc-box" id="adminBannedListBox" style="display:none;margin-bottom:12px">
-        <h3 class="title" style="font-size:.95rem;margin-bottom:6px">سجل الباند الكامل للإدارة</h3>
+      <div class="list-item-row" id="adminBannedListBox" style="display:none">
+        <h3 class="section-h" style="font-size:.92rem">سجل الباند الكامل للإدارة</h3>
         <div id="adminBannedUsersContainer"></div>
       </div>
-      <h3 class="title" style="font-size:.95rem">منشوراتي المنشورة (للحذف السريع)</h3>
+      <h3 class="section-h" style="font-size:.92rem">منشوراتي المنشورة</h3>
       <div id="myPostsContainer"></div>
     </div>
   </div>
 
+  <!-- User Page Modal -->
   <div class="modal-bg" id="userPageModal">
-    <div class="modal-card">
-      <div class="drawer-h">
+    <div class="modal-box">
+      <div class="modal-head">
         <strong id="userPageTitle">صفحة المستخدم</strong>
-        <button type="button" class="s-btn sm-btn" id="closeUserPageBtn">إغلاق</button>
+        <button type="button" class="btn-soft btn-sm" id="closeUserPageBtn">إغلاق</button>
       </div>
-      <div id="userPageHeader" class="acc-box" style="margin:10px 0"></div>
-      <div id="userPageFollowersBox" class="acc-box" style="display:none;margin-bottom:12px"></div>
-      <h3 class="title" style="font-size:.95rem">منشورات هذا الحساب</h3>
+      <div id="userPageHeader" class="list-item-row" style="display:block"></div>
+      <div id="userPageFollowersBox" class="list-item-row" style="display:none"></div>
+      <h3 class="section-h" style="font-size:.92rem">منشورات هذا الحساب</h3>
       <div id="userPagePosts"></div>
     </div>
   </div>
 
-  <main class="wrap">
+  <!-- Main Feed -->
+  <main class="feed-container">
     <section class="admin-ribbon" id="adminRibbon">
       <div>
-        <strong>أحمد القاضي</strong><span class="v-badge" title="حساب الإدارة والمطور موثق رسمياً">✓</span>
-        <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span>
-        <div class="meta">تم ربط جلسة الإدارة بحساب <strong>ahmadalkadi154@gmail.com</strong> — يمكنك إعطاء باند كامل لأي حساب مخالف فوراً.</div>
+        <strong>أحمد القاضي</strong><span class="v-badge">✓</span>
+        <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span>
+        <div class="meta">جلسة الإدارة مفعّلة لحساب <strong>ahmadalkadi154@gmail.com</strong></div>
       </div>
-      <button type="button" class="c-btn sm-btn" id="openVerifiedProfileBtn">إدارة الباند والملف الموثق</button>
+      <button type="button" class="btn-fb btn-sm" id="openVerifiedProfileBtn">إدارة الباند والملف</button>
     </section>
 
-    <section class="alert-box" role="alert">
-      <div class="badge">تحذير أمني إلزامي</div>
-      <p class="alert-txt">⚠️ تحذير: منظومة ضخمة متعددة الطبقات يفرضها المطور وتضم مئات الفلاتر الذكية بالذكاء الاصطناعي لمكافحة سلوك سوء الاستخدام؛ أي إساءة أو التفاف يتم كشفه وإيقافه في اللحظة نفسها.</p>
+    <div class="alert-strip" role="alert">
+      ⚠️ تحذير أمني: منظومة فلاتر ذكية متعددة الطبقات لفحص المنشورات والصور بالذكاء الاصطناعي ومنع أي إساءة أو انتحال فوراً.
+    </div>
+
+    <!-- Search Bar (toggleable or always accessible) -->
+    <section class="fb-card" id="searchCard">
+      <input type="search" id="searchInput" placeholder="🔍 ابحث في السوق العام باسم الجوال، الوصف، الرقم، أو العارض..." />
     </section>
 
-    <section class="card">
-      <h2 class="title">إضافة إعلان جديد في السوق العام</h2>
+    <!-- Friends / Followers / Following Panel (Top Tab View) -->
+    <section class="fb-card" id="socialPanelCard" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h2 class="section-h" style="margin:0">الأصدقاء والمتابعون ومن أتابعهم</h2>
+        <button type="button" class="btn-soft btn-sm" id="closeSocialPanelBtn">العودة للمنشورات</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button type="button" class="btn-fb btn-sm social-sub-btn" data-sub="followers" id="subFollowersBtn">المتابعون / من تابعني</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="following" id="subFollowingBtn">أتابعهم</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="discover" id="subDiscoverBtn">أعضاء السوق</button>
+      </div>
+      <div id="socialPanelList"></div>
+    </section>
+
+    <!-- Create Post Card -->
+    <section class="fb-card" id="composerCard">
+      <h2 class="section-h">إنشاء منشور / إعلان جديد</h2>
       <form id="postForm">
         <div class="grid2">
           <div class="fld">
             <label for="itemAuthorName">اسم العارض (اختياري)</label>
-            <input type="text" id="itemAuthorName" placeholder="مثال: اسمك أو يُترك تلقائياً..." />
+            <input type="text" id="itemAuthorName" placeholder="اكتب اسمك أو يُترك تلقائياً..." />
           </div>
           <div class="fld">
             <label for="itemTitle">اسم الغرض / الجوال</label>
@@ -281,58 +806,53 @@
           </div>
           <div class="fld">
             <label for="itemPhone">رقم الهاتف للتواصل</label>
-            <input type="tel" id="itemPhone" placeholder="مثال: 09xxxxxxxx أو رقم التواصل..." required />
+            <input type="tel" id="itemPhone" placeholder="مثال: 09xxxxxxxx..." required />
           </div>
         </div>
-        <div class="grid2">
-          <div class="fld">
-            <label for="itemImageFile">صورة (اختياري)</label>
-            <input type="file" id="itemImageFile" accept="image/*" />
-          </div>
-          <div class="fld" style="display:flex;align-items:flex-end">
-            <div class="meta">تسجيل الدخول عبر جيميل اختياري بالكامل • يتم ضبط صور الكاميرا وفحصها بالذكاء الاصطناعي.</div>
-          </div>
+        <div class="fld">
+          <label for="itemImageFile">صورة المنشور (اختياري)</label>
+          <input type="file" id="itemImageFile" accept="image/*" />
+          <img id="imagePreview" alt="معاينة" class="prev-img" />
+          <div class="ai-note">أي منشور أو صورة يتم نشرها تمر بفحص الذكاء الاصطناعي قبل اعتمادها.</div>
         </div>
-        <img id="imagePreview" alt="معاينة" class="prev-img" />
-        <div class="ai-scan-note">آي منشور يتم نشره يمر بعملية فحص بالذكاء الاصطناعي قبل نشره لتحقق من المنشور وحظر أي صورة مخلة</div>
-        <div class="fld" style="margin-top:10px">
+        <div class="fld">
           <label for="itemDesc">الوصف والتفاصيل</label>
-          <textarea id="itemDesc" placeholder="اكتب مواصفات الجوال أو الغرض وحالته..." required></textarea>
+          <textarea id="itemDesc" placeholder="اكتب تفاصيل الغرض أو الجوال وحالته..." required></textarea>
         </div>
-        <button type="submit" class="p-btn" id="publishBtn">فحص ونشر الإعلان</button>
-        <div id="formStatus" class="status"></div>
+        <button type="submit" class="btn-fb" id="publishBtn">نشر الآن</button>
+        <div id="formStatus" class="status-msg"></div>
       </form>
     </section>
 
-    <section class="card">
-      <h2 class="title">سجل الفلترة والمراقبة الأمنية</h2>
+    <!-- Posts Feed -->
+    <section id="postsList"><div class="fb-card empty-box">جاري تحميل المنشورات...</div></section>
+
+    <!-- Security Logs (Compact at bottom) -->
+    <section class="fb-card">
+      <h2 class="section-h">سجل المراقبة والفلترة</h2>
       <div id="securityLogs">
-        <div class="log-item">تم تفعيل فحص الصور بالذكاء الاصطناعي (nsfwjs + فاحص بصري احتياطي نشط) والباند الكامل الفوري من واسطة الإدارة.</div>
+        <div class="meta">فحص الصور بالذكاء الاصطناعي (nsfwjs + فاحص بصري احتياطي) والباند الكامل الفوري نشط.</div>
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="title">البحث في السوق العام</h2>
-      <input type="search" id="searchInput" placeholder="ابحث باسم الجوال، الوصف، الرقم، أو العارض..." />
-    </section>
-
-    <section id="postsList"><div class="empty">جاري تحميل المنشورات...</div></section>
-
-    <footer class="footer">تطوير <strong style="color:#fff">أحمد القاضي</strong><span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">المطور حصل على توثيق رسمي من شركة Google</span> — السوق العام</footer>
+    <footer class="fb-footer">
+      تطوير <strong>أحمد القاضي</strong><span class="v-badge">✓</span> <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span> — السوق العام
+    </footer>
   </main>
 
+  <!-- AI Helper -->
   <button type="button" class="ai-fab" id="aiFabBtn">AI</button>
   <aside class="ai-panel" id="aiChatPanel">
     <div class="ai-hdr">
-      <strong style="font-size:.92rem">مساعد السوق العام</strong>
-      <button type="button" class="s-btn sm-btn" id="closeAiBtn">إغلاق</button>
+      <strong style="font-size:.9rem">مساعد السوق العام</strong>
+      <button type="button" class="btn-soft btn-sm" id="closeAiBtn">إغلاق</button>
     </div>
     <div class="ai-msgs" id="aiChatMessages">
-      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي جوال أو منتج أو سعر؛ النشر والتعليق والملف الشخصي متاحان للجميع مباشرة ودخول جيميل اختياري.</div>
+      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي منتج أو سعر أو تواصل.</div>
     </div>
     <form class="ai-form" id="aiChatForm">
-      <input type="text" id="aiChatInput" placeholder="ابحث أو اسأل عن منتج..." required />
-      <button type="submit" class="p-btn">إرسال</button>
+      <input type="text" id="aiChatInput" placeholder="اسأل عن منتج..." required />
+      <button type="submit" class="btn-fb btn-sm">إرسال</button>
     </form>
   </aside>
 
@@ -371,6 +891,10 @@
     const formStatus = document.getElementById("formStatus");
     const postsList = document.getElementById("postsList");
     const searchInput = document.getElementById("searchInput");
+    const searchCard = document.getElementById("searchCard");
+    const composerCard = document.getElementById("composerCard");
+    const socialPanelCard = document.getElementById("socialPanelCard");
+    const socialPanelList = document.getElementById("socialPanelList");
     const refreshBtn = document.getElementById("refreshBtn");
     const securityLogs = document.getElementById("securityLogs");
     const backdrop = document.getElementById("backdrop");
@@ -380,7 +904,6 @@
     const authStatus = document.getElementById("authStatus");
     const adminRibbon = document.getElementById("adminRibbon");
     const openVerifiedProfileBtn = document.getElementById("openVerifiedProfileBtn");
-    const myProfileTopBtn = document.getElementById("myProfileTopBtn");
     const headerAvatarSlot = document.getElementById("headerAvatarSlot");
     const headerProfileLabel = document.getElementById("headerProfileLabel");
     const openProfileDrawerBtn = document.getElementById("openProfileDrawerBtn");
@@ -402,7 +925,6 @@
     const userPageHeader = document.getElementById("userPageHeader");
     const userPageFollowersBox = document.getElementById("userPageFollowersBox");
     const userPagePosts = document.getElementById("userPagePosts");
-    const notifTopBtn = document.getElementById("notifTopBtn");
     const notifBadge = document.getElementById("notifBadge");
     const openNotifDrawerBtn = document.getElementById("openNotifDrawerBtn");
     const notifModal = document.getElementById("notifModal");
@@ -446,6 +968,7 @@
     let activeProduct = null;
     let activeViewedUser = null;
     let followingTabMode = "followers";
+    let socialSubTab = "followers";
     let likedIds = new Set(safeParseJson(LIKED_KEY, []).map(String));
     let localOwnedPostIds = new Set(safeParseJson(LOCAL_POSTS_KEY, []).map(String));
     let guestDisplayName = localStorage.getItem(GUEST_NAME_KEY) || "";
@@ -458,9 +981,7 @@
     let adminFullBans = safeParseJson(ADMIN_BANS_KEY, []);
 
     const saveSet = (key, setObj) => localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
-    const saveJson = (key, obj) => {
-      localStorage.setItem(key, JSON.stringify(obj));
-    };
+    const saveJson = (key, obj) => localStorage.setItem(key, JSON.stringify(obj));
 
     const broadcastStateChange = () => {
       if (syncChannel) {
@@ -471,7 +992,8 @@
     const addLog = (msg) => {
       if (!securityLogs) return;
       const el = document.createElement("div");
-      el.className = "log-item";
+      el.className = "meta";
+      el.style.marginBottom = "4px";
       el.textContent = `[${new Date().toLocaleTimeString("ar")}] ${msg}`;
       securityLogs.prepend(el);
     };
@@ -694,6 +1216,7 @@
 
       broadcastStateChange();
       renderPosts();
+      if (socialPanelCard.style.display !== "none") renderSocialPanel();
       if (profileModal.classList.contains("open")) openProfileModal();
       if (userPageModal.classList.contains("open") && activeViewedUser) {
         openUserProfilePage(activeViewedUser.name, activeViewedUser.email, activeViewedUser.userId);
@@ -761,10 +1284,10 @@
       const list = getAccountNotifications(myKey);
       notifAccountLabel.textContent = `صندوق الإشعارات الخاص بالحساب: ${currentUser?.email || getCurrentActorName(itemAuthorNameInput?.value || "")}`;
       if (!list.length) {
-        notifList.innerHTML = '<div class="empty">لا توجد إشعارات خاصة بهذا الحساب حالياً.</div>';
+        notifList.innerHTML = '<div class="empty-box">لا توجد إشعارات خاصة بهذا الحساب حالياً.</div>';
       } else {
         notifList.innerHTML = list.map(n => `
-          <div class="notif-item ${n.read ? "" : "unread"}">
+          <div class="notif-card ${n.read ? "" : "unread"}">
             <div>${esc(n.text)}</div>
             <div class="meta" style="margin-top:4px">${esc(n.time)}</div>
           </div>
@@ -773,7 +1296,6 @@
       notifModal.classList.add("open");
     };
 
-    notifTopBtn.onclick = openNotificationsModal;
     openNotifDrawerBtn.onclick = openNotificationsModal;
     closeNotifBtn.onclick = () => notifModal.classList.remove("open");
     notifModal.onclick = (e) => { if (e.target === notifModal) notifModal.classList.remove("open"); };
@@ -790,6 +1312,119 @@
       renderNotificationBadge();
       openNotificationsModal();
     };
+
+    /* Top Nav Tabs Behavior */
+    const setActiveTopTab = (tabName) => {
+      document.querySelectorAll(".fb-tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === tabName));
+    };
+
+    document.getElementById("navFeedBtn").onclick = () => {
+      setActiveTopTab("feed");
+      socialPanelCard.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.getElementById("navSocialBtn").onclick = () => {
+      if (enforceAdminBanScreen()) return;
+      setActiveTopTab("social");
+      socialPanelCard.style.display = "block";
+      renderSocialPanel();
+      socialPanelCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    const focusComposer = () => {
+      if (enforceAdminBanScreen()) return;
+      setActiveTopTab("create");
+      composerCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("itemTitle")?.focus();
+    };
+    document.getElementById("navCreateBtn").onclick = focusComposer;
+    document.getElementById("topQuickPostBtn").onclick = focusComposer;
+
+    document.getElementById("topSearchToggleBtn").onclick = () => {
+      searchCard.style.display = "block";
+      searchInput.focus();
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    document.getElementById("navNotifsBtn").onclick = () => {
+      setActiveTopTab("notifs");
+      openNotificationsModal();
+    };
+
+    document.getElementById("navProfileBtn").onclick = () => {
+      setActiveTopTab("profile");
+      openProfileModal();
+    };
+
+    document.getElementById("closeSocialPanelBtn").onclick = () => {
+      socialPanelCard.style.display = "none";
+      setActiveTopTab("feed");
+    };
+
+    document.querySelectorAll(".social-sub-btn").forEach(btn => {
+      btn.onclick = () => {
+        socialSubTab = btn.getAttribute("data-sub") || "followers";
+        document.querySelectorAll(".social-sub-btn").forEach(b => {
+          const isCur = b.getAttribute("data-sub") === socialSubTab;
+          b.className = `${isCur ? "btn-fb" : "btn-soft"} btn-sm social-sub-btn`;
+        });
+        renderSocialPanel();
+      };
+    });
+
+    function renderSocialPanel() {
+      ensureCurrentActorRegistered();
+      const meKey = getMyAccountKey();
+      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
+      const followers = getFollowersList(meKey, meName, currentUser?.email || "", currentUser?.id || "");
+      const following = getFollowingList(meKey);
+      const discoverMap = new Map();
+
+      Object.values(followGraphMap).forEach(node => {
+        if (!node || !node.key || node.key === meKey) return;
+        const k = getPeerAccountKey(node.name, node.email, node.userId);
+        if (k && k !== meKey && !discoverMap.has(k)) {
+          discoverMap.set(k, { key: k, name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId), email: node.email || "", userId: node.userId || "" });
+        }
+      });
+      allPosts.forEach(p => {
+        const k = getPeerAccountKey(p.author_name, p.author_email, p.user_id);
+        if (k && k !== meKey && !discoverMap.has(k)) {
+          discoverMap.set(k, { key: k, name: getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.userId), email: p.author_email || "", userId: p.user_id || "" });
+        }
+      });
+
+      const list = socialSubTab === "following"
+        ? following
+        : socialSubTab === "discover"
+          ? Array.from(discoverMap.values())
+          : followers;
+
+      if (!list.length) {
+        socialPanelList.innerHTML = `<div class="empty-box">${
+          socialSubTab === "followers"
+            ? "لا يوجد متابعون يظهرون لهذا الحساب حالياً."
+            : socialSubTab === "following"
+              ? "أنت لا تتابع أحداً بعد."
+              : "لا توجد حسابات أخرى ظاهرة حالياً."
+        }</div>`;
+        return;
+      }
+
+      socialPanelList.innerHTML = list.map(person => {
+        const iFollow = isFollowingTarget(person.key, meKey);
+        return `
+          <div class="list-item-row">
+            <div>
+              ${renderUserProfileTrigger(person.name, "عضو في السوق", person.email, person.userId)}
+              <div class="meta">${socialSubTab === "followers" ? "يتابعك" : iFollow ? "متابَع" : "عضو في السوق العام"}</div>
+            </div>
+            <div>${renderFollowButton(person.name, person.email, person.userId)}</div>
+          </div>
+        `;
+      }).join("");
+    }
 
     const getMyBlockedSet = () => {
       const arr = userBlocksMap[getMyAccountKey()] || [];
@@ -843,7 +1478,7 @@
         ];
         saveJson(USER_BLOCKS_KEY, userBlocksMap);
         pushMyNotification(`قمت بحظر ${safeName}؛ لن يظهر محتواه لك ولن يظهر محتواك له.`);
-        addLog(`تم حظر المستخدم ${safeName} بواسطة ${getCurrentActorName(itemAuthorNameInput?.value || "")}.`);
+        addLog(`تم حظر المستخدم ${safeName}.`);
       }
       renderPosts();
       if (profileModal.classList.contains("open")) openProfileModal();
@@ -1018,7 +1653,7 @@
       }
 
       pushMyNotification(`تم إعطاء باند كامل من واسطة الإدارة للحساب "${cleanName}".`);
-      addLog(`باند كامل من الإدارة على الحساب "${cleanName}"${resolvedEmail ? ` (${resolvedEmail})` : ""}.`);
+      addLog(`باند كامل من الإدارة على الحساب "${cleanName}".`);
       await loadData();
       if (profileModal.classList.contains("open")) openProfileModal();
       if (userPageModal.classList.contains("open")) userPageModal.classList.remove("open");
@@ -1261,18 +1896,18 @@
       return `<span class="avatar ${extraClass}">${label}</span>`;
     };
 
-    const renderVerifiedName = (nameValue, fallbackName, emailValue = "", userIdValue = "", isSelf = false) => {
+    const renderVerifiedName = (nameValue, fallbackName, emailValue = "", userIdValue = "", isSelf = false, avatarExtra = "") => {
       const verified = isVerifiedAdminRecord(emailValue, nameValue, userIdValue);
       const safeName = esc(verified ? (nameValue || fallbackName || "أحمد القاضي") : getSafeDisplayName(nameValue, fallbackName, emailValue, userIdValue));
       const badge = verified
-        ? `<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span>`
+        ? `<span class="v-badge">✓</span> <span class="dev-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span>`
         : "";
-      return `<span class="author-line">${renderAvatar(nameValue, emailValue, userIdValue, isSelf)}<span>${safeName}</span>${badge}</span>`;
+      return `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${renderAvatar(nameValue, emailValue, userIdValue, isSelf, avatarExtra)}<span>${safeName}</span>${badge}</span>`;
     };
 
-    const renderUserProfileTrigger = (nameValue, fallbackName, emailValue = "", userIdValue = "", isSelf = false) => {
+    const renderUserProfileTrigger = (nameValue, fallbackName, emailValue = "", userIdValue = "", isSelf = false, avatarExtra = "") => {
       const safeRawName = getSafeDisplayName(nameValue, fallbackName, emailValue, userIdValue);
-      return `<button type="button" class="user-link-btn open-user-page-btn" data-uname="${esc(safeRawName)}" data-uemail="${esc(emailValue || "")}" data-uuid="${esc(userIdValue || "")}" data-uself="${isSelf ? "1" : "0"}" title="فتح صفحة الحساب">${renderVerifiedName(nameValue, fallbackName, emailValue, userIdValue, isSelf)}</button>`;
+      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safeRawName)}" data-uemail="${esc(emailValue || "")}" data-uuid="${esc(userIdValue || "")}" data-uself="${isSelf ? "1" : "0"}">${renderVerifiedName(nameValue, fallbackName, emailValue, userIdValue, isSelf, avatarExtra)}</button>`;
     };
 
     const renderFollowButton = (nameValue, emailValue = "", userIdValue = "") => {
@@ -1281,7 +1916,7 @@
       if (!targetKey || targetKey === selfKey) return "";
       const active = isFollowingTarget(targetKey, selfKey);
       const safeLabel = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
-      return `<button type="button" class="follow-btn sm-btn toggle-follow-btn ${active ? "following" : ""}" data-fkey="${esc(targetKey)}" data-fname="${esc(safeLabel)}" data-femail="${esc(emailValue || "")}" data-fuid="${esc(userIdValue || "")}">${active ? "متابَع ✓" : "متابعة"}</button>`;
+      return `<button type="button" class="${active ? "btn-green" : "btn-soft"} btn-sm toggle-follow-btn" data-fkey="${esc(targetKey)}" data-fname="${esc(safeLabel)}" data-femail="${esc(emailValue || "")}" data-fuid="${esc(userIdValue || "")}">${active ? "متابَع ✓" : "+ متابعة"}</button>`;
     };
 
     const renderPeerActionButtons = (nameValue, emailValue = "", userIdValue = "", postId = "") => {
@@ -1290,9 +1925,9 @@
       if (!peerKey || peerKey === selfKey || isAlwaysVerifiedEmail(emailValue)) return "";
       const safeName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
       const blockedByMe = getMyBlockedSet().has(peerKey);
-      const blockBtnHtml = `<button type="button" class="${blockedByMe ? "p-btn" : "s-btn"} sm-btn toggle-block-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}">${blockedByMe ? "فك الحظر" : "حظر"}</button>`;
+      const blockBtnHtml = `<button type="button" class="${blockedByMe ? "btn-green" : "btn-soft"} btn-sm toggle-block-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}">${blockedByMe ? "فك الحظر" : "حظر"}</button>`;
       const adminBanHtml = isAdmin()
-        ? `<button type="button" class="ban-btn sm-btn admin-full-ban-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}" data-pid="${esc(postId || "")}">باند كامل من الإدارة</button>`
+        ? `<button type="button" class="btn-ban btn-sm admin-full-ban-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}" data-pid="${esc(postId || "")}">باند كامل</button>`
         : "";
       return `${blockBtnHtml}${adminBanHtml}`;
     };
@@ -1336,7 +1971,7 @@
 
     const setStatus = (msg, err = false) => {
       formStatus.textContent = msg;
-      formStatus.className = "status " + (err ? "err" : "ok");
+      formStatus.className = "status-msg " + (err ? "err" : "ok");
     };
 
     function renderFollowingInspector(accKey = getMyAccountKey(), mode = followingTabMode, accName = "", accEmail = "", accUserId = "") {
@@ -1349,13 +1984,13 @@
       followingInspectBox.style.display = "block";
       followingInspectBox.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <strong>تفاصيل المتابعة ومن تابعك</strong>
-          <button type="button" class="s-btn sm-btn" id="closeFollowingInspectBtn">إخفاء</button>
+          <strong>من تابعني والمتابعة</strong>
+          <button type="button" class="btn-soft btn-sm" id="closeFollowingInspectBtn">إخفاء</button>
         </div>
-        <div class="tab-row">
-          <button type="button" class="${mode === "followers" ? "c-btn" : "s-btn"} sm-btn following-tab-btn" data-fmode="followers">المتابعون / من تابعني (${followersOfAcc.length})</button>
-          <button type="button" class="${mode === "all" ? "c-btn" : "s-btn"} sm-btn following-tab-btn" data-fmode="all">أتابعهم (${myFollowingList.length})</button>
-          <button type="button" class="${mode === "not_back" ? "c-btn" : "s-btn"} sm-btn following-tab-btn" data-fmode="not_back">لا يتابعونني بالمقابل (${followingNotFollowingBack.length})</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+          <button type="button" class="${mode === "followers" ? "btn-fb" : "btn-soft"} btn-sm following-tab-btn" data-fmode="followers">من تابعني (${followersOfAcc.length})</button>
+          <button type="button" class="${mode === "all" ? "btn-fb" : "btn-soft"} btn-sm following-tab-btn" data-fmode="all">أتابعهم (${myFollowingList.length})</button>
+          <button type="button" class="${mode === "not_back" ? "btn-fb" : "btn-soft"} btn-sm following-tab-btn" data-fmode="not_back">لا يتابعونني (${followingNotFollowingBack.length})</button>
         </div>
         <div id="followingInspectList"></div>
       `;
@@ -1368,9 +2003,7 @@
           : myFollowingList;
 
       if (!itemsToShow.length) {
-        listTarget.innerHTML = mode === "followers"
-          ? '<div class="meta">لا يوجد متابعون يظهرون لهذا الحساب حتى الآن.</div>'
-          : '<div class="meta">لا توجد حسابات في هذا القسم حالياً.</div>';
+        listTarget.innerHTML = '<div class="meta">لا توجد حسابات في هذا القسم حالياً.</div>';
       } else {
         listTarget.innerHTML = itemsToShow.map(person => {
           const followsMeBack = followersSet.has(String(person.key));
@@ -1379,13 +2012,13 @@
             ? `قام بمتابعتك${iFollowHim ? " • وأنت تتابعه" : ""}`
             : (followsMeBack ? "يتابعك" : "لا يتابعك بالمقابل");
           return `
-            <div class="my-post-row">
+            <div class="list-item-row">
               <div>
-                ${renderUserProfileTrigger(person.name, "عضو في السوق", person.email, person.userId)}
+                ${renderUserProfileTrigger(person.name, "عضو في السوق", person.email, person.userId, false, "avatar-sm")}
                 <div class="meta">${esc(relationBadge)}</div>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                ${person.key !== accKey ? `<button type="button" class="follow-btn sm-btn inspect-follow-btn" data-fkey="${esc(person.key)}" data-fname="${esc(person.name)}" data-femail="${esc(person.email || "")}" data-fuid="${esc(person.userId || "")}">${iFollowHim ? "إلغاء المتابعة" : "متابعة"}</button>` : ""}
+              <div>
+                ${person.key !== accKey ? `<button type="button" class="${iFollowHim ? "btn-green" : "btn-soft"} btn-sm inspect-follow-btn" data-fkey="${esc(person.key)}" data-fname="${esc(person.name)}" data-femail="${esc(person.email || "")}" data-fuid="${esc(person.userId || "")}">${iFollowHim ? "متابَع ✓" : "متابعة"}</button>` : ""}
               </div>
             </div>
           `;
@@ -1424,37 +2057,31 @@
       const followingCount = getFollowingList(meKey).length;
       profilePhotoStatus.textContent = "";
       profileSummary.innerHTML = `
-        <div><strong>الاسم:</strong> ${renderVerifiedName(actorName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true)}</div>
-        <div class="stats-strip">
-          <button type="button" class="stat-chip clickable" id="openMyFollowersListBtn">المتابعون / من تابعني: <strong>${followersCount}</strong> (عرض)</button>
-          <button type="button" class="stat-chip clickable" id="openMyFollowingListBtn">أتابع: <strong>${followingCount}</strong> (عرض القائمة)</button>
-          <span class="stat-chip">منشوراتي: <strong>${mine.length}</strong></span>
+        <div>${renderVerifiedName(actorName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="btn-soft btn-sm" id="openMyFollowersListBtn">المتابعون (${followersCount})</button>
+          <button type="button" class="btn-soft btn-sm" id="openMyFollowingListBtn">أتابع (${followingCount})</button>
+          <span class="btn-soft btn-sm">منشوراتي (${mine.length})</span>
         </div>
-        <div class="meta" style="margin-top:8px"><strong>حالة الحساب:</strong> ${esc(emailText)}</div>
-        <div class="meta" style="margin-top:4px"><strong>بريد المطور الموثّق دائماً:</strong> ${esc(DEVELOPER_EMAIL)}<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span></div>
+        <div class="meta" style="margin-top:8px"><strong>الحساب:</strong> ${esc(emailText)}</div>
       `;
 
-      const openFollowersBtn = profileSummary.querySelector("#openMyFollowersListBtn");
-      if (openFollowersBtn) {
-        openFollowersBtn.onclick = () => renderFollowingInspector(meKey, "followers", actorName, currentUser?.email || "", currentUser?.id || "");
-      }
-
-      const openFollowingBtn = profileSummary.querySelector("#openMyFollowingListBtn");
-      if (openFollowingBtn) {
-        openFollowingBtn.onclick = () => renderFollowingInspector(meKey, "all", actorName, currentUser?.email || "", currentUser?.id || "");
-      }
+      profileSummary.querySelector("#openMyFollowersListBtn").onclick = () =>
+        renderFollowingInspector(meKey, "followers", actorName, currentUser?.email || "", currentUser?.id || "");
+      profileSummary.querySelector("#openMyFollowingListBtn").onclick = () =>
+        renderFollowingInspector(meKey, "all", actorName, currentUser?.email || "", currentUser?.id || "");
 
       const myBlocked = getMyBlockedEntries();
       if (!myBlocked.length) {
         blockedUsersContainer.innerHTML = '<div class="meta">لم تقم بحظر أي حساب حتى الآن.</div>';
       } else {
         blockedUsersContainer.innerHTML = myBlocked.map(b => `
-          <div class="my-post-row">
+          <div class="list-item-row">
             <div>
               <strong>${esc(b.name)}</strong>
               ${b.email ? `<div class="meta">${esc(b.email)}</div>` : ""}
             </div>
-            <button type="button" class="p-btn sm-btn unban-peer-btn" data-pkey="${esc(b.key)}" data-pname="${esc(b.name)}">فك الحظر</button>
+            <button type="button" class="btn-green btn-sm unban-peer-btn" data-pkey="${esc(b.key)}" data-pname="${esc(b.name)}">فك الحظر</button>
           </div>
         `).join("");
       }
@@ -1465,12 +2092,12 @@
           adminBannedUsersContainer.innerHTML = '<div class="meta">لا توجد حسابات موقوفة بباند كامل حالياً.</div>';
         } else {
           adminBannedUsersContainer.innerHTML = adminFullBans.map(b => `
-            <div class="my-post-row">
+            <div class="list-item-row">
               <div>
                 <strong>${esc(b.name)}</strong>
                 <div class="meta">${esc(b.email || "بدون بريد")} • ${esc(b.bannedAt || "")}</div>
               </div>
-              <button type="button" class="s-btn sm-btn remove-admin-ban-btn" data-bid="${esc(b.id)}">إلغاء الباند</button>
+              <button type="button" class="btn-soft btn-sm remove-admin-ban-btn" data-bid="${esc(b.id)}">إلغاء الباند</button>
             </div>
           `).join("");
         }
@@ -1479,15 +2106,15 @@
       }
 
       if (!mine.length) {
-        myPostsContainer.innerHTML = '<div class="empty">لا تملك منشورات منشورة حالياً تحت ملفك. يمكنك نشر إعلان جديد مباشرة من الصفحة الرئيسية.</div>';
+        myPostsContainer.innerHTML = '<div class="empty-box">لا تملك منشورات منشورة حالياً تحت ملفك.</div>';
       } else {
         myPostsContainer.innerHTML = mine.map(p => `
-          <div class="my-post-row">
+          <div class="list-item-row">
             <div>
               <div><strong>${esc(p.title)}</strong> <span class="meta">(${esc(String(p.price))} $)</span></div>
               <div class="meta">${esc(fmtDate(p.created_at))}</div>
             </div>
-            <button type="button" class="d-btn sm-btn del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف المنشور</button>
+            <button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف</button>
           </div>
         `).join("");
       }
@@ -1501,7 +2128,6 @@
       activeViewedUser = { key: targetKey, name: safeName, email: emailValue || "", userId: userIdValue || "", isSelf };
 
       const followersList = getFollowersList(targetKey, safeName, emailValue, userIdValue);
-      const followersCount = followersList.length;
       const followingCount = getFollowingList(targetKey).length;
       const userPosts = allPosts.filter(p => {
         if (isHiddenDueToBlock(p.author_name, p.author_email, p.user_id)) return false;
@@ -1511,52 +2137,46 @@
       userPageTitle.textContent = `صفحة ${safeName}`;
       userPageFollowersBox.style.display = "none";
       userPageHeader.innerHTML = `
-        <div class="post-top">
+        <div class="post-header">
           <div>${renderVerifiedName(safeName, "عضو في السوق", emailValue, userIdValue, isSelf)}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             ${renderFollowButton(safeName, emailValue, userIdValue)}
             ${renderPeerActionButtons(safeName, emailValue, userIdValue)}
           </div>
         </div>
-        <div class="stats-strip">
-          <button type="button" class="stat-chip clickable" id="openViewedUserFollowersBtn">المتابعون: <strong>${followersCount}</strong> (عرض)</button>
-          <span class="stat-chip">يتابع: <strong>${followingCount}</strong></span>
-          <span class="stat-chip">المنشورات: <strong>${userPosts.length}</strong></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="btn-soft btn-sm" id="openViewedUserFollowersBtn">المتابعون (${followersList.length})</button>
+          <span class="btn-soft btn-sm">يتابع (${followingCount})</span>
+          <span class="btn-soft btn-sm">المنشورات (${userPosts.length})</span>
         </div>
       `;
 
-      const openFollowersBtn = userPageHeader.querySelector("#openViewedUserFollowersBtn");
-      if (openFollowersBtn) {
-        openFollowersBtn.onclick = () => {
-          const isOpen = userPageFollowersBox.style.display === "block";
-          if (isOpen) {
-            userPageFollowersBox.style.display = "none";
-            return;
+      userPageHeader.querySelector("#openViewedUserFollowersBtn")?.addEventListener("click", () => {
+        const isOpen = userPageFollowersBox.style.display === "block";
+        if (isOpen) { userPageFollowersBox.style.display = "none"; return; }
+        userPageFollowersBox.style.display = "block";
+        userPageFollowersBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>متابعو ${esc(safeName)} (${followersList.length})</strong>
+            <button type="button" class="btn-soft btn-sm" id="closeViewedFollowersBtn">إخفاء</button>
+          </div>
+          ${!followersList.length
+            ? '<div class="meta">لا يوجد متابعون لهذا الحساب حالياً.</div>'
+            : followersList.map(f => `
+                <div class="list-item-row">
+                  <div>${renderUserProfileTrigger(f.name, "عضو في السوق", f.email, f.userId, false, "avatar-sm")}</div>
+                  <div>${renderFollowButton(f.name, f.email, f.userId)}</div>
+                </div>
+              `).join("")
           }
-          userPageFollowersBox.style.display = "block";
-          userPageFollowersBox.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-              <strong>قائمة المتابعين لـ ${esc(safeName)} (${followersList.length})</strong>
-              <button type="button" class="s-btn sm-btn" id="closeViewedFollowersBtn">إخفاء</button>
-            </div>
-            ${!followersList.length
-              ? '<div class="meta">لا يوجد متابعون لهذا الحساب حالياً.</div>'
-              : followersList.map(f => `
-                  <div class="my-post-row">
-                    <div>${renderUserProfileTrigger(f.name, "عضو في السوق", f.email, f.userId)}</div>
-                    <div>${renderFollowButton(f.name, f.email, f.userId)}</div>
-                  </div>
-                `).join("")
-            }
-          `;
-          userPageFollowersBox.querySelector("#closeViewedFollowersBtn")?.addEventListener("click", () => {
-            userPageFollowersBox.style.display = "none";
-          });
-        };
-      }
+        `;
+        userPageFollowersBox.querySelector("#closeViewedFollowersBtn")?.addEventListener("click", () => {
+          userPageFollowersBox.style.display = "none";
+        });
+      });
 
       if (!userPosts.length) {
-        userPagePosts.innerHTML = '<div class="empty">لا توجد منشورات معروضة لهذا الحساب حالياً.</div>';
+        userPagePosts.innerHTML = '<div class="empty-box">لا توجد منشورات لهذا الحساب حالياً.</div>';
       } else {
         userPagePosts.innerHTML = userPosts.map(p => {
           const img = (p.image_url || "").trim();
@@ -1564,21 +2184,19 @@
           const phone = extractPhoneFromPost(p);
           const shownDesc = cleanDescWithoutPhone(p.description);
           return `
-            <article class="card" style="margin-bottom:10px">
-              <div class="post-top">
+            <div class="list-item-row" style="display:block">
+              <div class="post-header">
                 <div>
-                  <h4 class="post-h">${esc(p.title)}</h4>
+                  <strong>${esc(p.title)}</strong>
                   <div class="meta">${esc(fmtDate(p.created_at))}</div>
                 </div>
-                <div class="price">${esc(String(p.price))} $</div>
+                <span class="price-pill">${esc(String(p.price))} $</span>
               </div>
-              ${phone ? `<div class="phone-box"><span>رقم التواصل:</span> <span>${esc(phone)}</span></div>` : ""}
-              <p class="desc">${esc(shownDesc)}</p>
-              ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-img" loading="lazy" />` : ""}
-              <div class="act-row">
-                <button type="button" class="c-btn sm-btn user-page-contact-btn" data-pid="${esc(p.id)}">تواصل بخصوص المنتج</button>
-              </div>
-            </article>
+              ${phone ? `<div class="phone-chip">رقم التواصل: ${esc(phone)}</div>` : ""}
+              <p class="post-desc">${esc(shownDesc)}</p>
+              ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-photo" loading="lazy" />` : ""}
+              <button type="button" class="btn-fb btn-sm user-page-contact-btn" data-pid="${esc(p.id)}">تواصل بخصوص المنتج</button>
+            </div>
           `;
         }).join("");
       }
@@ -1593,12 +2211,7 @@
       if (enforceAdminBanScreen()) return;
       const fBtn = e.target.closest(".toggle-follow-btn");
       if (fBtn) {
-        toggleFollowUser(
-          fBtn.getAttribute("data-fkey"),
-          fBtn.getAttribute("data-fname"),
-          fBtn.getAttribute("data-femail"),
-          fBtn.getAttribute("data-fuid")
-        );
+        toggleFollowUser(fBtn.getAttribute("data-fkey"), fBtn.getAttribute("data-fname"), fBtn.getAttribute("data-femail"), fBtn.getAttribute("data-fuid"));
         return;
       }
       const bBtn = e.target.closest(".toggle-block-btn");
@@ -1657,11 +2270,11 @@
       const f = profilePhotoInput.files?.[0];
       if (!f) return;
       profilePhotoStatus.textContent = "جاري فحص الصورة بالذكاء الاصطناعي...";
-      profilePhotoStatus.className = "status";
+      profilePhotoStatus.className = "status-msg";
       const mod = await checkImageBeforePublish(f);
       if (!mod.allowed) {
         profilePhotoStatus.textContent = mod.reason || "تم رفض الصورة.";
-        profilePhotoStatus.className = "status err";
+        profilePhotoStatus.className = "status-msg err";
         profilePhotoInput.value = "";
         addLog(`فحص صورة الملف الشخصي: ${mod.reason}`);
         return;
@@ -1671,7 +2284,7 @@
       avatarsMap[getMyAccountKey()] = dataUrl;
       saveJson(AVATAR_MAP_KEY, avatarsMap);
       profilePhotoStatus.textContent = "تم فحص الصورة وتحديث صورة ملفك الشخصي بنجاح.";
-      profilePhotoStatus.className = "status ok";
+      profilePhotoStatus.className = "status-msg ok";
       refreshAuth();
       renderPosts();
       openProfileModal();
@@ -1682,13 +2295,12 @@
       saveJson(AVATAR_MAP_KEY, avatarsMap);
       profilePhotoInput.value = "";
       profilePhotoStatus.textContent = "تمت إزالة صورة الملف الشخصي.";
-      profilePhotoStatus.className = "status ok";
+      profilePhotoStatus.className = "status-msg ok";
       refreshAuth();
       renderPosts();
       openProfileModal();
     };
 
-    myProfileTopBtn.onclick = openProfileModal;
     openProfileDrawerBtn.onclick = openProfileModal;
     openVerifiedProfileBtn.onclick = openProfileModal;
     closeProfileBtn.onclick = () => profileModal.classList.remove("open");
@@ -1754,7 +2366,7 @@
       activeProduct = post;
       const phone = extractPhoneFromPost(post);
       modalTitle.textContent = `طلب / تواصل: ${post.title} (${post.price}$)`;
-      modalSellerInfo.innerHTML = `العارض: <strong>${renderUserProfileTrigger(post.author_name, "عضو في السوق", post.author_email, post.user_id)}</strong>${phone ? ` • رقم الهاتف: ${esc(phone)}` : ""}`;
+      modalSellerInfo.innerHTML = `العارض: <strong>${renderUserProfileTrigger(post.author_name, "عضو في السوق", post.author_email, post.user_id, false, "avatar-sm")}</strong>${phone ? ` • رقم الهاتف: ${esc(phone)}` : ""}`;
       if (buyerSenderNameInput) {
         buyerSenderNameInput.value = currentUser ? getCurrentActorName() : guestDisplayName;
       }
@@ -1773,7 +2385,7 @@
       const typedSender = buyerSenderNameInput?.value.trim() || "";
       if (!isAdmin() && hasAdminImpersonation(typedSender)) {
         modalStatus.textContent = "ممنوع انتحال اسم أو بريد أو صفة الإدارة والمطور (أحمد القاضي).";
-        modalStatus.className = "status err";
+        modalStatus.className = "status-msg err";
         return;
       }
       const msg = buyerMsg.value.trim();
@@ -1781,7 +2393,7 @@
       const chk = scanContent(`${typedSender} ${msg}`, 1, true);
       if (!chk.safe) {
         modalStatus.textContent = chk.reason;
-        modalStatus.className = "status err";
+        modalStatus.className = "status-msg err";
         addLog(`حظر رسالة طلب منتج: ${chk.reason}`);
         return;
       }
@@ -1798,12 +2410,12 @@
       const { error } = await db.from("comments").insert([payload]);
       if (error) {
         modalStatus.textContent = error.message;
-        modalStatus.className = "status err";
+        modalStatus.className = "status-msg err";
         return;
       }
       openCommentPostIds.add(String(activeProduct.id));
       modalStatus.textContent = "تم إرسال طلبك بنجاح!";
-      modalStatus.className = "status ok";
+      modalStatus.className = "status-msg ok";
       const sellerKey = getPeerAccountKey(activeProduct.author_name, activeProduct.author_email, activeProduct.user_id);
       pushNotificationForAccount(sellerKey, `طلب جديد من ${sender} على منتجك "${activeProduct.title}".`, sender, currentUser?.email || "", currentUser?.id || "");
       addLog(`تم إرسال طلب للمنتج "${activeProduct.title}" بواسطة ${sender}.`);
@@ -1825,7 +2437,7 @@
     function replyAi(q) {
       const lq = q.toLowerCase();
       if (/تواصل|شراء|اطلب|رقم|كيف احكي|كيف اتواصل|بائع/.test(lq)) {
-        return "يمكنك النشر والتعليق والطلب مباشرة دون تسجيل دخول، أو الضغط على «تواصل بخصوص المنتج» أو الاتصال بالرقم الظاهر.";
+        return "يمكنك النشر والتعليق والطلب مباشرة، أو الضغط على «تواصل» أو الاتصال بالرقم الظاهر.";
       }
       if (/ادارة|إدارة|مطور|بريد|ايميل|جيميل/.test(lq)) {
         return `للتواصل مع إدارة السوق العام (${DEVELOPER_VERIFIED_LABEL}):\n${DEVELOPER_EMAIL}`;
@@ -1835,7 +2447,7 @@
       const hits = visiblePosts.filter(p => (p.title || "").toLowerCase().includes(lq) || (p.description || "").toLowerCase().includes(lq));
       if (hits.length) return hits.slice(0, 4).map(p => `• ${p.title} (${p.price}$) — العارض: ${getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id)}`).join("\n");
       const avg = (visiblePosts.reduce((s, p) => s + Number(p.price || 0), 0) / visiblePosts.length).toFixed(2);
-      return `يوجد حالياً ${visiblePosts.length} منتج في السوق العام بمتوسط سعر ${avg}$. اكتب اسم أي غرض للبحث عنه.`;
+      return `يوجد حالياً ${visiblePosts.length} منتج في السوق العام بمتوسط سعر ${avg}$.`;
     }
 
     aiChatForm.onsubmit = (e) => {
@@ -1920,7 +2532,7 @@
       if (currentUser && !adminVerified && isProtectedAdminName(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name)) {
         addLog(`تم منع انتحال اسم الإدارة للحساب ${currentUser.email || "مستخدم"}.`);
       }
-      const devBadge = `<span class="v-badge" title="حساب الإدارة والمطور موثق دائماً">✓</span> <span class="dev-verified-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span>`;
+      const devBadge = `<span class="v-badge">✓</span> <span class="dev-note">${esc(DEVELOPER_VERIFIED_LABEL)}</span>`;
       if (adminRibbon) adminRibbon.classList.toggle("active", adminVerified);
 
       if (currentUser?.email) {
@@ -1928,11 +2540,16 @@
           ? `حساب المطور الموثّق دائماً: ${esc(currentUser.email)}${devBadge}`
           : `متصل بحساب جيميل: ${esc(currentUser.email)}`;
       } else {
-        authStatus.innerHTML = `النشر والتعليق والملف الشخصي متاحان للجميع (جيميل اختياري) • المطور: ${esc(DEVELOPER_EMAIL)}${devBadge}`;
+        authStatus.innerHTML = `النشر والتعليق والمتابعة متاحة للجميع (جيميل اختياري) • المطور: ${esc(DEVELOPER_EMAIL)}${devBadge}`;
       }
       const actorName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      headerAvatarSlot.innerHTML = renderAvatar(actorName, currentUser?.email || "", currentUser?.id || "", true);
-      headerProfileLabel.innerHTML = adminVerified ? `ملفي${devBadge}` : "ملفي الشخصي";
+      const avSrc = getAvatarSrc(actorName, currentUser?.email || "", currentUser?.id || "", true);
+      if (avSrc && /^data:image\/|^https?:\/\//i.test(avSrc)) {
+        headerAvatarSlot.innerHTML = `<img src="${esc(avSrc)}" alt="صورة" style="width:20px;height:20px;border-radius:999px;object-fit:cover" />`;
+      } else {
+        headerAvatarSlot.textContent = "👤";
+      }
+      headerProfileLabel.textContent = adminVerified ? "ملفي ✓" : "ملفي";
       googleLoginBtn.style.display = currentUser ? "none" : "block";
       googleLogoutBtn.style.display = currentUser ? "block" : "none";
       if (itemAuthorNameInput && !itemAuthorNameInput.value && guestDisplayName && !currentUser) {
@@ -1945,9 +2562,9 @@
     async function loadData() {
       await syncAdminBansFromCloud();
       if (enforceAdminBanScreen()) return;
-      postsList.innerHTML = '<div class="empty">جاري تحميل المنشورات...</div>';
+      postsList.innerHTML = '<div class="fb-card empty-box">جاري تحميل المنشورات...</div>';
       const { data: posts, error } = await db.from("posts").select("*").order("created_at", { ascending: false });
-      if (error) { postsList.innerHTML = `<div class="card err">${esc(error.message)}</div>`; return; }
+      if (error) { postsList.innerHTML = `<div class="fb-card status-msg err">${esc(error.message)}</div>`; return; }
       const { data: comments } = await db.from("comments").select("*").order("created_at", { ascending: true });
       commentsByPost = {};
       (comments || []).forEach(c => { (commentsByPost[c.post_id] ||= []).push(c); });
@@ -1964,22 +2581,22 @@
       const list = repliesByComment[String(cmtId)] || [];
       const op = commentOpinions[String(cmtId)] || { agree: 0, disagree: 0, mine: "" };
       const repliesHtml = list.length
-        ? `<div class="replies-wrap">${list.map(r => `
-            <div class="reply-card">
-              <div><strong>${esc(r.author)}</strong> <span class="meta">• ${esc(r.time)}</span></div>
-              <div style="margin-top:3px">${esc(r.body)}</div>
+        ? `<div class="replies-box">${list.map(r => `
+            <div class="reply-pill">
+              <strong>${esc(r.author)}</strong> <span class="meta">• ${esc(r.time)}</span>
+              <div style="margin-top:2px">${esc(r.body)}</div>
             </div>`).join("")}</div>`
         : "";
       return `
-        <div class="cmt-actions">
-          <button type="button" class="s-btn sm-btn opinion-btn ${op.mine === "agree" ? "liked-btn" : ""}" data-cid="${esc(cmtId)}" data-op="agree">موافق 👍 (${op.agree || 0})</button>
-          <button type="button" class="s-btn sm-btn opinion-btn ${op.mine === "disagree" ? "d-btn" : ""}" data-cid="${esc(cmtId)}" data-op="disagree">غير موافق 👎 (${op.disagree || 0})</button>
-          <button type="button" class="s-btn sm-btn toggle-reply-btn" data-cid="${esc(cmtId)}">رد (${list.length})</button>
+        <div class="cmt-meta-row">
+          <button type="button" class="cmt-mini-link opinion-btn ${op.mine === "agree" ? "active" : ""}" data-cid="${esc(cmtId)}" data-op="agree">أعجبني (${op.agree || 0})</button>
+          <button type="button" class="cmt-mini-link opinion-btn ${op.mine === "disagree" ? "active" : ""}" data-cid="${esc(cmtId)}" data-op="disagree">غير موافق (${op.disagree || 0})</button>
+          <button type="button" class="cmt-mini-link toggle-reply-btn" data-cid="${esc(cmtId)}">رد (${list.length})</button>
         </div>
         ${repliesHtml}
-        <form class="reply-form" data-rform="${esc(cmtId)}">
-          <input type="text" name="replyBody" placeholder="اكتب ردك على هذا التعليق..." required />
-          <button type="submit" class="c-btn sm-btn">إرسال الرد</button>
+        <form class="cmt-composer" data-rform="${esc(cmtId)}">
+          <input type="text" name="replyBody" placeholder="اكتب رداً..." required />
+          <button type="submit" class="btn-soft btn-sm">رد</button>
         </form>
       `;
     }
@@ -1993,7 +2610,8 @@
         const safeAuthor = getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id).toLowerCase();
         return (p.title || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q) || safeAuthor.includes(q);
       });
-      if (!list.length) { postsList.innerHTML = '<div class="card empty">لا توجد منشورات مطابقة.</div>'; return; }
+      if (!list.length) { postsList.innerHTML = '<div class="fb-card empty-box">لا توجد منشورات مطابقة.</div>'; return; }
+
       postsList.innerHTML = list.map(p => {
         const visibleCmts = (commentsByPost[p.id] || []).filter(c => !isHiddenDueToBlock(c.commenter_name, c.commenter_email, c.user_id));
         const isCmtOpen = openCommentPostIds.has(String(p.id));
@@ -2011,52 +2629,80 @@
         const cmtsHtml = visibleCmts.map(c => {
           const showDelCmt = canDeleteComment(c, p);
           return `
-            <div class="cmt-item">
-              <div class="cmt-top">
-                <div class="author-line">
-                  ${renderUserProfileTrigger(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id)}
-                  ${renderPeerActionButtons(c.commenter_name, c.commenter_email, c.user_id, p.id)}
-                  <span class="meta">• ${esc(fmtDate(c.created_at))}</span>
+            <div class="cmt-row">
+              ${renderAvatar(c.commenter_name, c.commenter_email, c.user_id, false, "avatar-sm")}
+              <div style="flex:1">
+                <div class="cmt-bubble">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                    <span class="cmt-author">${renderUserProfileTrigger(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id, false, "avatar-sm")}</span>
+                    <span class="meta">${esc(fmtDate(c.created_at))}</span>
+                  </div>
+                  <div class="cmt-body">${esc(c.body)}</div>
                 </div>
-                ${showDelCmt ? `<button type="button" class="d-btn sm-btn del-cmt" data-cid="${esc(c.id)}">حذف التعليق</button>` : ""}
+                ${renderRepliesAndOpinions(c.id)}
+                ${showDelCmt ? `<div style="margin-top:4px;padding-right:6px"><button type="button" class="cmt-mini-link del-cmt" style="color:var(--err)" data-cid="${esc(c.id)}">حذف التعليق</button></div>` : ""}
               </div>
-              <p style="margin:4px 0 0">${esc(c.body)}</p>
-              ${renderRepliesAndOpinions(c.id)}
             </div>`;
         }).join("");
 
         return `
-          <article class="card">
-            <div class="post-top">
-              <div>
-                <h3 class="post-h">${esc(p.title)}</h3>
-                <div class="meta author-line">
-                  <span>العارض: ${renderUserProfileTrigger(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</span>
-                  <span class="meta">(${authorFollowersCount} متابع)</span>
-                  ${renderFollowButton(p.author_name, p.author_email, p.user_id)}
-                  ${renderPeerActionButtons(p.author_name, p.author_email, p.user_id, p.id)}
-                  <span>• ${esc(fmtDate(p.created_at))}</span>
+          <article class="fb-card">
+            <div class="post-header">
+              <div class="post-author-wrap">
+                <div>
+                  <div>${renderUserProfileTrigger(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</div>
+                  <div class="meta">${authorFollowersCount} متابع • ${esc(fmtDate(p.created_at))}</div>
                 </div>
               </div>
-              <div class="price">${esc(String(p.price))} $</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <span class="price-pill">${esc(String(p.price))} $</span>
+                ${renderFollowButton(p.author_name, p.author_email, p.user_id)}
+              </div>
             </div>
-            ${phone ? `<div class="phone-box"><span>رقم التواصل:</span> ${telHref ? `<a href="tel:${esc(telHref)}">${esc(phone)}</a>` : `<span>${esc(phone)}</span>`}</div>` : ""}
-            <p class="desc">${esc(shownDesc)}</p>
-            ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-img" loading="lazy" />` : ""}
-            <div class="act-row">
-              <button type="button" class="cmt-circle-btn toggle-cmt-btn ${isCmtOpen ? "active" : ""}" data-pid="${esc(p.id)}">
-                <span class="cmt-circle-dot">💬</span>
-                <span>التعليقات (${visibleCmts.length})</span>
+
+            <h3 class="post-title-line">${esc(p.title)}</h3>
+            ${phone ? `<div class="phone-chip">📞 ${telHref ? `<a href="tel:${esc(telHref)}">${esc(phone)}</a>` : `<span>${esc(phone)}</span>`}</div>` : ""}
+            <p class="post-desc">${esc(shownDesc)}</p>
+            ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-photo" loading="lazy" />` : ""}
+
+            <div class="counts-bar">
+              <div class="counts-right">
+                <span class="like-badge-icon">👍</span>
+                <span>${likes}</span>
+              </div>
+              <div class="counts-left">
+                <button type="button" class="link-stat toggle-cmt-btn" data-pid="${esc(p.id)}">${visibleCmts.length} تعليق</button>
+                <button type="button" class="link-stat contact-post-btn" data-pid="${esc(p.id)}">طلب المنتج</button>
+              </div>
+            </div>
+
+            <div class="fb-actions-row">
+              <button type="button" class="fb-act-btn like-btn ${liked ? "liked" : ""}" data-id="${esc(p.id)}" data-likes="${likes}">
+                <span>👍</span>
+                <span>${liked ? "أعجبني" : "إعجاب"}</span>
               </button>
-              <button type="button" class="c-btn contact-post-btn" data-pid="${esc(p.id)}">تواصل بخصوص المنتج</button>
-              <button type="button" class="${liked ? "liked-btn" : "s-btn"} like-btn" data-id="${esc(p.id)}" data-likes="${likes}">${liked ? "معجب به" : "إعجاب"} (${likes})</button>
-              ${showDelPost ? `<button type="button" class="d-btn del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف المنشور</button>` : ""}
+              <button type="button" class="fb-act-btn toggle-cmt-btn ${isCmtOpen ? "active-cmt" : ""}" data-pid="${esc(p.id)}">
+                <span>💬</span>
+                <span>تعليق</span>
+              </button>
+              <button type="button" class="fb-act-btn contact-post-btn" data-pid="${esc(p.id)}">
+                <span>✉️</span>
+                <span>تواصل</span>
+              </button>
             </div>
-            <div class="cmt-box ${isCmtOpen ? "open" : ""}" id="cmtBox-${esc(p.id)}">
-              <div>${cmtsHtml || '<div class="meta">لا توجد تعليقات أو طلبات بعد.</div>'}</div>
-              <form class="cmt-form" data-cform="${esc(p.id)}">
-                <input type="text" name="body" placeholder="اكتب تعليقاً أو استفساراً مباشرة (جيميل اختياري)..." required />
-                <button type="submit" class="p-btn">إرسال</button>
+
+            <div class="secondary-post-bar">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                ${renderPeerActionButtons(p.author_name, p.author_email, p.user_id, p.id)}
+              </div>
+              ${showDelPost ? `<button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف المنشور</button>` : ""}
+            </div>
+
+            <div class="comments-section ${isCmtOpen ? "open" : ""}" id="cmtBox-${esc(p.id)}">
+              <div>${cmtsHtml || '<div class="meta" style="margin-bottom:8px">لا توجد تعليقات بعد. كن أول من يعلق.</div>'}</div>
+              <form class="cmt-composer" data-cform="${esc(p.id)}">
+                <input type="text" name="body" placeholder="اكتب تعليقاً..." required />
+                <button type="submit" class="btn-fb btn-sm">إرسال</button>
               </form>
             </div>
           </article>`;
@@ -2118,9 +2764,10 @@
         itemAuthorNameInput.value = guestDisplayName;
       }
       imagePreview.src = ""; imagePreview.style.display = "none";
-      setStatus("تم فحص ونشر الإعلان في ملفك الشخصي والسوق العام بنجاح!");
+      setStatus("تم فحص ونشر المنشور بنجاح!");
       pushMyNotification(`تم نشر إعلانك "${title}" (${price}$) بنجاح.`);
       addLog(`تم نشر "${title}" (${price}$) بواسطة ${author_name}.`);
+      setActiveTopTab("feed");
       await loadData();
     };
 
@@ -2143,7 +2790,7 @@
       saveSet(LIKED_KEY, likedIds);
       saveSet(LOCAL_POSTS_KEY, localOwnedPostIds);
       pushMyNotification(`تم حذف المنشور "${ptitle}".`);
-      addLog(`تم حذف "${ptitle}" من الملف الشخصي.`);
+      addLog(`تم حذف "${ptitle}".`);
       await loadData();
     }
 
@@ -2153,33 +2800,19 @@
 
       const adminBanBtn = e.target.closest(".admin-full-ban-btn");
       if (adminBanBtn) {
-        await applyAdminFullBan(
-          adminBanBtn.getAttribute("data-pname") || "",
-          adminBanBtn.getAttribute("data-pemail") || "",
-          adminBanBtn.getAttribute("data-puid") || "",
-          adminBanBtn.getAttribute("data-pid") || ""
-        );
+        await applyAdminFullBan(adminBanBtn.getAttribute("data-pname") || "", adminBanBtn.getAttribute("data-pemail") || "", adminBanBtn.getAttribute("data-puid") || "", adminBanBtn.getAttribute("data-pid") || "");
         return;
       }
 
       const blockBtn = e.target.closest(".toggle-block-btn");
       if (blockBtn) {
-        toggleUserBlock(
-          blockBtn.getAttribute("data-pname") || "",
-          blockBtn.getAttribute("data-pemail") || "",
-          blockBtn.getAttribute("data-puid") || ""
-        );
+        toggleUserBlock(blockBtn.getAttribute("data-pname") || "", blockBtn.getAttribute("data-pemail") || "", blockBtn.getAttribute("data-puid") || "");
         return;
       }
 
       const followBtn = e.target.closest(".toggle-follow-btn");
       if (followBtn) {
-        toggleFollowUser(
-          followBtn.getAttribute("data-fkey") || "",
-          followBtn.getAttribute("data-fname") || "عضو",
-          followBtn.getAttribute("data-femail") || "",
-          followBtn.getAttribute("data-fuid") || ""
-        );
+        toggleFollowUser(followBtn.getAttribute("data-fkey") || "", followBtn.getAttribute("data-fname") || "عضو", followBtn.getAttribute("data-femail") || "", followBtn.getAttribute("data-fuid") || "");
         return;
       }
 
@@ -2256,11 +2889,7 @@
 
       const delPost = e.target.closest(".del-post");
       if (delPost) {
-        await handleDeletePost(
-          String(delPost.getAttribute("data-pid")),
-          delPost.getAttribute("data-ptitle") || "المنشور",
-          delPost
-        );
+        await handleDeletePost(String(delPost.getAttribute("data-pid")), delPost.getAttribute("data-ptitle") || "المنشور", delPost);
         return;
       }
 
@@ -2301,18 +2930,10 @@
         if (!cid || !body) return;
         const author = getCurrentActorName(itemAuthorNameInput?.value || "");
         const chk = scanContent(`${author} ${body}`, 1, true);
-        if (!chk.safe) {
-          addLog(`حظر رد: ${chk.reason}`);
-          alert(chk.reason);
-          return;
-        }
+        if (!chk.safe) { addLog(`حظر رد: ${chk.reason}`); alert(chk.reason); return; }
         repliesByComment[cid] = [
           ...(repliesByComment[cid] || []),
-          {
-            author,
-            body,
-            time: new Date().toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" })
-          }
+          { author, body, time: new Date().toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" }) }
         ];
         saveJson(REPLIES_KEY, repliesByComment);
         inp.value = "";
@@ -2375,6 +2996,7 @@
       if (!enforceAdminBanScreen()) {
         renderNotificationBadge();
         renderPosts();
+        if (socialPanelCard.style.display !== "none") renderSocialPanel();
         if (profileModal.classList.contains("open")) openProfileModal();
         if (notifModal.classList.contains("open")) openNotificationsModal();
         if (userPageModal.classList.contains("open") && activeViewedUser) {
