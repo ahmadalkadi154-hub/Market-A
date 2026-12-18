@@ -75,7 +75,7 @@
     /* Full-Page Profile View (Facebook exact layering) */
     .fb-page-view{
       display:none;
-      min-height:calc(100vh - 96px);
+      min-height:calc(100vh - 112px);
       background:var(--bg);
       padding-bottom:64px;
     }
@@ -83,7 +83,7 @@
     .fb-page-shell{max-width:760px;margin:0 auto;background:var(--surface);min-height:100%}
     .fb-page-topbar{
       display:flex;align-items:center;justify-content:space-between;gap:8px;
-      padding:10px 14px;border-bottom:1px solid #ebedf0;background:#fff;position:sticky;top:0;z-index:20;
+      padding:10px 14px;border-bottom:1px solid #ebedf0;background:#fff;position:sticky;top:104px;z-index:20;
     }
     .fb-cover-box{
       position:relative;z-index:1;
@@ -160,11 +160,11 @@
     .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     @media(max-width:620px){.grid2{grid-template-columns:1fr}}
     label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
-    input,textarea{
+    input,textarea,select{
       width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;
       font-size:.92rem;font-family:inherit;background:var(--surface2);color:var(--text);
     }
-    input:focus,textarea:focus{outline:none;border-color:var(--fb);background:#fff}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fb);background:#fff}
     textarea{min-height:78px;resize:vertical}
     .fld{margin-bottom:10px}
 
@@ -315,6 +315,7 @@
       margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
       background:#f7f8fa;border:1px solid var(--border);border-radius:10px;padding:8px 10px;
     }
+    .drawer-activity-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
     .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     .menu-tile{
       background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;
@@ -407,6 +408,14 @@
       <button type="button" class="btn-soft btn-sm" id="openProfileDrawerBtn">ملفي</button>
     </div>
 
+    <div class="menu-admin-card" style="border-color:var(--border)">
+      <div class="meta" style="font-weight:800;color:var(--text)">سجل المستخدمين المحفوظ</div>
+      <div class="drawer-activity-btns">
+        <button type="button" class="btn-fb btn-sm" id="drawerViewCommentsBtn">عرض التعليقات</button>
+        <button type="button" class="btn-soft btn-sm" id="drawerViewLikesBtn">عرض الإعجابات</button>
+      </div>
+    </div>
+
     <div class="menu-admin-card" id="drawerAdminCard">
       <div class="meta" style="margin-bottom:6px;font-weight:800;color:var(--fb)">حساب الإدارة الرسمي الموثّق</div>
       <div id="drawerAdminProfileSlot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"></div>
@@ -434,6 +443,21 @@
       </div>
     </div>
   </aside>
+
+  <!-- Drawer Activity Modal (Comments per user & Likes) -->
+  <div class="modal-bg" id="activityModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="activityModalTitle">سجل النشاط</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeActivityModalBtn">إغلاق</button>
+      </div>
+      <div id="activityUserFilterWrap" class="fld" style="display:none">
+        <label for="activityUserSelect">اختر المستخدم لعرض تعليقاته المحفوظة</label>
+        <select id="activityUserSelect"></select>
+      </div>
+      <div id="activityModalBody"></div>
+    </div>
+  </div>
 
   <!-- Full-Page Facebook-Style Profile View -->
   <section class="fb-page-view" id="myProfilePage" aria-label="الملف الشخصي">
@@ -672,6 +696,7 @@
     const FOLLOW_GRAPH_KEY = "market_follow_graph_v1";
     const AVATAR_MAP_KEY = "market_avatars_v1";
     const NOTIF_BY_ACC_KEY = "market_notifications_by_account_v1";
+    const USER_COMMENTS_KEY = "market_user_comments_by_account_v1";
     const REPLIES_KEY = "market_comment_replies_v1";
     const OPINION_KEY = "market_comment_opinions_v1";
     const USER_BLOCKS_KEY = "market_user_blocks_v1";
@@ -689,6 +714,7 @@
     let followGraphMap = safeParseJson(FOLLOW_GRAPH_KEY, {});
     let avatarsMap = safeParseJson(AVATAR_MAP_KEY, {});
     let notificationsByAccount = safeParseJson(NOTIF_BY_ACC_KEY, {});
+    let userCommentsByAccount = safeParseJson(USER_COMMENTS_KEY, {});
     let repliesByComment = safeParseJson(REPLIES_KEY, {});
     let commentOpinions = safeParseJson(OPINION_KEY, {});
     let userBlocksMap = safeParseJson(USER_BLOCKS_KEY, {});
@@ -838,11 +864,65 @@
       saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
       renderNotificationBadge();
     }
+    function getMyNotifications() {
+      const meKey = getMyAccountKey();
+      if (Array.isArray(notificationsByAccount[meKey]) && notificationsByAccount[meKey].length) return notificationsByAccount[meKey];
+      const meName = normalizeProfanity(getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""));
+      if (!meName) return [];
+      const fallbackKey = Object.keys(notificationsByAccount).find(k => k.startsWith("guest:") && normalizeProfanity(k.slice(6)) === meName);
+      return fallbackKey ? notificationsByAccount[fallbackKey] : [];
+    }
     const renderNotificationBadge = () => {
-      const unread = (notificationsByAccount[getMyAccountKey()] || []).filter(n => !n.read).length;
+      const unread = getMyNotifications().filter(n => !n.read).length;
       notifBadge.textContent = String(unread);
       notifBadge.classList.toggle("zero", unread === 0);
     };
+
+    function recordUserComment(actorKey, actorName, post, body) {
+      const key = actorKey || getMyAccountKey();
+      const entry = userCommentsByAccount[key] || { name: actorName || "عضو في السوق", items: [] };
+      entry.name = actorName || entry.name || "عضو في السوق";
+      entry.items = [{
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        postId: String(post?.id || ""),
+        postTitle: post?.title || "منشور",
+        postAuthor: getSafeDisplayName(post?.author_name, "عضو في السوق", post?.author_email, post?.user_id),
+        body,
+        ts: new Date().toISOString()
+      }, ...(entry.items || [])].slice(0, 120);
+      userCommentsByAccount[key] = entry;
+      saveJson(USER_COMMENTS_KEY, userCommentsByAccount);
+    }
+
+    function syncCommentsFromServer() {
+      const nextMap = {};
+      Object.values(commentsByPost).flat().forEach(c => {
+        const key = getPeerAccountKey(c.commenter_name, c.commenter_email, c.user_id);
+        const post = allPosts.find(p => String(p.id) === String(c.post_id));
+        const cur = nextMap[key] || { name: getSafeDisplayName(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id), items: [] };
+        cur.items.push({
+          id: String(c.id),
+          postId: String(c.post_id || ""),
+          postTitle: post?.title || "منشور",
+          postAuthor: post ? getSafeDisplayName(post.author_name, "عضو في السوق", post.author_email, post.user_id) : "عضو في السوق",
+          body: c.body || "",
+          ts: c.created_at || new Date().toISOString()
+        });
+        nextMap[key] = cur;
+      });
+      Object.entries(userCommentsByAccount).forEach(([key, data]) => {
+        const existing = nextMap[key] || { name: data?.name || "عضو في السوق", items: [] };
+        const seen = new Set(existing.items.map(i => `${i.postId}|${i.body}`));
+        (data?.items || []).forEach(i => {
+          const sig = `${i.postId}|${i.body}`;
+          if (!seen.has(sig)) { seen.add(sig); existing.items.push(i); }
+        });
+        existing.items.sort((a, b) => new Date(b.ts || 0) - new Date(a.ts || 0));
+        nextMap[key] = existing;
+      });
+      userCommentsByAccount = nextMap;
+      saveJson(USER_COMMENTS_KEY, userCommentsByAccount);
+    }
 
     function toggleFollowUser(targetKey, targetName, targetEmail = "", targetUid = "") {
       ensureCurrentActorRegistered();
@@ -898,6 +978,84 @@
     const extractPhone = (p) => p.contact_phone || (String(p.description || "").match(/رقم التواصل:\s*([^\n]+)/)?.[1]?.trim() || "");
     const cleanDesc = (d) => String(d || "").replace(/\n?رقم التواصل:\s*[^\n]+/g, "").trim();
 
+    /* Activity Modal (Per-user comments & Likes from Drawer) */
+    const activityModal = document.getElementById("activityModal");
+    const activityModalTitle = document.getElementById("activityModalTitle");
+    const activityUserFilterWrap = document.getElementById("activityUserFilterWrap");
+    const activityUserSelect = document.getElementById("activityUserSelect");
+    const activityModalBody = document.getElementById("activityModalBody");
+
+    function renderCommentsForSelectedUser(userKey) {
+      const bucket = userCommentsByAccount[userKey];
+      const items = bucket?.items || [];
+      if (!items.length) {
+        activityModalBody.innerHTML = '<div class="empty-box">لا توجد تعليقات محفوظة لهذا المستخدم.</div>';
+        return;
+      }
+      activityModalBody.innerHTML = items.map(it => `
+        <div class="list-item-row" style="display:block">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+            <strong>على منشور: ${esc(it.postTitle)}</strong>
+            <span class="meta">${esc(fmtShortTime(it.ts))}</span>
+          </div>
+          <div class="meta" style="margin:2px 0 6px">صاحب المنشور: ${esc(it.postAuthor)}</div>
+          <div style="font-size:.92rem">${esc(it.body)}</div>
+          ${it.postId ? `<div style="margin-top:6px"><button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(it.postId)}">فتح التعليقات</button></div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function openActivityCommentsModal() {
+      syncCommentsFromServer();
+      toggleDrawer(false);
+      const meKey = getMyAccountKey();
+      const keys = Object.keys(userCommentsByAccount).filter(k => (userCommentsByAccount[k]?.items || []).length > 0);
+      if (!keys.includes(meKey)) keys.unshift(meKey);
+      activityModalTitle.textContent = "تعليقات المستخدمين المحفوظة";
+      activityUserFilterWrap.style.display = "block";
+      activityUserSelect.innerHTML = keys.map(k => {
+        const count = (userCommentsByAccount[k]?.items || []).length;
+        const label = k === meKey ? `تعليقاتي (${count})` : `${userCommentsByAccount[k]?.name || k} (${count})`;
+        return `<option value="${esc(k)}">${esc(label)}</option>`;
+      }).join("");
+      activityUserSelect.value = keys.includes(meKey) ? meKey : (keys[0] || "");
+      renderCommentsForSelectedUser(activityUserSelect.value);
+      activityModal.classList.add("open");
+    }
+
+    function openActivityLikesModal() {
+      toggleDrawer(false);
+      activityModalTitle.textContent = "المنشورات التي أعجبك بها";
+      activityUserFilterWrap.style.display = "none";
+      const likedPosts = allPosts.filter(p => likedIds.has(String(p.id)));
+      if (!likedPosts.length) {
+        activityModalBody.innerHTML = '<div class="empty-box">لم تقم بالإعجاب بأي منشور بعد.</div>';
+      } else {
+        activityModalBody.innerHTML = likedPosts.map(p => `
+          <div class="list-item-row">
+            <div>
+              <strong>${esc(p.title)}</strong>
+              <div class="meta">${esc(String(p.price))} $ • ${esc(getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id))}</div>
+            </div>
+            <button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(p.id)}">عرض</button>
+          </div>
+        `).join("");
+      }
+      activityModal.classList.add("open");
+    }
+
+    document.getElementById("drawerViewCommentsBtn").onclick = openActivityCommentsModal;
+    document.getElementById("drawerViewLikesBtn").onclick = openActivityLikesModal;
+    document.getElementById("closeActivityModalBtn").onclick = () => activityModal.classList.remove("open");
+    activityUserSelect.onchange = () => renderCommentsForSelectedUser(activityUserSelect.value);
+    activityModalBody.onclick = (e) => {
+      const btn = e.target.closest(".open-cmt-from-activity");
+      if (!btn) return;
+      activityModal.classList.remove("open");
+      activatePage("feed");
+      openCommentsSheet(btn.dataset.pid);
+    };
+
     /* Page Switching (Feed / Profile / Notifications) */
     function activatePage(page) {
       toggleDrawer(false);
@@ -911,7 +1069,7 @@
     }
 
     function renderNotifsPage() {
-      const list = notificationsByAccount[getMyAccountKey()] || [];
+      const list = getMyNotifications();
       const box = document.getElementById("notifsPageList");
       if (!list.length) {
         box.innerHTML = '<div class="empty-box">لا توجد إشعارات جديدة حالياً.</div>';
@@ -1102,7 +1260,7 @@
       const { error } = await db.from("comments").insert([{ post_id: activeCommentPostId, commenter_name: actor, body, user_id: currentUser?.id || null, commenter_email: currentUser?.email || null }]);
       if (!error) {
         const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
-        if (post) pushNotificationForAccount(getPeerAccountKey(post.author_name, post.author_email, post.user_id), `قام ${actor} بإضافة تعليق على منشورك "${post.title}"`, post.id);
+        recordUserComment(getMyAccountKey(), actor, post, body);
         cmtSheetInput.value = "";
         await loadData();
         renderCommentsSheetContent();
@@ -1173,6 +1331,7 @@
       allPosts = posts || [];
       allPosts.forEach(p => syncActorNode(getPeerAccountKey(p.author_name, p.author_email, p.user_id), p.author_name, p.author_email, p.user_id));
       saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
+      syncCommentsFromServer();
       renderPosts();
       if (myProfilePage.classList.contains("active")) renderMyProfilePage();
     }
