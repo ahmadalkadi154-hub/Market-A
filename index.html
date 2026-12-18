@@ -29,7 +29,7 @@
       font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
       background:var(--bg);
       color:var(--text);
-      line-height:1.5;
+      line-height:1.45;
       overflow-x:hidden;
     }
 
@@ -50,116 +50,51 @@
       max-width:760px;
       margin:0 auto;
     }
-    .fb-logo{
-      margin:0;
-      font-size:1.42rem;
-      font-weight:900;
-      color:var(--fb);
-      letter-spacing:-.4px;
-    }
+    .fb-logo{margin:0;font-size:1.42rem;font-weight:900;color:var(--fb);letter-spacing:-.4px}
     .fb-top-actions{display:flex;align-items:center;gap:8px}
     .fb-circle-btn{
-      width:38px;
-      height:38px;
-      border-radius:999px;
-      background:var(--hover);
-      color:var(--text);
-      border:none;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      font-size:1.05rem;
-      font-weight:800;
-      cursor:pointer;
+      width:38px;height:38px;border-radius:999px;background:var(--hover);color:var(--text);
+      border:none;display:inline-flex;align-items:center;justify-content:center;
+      font-size:1.05rem;font-weight:800;cursor:pointer;
     }
     .fb-circle-btn:hover{background:#d8dadf}
 
     .fb-nav-tabs{
-      display:grid;
-      grid-template-columns:repeat(5,1fr);
-      max-width:760px;
-      margin:0 auto;
-      border-top:1px solid #ebedf0;
+      display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:0 auto;border-top:1px solid #ebedf0;
     }
     .fb-tab-btn{
-      background:transparent;
-      border:none;
-      border-bottom:3px solid transparent;
-      border-radius:0;
-      padding:9px 4px;
-      color:var(--muted);
-      font-size:.76rem;
-      font-weight:800;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:2px;
-      cursor:pointer;
-      position:relative;
+      background:transparent;border:none;border-bottom:3px solid transparent;border-radius:0;
+      padding:9px 4px;color:var(--muted);font-size:.76rem;font-weight:800;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative;
     }
     .fb-tab-btn.active{color:var(--fb);border-bottom-color:var(--fb)}
     .fb-tab-icon{font-size:1.12rem;line-height:1.1}
     .badge-dot{
-      position:absolute;
-      top:4px;
-      right:calc(50% - 18px);
-      background:#e41e3f;
-      color:#fff;
-      font-size:.66rem;
-      font-weight:900;
-      min-width:17px;
-      height:17px;
-      padding:0 4px;
-      border-radius:999px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
+      position:absolute;top:4px;right:calc(50% - 18px);background:#e41e3f;color:#fff;
+      font-size:.66rem;font-weight:900;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+      display:inline-flex;align-items:center;justify-content:center;
     }
     .badge-dot.zero{display:none}
 
     /* Main Feed */
-    .feed-container{
-      max-width:680px;
-      margin:0 auto;
-      padding:10px 0 64px;
-    }
-    @media(min-width:720px){
-      .feed-container{padding:14px 12px 64px}
-    }
+    .feed-container{max-width:680px;margin:0 auto;padding:10px 0 64px}
+    @media(min-width:720px){.feed-container{padding:14px 12px 64px}}
 
     .fb-card{
-      background:var(--surface);
-      border-top:1px solid var(--border);
-      border-bottom:1px solid var(--border);
-      margin-bottom:10px;
-      padding:12px 14px;
+      background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+      margin-bottom:10px;padding:12px 14px;
     }
-    @media(min-width:720px){
-      .fb-card{border:1px solid var(--border);border-radius:10px}
-    }
+    @media(min-width:720px){.fb-card{border:1px solid var(--border);border-radius:10px}}
 
     .alert-strip{
-      background:#fff1f2;
-      border:1px solid #fecdd3;
-      color:#9f1239;
-      padding:10px 14px;
-      margin-bottom:10px;
-      font-size:.84rem;
-      font-weight:700;
+      background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;
+      padding:10px 14px;margin-bottom:10px;font-size:.84rem;font-weight:700;
     }
     @media(min-width:720px){.alert-strip{border-radius:10px}}
 
     .admin-ribbon{
-      display:none;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      flex-wrap:wrap;
-      background:var(--fb-soft);
-      border:1px solid #bfdbfe;
-      padding:10px 14px;
-      margin-bottom:10px;
+      display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      background:var(--fb-soft);border:1px solid #bfdbfe;padding:10px 14px;margin-bottom:10px;
     }
     .admin-ribbon.active{display:flex}
     @media(min-width:720px){.admin-ribbon{border-radius:10px}}
@@ -169,28 +104,14 @@
     @media(max-width:620px){.grid2{grid-template-columns:1fr}}
     label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
     input,textarea{
-      width:100%;
-      padding:9px 12px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      font-size:.92rem;
-      font-family:inherit;
-      background:var(--surface2);
-      color:var(--text);
+      width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;
+      font-size:.92rem;font-family:inherit;background:var(--surface2);color:var(--text);
     }
     input:focus,textarea:focus{outline:none;border-color:var(--fb);background:#fff}
     textarea{min-height:78px;resize:vertical}
     .fld{margin-bottom:10px}
 
-    button{
-      font-family:inherit;
-      font-weight:700;
-      border:none;
-      border-radius:8px;
-      padding:8px 12px;
-      font-size:.86rem;
-      cursor:pointer;
-    }
+    button{font-family:inherit;font-weight:700;border:none;border-radius:8px;padding:8px 12px;font-size:.86rem;cursor:pointer}
     button:disabled{opacity:.55;cursor:not-allowed}
     .btn-fb{background:var(--fb);color:#fff}
     .btn-fb:hover:not(:disabled){background:var(--fb-dark)}
@@ -202,112 +123,49 @@
     .btn-sm{padding:5px 10px;font-size:.78rem;border-radius:6px}
 
     .user-trigger{
-      background:transparent;
-      padding:0;
-      color:var(--text);
-      font-size:.92rem;
-      font-weight:800;
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      text-align:right;
+      background:transparent;padding:0;color:var(--text);font-size:.9rem;font-weight:800;
+      display:inline-flex;align-items:center;gap:6px;text-align:right;
     }
     .user-trigger:hover{text-decoration:underline}
 
     .avatar{
-      width:38px;
-      height:38px;
-      border-radius:999px;
-      object-fit:cover;
-      background:#dbeafe;
-      color:#1d4ed8;
-      border:1px solid var(--border);
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      font-weight:900;
-      font-size:.95rem;
-      flex-shrink:0;
+      width:38px;height:38px;border-radius:999px;object-fit:cover;background:#dbeafe;color:#1d4ed8;
+      border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:.95rem;flex-shrink:0;
     }
-    .avatar-sm{width:32px;height:32px;font-size:.82rem}
+    .avatar-sm{width:34px;height:34px;font-size:.84rem}
 
     .v-badge{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      width:16px;
-      height:16px;
-      border-radius:999px;
-      background:var(--fb);
-      color:#fff;
-      font-size:.66rem;
-      font-weight:900;
-      margin:0 3px;
+      display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+      border-radius:999px;background:var(--fb);color:#fff;font-size:.66rem;font-weight:900;margin:0 2px;
     }
     .dev-note{font-size:.72rem;color:var(--fb);font-weight:800}
     .fb-top-wrap .dev-note{display:none}
 
-    /* Post Card */
     .post-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
     .post-title-line{margin:4px 0;font-size:1.06rem;font-weight:800;color:var(--text)}
     .price-pill{
-      background:var(--gold-bg);
-      color:var(--gold);
-      border:1px solid #fde68a;
-      font-weight:900;
-      font-size:.92rem;
-      padding:3px 10px;
-      border-radius:999px;
-      white-space:nowrap;
+      background:var(--gold-bg);color:var(--gold);border:1px solid #fde68a;
+      font-weight:900;font-size:.92rem;padding:3px 10px;border-radius:999px;white-space:nowrap;
     }
     .meta{font-size:.78rem;color:var(--muted)}
     .post-desc{margin:6px 0 8px;white-space:pre-line;font-size:.94rem;color:var(--text)}
     .phone-chip{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      background:#ecfdf5;
-      color:#065f46;
-      border:1px solid #a7f3d0;
-      padding:4px 10px;
-      border-radius:8px;
-      font-size:.82rem;
-      font-weight:800;
-      margin-bottom:8px;
+      display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;color:#065f46;
+      border:1px solid #a7f3d0;padding:4px 10px;border-radius:8px;font-size:.82rem;font-weight:800;margin-bottom:8px;
     }
     .phone-chip a{color:#047857;text-decoration:none}
 
-    .post-photo{
-      display:block;
-      max-height:460px;
-      object-fit:cover;
-      background:#f0f2f5;
-      margin:8px -14px;
-      width:calc(100% + 28px);
-    }
-    @media(min-width:720px){
-      .post-photo{margin:8px 0;width:100%;border-radius:8px}
-    }
+    .post-photo{display:block;max-height:460px;object-fit:cover;background:#f0f2f5;margin:8px -14px;width:calc(100% + 28px)}
+    @media(min-width:720px){.post-photo{margin:8px 0;width:100%;border-radius:8px}}
 
     .counts-bar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:8px 2px;
-      font-size:.84rem;
-      color:var(--muted);
-      border-bottom:1px solid #ebedf0;
+      display:flex;align-items:center;justify-content:space-between;padding:8px 2px;
+      font-size:.84rem;color:var(--muted);border-bottom:1px solid #ebedf0;
     }
     .like-badge-icon{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      width:19px;
-      height:19px;
-      border-radius:999px;
-      background:var(--fb);
-      color:#fff;
-      font-size:.7rem;
+      display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+      border-radius:999px;background:var(--fb);color:#fff;font-size:.7rem;
     }
     .counts-right,.counts-left{display:flex;align-items:center;gap:8px}
     .link-stat{background:transparent;color:var(--muted);padding:2px 4px;font-size:.83rem;font-weight:700}
@@ -315,339 +173,116 @@
 
     .fb-actions-row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}
     .fb-act-btn{
-      background:transparent;
-      color:var(--muted);
-      padding:7px 6px;
-      border-radius:6px;
-      font-size:.86rem;
-      font-weight:800;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:6px;
+      background:transparent;color:var(--muted);padding:7px 6px;border-radius:6px;
+      font-size:.86rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;
     }
     .fb-act-btn:hover{background:var(--surface2)}
     .fb-act-btn.liked{color:var(--fb)}
 
     .secondary-post-bar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:8px;
-      flex-wrap:wrap;
-      margin-top:8px;
-      padding-top:8px;
-      border-top:1px dashed #ebedf0;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+      margin-top:8px;padding-top:8px;border-top:1px dashed #ebedf0;
     }
 
-    /* Search Bar */
     .search-row{display:flex;gap:8px;align-items:center}
     .search-row input{border-radius:999px;padding:10px 16px}
 
-    /* Comments Bottom Sheet (Swipe down to close like Facebook) */
+    /* Comments Bottom Sheet (Facebook exact feel) */
     .cmt-sheet-bg{
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,.5);
-      z-index:90;
-      align-items:flex-end;
-      justify-content:center;
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;
+      align-items:flex-end;justify-content:center;
     }
     .cmt-sheet-bg.open{display:flex}
     .cmt-sheet{
-      width:min(640px,100%);
-      height:88vh;
-      max-height:88vh;
-      background:#fff;
-      border-radius:18px 18px 0 0;
-      display:flex;
-      flex-direction:column;
-      overflow:hidden;
-      box-shadow:0 -8px 28px rgba(0,0,0,.22);
-      transform:translateY(0);
-      transition:transform .22s ease;
+      width:min(640px,100%);height:88vh;max-height:88vh;background:#fff;
+      border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;
+      box-shadow:0 -8px 28px rgba(0,0,0,.22);transform:translateY(0);transition:transform .22s ease;
       touch-action:pan-y;
     }
     .cmt-sheet-drag-area{
-      padding:8px 14px 10px;
-      border-bottom:1px solid #ebedf0;
-      background:#fff;
-      user-select:none;
-      cursor:grab;
-      touch-action:none;
+      padding:8px 14px 10px;border-bottom:1px solid #ebedf0;background:#fff;
+      user-select:none;cursor:grab;touch-action:none;
     }
-    .cmt-grab-bar{
-      width:44px;
-      height:5px;
-      border-radius:999px;
-      background:#ced0d4;
-      margin:0 auto 10px;
-    }
-    .cmt-sheet-head{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      font-size:.9rem;
-      font-weight:800;
-    }
-    .cmt-sheet-body{
-      flex:1;
-      overflow-y:auto;
-      padding:12px 14px;
-      -webkit-overflow-scrolling:touch;
-    }
-    .cmt-item{
-      display:flex;
-      gap:8px;
-      align-items:flex-start;
-      margin-bottom:14px;
-    }
+    .cmt-grab-bar{width:44px;height:5px;border-radius:999px;background:#ced0d4;margin:0 auto 10px}
+    .cmt-sheet-head{display:flex;align-items:center;justify-content:space-between;font-size:.92rem;font-weight:800}
+    .cmt-sheet-body{flex:1;overflow-y:auto;padding:12px 14px;-webkit-overflow-scrolling:touch}
+
+    .cmt-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:14px}
     .cmt-content-wrap{flex:1;min-width:0}
-    .cmt-bubble-fb{
-      background:#f0f2f5;
-      border-radius:16px;
-      padding:8px 12px;
-      display:inline-block;
-      max-width:100%;
-    }
-    .cmt-author-line{
-      display:flex;
-      align-items:center;
-      gap:6px;
-      flex-wrap:wrap;
-      font-size:.84rem;
-      font-weight:800;
-      color:var(--text);
-    }
-    .cmt-text-fb{
-      margin-top:2px;
-      font-size:.92rem;
-      color:var(--text);
-      white-space:pre-line;
-      word-break:break-word;
-    }
+    .cmt-bubble-fb{background:#f0f2f5;border-radius:16px;padding:8px 12px;display:inline-block;max-width:100%}
+    .cmt-author-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.86rem;font-weight:800;color:var(--text)}
+    .cmt-time-short{font-size:.76rem;color:var(--muted);font-weight:700}
+    .cmt-text-fb{margin-top:2px;font-size:.93rem;color:var(--text);white-space:pre-line;word-break:break-word}
     .cmt-actions-fb{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      flex-wrap:wrap;
-      margin-top:4px;
-      padding-right:8px;
-      font-size:.78rem;
-      color:var(--muted);
-      font-weight:800;
+      display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+      margin-top:4px;padding-right:8px;font-size:.78rem;color:var(--muted);font-weight:800;
     }
-    .cmt-action-link{
-      background:transparent;
-      padding:2px 0;
-      font-size:.78rem;
-      font-weight:800;
-      color:var(--muted);
-    }
+    .cmt-action-link{background:transparent;padding:1px 0;font-size:.78rem;font-weight:800;color:var(--muted)}
+    .cmt-action-link:hover{text-decoration:underline}
     .cmt-action-link.active{color:var(--fb)}
     .cmt-replies-fb{
-      margin-top:6px;
-      padding-right:10px;
-      border-right:2px solid #e4e6eb;
-      display:flex;
-      flex-direction:column;
-      gap:6px;
+      margin-top:6px;padding-right:10px;border-right:2px solid #e4e6eb;
+      display:flex;flex-direction:column;gap:6px;
     }
-    .cmt-reply-item{
-      background:#f7f8fa;
-      border-radius:12px;
-      padding:6px 10px;
-      font-size:.84rem;
-    }
+    .cmt-reply-item{background:#f7f8fa;border-radius:12px;padding:6px 10px;font-size:.84rem}
+    .reply-inline-form{display:none;gap:6px;align-items:center;margin-top:6px}
+    .reply-inline-form.open{display:flex}
+    .reply-inline-form input{border-radius:999px;padding:6px 12px;background:#f0f2f5;border:none;font-size:.84rem}
+
     .cmt-emoji-bar{
-      display:flex;
-      justify-content:space-around;
-      align-items:center;
-      padding:6px 10px;
-      border-top:1px solid #ebedf0;
-      background:#fff;
-      font-size:1.35rem;
+      display:flex;justify-content:space-around;align-items:center;padding:6px 10px;
+      border-top:1px solid #ebedf0;background:#fff;
     }
-    .emoji-btn{
-      background:transparent;
-      padding:2px 6px;
-      font-size:1.3rem;
-      border-radius:999px;
-    }
+    .emoji-btn{background:transparent;padding:2px 6px;font-size:1.3rem;border-radius:999px}
     .emoji-btn:hover{background:#f0f2f5}
     .cmt-sheet-footer{
-      padding:8px 12px 12px;
-      border-top:1px solid #ebedf0;
-      background:#fff;
-      display:flex;
-      align-items:center;
-      gap:8px;
+      padding:8px 12px 12px;border-top:1px solid #ebedf0;background:#fff;
+      display:flex;align-items:center;gap:8px;
     }
-    .cmt-sheet-footer input{
-      border-radius:999px;
-      padding:10px 14px;
-      background:#f0f2f5;
-      border:none;
-    }
+    .cmt-sheet-footer input{border-radius:999px;padding:10px 14px;background:#f0f2f5;border:none}
 
-    /* Facebook-Style Side Menu Drawer */
-    .backdrop,.modal-bg{
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,.5);
-      z-index:70;
-    }
-    .backdrop.open,.modal-bg.open{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:14px;
-    }
+    /* Drawer & Modals */
+    .backdrop,.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70}
+    .backdrop.open,.modal-bg.open{display:flex;align-items:center;justify-content:center;padding:14px}
     .fb-drawer{
-      position:fixed;
-      top:0;
-      right:-360px;
-      width:340px;
-      max-width:92vw;
-      height:100%;
-      background:#f0f2f5;
-      z-index:85;
-      padding:12px;
-      transition:right .22s ease;
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-      overflow-y:auto;
-      box-shadow:-4px 0 24px rgba(0,0,0,.18);
+      position:fixed;top:0;right:-360px;width:340px;max-width:92vw;height:100%;background:#f0f2f5;
+      z-index:85;padding:12px;transition:right .22s ease;display:flex;flex-direction:column;gap:10px;
+      overflow-y:auto;box-shadow:-4px 0 24px rgba(0,0,0,.18);
     }
     .fb-drawer.open{right:0}
-    .menu-profile-card{
-      background:#fff;
-      border-radius:14px;
-      padding:12px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      box-shadow:0 1px 3px rgba(0,0,0,.08);
+    .menu-profile-card,.menu-admin-card{
+      background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);
     }
-    .menu-admin-card{
-      background:#fff;
-      border:1px solid #bfdbfe;
-      border-radius:14px;
-      padding:12px;
-      box-shadow:0 1px 3px rgba(0,0,0,.06);
-    }
-    .menu-grid{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:8px;
-    }
+    .menu-profile-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .menu-admin-card{border:1px solid #bfdbfe}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     .menu-tile{
-      background:#fff;
-      border-radius:12px;
-      padding:12px;
-      display:flex;
-      flex-direction:column;
-      align-items:flex-start;
-      gap:6px;
-      font-size:.88rem;
-      font-weight:800;
-      color:var(--text);
-      box-shadow:0 1px 2px rgba(0,0,0,.06);
-      text-align:right;
+      background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;
+      align-items:flex-start;gap:6px;font-size:.88rem;font-weight:800;color:var(--text);
+      box-shadow:0 1px 2px rgba(0,0,0,.06);text-align:right;
     }
     .menu-tile:hover{background:#f7f8fa}
     .menu-tile-icon{font-size:1.3rem}
 
     .list-item-row{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:8px;
-      flex-wrap:wrap;
-      padding:10px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      background:var(--surface2);
-      margin-bottom:8px;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+      padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);margin-bottom:8px;
     }
-    .notif-card{
-      padding:10px 12px;
-      border-radius:10px;
-      background:var(--surface2);
-      border:1px solid var(--border);
-      margin-bottom:8px;
-      font-size:.88rem;
-    }
+    .notif-card{padding:10px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:8px;font-size:.88rem}
     .notif-card.unread{background:var(--fb-soft);border-color:#93c5fd}
     .status-msg{margin-top:8px;font-size:.85rem;font-weight:700}
     .status-msg.ok{color:var(--ok)}
     .status-msg.err{color:var(--err)}
-    .ai-note{
-      margin-top:8px;
-      padding:8px 12px;
-      border-radius:8px;
-      background:#ecfdf5;
-      border:1px solid #a7f3d0;
-      color:#065f46;
-      font-size:.8rem;
-      font-weight:700;
-    }
+    .ai-note{margin-top:8px;padding:8px 12px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:.8rem;font-weight:700}
     .prev-img{max-width:220px;max-height:150px;border-radius:8px;border:1px solid var(--border);display:none;margin-top:6px}
     .empty-box{text-align:center;color:var(--muted);padding:24px 12px;font-size:.92rem}
     .fb-footer{text-align:center;color:var(--muted);font-size:.84rem;font-weight:700;padding:14px}
 
-    .modal-box{
-      width:min(560px,100%);
-      max-height:86vh;
-      overflow-y:auto;
-      background:var(--surface);
-      border-radius:12px;
-      padding:16px;
-      box-shadow:0 12px 32px rgba(0,0,0,.25);
-    }
-    .modal-head{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:8px;
-      padding-bottom:10px;
-      border-bottom:1px solid var(--border);
-      margin-bottom:10px;
-    }
+    .modal-box{width:min(560px,100%);max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:12px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:10px}
 
-    /* AI Helper */
-    .ai-fab{
-      position:fixed;
-      left:16px;
-      bottom:16px;
-      width:52px;
-      height:52px;
-      border-radius:999px;
-      background:var(--fb);
-      color:#fff;
-      font-weight:900;
-      font-size:.88rem;
-      box-shadow:0 6px 18px rgba(24,119,242,.38);
-      z-index:55;
-    }
-    .ai-panel{
-      display:none;
-      position:fixed;
-      left:16px;
-      bottom:76px;
-      width:min(340px,calc(100vw - 32px));
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:12px;
-      box-shadow:0 12px 28px rgba(0,0,0,.22);
-      z-index:55;
-      overflow:hidden;
-      flex-direction:column;
-    }
+    .ai-fab{position:fixed;left:16px;bottom:16px;width:52px;height:52px;border-radius:999px;background:var(--fb);color:#fff;font-weight:900;font-size:.88rem;box-shadow:0 6px 18px rgba(24,119,242,.38);z-index:55}
+    .ai-panel{display:none;position:fixed;left:16px;bottom:76px;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.22);z-index:55;overflow:hidden;flex-direction:column}
     .ai-panel.open{display:flex}
     .ai-hdr{background:var(--fb);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
     .ai-msgs{padding:10px;max-height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;background:var(--bg)}
@@ -683,30 +318,25 @@
 
     <nav class="fb-nav-tabs" aria-label="التنقل العلوي">
       <button type="button" class="fb-tab-btn active" data-nav="feed" id="navFeedBtn">
-        <span class="fb-tab-icon">🏠</span>
-        <span>الرئيسية</span>
+        <span class="fb-tab-icon">🏠</span><span>الرئيسية</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="social" id="navSocialBtn">
-        <span class="fb-tab-icon">👥</span>
-        <span>المتابعون</span>
+        <span class="fb-tab-icon">👥</span><span>المتابعون</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="create" id="navCreateBtn">
-        <span class="fb-tab-icon">🛒</span>
-        <span>نشر إعلان</span>
+        <span class="fb-tab-icon">🛒</span><span>نشر إعلان</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="notifs" id="navNotifsBtn">
-        <span class="fb-tab-icon">🔔</span>
-        <span>الإشعارات</span>
+        <span class="fb-tab-icon">🔔</span><span>الإشعارات</span>
         <span class="badge-dot zero" id="notifBadge">0</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="profile" id="navProfileBtn">
-        <span class="fb-tab-icon" id="headerAvatarSlot">👤</span>
-        <span id="headerProfileLabel">ملفي</span>
+        <span class="fb-tab-icon" id="headerAvatarSlot">👤</span><span id="headerProfileLabel">ملفي</span>
       </button>
     </nav>
   </div>
 
-  <!-- Side Menu Drawer (Facebook Style) -->
+  <!-- Side Menu Drawer -->
   <div class="backdrop" id="backdrop"></div>
   <aside class="fb-drawer" id="drawer">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -714,48 +344,27 @@
       <button type="button" class="btn-soft btn-sm" id="closeDrawerBtn">إغلاق ✕</button>
     </div>
 
-    <!-- Current User Card -->
     <div class="menu-profile-card" id="drawerSelfCard">
       <div id="drawerSelfInfo" style="display:flex;align-items:center;gap:10px"></div>
       <button type="button" class="btn-soft btn-sm" id="openProfileDrawerBtn">ملفي</button>
     </div>
 
-    <!-- Admin Account Card (Clickable + Follow + Notification) -->
     <div class="menu-admin-card" id="drawerAdminCard">
       <div class="meta" style="margin-bottom:6px;font-weight:800;color:var(--fb)">حساب الإدارة الرسمي الموثّق</div>
       <div id="drawerAdminProfileSlot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"></div>
-      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+      <div style="margin-top:8px">
         <button type="button" class="btn-soft btn-sm" id="drawerAdminContactBtn">مراسلة الإدارة</button>
       </div>
     </div>
 
-    <!-- Shortcuts Grid -->
     <div style="font-size:.86rem;font-weight:800;color:var(--muted);padding:0 4px">اختصاراتك</div>
     <div class="menu-grid">
-      <button type="button" class="menu-tile" id="menuGoFeedBtn">
-        <span class="menu-tile-icon">🏠</span>
-        <span>الرئيسية</span>
-      </button>
-      <button type="button" class="menu-tile" id="menuGoSearchBtn">
-        <span class="menu-tile-icon">🔍</span>
-        <span>بحث عن منتج</span>
-      </button>
-      <button type="button" class="menu-tile" id="menuGoCreateBtn">
-        <span class="menu-tile-icon">🛒</span>
-        <span>نشر إعلان</span>
-      </button>
-      <button type="button" class="menu-tile" id="menuGoSocialBtn">
-        <span class="menu-tile-icon">👥</span>
-        <span>المتابعون</span>
-      </button>
-      <button type="button" class="menu-tile" id="openNotifDrawerBtn">
-        <span class="menu-tile-icon">🔔</span>
-        <span>الإشعارات</span>
-      </button>
-      <button type="button" class="menu-tile" id="menuGoProfileBtn">
-        <span class="menu-tile-icon">👤</span>
-        <span>ملفي الشخصي</span>
-      </button>
+      <button type="button" class="menu-tile" id="menuGoFeedBtn"><span class="menu-tile-icon">🏠</span><span>الرئيسية</span></button>
+      <button type="button" class="menu-tile" id="menuGoSearchBtn"><span class="menu-tile-icon">🔍</span><span>بحث عن منتج</span></button>
+      <button type="button" class="menu-tile" id="menuGoCreateBtn"><span class="menu-tile-icon">🛒</span><span>نشر إعلان</span></button>
+      <button type="button" class="menu-tile" id="menuGoSocialBtn"><span class="menu-tile-icon">👥</span><span>المتابعون</span></button>
+      <button type="button" class="menu-tile" id="openNotifDrawerBtn"><span class="menu-tile-icon">🔔</span><span>الإشعارات</span></button>
+      <button type="button" class="menu-tile" id="menuGoProfileBtn"><span class="menu-tile-icon">👤</span><span>ملفي الشخصي</span></button>
     </div>
 
     <div class="menu-admin-card" style="border-color:var(--border)">
@@ -767,14 +376,14 @@
     </div>
   </aside>
 
-  <!-- Comments Bottom Sheet (Swipe down from top to close) -->
+  <!-- Comments Bottom Sheet -->
   <div class="cmt-sheet-bg" id="commentsSheetBg">
     <div class="cmt-sheet" id="commentsSheet">
       <div class="cmt-sheet-drag-area" id="cmtDragArea">
         <div class="cmt-grab-bar"></div>
         <div class="cmt-sheet-head">
-          <span id="cmtSheetStats">0 تعليق</span>
-          <span id="cmtSheetTitle" class="meta" style="font-weight:800">التعليقات</span>
+          <span id="cmtSheetStats">👍 0</span>
+          <span id="cmtSheetTitle" class="meta" style="font-weight:800">0 تعليق</span>
           <button type="button" class="btn-soft btn-sm" id="closeCmtSheetBtn">إغلاق</button>
         </div>
       </div>
@@ -814,7 +423,7 @@
         </div>
         <div class="fld">
           <label for="buyerMsg">رسالتك أو طلبك للمنتج</label>
-          <textarea id="buyerMsg" placeholder="مثال: مرحباً، بدي هذا الجوال، هل ما زال متوفراً؟" required></textarea>
+          <textarea id="buyerMsg" required></textarea>
         </div>
         <button type="submit" class="btn-fb" style="width:100%">إرسال رسالة الطلب</button>
         <div id="modalStatus" class="status-msg"></div>
@@ -847,15 +456,13 @@
       <div id="profileSummary" class="list-item-row" style="display:block"></div>
       <div id="followingInspectBox" class="list-item-row" style="display:none"></div>
       <div class="list-item-row" style="display:block">
-        <label for="profilePhotoInput">صورة الملف الشخصي (يتم فحصها بالذكاء الاصطناعي قبل اعتمادها)</label>
+        <label for="profilePhotoInput">صورة الملف الشخصي (فحص ذكي تلقائي)</label>
         <input type="file" id="profilePhotoInput" accept="image/*" />
-        <div style="margin-top:8px">
-          <button type="button" class="btn-red btn-sm" id="removeProfilePhotoBtn">إزالة صورة الملف</button>
-        </div>
+        <div style="margin-top:8px"><button type="button" class="btn-red btn-sm" id="removeProfilePhotoBtn">إزالة صورة الملف</button></div>
         <div id="profilePhotoStatus" class="status-msg"></div>
       </div>
       <div class="list-item-row" style="display:block">
-        <h3 class="section-h" style="font-size:.92rem">الحسابات التي قمت بحظرها</h3>
+        <h3 class="section-h" style="font-size:.92rem">الحسابات المحظورة</h3>
         <div id="blockedUsersContainer"></div>
       </div>
       <div class="list-item-row" id="adminBannedListBox" style="display:none">
@@ -893,10 +500,9 @@
     </section>
 
     <div class="alert-strip" role="alert">
-      ⚠️ تحذير أمني: منظومة فلاتر ذكية متعددة الطبقات لفحص المنشورات والصور بالذكاء الاصطناعي ومنع أي إساءة أو انتحال فوراً.
+      ⚠️ تحذير أمني: فلتر صارم للكلام البذيء والمسبات وألفاظ الحيوانات + فحص صور بالذكاء الاصطناعي.
     </div>
 
-    <!-- Search Card -->
     <section class="fb-card" id="searchCard">
       <div class="search-row">
         <input type="search" id="searchInput" placeholder="🔍 ابحث عن منتج، جوال، وصف، رقم، أو اسم العارض..." />
@@ -905,21 +511,19 @@
       <div id="searchResultHint" class="meta" style="margin-top:6px;display:none"></div>
     </section>
 
-    <!-- Followers / Following Panel -->
     <section class="fb-card" id="socialPanelCard" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <h2 class="section-h" style="margin:0">الأصدقاء والمتابعون ومن أتابعهم</h2>
+        <h2 class="section-h" style="margin:0">المتابعون ومن أتابعهم</h2>
         <button type="button" class="btn-soft btn-sm" id="closeSocialPanelBtn">العودة للمنشورات</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-        <button type="button" class="btn-fb btn-sm social-sub-btn" data-sub="followers" id="subFollowersBtn">المتابعون / من تابعني</button>
-        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="following" id="subFollowingBtn">أتابعهم</button>
-        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="discover" id="subDiscoverBtn">أعضاء السوق</button>
+        <button type="button" class="btn-fb btn-sm social-sub-btn" data-sub="followers">المتابعون</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="following">أتابعهم</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="discover">أعضاء السوق</button>
       </div>
       <div id="socialPanelList"></div>
     </section>
 
-    <!-- Create Post Card -->
     <section class="fb-card" id="composerCard">
       <h2 class="section-h">إنشاء منشور / إعلان جديد</h2>
       <form id="postForm">
@@ -930,7 +534,7 @@
           </div>
           <div class="fld">
             <label for="itemTitle">اسم الغرض / الجوال</label>
-            <input type="text" id="itemTitle" placeholder="مثال: جوال سامسونج، آيفون..." required />
+            <input type="text" id="itemTitle" required />
           </div>
         </div>
         <div class="grid2">
@@ -940,41 +544,36 @@
           </div>
           <div class="fld">
             <label for="itemPhone">رقم الهاتف للتواصل</label>
-            <input type="tel" id="itemPhone" placeholder="مثال: 09xxxxxxxx..." required />
+            <input type="tel" id="itemPhone" required />
           </div>
         </div>
         <div class="fld">
           <label for="itemImageFile">صورة المنشور (اختياري)</label>
           <input type="file" id="itemImageFile" accept="image/*" />
           <img id="imagePreview" alt="معاينة" class="prev-img" />
-          <div class="ai-note">أي منشور أو صورة يتم نشرها تمر بفحص الذكاء الاصطناعي قبل اعتمادها.</div>
+          <div class="ai-note">أي منشور أو صورة تمر بفحص الذكاء الاصطناعي قبل اعتمادها.</div>
         </div>
         <div class="fld">
           <label for="itemDesc">الوصف والتفاصيل</label>
-          <textarea id="itemDesc" placeholder="اكتب تفاصيل الغرض أو الجوال وحالته..." required></textarea>
+          <textarea id="itemDesc" required></textarea>
         </div>
         <button type="submit" class="btn-fb" id="publishBtn">نشر الآن</button>
         <div id="formStatus" class="status-msg"></div>
       </form>
     </section>
 
-    <!-- Feed -->
     <section id="postsList"><div class="fb-card empty-box">جاري تحميل المنشورات...</div></section>
 
-    <!-- Security Logs -->
     <section class="fb-card">
       <h2 class="section-h">سجل المراقبة والفلترة</h2>
-      <div id="securityLogs">
-        <div class="meta">فحص الصور بالذكاء الاصطناعي (nsfwjs + فاحص بصري احتياطي) والباند الكامل الفوري نشط.</div>
-      </div>
+      <div id="securityLogs"><div class="meta">فلتر الكلام البذيء والمسبات وألفاظ الحيوانات نشط.</div></div>
     </section>
 
     <footer class="fb-footer">
-      تطوير <strong>أحمد القاضي</strong><span class="v-badge">✓</span> <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span> — السوق العام
+      تطوير <strong>أحمد القاضي</strong><span class="v-badge">✓</span> — السوق العام
     </footer>
   </main>
 
-  <!-- AI Helper -->
   <button type="button" class="ai-fab" id="aiFabBtn">AI</button>
   <aside class="ai-panel" id="aiChatPanel">
     <div class="ai-hdr">
@@ -982,7 +581,7 @@
       <button type="button" class="btn-soft btn-sm" id="closeAiBtn">إغلاق</button>
     </div>
     <div class="ai-msgs" id="aiChatMessages">
-      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي منتج أو سعر أو تواصل.</div>
+      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي منتج أو سعر.</div>
     </div>
     <form class="ai-form" id="aiChatForm">
       <input type="text" id="aiChatInput" placeholder="اسأل عن منتج..." required />
@@ -997,14 +596,8 @@
     const DEVELOPER_EMAIL = "ahmadalkadi154@gmail.com";
     const DEVELOPER_NAME = "أحمد القاضي";
     const DEVELOPER_KEY = `email:${DEVELOPER_EMAIL}`;
-    const DEVELOPER_VERIFIED_LABEL = "المطور حصل على توثيق رسمي من شركة Google";
     const ALWAYS_VERIFIED_EMAILS = ["ahmadalkadi154@gmail.com"];
-    const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024;
-    const PROTECTED_ADMIN_NAMES = [
-      "أحمد القاضي", "احمد القاضي", "إحمد القاضي", "ٱحمد القاضي", "آحمد القاضي",
-      "ahmadalkadi154", "ahmad al kadi", "ahmad alkadi", "احمد قاضي", "أحمد قاضي",
-      "الادارة", "الإدارة", "ادارة السوق", "إدارة السوق", "المطور", "مطور السوق"
-    ];
+    const PROTECTED_ADMIN_NAMES = ["أحمد القاضي","احمد القاضي","ahmadalkadi154","ahmad alkadi","الادارة","الإدارة","المطور"];
 
     const LIKED_KEY = "market_liked_posts_v1";
     const LOCAL_POSTS_KEY = "market_local_posts_v1";
@@ -1020,106 +613,12 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("market_realtime_sync_v1") : null;
 
-    const adminBanLockScreen = document.getElementById("adminBanLockScreen");
-    const adminBanLockDetails = document.getElementById("adminBanLockDetails");
-    const postForm = document.getElementById("postForm");
-    const publishBtn = document.getElementById("publishBtn");
-    const formStatus = document.getElementById("formStatus");
-    const postsList = document.getElementById("postsList");
-    const searchInput = document.getElementById("searchInput");
-    const searchNowBtn = document.getElementById("searchNowBtn");
-    const searchResultHint = document.getElementById("searchResultHint");
-    const searchCard = document.getElementById("searchCard");
-    const composerCard = document.getElementById("composerCard");
-    const socialPanelCard = document.getElementById("socialPanelCard");
-    const socialPanelList = document.getElementById("socialPanelList");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const securityLogs = document.getElementById("securityLogs");
-    const backdrop = document.getElementById("backdrop");
-    const drawer = document.getElementById("drawer");
-    const drawerSelfInfo = document.getElementById("drawerSelfInfo");
-    const drawerAdminProfileSlot = document.getElementById("drawerAdminProfileSlot");
-    const googleLoginBtn = document.getElementById("googleLoginBtn");
-    const googleLogoutBtn = document.getElementById("googleLogoutBtn");
-    const authStatus = document.getElementById("authStatus");
-    const adminRibbon = document.getElementById("adminRibbon");
-    const openVerifiedProfileBtn = document.getElementById("openVerifiedProfileBtn");
-    const headerAvatarSlot = document.getElementById("headerAvatarSlot");
-    const headerProfileLabel = document.getElementById("headerProfileLabel");
-    const openProfileDrawerBtn = document.getElementById("openProfileDrawerBtn");
-    const drawerAdminContactBtn = document.getElementById("drawerAdminContactBtn");
-    const profileModal = document.getElementById("profileModal");
-    const closeProfileBtn = document.getElementById("closeProfileBtn");
-    const profileSummary = document.getElementById("profileSummary");
-    const followingInspectBox = document.getElementById("followingInspectBox");
-    const profilePhotoInput = document.getElementById("profilePhotoInput");
-    const removeProfilePhotoBtn = document.getElementById("removeProfilePhotoBtn");
-    const profilePhotoStatus = document.getElementById("profilePhotoStatus");
-    const blockedUsersContainer = document.getElementById("blockedUsersContainer");
-    const adminBannedListBox = document.getElementById("adminBannedListBox");
-    const adminBannedUsersContainer = document.getElementById("adminBannedUsersContainer");
-    const myPostsContainer = document.getElementById("myPostsContainer");
-    const userPageModal = document.getElementById("userPageModal");
-    const closeUserPageBtn = document.getElementById("closeUserPageBtn");
-    const userPageTitle = document.getElementById("userPageTitle");
-    const userPageHeader = document.getElementById("userPageHeader");
-    const userPageFollowersBox = document.getElementById("userPageFollowersBox");
-    const userPagePosts = document.getElementById("userPagePosts");
-    const notifBadge = document.getElementById("notifBadge");
-    const openNotifDrawerBtn = document.getElementById("openNotifDrawerBtn");
-    const notifModal = document.getElementById("notifModal");
-    const closeNotifBtn = document.getElementById("closeNotifBtn");
-    const markAllReadBtn = document.getElementById("markAllReadBtn");
-    const notifAccountLabel = document.getElementById("notifAccountLabel");
-    const notifList = document.getElementById("notifList");
-    const itemAuthorNameInput = document.getElementById("itemAuthorName");
-    const itemImageFile = document.getElementById("itemImageFile");
-    const imagePreview = document.getElementById("imagePreview");
-    const aiFabBtn = document.getElementById("aiFabBtn");
-    const aiChatPanel = document.getElementById("aiChatPanel");
-    const closeAiBtn = document.getElementById("closeAiBtn");
-    const aiChatMessages = document.getElementById("aiChatMessages");
-    const aiChatForm = document.getElementById("aiChatForm");
-    const aiChatInput = document.getElementById("aiChatInput");
+    const safeParseJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch (_) { return fb; } };
+    const saveSet = (k, s) => localStorage.setItem(k, JSON.stringify(Array.from(s)));
+    const saveJson = (k, o) => localStorage.setItem(k, JSON.stringify(o));
 
-    /* Bottom Sheet Comments Elements */
-    const commentsSheetBg = document.getElementById("commentsSheetBg");
-    const commentsSheet = document.getElementById("commentsSheet");
-    const cmtDragArea = document.getElementById("cmtDragArea");
-    const cmtSheetStats = document.getElementById("cmtSheetStats");
-    const cmtSheetTitle = document.getElementById("cmtSheetTitle");
-    const closeCmtSheetBtn = document.getElementById("closeCmtSheetBtn");
-    const cmtSheetBody = document.getElementById("cmtSheetBody");
-    const cmtSheetForm = document.getElementById("cmtSheetForm");
-    const cmtSheetInput = document.getElementById("cmtSheetInput");
-    const cmtEmojiBar = document.getElementById("cmtEmojiBar");
-
-    const contactModal = document.getElementById("contactModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const buyerInquiryForm = document.getElementById("buyerInquiryForm");
-    const buyerSenderNameInput = document.getElementById("buyerSenderName");
-    const buyerMsg = document.getElementById("buyerMsg");
-    const modalStatus = document.getElementById("modalStatus");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalSellerInfo = document.getElementById("modalSellerInfo");
-
-    const safeParseJson = (key, fallback) => {
-      try {
-        const val = JSON.parse(localStorage.getItem(key) || "null");
-        return val ?? fallback;
-      } catch (_) {
-        return fallback;
-      }
-    };
-
-    let nsfwModelPromise = null;
-    let currentUser = null;
-    let allPosts = [];
-    let commentsByPost = {};
-    let activeCommentPostId = null;
-    let activeProduct = null;
-    let activeViewedUser = null;
-    let followingTabMode = "followers";
+    let currentUser = null, allPosts = [], commentsByPost = {}, activeCommentPostId = null, activeProduct = null, activeViewedUser = null;
+    let openReplyBoxIds = new Set();
     let socialSubTab = "followers";
     let likedIds = new Set(safeParseJson(LIKED_KEY, []).map(String));
     let localOwnedPostIds = new Set(safeParseJson(LOCAL_POSTS_KEY, []).map(String));
@@ -1131,495 +630,316 @@
     let commentOpinions = safeParseJson(OPINION_KEY, {});
     let userBlocksMap = safeParseJson(USER_BLOCKS_KEY, {});
     let adminFullBans = safeParseJson(ADMIN_BANS_KEY, []);
+    let nsfwModelPromise = null;
 
-    const saveSet = (key, setObj) => localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
-    const saveJson = (key, obj) => localStorage.setItem(key, JSON.stringify(obj));
+    const adminBanLockScreen = document.getElementById("adminBanLockScreen");
+    const adminBanLockDetails = document.getElementById("adminBanLockDetails");
+    const postsList = document.getElementById("postsList");
+    const searchInput = document.getElementById("searchInput");
+    const searchResultHint = document.getElementById("searchResultHint");
+    const securityLogs = document.getElementById("securityLogs");
+    const notifBadge = document.getElementById("notifBadge");
+    const commentsSheetBg = document.getElementById("commentsSheetBg");
+    const commentsSheet = document.getElementById("commentsSheet");
+    const cmtDragArea = document.getElementById("cmtDragArea");
+    const cmtSheetStats = document.getElementById("cmtSheetStats");
+    const cmtSheetTitle = document.getElementById("cmtSheetTitle");
+    const cmtSheetBody = document.getElementById("cmtSheetBody");
+    const cmtSheetForm = document.getElementById("cmtSheetForm");
+    const cmtSheetInput = document.getElementById("cmtSheetInput");
 
-    const broadcastStateChange = () => {
-      if (syncChannel) {
-        try { syncChannel.postMessage({ type: "sync", at: Date.now() }); } catch (_) {}
-      }
-    };
-
-    const addLog = (msg) => {
-      if (!securityLogs) return;
+    const esc = (s) => { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; };
+    const addLog = (m) => {
       const el = document.createElement("div");
-      el.className = "meta";
-      el.style.marginBottom = "4px";
-      el.textContent = `[${new Date().toLocaleTimeString("ar")}] ${msg}`;
+      el.className = "meta"; el.style.marginBottom = "4px";
+      el.textContent = `[${fmtShortTime(new Date().toISOString())}] ${m}`;
       securityLogs.prepend(el);
     };
 
-    const isAlwaysVerifiedEmail = (emailValue) => {
-      const email = String(emailValue || "").trim().toLowerCase();
-      return !!email && ALWAYS_VERIFIED_EMAILS.includes(email);
-    };
+    /* Facebook Relative Time (الآن / ث / د / س / ي / أ) */
+    function fmtShortTime(iso) {
+      if (!iso) return "الآن";
+      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (diffSec < 10) return "الآن";
+      if (diffSec < 60) return `${diffSec} ث`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} د`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr} س`;
+      const diffDay = Math.floor(diffHr / 24);
+      if (diffDay < 7) return `${diffDay} ي`;
+      const diffWk = Math.floor(diffDay / 7);
+      return `${diffWk} أ`;
+    }
 
-    const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
-
-    const normalizeAdminIdentity = (value) => String(value || "")
+    /* Strict Profanity + Slurs + Animals Filter */
+    const normalizeProfanity = (t) => String(t || "")
       .normalize("NFKD")
       .toLowerCase()
       .replace(/[\u064B-\u065F\u0670ـ]/g, "")
-      .replace(/[أإآٱ]/g, "ا")
-      .replace(/[ىئ]/g, "ي")
-      .replace(/ؤ/g, "و")
-      .replace(/ة/g, "ه")
-      .replace(/[^a-z0-9\u0621-\u064a]+/g, "");
+      .replace(/[أإآٱ]/g, "ا").replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه")
+      .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t")
+      .replace(/(.)\1+/g, "$1"); // يدمج التكرار مثل غبييييي -> غبي وجحشش -> جحش
 
-    const isProtectedAdminName = (value) => {
-      const clean = normalizeAdminIdentity(value);
-      if (!clean) return false;
+    const BAD_WORDS = [
+      // مسبات وشتائم عربية
+      "يلعن","يلعنك","يلعنكم","لعنة","ملعون","تافه","حقير","سافل","واطي","نذل","زبالة","وسخ","اوسخ",
+      "غبي","متخلف","معتوه","اهبل","احمق","مغفل","بهيمة","بهايم","حشرة","زفت","خرا","خراء","احا",
+      "ابن الكلب","ابن الحرام","عاهر","عاهرة","قحبة","قحاب","شرموط","شرموطة","شراميط","منيوك","منيك",
+      "كس","كسمك","كسختك","طيز","طيزك","زب","زبي","قضيب","نيك","سكس","اباحي","اباحية","لواط","سحاق","شاذ",
+      // ألفاظ الحيوانات المسيئة
+      "جحش","جحاش","جحشنة","حمار","حمير","حمارة","كلب","كلاب","كلبة","خنزير","خنازير","بغل","بغال",
+      "تيس","تيوس","بقرة","ابقار","ثور","ثيران","عجل","عجول","صرسور","صراصير","قرد","قرود","ضبع","ضباع",
+      "نعامة","فأر","فار","جرذ","ثعلب","عرسة",
+      // إنجليزية
+      "fuck","fucking","fucker","bitch","bitches","asshole","bastard","idiot","idiots","shit","shitty",
+      "slut","whore","dick","cock","pussy","cunt","moron","stupid","dumb","porn","sex","nude","naked","donkey","pig","dog"
+    ];
+
+    const isAlwaysVerifiedEmail = (email) => ALWAYS_VERIFIED_EMAILS.includes(String(email || "").trim().toLowerCase());
+    const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
+    const isProtectedAdminName = (v) => {
+      const c = normalizeProfanity(v).replace(/[^a-z0-9\u0621-\u064a]+/g, "");
       return PROTECTED_ADMIN_NAMES.some(n => {
-        const cn = normalizeAdminIdentity(n);
-        return cn && (clean === cn || clean.includes(cn));
+        const cn = normalizeProfanity(n).replace(/[^a-z0-9\u0621-\u064a]+/g, "");
+        return cn && (c === cn || c.includes(cn));
       });
     };
+    const hasAdminImpersonation = (t) => !isAdmin() && (String(t || "").toLowerCase().includes(DEVELOPER_EMAIL) || isProtectedAdminName(t));
 
-    const hasAdminImpersonation = (text) => {
-      if (isAdmin()) return false;
-      const raw = String(text || "").toLowerCase();
-      if (raw.includes(DEVELOPER_EMAIL.toLowerCase())) return true;
-      return isProtectedAdminName(text);
+    function scanContent(text, price = 1, checkImpersonation = true) {
+      if (checkImpersonation && hasAdminImpersonation(text)) return { safe: false, reason: "ممنوع انتحال اسم أو صفة الإدارة." };
+      const norm = normalizeProfanity(text);
+      const compact = norm.replace(/[^a-z\u0621-\u064a]+/g, "");
+      if (/<script|javascript:|on\w+\s*=|حوالة مسبقة|otp/i.test(text)) return { safe: false, reason: "تم حظر المحتوى لأسباب أمنية." };
+      for (const w of BAD_WORDS) {
+        const nw = normalizeProfanity(w);
+        const cw = nw.replace(/[^a-z\u0621-\u064a]+/g, "");
+        if ((cw.length >= 2 && compact.includes(cw)) || (nw.length >= 2 && norm.includes(nw))) {
+          return { safe: false, reason: "تم منع النص: الفلتر يحظر الكلام البذيء والمسبات وألفاظ الحيوانات." };
+        }
+      }
+      if (Number(price) <= 0) return { safe: false, reason: "السعر يجب أن يكون أكبر من صفر." };
+      return { safe: true };
+    }
+
+    /* Identity, Follow Graph, Notifications */
+    const getSafeDisplayName = (name, fallback, email = "", uid = "") => {
+      if (isAlwaysVerifiedEmail(email) || (isAdmin() && uid && String(currentUser?.id) === String(uid))) return String(name || "").trim() || DEVELOPER_NAME;
+      const r = String(name || "").trim();
+      if (!r || isProtectedAdminName(r) || isAlwaysVerifiedEmail(email)) return fallback || "عضو في السوق";
+      return r;
     };
 
-    const isVerifiedAdminRecord = (emailValue, nameValue, userIdValue) => {
-      if (isAlwaysVerifiedEmail(emailValue)) return true;
-      if (currentUser && isAdmin() && userIdValue && String(currentUser.id) === String(userIdValue)) return true;
-      return false;
-    };
-
-    const getSafeDisplayName = (nameValue, fallbackName, emailValue = "", userIdValue = "") => {
-      const rawName = String(nameValue || "").trim();
-      const verified = isVerifiedAdminRecord(emailValue, rawName, userIdValue);
-      if (verified) return rawName || DEVELOPER_NAME;
-      if (isProtectedAdminName(rawName) || isAlwaysVerifiedEmail(emailValue)) return fallbackName || "عضو في السوق";
-      return rawName || fallbackName || "عضو في السوق";
-    };
-
-    const esc = (s) => {
-      const d = document.createElement("div");
-      d.textContent = s ?? "";
-      return d.innerHTML;
-    };
-
-    const getCurrentActorName = (customInputValue = "") => {
-      const typed = String(customInputValue || "").trim();
+    const getCurrentActorName = (custom = "") => {
+      const typed = String(custom || "").trim();
       if (currentUser) {
-        const uName = String(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || (currentUser.email ? currentUser.email.split("@")[0] : "")).trim();
+        const uName = String(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email.split("@")[0] || "").trim();
         if (isAdmin()) return uName || DEVELOPER_NAME;
         if (typed && !hasAdminImpersonation(typed)) return typed;
-        if (uName && !isProtectedAdminName(uName)) return uName;
-        return "عضو في السوق";
+        return (!isProtectedAdminName(uName) && uName) || "عضو في السوق";
       }
-      if (typed) {
-        if (hasAdminImpersonation(typed)) return "عضو في السوق";
-        guestDisplayName = typed;
-        localStorage.setItem(GUEST_NAME_KEY, typed);
-        return typed;
-      }
-      if (guestDisplayName && !hasAdminImpersonation(guestDisplayName)) return guestDisplayName;
-      return "عضو في السوق";
+      if (typed && !hasAdminImpersonation(typed)) { guestDisplayName = typed; localStorage.setItem(GUEST_NAME_KEY, typed); return typed; }
+      return (guestDisplayName && !hasAdminImpersonation(guestDisplayName)) ? guestDisplayName : "عضو في السوق";
     };
 
-    const getMyAccountKey = () => {
-      if (currentUser?.email) return `email:${String(currentUser.email).toLowerCase()}`;
-      if (currentUser?.id) return `uid:${String(currentUser.id)}`;
-      const name = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const norm = normalizeAdminIdentity(name);
-      return norm ? `guest:${norm}` : "guest:default_visitor";
-    };
+    const getMyAccountKey = () => currentUser?.email ? `email:${currentUser.email.toLowerCase()}` : (currentUser?.id ? `uid:${currentUser.id}` : `guest:${normalizeProfanity(getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""))}`);
+    const getPeerAccountKey = (name, email = "", uid = "") => email ? `email:${email.toLowerCase()}` : (uid ? `uid:${uid}` : `guest:${normalizeProfanity(getSafeDisplayName(name, "عضو في السوق", email, uid))}`);
 
-    const getPeerAccountKey = (nameValue, emailValue = "", userIdValue = "") => {
-      if (emailValue && String(emailValue).trim()) return `email:${String(emailValue).trim().toLowerCase()}`;
-      if (userIdValue && String(userIdValue).trim()) return `uid:${String(userIdValue).trim()}`;
-      const cleanName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
-      const norm = normalizeAdminIdentity(cleanName);
-      return norm ? `guest:${norm}` : "guest:default_visitor";
-    };
-
-    const getEquivalentKeysForAccount = (accKey, nameValue = "", emailValue = "", userIdValue = "") => {
-      const keys = new Set([accKey]);
-      if (emailValue) keys.add(`email:${String(emailValue).trim().toLowerCase()}`);
-      if (userIdValue) keys.add(`uid:${String(userIdValue).trim()}`);
-      const norm = normalizeAdminIdentity(nameValue);
-      if (norm) {
-        keys.add(`guest:${norm}`);
-        keys.add(`name:${norm}`);
-      }
-      if (isAlwaysVerifiedEmail(emailValue) || accKey === DEVELOPER_KEY) {
-        keys.add(DEVELOPER_KEY);
-        keys.add(`guest:${normalizeAdminIdentity(DEVELOPER_NAME)}`);
-        keys.add(`name:${normalizeAdminIdentity(DEVELOPER_NAME)}`);
-      }
-      return keys;
-    };
-
-    function syncActorNode(accKey, nameValue = "", emailValue = "", userIdValue = "") {
-      if (!accKey) return;
-      const existing = followGraphMap[accKey] || { key: accKey, name: "", email: "", userId: "", following: {} };
-      const safeName = getSafeDisplayName(nameValue || existing.name, "عضو في السوق", emailValue || existing.email, userIdValue || existing.userId);
-      followGraphMap[accKey] = {
-        key: accKey,
-        name: safeName,
-        email: emailValue || existing.email || "",
-        userId: userIdValue || existing.userId || "",
-        following: existing.following || {}
-      };
+    function syncActorNode(key, name = "", email = "", uid = "") {
+      if (!key) return;
+      const ex = followGraphMap[key] || { key, name: "", email: "", userId: "", following: {} };
+      followGraphMap[key] = { key, name: getSafeDisplayName(name || ex.name, "عضو في السوق", email || ex.email, uid || ex.userId), email: email || ex.email || "", userId: uid || ex.userId || "", following: ex.following || {} };
     }
 
     function ensureCurrentActorRegistered() {
       syncActorNode(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL, "");
-      const meKey = getMyAccountKey();
-      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      syncActorNode(meKey, meName, currentUser?.email || "", currentUser?.id || "");
+      syncActorNode(getMyAccountKey(), getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""), currentUser?.email || "", currentUser?.id || "");
       saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
     }
 
-    function getFollowingMap(accKey = getMyAccountKey()) {
-      const node = followGraphMap[accKey];
-      return node && node.following && typeof node.following === "object" ? node.following : {};
-    }
+    const getFollowingMap = (k = getMyAccountKey()) => followGraphMap[k]?.following || {};
+    const getFollowingList = (k = getMyAccountKey()) => Object.values(getFollowingMap(k));
 
-    function getFollowingList(accKey = getMyAccountKey()) {
-      return Object.values(getFollowingMap(accKey));
-    }
-
-    function getFollowersList(targetAccKey = getMyAccountKey(), targetName = "", targetEmail = "", targetUserId = "") {
-      const targetAliases = getEquivalentKeysForAccount(targetAccKey, targetName, targetEmail, targetUserId);
-      const targetNorm = normalizeAdminIdentity(targetName || followGraphMap[targetAccKey]?.name || "");
-      const resultMap = new Map();
-
-      Object.entries(followGraphMap).forEach(([followerKey, node]) => {
-        if (!node || !node.following || typeof node.following !== "object") return;
-        const followingEntries = Object.entries(node.following);
-        const matched = followingEntries.some(([fTargetKey, fTargetObj]) => {
-          if (targetAliases.has(String(fTargetKey))) return true;
-          if (fTargetObj?.key && targetAliases.has(String(fTargetObj.key))) return true;
-          if (fTargetObj?.email && targetEmail && String(fTargetObj.email).toLowerCase() === String(targetEmail).toLowerCase()) return true;
-          if (fTargetObj?.userId && targetUserId && String(fTargetObj.userId) === String(targetUserId)) return true;
-          const fNorm = normalizeAdminIdentity(fTargetObj?.name || "");
-          return !!(targetNorm && fNorm && targetNorm === fNorm);
+    function getFollowersList(targetKey, targetName = "", targetEmail = "", targetUid = "") {
+      const targetNorm = normalizeProfanity(targetName || followGraphMap[targetKey]?.name || "");
+      const out = new Map();
+      Object.entries(followGraphMap).forEach(([fKey, node]) => {
+        if (!node?.following) return;
+        const matched = Object.entries(node.following).some(([tk, obj]) => {
+          if (String(tk) === String(targetKey) || String(obj?.key) === String(targetKey)) return true;
+          if (targetEmail && obj?.email && String(obj.email).toLowerCase() === String(targetEmail).toLowerCase()) return true;
+          const on = normalizeProfanity(obj?.name || "");
+          return !!(targetNorm && on && targetNorm === on);
         });
-
-        if (matched) {
-          const canonicalFollowerKey = getPeerAccountKey(node.name, node.email, node.userId) || followerKey;
-          if (!resultMap.has(canonicalFollowerKey)) {
-            resultMap.set(canonicalFollowerKey, {
-              key: canonicalFollowerKey,
-              name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId),
-              email: node.email || "",
-              userId: node.userId || ""
-            });
-          }
-        }
+        if (matched && !out.has(fKey)) out.set(fKey, { key: fKey, name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId), email: node.email || "", userId: node.userId || "" });
       });
-      return Array.from(resultMap.values());
+      return Array.from(out.values());
     }
 
-    function isFollowingTarget(targetKey, followerKey = getMyAccountKey()) {
-      const myFollowing = getFollowingMap(followerKey);
-      if (myFollowing[targetKey]) return true;
-      const targetNode = followGraphMap[targetKey];
-      const aliases = getEquivalentKeysForAccount(targetKey, targetNode?.name || "", targetNode?.email || "", targetNode?.userId || "");
-      return Object.keys(myFollowing).some(k => aliases.has(String(k)));
-    }
+    const isFollowingTarget = (targetKey, followerKey = getMyAccountKey()) => !!getFollowingMap(followerKey)[targetKey];
 
-    function toggleFollowUser(targetKey, targetName = "عضو في السوق", targetEmail = "", targetUserId = "") {
-      ensureCurrentActorRegistered();
-      const meKey = getMyAccountKey();
-      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      if (!targetKey || targetKey === meKey) return;
-
-      syncActorNode(targetKey, targetName, targetEmail, targetUserId);
-      const myFollowing = getFollowingMap(meKey);
-      const alreadyFollowing = isFollowingTarget(targetKey, meKey);
-      const safeTargetName = followGraphMap[targetKey]?.name || targetName;
-
-      if (alreadyFollowing) {
-        const aliases = getEquivalentKeysForAccount(targetKey, safeTargetName, targetEmail, targetUserId);
-        Object.keys(myFollowing).forEach(k => {
-          if (aliases.has(String(k))) delete myFollowing[k];
-        });
-        followGraphMap[meKey].following = myFollowing;
-        saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
-        pushMyNotification(`ألغيت متابعة ${safeTargetName}.`);
-        pushNotificationForAccount(targetKey, `قام ${meName} بإلغاء متابعة حسابك.`, meName, currentUser?.email || "", currentUser?.id || "");
-        addLog(`قام ${meName} بإلغاء متابعة ${safeTargetName}.`);
-      } else {
-        myFollowing[targetKey] = {
-          key: targetKey,
-          name: safeTargetName,
-          email: targetEmail || followGraphMap[targetKey].email || "",
-          userId: targetUserId || followGraphMap[targetKey].userId || "",
-          followedAt: new Date().toLocaleString("ar", { dateStyle: "short", timeStyle: "short" })
-        };
-        followGraphMap[meKey].following = myFollowing;
-        saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
-        pushMyNotification(`بدأت بمتابعة ${safeTargetName}.`);
-        pushNotificationForAccount(targetKey, `قام ${meName} بمتابعة حسابك الآن!`, meName, currentUser?.email || "", currentUser?.id || "");
-        addLog(`قام ${meName} بمتابعة ${safeTargetName}.`);
-      }
-
-      broadcastStateChange();
-      renderDrawerCards();
-      renderNotificationBadge();
-      renderPosts();
-      if (socialPanelCard.style.display !== "none") renderSocialPanel();
-      if (profileModal.classList.contains("open")) openProfileModal();
-      if (userPageModal.classList.contains("open") && activeViewedUser) {
-        openUserProfilePage(activeViewedUser.name, activeViewedUser.email, activeViewedUser.userId);
-      }
-    }
-
-    const getAccountNotifications = (accKey = getMyAccountKey()) => {
-      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const aliases = getEquivalentKeysForAccount(accKey, meName, currentUser?.email || "", currentUser?.id || "");
-      const merged = [];
-      const seenIds = new Set();
-      aliases.forEach(k => {
-        const arr = Array.isArray(notificationsByAccount[k]) ? notificationsByAccount[k] : [];
-        arr.forEach(item => {
-          if (item && !seenIds.has(item.id)) {
-            seenIds.add(item.id);
-            merged.push(item);
-          }
-        });
-      });
-      return merged.sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
-    };
-
-    const pushNotificationForAccount = (targetAccKey, message, actorName = "", actorEmail = "", actorUserId = "") => {
-      const targetNode = followGraphMap[targetAccKey];
-      const key = targetAccKey || getMyAccountKey();
-      const entry = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        ts: Date.now(),
-        text: String(message || ""),
-        actorName: actorName || "",
-        actorEmail: actorEmail || "",
-        actorUserId: actorUserId || "",
-        time: new Date().toLocaleString("ar", { dateStyle: "short", timeStyle: "short" }),
-        read: false
-      };
-      const aliases = getEquivalentKeysForAccount(key, targetNode?.name || "", targetNode?.email || "", targetNode?.userId || "");
-      aliases.forEach(aliasKey => {
-        const list = Array.isArray(notificationsByAccount[aliasKey]) ? notificationsByAccount[aliasKey] : [];
-        if (!list.some(x => x.id === entry.id)) {
-          notificationsByAccount[aliasKey] = [entry, ...list].slice(0, 80);
-        }
-      });
+    function pushNotificationForAccount(targetKey, text) {
+      const key = targetKey || getMyAccountKey();
+      const arr = Array.isArray(notificationsByAccount[key]) ? notificationsByAccount[key] : [];
+      notificationsByAccount[key] = [{ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ts: Date.now(), text, read: false }, ...arr].slice(0, 80);
       saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
       renderNotificationBadge();
-      broadcastStateChange();
-    };
-
-    const pushMyNotification = (message) => {
-      pushNotificationForAccount(getMyAccountKey(), message);
-    };
+      if (syncChannel) try { syncChannel.postMessage({ type: "sync" }); } catch (_) {}
+    }
 
     const renderNotificationBadge = () => {
-      const unread = getAccountNotifications().filter(n => !n.read).length;
-      if (!notifBadge) return;
+      const unread = (notificationsByAccount[getMyAccountKey()] || []).filter(n => !n.read).length;
       notifBadge.textContent = String(unread);
       notifBadge.classList.toggle("zero", unread === 0);
     };
 
-    const openNotificationsModal = () => {
-      if (enforceAdminBanScreen()) return;
-      toggleDrawer(false);
+    function toggleFollowUser(targetKey, targetName, targetEmail = "", targetUid = "") {
       ensureCurrentActorRegistered();
-      const myKey = getMyAccountKey();
-      const list = getAccountNotifications(myKey);
-      notifAccountLabel.textContent = `صندوق الإشعارات الخاص بالحساب: ${currentUser?.email || getCurrentActorName(itemAuthorNameInput?.value || "")}`;
-      if (!list.length) {
-        notifList.innerHTML = '<div class="empty-box">لا توجد إشعارات خاصة بهذا الحساب حالياً.</div>';
+      const meKey = getMyAccountKey();
+      const meName = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      if (!targetKey || targetKey === meKey) return;
+      syncActorNode(targetKey, targetName, targetEmail, targetUid);
+      const following = { ...getFollowingMap(meKey) };
+      if (following[targetKey]) {
+        delete following[targetKey];
+        followGraphMap[meKey].following = following;
+        pushNotificationForAccount(meKey, `ألغيت متابعة ${followGraphMap[targetKey].name}.`);
+        pushNotificationForAccount(targetKey, `قام ${meName} بإلغاء متابعة حسابك.`);
       } else {
-        notifList.innerHTML = list.map(n => `
-          <div class="notif-card ${n.read ? "" : "unread"}">
-            <div>${esc(n.text)}</div>
-            <div class="meta" style="margin-top:4px">${esc(n.time)}</div>
-          </div>
-        `).join("");
+        following[targetKey] = { key: targetKey, name: followGraphMap[targetKey].name, email: targetEmail, userId: targetUid };
+        followGraphMap[meKey].following = following;
+        pushNotificationForAccount(meKey, `بدأت بمتابعة ${followGraphMap[targetKey].name}.`);
+        pushNotificationForAccount(targetKey, `قام ${meName} بمتابعة حسابك الآن!`);
       }
-      notifModal.classList.add("open");
-    };
+      saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
+      renderDrawerCards(); renderPosts();
+      if (document.getElementById("socialPanelCard").style.display !== "none") renderSocialPanel();
+      if (activeViewedUser) openUserProfilePage(activeViewedUser.name, activeViewedUser.email, activeViewedUser.userId);
+    }
 
-    openNotifDrawerBtn.onclick = openNotificationsModal;
-    closeNotifBtn.onclick = () => notifModal.classList.remove("open");
-    notifModal.onclick = (e) => { if (e.target === notifModal) notifModal.classList.remove("open"); };
-    markAllReadBtn.onclick = () => {
-      const myKey = getMyAccountKey();
-      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const aliases = getEquivalentKeysForAccount(myKey, meName, currentUser?.email || "", currentUser?.id || "");
-      aliases.forEach(aliasKey => {
-        if (Array.isArray(notificationsByAccount[aliasKey])) {
-          notificationsByAccount[aliasKey] = notificationsByAccount[aliasKey].map(n => ({ ...n, read: true }));
+    /* Admin Bans */
+    const readLocalAdminBans = () => Array.isArray(safeParseJson(ADMIN_BANS_KEY, [])) ? safeParseJson(ADMIN_BANS_KEY, []) : [];
+    async function syncAdminBansFromCloud() {
+      try {
+        const { data, error } = await db.from("bans").select("*");
+        if (!error && Array.isArray(data)) {
+          adminFullBans = data.map(r => ({ id: String(r.id), name: r.name || "", email: (r.email || "").toLowerCase(), userId: r.user_id || "", nameNorm: normalizeProfanity(r.name || "") }));
+          saveJson(ADMIN_BANS_KEY, adminFullBans);
         }
-      });
-      saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
-      renderNotificationBadge();
-      openNotificationsModal();
+      } catch (_) {}
+      enforceAdminBanScreen();
+    }
+    function isAccountAdminBanned() {
+      if (isAdmin()) return false;
+      const bans = [...adminFullBans, ...readLocalAdminBans()];
+      const em = (currentUser?.email || "").toLowerCase();
+      const nn = normalizeProfanity(getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""));
+      return bans.some(b => (b.email && em && b.email === em) || (b.nameNorm && nn && b.nameNorm === nn));
+    }
+    function enforceAdminBanScreen() {
+      const banned = isAccountAdminBanned();
+      adminBanLockScreen.classList.toggle("active", banned);
+      if (banned) { document.body.style.overflow = "hidden"; return true; }
+      if (!commentsSheetBg.classList.contains("open")) document.body.style.overflow = "";
+      return false;
+    }
+
+    /* Avatars & UI Helpers */
+    const getAvatarSrc = (name, email = "", uid = "", isSelf = false) => {
+      if (isSelf && avatarsMap[getMyAccountKey()]) return avatarsMap[getMyAccountKey()];
+      for (const k of [email ? `email:${email.toLowerCase()}` : "", uid ? `uid:${uid}` : "", name ? `guest:${normalizeProfanity(name)}` : ""].filter(Boolean)) {
+        if (avatarsMap[k]) return avatarsMap[k];
+      }
+      return "";
+    };
+    const renderAvatar = (name, email = "", uid = "", isSelf = false, cls = "") => {
+      const src = getAvatarSrc(name, email, uid, isSelf);
+      const ch = esc((getSafeDisplayName(name, "م", email, uid) || "م").charAt(0));
+      return src ? `<img src="${esc(src)}" alt="" class="avatar ${cls}" />` : `<span class="avatar ${cls}">${ch}</span>`;
+    };
+    const renderUserTrigger = (name, fallback, email = "", uid = "", isSelf = false, cls = "") => {
+      const safe = getSafeDisplayName(name, fallback, email, uid);
+      const v = isAlwaysVerifiedEmail(email) ? `<span class="v-badge">✓</span>` : "";
+      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span>${esc(safe)}</span>${v}</button>`;
+    };
+    const renderFollowBtn = (name, email = "", uid = "") => {
+      const tk = getPeerAccountKey(name, email, uid);
+      if (!tk || tk === getMyAccountKey()) return "";
+      const active = isFollowingTarget(tk);
+      return `<button type="button" class="${active ? "btn-green" : "btn-fb"} btn-sm toggle-follow-btn" data-fkey="${esc(tk)}" data-fname="${esc(getSafeDisplayName(name, "عضو في السوق", email, uid))}" data-femail="${esc(email)}" data-fuid="${esc(uid)}">${active ? "متابَع ✓" : "+ متابعة"}</button>`;
     };
 
-    /* Render Drawer Cards (Self + Admin Account Card) */
     function renderDrawerCards() {
-      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      drawerSelfInfo.innerHTML = renderVerifiedName(meName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true);
-      const adminFollowersCount = getFollowersList(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL, "").length;
-      const isSelfAdmin = isAdmin();
-      drawerAdminProfileSlot.innerHTML = `
-        <div>
-          ${renderUserProfileTrigger(DEVELOPER_NAME, DEVELOPER_NAME, DEVELOPER_EMAIL, "", isSelfAdmin, "avatar-sm")}
-          <div class="meta">${adminFollowersCount} متابع • ${esc(DEVELOPER_EMAIL)}</div>
-        </div>
-        <div>${isSelfAdmin ? "" : renderFollowButton(DEVELOPER_NAME, DEVELOPER_EMAIL, "")}</div>
+      const meName = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      document.getElementById("drawerSelfInfo").innerHTML = renderUserTrigger(meName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true);
+      const adminFollowers = getFollowersList(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL, "").length;
+      document.getElementById("drawerAdminProfileSlot").innerHTML = `
+        <div>${renderUserTrigger(DEVELOPER_NAME, DEVELOPER_NAME, DEVELOPER_EMAIL, "", isAdmin(), "avatar-sm")}<div class="meta">${adminFollowers} متابع</div></div>
+        <div>${isAdmin() ? "" : renderFollowBtn(DEVELOPER_NAME, DEVELOPER_EMAIL, "")}</div>
       `;
     }
 
-    drawerAdminProfileSlot.addEventListener("click", (e) => {
-      const fBtn = e.target.closest(".toggle-follow-btn");
-      if (fBtn) {
-        toggleFollowUser(fBtn.getAttribute("data-fkey"), fBtn.getAttribute("data-fname"), fBtn.getAttribute("data-femail"), fBtn.getAttribute("data-fuid"));
-      }
-    });
+    const extractPhone = (p) => p.contact_phone || (String(p.description || "").match(/رقم التواصل:\s*([^\n]+)/)?.[1]?.trim() || "");
+    const cleanDesc = (d) => String(d || "").replace(/\n?رقم التواصل:\s*[^\n]+/g, "").trim();
 
-    /* Top Nav & Drawer Shortcut Controls */
-    const setActiveTopTab = (tabName) => {
-      document.querySelectorAll(".fb-tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === tabName));
-    };
-
-    const goSearchFocus = () => {
-      toggleDrawer(false);
-      setActiveTopTab("feed");
-      searchCard.style.display = "block";
-      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
-      searchInput.focus();
-    };
-
-    document.getElementById("navFeedBtn").onclick = () => {
-      setActiveTopTab("feed");
-      socialPanelCard.style.display = "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-    document.getElementById("menuGoFeedBtn").onclick = () => {
-      toggleDrawer(false);
-      setActiveTopTab("feed");
-      socialPanelCard.style.display = "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    document.getElementById("navSocialBtn").onclick = () => {
+    /* Posts Feed */
+    function renderPosts() {
       if (enforceAdminBanScreen()) return;
-      setActiveTopTab("social");
-      socialPanelCard.style.display = "block";
-      renderSocialPanel();
-      socialPanelCard.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-    document.getElementById("menuGoSocialBtn").onclick = () => {
-      toggleDrawer(false);
-      document.getElementById("navSocialBtn").click();
-    };
-
-    const focusComposer = () => {
-      if (enforceAdminBanScreen()) return;
-      toggleDrawer(false);
-      setActiveTopTab("create");
-      composerCard.scrollIntoView({ behavior: "smooth", block: "start" });
-      document.getElementById("itemTitle")?.focus();
-    };
-    document.getElementById("navCreateBtn").onclick = focusComposer;
-    document.getElementById("topQuickPostBtn").onclick = focusComposer;
-    document.getElementById("menuGoCreateBtn").onclick = focusComposer;
-
-    document.getElementById("topSearchToggleBtn").onclick = goSearchFocus;
-    document.getElementById("menuGoSearchBtn").onclick = goSearchFocus;
-    searchNowBtn.onclick = () => {
-      renderPosts();
-      postsList.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
-    document.getElementById("navNotifsBtn").onclick = () => { setActiveTopTab("notifs"); openNotificationsModal(); };
-    document.getElementById("navProfileBtn").onclick = () => { setActiveTopTab("profile"); openProfileModal(); };
-    document.getElementById("menuGoProfileBtn").onclick = () => { toggleDrawer(false); openProfileModal(); };
-
-    document.getElementById("closeSocialPanelBtn").onclick = () => {
-      socialPanelCard.style.display = "none";
-      setActiveTopTab("feed");
-    };
-
-    document.querySelectorAll(".social-sub-btn").forEach(btn => {
-      btn.onclick = () => {
-        socialSubTab = btn.getAttribute("data-sub") || "followers";
-        document.querySelectorAll(".social-sub-btn").forEach(b => {
-          const isCur = b.getAttribute("data-sub") === socialSubTab;
-          b.className = `${isCur ? "btn-fb" : "btn-soft"} btn-sm social-sub-btn`;
-        });
-        renderSocialPanel();
-      };
-    });
-
-    function renderSocialPanel() {
-      ensureCurrentActorRegistered();
-      const meKey = getMyAccountKey();
-      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const followers = getFollowersList(meKey, meName, currentUser?.email || "", currentUser?.id || "");
-      const following = getFollowingList(meKey);
-      const discoverMap = new Map();
-
-      Object.values(followGraphMap).forEach(node => {
-        if (!node || !node.key || node.key === meKey) return;
-        const k = getPeerAccountKey(node.name, node.email, node.userId);
-        if (k && k !== meKey && !discoverMap.has(k)) {
-          discoverMap.set(k, { key: k, name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId), email: node.email || "", userId: node.userId || "" });
-        }
+      const qRaw = searchInput.value.trim();
+      const qNorm = normalizeProfanity(qRaw);
+      const list = allPosts.filter(p => {
+        if (!qNorm) return true;
+        return normalizeProfanity(`${p.title} ${p.description} ${getSafeDisplayName(p.author_name, "", p.author_email, p.user_id)} ${extractPhone(p)}`).includes(qNorm);
       });
-      allPosts.forEach(p => {
-        const k = getPeerAccountKey(p.author_name, p.author_email, p.user_id);
-        if (k && k !== meKey && !discoverMap.has(k)) {
-          discoverMap.set(k, { key: k, name: getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.userId), email: p.author_email || "", userId: p.user_id || "" });
-        }
-      });
+      searchResultHint.style.display = qRaw ? "block" : "none";
+      searchResultHint.textContent = `نتائج البحث عن "${qRaw}": ${list.length} منشور`;
+      if (!list.length) { postsList.innerHTML = '<div class="fb-card empty-box">لا توجد منشورات مطابقة.</div>'; return; }
 
-      const list = socialSubTab === "following"
-        ? following
-        : socialSubTab === "discover"
-          ? Array.from(discoverMap.values())
-          : followers;
+      postsList.innerHTML = list.map(p => {
+        const cmts = commentsByPost[p.id] || [];
+        const img = (p.image_url || "").trim();
+        const okImg = /^https?:\/\//i.test(img) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(img);
+        const liked = likedIds.has(String(p.id));
+        const likes = Number(p.likes_count || 0);
+        const phone = extractPhone(p);
+        const fCount = getFollowersList(getPeerAccountKey(p.author_name, p.author_email, p.user_id), p.author_name, p.author_email, p.user_id).length;
+        const canDel = isAdmin() || localOwnedPostIds.has(String(p.id)) || (currentUser && String(currentUser.id) === String(p.user_id));
 
-      if (!list.length) {
-        socialPanelList.innerHTML = `<div class="empty-box">${
-          socialSubTab === "followers"
-            ? "لا يوجد متابعون يظهرون لهذا الحساب حالياً."
-            : socialSubTab === "following"
-              ? "أنت لا تتابع أحداً بعد."
-              : "لا توجد حسابات أخرى ظاهرة حالياً."
-        }</div>`;
-        return;
-      }
-
-      socialPanelList.innerHTML = list.map(person => {
-        const iFollow = isFollowingTarget(person.key, meKey);
         return `
-          <div class="list-item-row">
-            <div>
-              ${renderUserProfileTrigger(person.name, "عضو في السوق", person.email, person.userId)}
-              <div class="meta">${socialSubTab === "followers" ? "يتابعك" : iFollow ? "متابَع" : "عضو في السوق العام"}</div>
+          <article class="fb-card">
+            <div class="post-header">
+              <div>
+                <div>${renderUserTrigger(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</div>
+                <div class="meta">${fCount} متابع • ${esc(fmtShortTime(p.created_at))}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="price-pill">${esc(String(p.price))} $</span>
+                ${renderFollowBtn(p.author_name, p.author_email, p.user_id)}
+              </div>
             </div>
-            <div>${renderFollowButton(person.name, person.email, person.userId)}</div>
-          </div>
-        `;
+            <h3 class="post-title-line">${esc(p.title)}</h3>
+            ${phone ? `<div class="phone-chip">📞 <a href="tel:${esc(phone.replace(/[^+\d]/g, ""))}">${esc(phone)}</a></div>` : ""}
+            <p class="post-desc">${esc(cleanDesc(p.description))}</p>
+            ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-photo" loading="lazy" />` : ""}
+            <div class="counts-bar">
+              <div class="counts-right"><span class="like-badge-icon">👍</span><span>${likes}</span></div>
+              <div class="counts-left">
+                <button type="button" class="link-stat open-cmt-sheet-btn" data-pid="${esc(p.id)}">${cmts.length} تعليق</button>
+                <button type="button" class="link-stat contact-post-btn" data-pid="${esc(p.id)}">طلب المنتج</button>
+              </div>
+            </div>
+            <div class="fb-actions-row">
+              <button type="button" class="fb-act-btn like-btn ${liked ? "liked" : ""}" data-id="${esc(p.id)}" data-likes="${likes}">👍 ${liked ? "أعجبني" : "إعجاب"}</button>
+              <button type="button" class="fb-act-btn open-cmt-sheet-btn" data-pid="${esc(p.id)}">💬 تعليق</button>
+              <button type="button" class="fb-act-btn contact-post-btn" data-pid="${esc(p.id)}">✉️ تواصل</button>
+            </div>
+            ${canDel ? `<div class="secondary-post-bar"><button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف المنشور</button></div>` : ""}
+          </article>`;
       }).join("");
     }
 
-    socialPanelList.addEventListener("click", (e) => {
-      const fBtn = e.target.closest(".toggle-follow-btn");
-      if (fBtn) {
-        toggleFollowUser(fBtn.getAttribute("data-fkey"), fBtn.getAttribute("data-fname"), fBtn.getAttribute("data-femail"), fBtn.getAttribute("data-fuid"));
-      }
-    });
-
-    /* Comments Bottom Sheet Logic + Swipe Down to Close */
+    /* Comments Bottom Sheet + Swipe Down */
     function openCommentsSheet(postId) {
       if (enforceAdminBanScreen()) return;
       activeCommentPostId = String(postId);
@@ -1627,178 +947,102 @@
       renderCommentsSheetContent();
       commentsSheetBg.classList.add("open");
       document.body.style.overflow = "hidden";
-      const meName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      cmtSheetInput.placeholder = `تعليق باسم ${meName}...`;
+      cmtSheetInput.placeholder = `تعليق باسم ${getCurrentActorName(document.getElementById("itemAuthorName")?.value || "")}...`;
     }
-
     function closeCommentsSheet() {
       commentsSheetBg.classList.remove("open");
       commentsSheet.style.transform = "translateY(0)";
       activeCommentPostId = null;
       document.body.style.overflow = "";
     }
-
-    closeCmtSheetBtn.onclick = closeCommentsSheet;
+    document.getElementById("closeCmtSheetBtn").onclick = closeCommentsSheet;
     commentsSheetBg.onclick = (e) => { if (e.target === commentsSheetBg) closeCommentsSheet(); };
 
-    let dragStartY = 0;
-    let dragCurrentY = 0;
-    let isDraggingSheet = false;
+    let dragStartY = 0, dragDY = 0, dragging = false;
+    cmtDragArea.addEventListener("touchstart", (e) => { dragging = true; dragStartY = e.touches[0].clientY; dragDY = 0; commentsSheet.style.transition = "none"; }, { passive: true });
+    cmtDragArea.addEventListener("touchmove", (e) => { if (!dragging) return; dragDY = Math.max(0, e.touches[0].clientY - dragStartY); commentsSheet.style.transform = `translateY(${dragDY}px)`; }, { passive: true });
+    cmtDragArea.addEventListener("touchend", () => { if (!dragging) return; dragging = false; commentsSheet.style.transition = "transform .22s ease"; dragDY > 110 ? closeCommentsSheet() : (commentsSheet.style.transform = "translateY(0)"); });
 
-    const startSheetDrag = (y) => {
-      isDraggingSheet = true;
-      dragStartY = y;
-      dragCurrentY = 0;
-      commentsSheet.style.transition = "none";
-    };
-    const moveSheetDrag = (y) => {
-      if (!isDraggingSheet) return;
-      const dy = y - dragStartY;
-      if (dy > 0) {
-        dragCurrentY = dy;
-        commentsSheet.style.transform = `translateY(${dy}px)`;
-      }
-    };
-    const endSheetDrag = () => {
-      if (!isDraggingSheet) return;
-      isDraggingSheet = false;
-      commentsSheet.style.transition = "transform .22s ease";
-      if (dragCurrentY > 110) {
-        closeCommentsSheet();
-      } else {
-        commentsSheet.style.transform = "translateY(0)";
-      }
-      dragCurrentY = 0;
-    };
-
-    cmtDragArea.addEventListener("touchstart", (e) => startSheetDrag(e.touches[0].clientY), { passive: true });
-    cmtDragArea.addEventListener("touchmove", (e) => moveSheetDrag(e.touches[0].clientY), { passive: true });
-    cmtDragArea.addEventListener("touchend", endSheetDrag);
-
-    cmtDragArea.addEventListener("mousedown", (e) => startSheetDrag(e.clientY));
-    window.addEventListener("mousemove", (e) => moveSheetDrag(e.clientY));
-    window.addEventListener("mouseup", endSheetDrag);
-
-    cmtEmojiBar.onclick = (e) => {
-      const btn = e.target.closest(".emoji-btn");
-      if (!btn) return;
-      cmtSheetInput.value += btn.getAttribute("data-em") || "";
-      cmtSheetInput.focus();
+    document.getElementById("cmtEmojiBar").onclick = (e) => {
+      const b = e.target.closest(".emoji-btn");
+      if (b) { cmtSheetInput.value += b.dataset.em; cmtSheetInput.focus(); }
     };
 
     function renderCommentsSheetContent() {
-      if (!activeCommentPostId) return;
       const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
-      const visibleCmts = (commentsByPost[activeCommentPostId] || []).filter(c => !isHiddenDueToBlock(c.commenter_name, c.commenter_email, c.user_id));
+      const cmts = commentsByPost[activeCommentPostId] || [];
       cmtSheetStats.textContent = `👍 ${post ? Number(post.likes_count || 0) : 0}`;
-      cmtSheetTitle.textContent = `${visibleCmts.length} تعليق`;
+      cmtSheetTitle.textContent = `${cmts.length} تعليق`;
 
-      if (!visibleCmts.length) {
-        cmtSheetBody.innerHTML = '<div class="empty-box">لا توجد تعليقات بعد. كن أول من يعلق!</div>';
-        return;
-      }
+      if (!cmts.length) { cmtSheetBody.innerHTML = '<div class="empty-box">لا توجد تعليقات بعد.</div>'; return; }
+      cmtSheetBody.innerHTML = cmts.map(c => {
+        const cid = String(c.id);
+        const op = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" };
+        const replies = repliesByComment[cid] || [];
+        const replyFormOpen = openReplyBoxIds.has(cid);
+        const showDel = isAdmin() || (post && String(currentUser?.id) === String(post.user_id)) || (!c.user_id && !isAlwaysVerifiedEmail(c.commenter_email));
 
-      cmtSheetBody.innerHTML = visibleCmts.map(c => {
-        const op = commentOpinions[String(c.id)] || { agree: 0, disagree: 0, mine: "" };
-        const replies = repliesByComment[String(c.id)] || [];
-        const showDelCmt = canDeleteComment(c, post);
-        const repliesHtml = replies.length
-          ? `<div class="cmt-replies-fb">${replies.map(r => `
-              <div class="cmt-reply-item">
-                <strong>${esc(r.author)}</strong> <span class="meta">• ${esc(r.time)}</span>
-                <div style="margin-top:2px">${esc(r.body)}</div>
-              </div>`).join("")}</div>`
-          : "";
         return `
           <div class="cmt-item">
             ${renderAvatar(c.commenter_name, c.commenter_email, c.user_id, false, "avatar-sm")}
             <div class="cmt-content-wrap">
               <div class="cmt-bubble-fb">
                 <div class="cmt-author-line">
-                  ${renderUserProfileTrigger(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id, false, "")}
-                  <span class="meta">• ${esc(fmtDate(c.created_at))}</span>
+                  ${renderUserTrigger(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id)}
+                  <span class="cmt-time-short">${esc(fmtShortTime(c.created_at))}</span>
                 </div>
                 <div class="cmt-text-fb">${esc(c.body)}</div>
               </div>
               <div class="cmt-actions-fb">
-                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "agree" ? "active" : ""}" data-cid="${esc(c.id)}" data-op="agree">👍 أعجبني (${op.agree || 0})</button>
-                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "disagree" ? "active" : ""}" data-cid="${esc(c.id)}" data-op="disagree">👎 غير موافق (${op.disagree || 0})</button>
-                <button type="button" class="cmt-action-link sheet-toggle-reply-btn" data-cid="${esc(c.id)}">رد (${replies.length})</button>
-                ${showDelCmt ? `<button type="button" class="cmt-action-link del-cmt" style="color:var(--err)" data-cid="${esc(c.id)}">حذف</button>` : ""}
+                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "agree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="agree">أعجبني ${op.agree ? `(${op.agree})` : ""}</button>
+                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "disagree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="disagree">غير موافق ${op.disagree ? `(${op.disagree})` : ""}</button>
+                <button type="button" class="cmt-action-link toggle-reply-btn" data-cid="${esc(cid)}">رد ${replies.length ? `(${replies.length})` : ""}</button>
+                ${showDel ? `<button type="button" class="cmt-action-link del-cmt" style="color:var(--err)" data-cid="${esc(cid)}">حذف</button>` : ""}
               </div>
-              ${repliesHtml}
-              <form class="cmt-sheet-footer" data-rform="${esc(c.id)}" style="border:none;padding:6px 0 0;background:transparent">
+              ${replies.length ? `<div class="cmt-replies-fb">${replies.map(r => `<div class="cmt-reply-item"><strong>${esc(r.author)}</strong> <span class="cmt-time-short">${esc(fmtShortTime(r.ts))}</span><div>${esc(r.body)}</div></div>`).join("")}</div>` : ""}
+              <form class="reply-inline-form ${replyFormOpen ? "open" : ""}" data-rform="${esc(cid)}">
                 <input type="text" name="replyBody" placeholder="اكتب رداً..." required />
-                <button type="submit" class="btn-soft btn-sm">رد</button>
+                <button type="submit" class="btn-fb btn-sm">رد</button>
               </form>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     cmtSheetBody.onclick = async (e) => {
-      if (enforceAdminBanScreen()) return;
       const opBtn = e.target.closest(".opinion-btn");
       if (opBtn) {
-        const cid = String(opBtn.getAttribute("data-cid") || "");
-        const opType = String(opBtn.getAttribute("data-op") || "");
+        const cid = opBtn.dataset.cid, opType = opBtn.dataset.op;
         const cur = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" };
-        if (cur.mine === opType) {
-          cur[opType] = Math.max(0, (cur[opType] || 0) - 1);
-          cur.mine = "";
-        } else {
-          if (cur.mine) cur[cur.mine] = Math.max(0, (cur[cur.mine] || 0) - 1);
-          cur[opType] = (cur[opType] || 0) + 1;
-          cur.mine = opType;
-        }
-        commentOpinions[cid] = cur;
-        saveJson(OPINION_KEY, commentOpinions);
+        if (cur.mine === opType) { cur[opType] = Math.max(0, cur[opType] - 1); cur.mine = ""; }
+        else { if (cur.mine) cur[cur.mine] = Math.max(0, cur[cur.mine] - 1); cur[opType] = (cur[opType] || 0) + 1; cur.mine = opType; }
+        commentOpinions[cid] = cur; saveJson(OPINION_KEY, commentOpinions); renderCommentsSheetContent(); return;
+      }
+      const rBtn = e.target.closest(".toggle-reply-btn");
+      if (rBtn) {
+        const cid = rBtn.dataset.cid;
+        openReplyBoxIds.has(cid) ? openReplyBoxIds.delete(cid) : openReplyBoxIds.add(cid);
         renderCommentsSheetContent();
+        cmtSheetBody.querySelector(`form[data-rform="${CSS.escape(cid)}"] input`)?.focus();
         return;
       }
-
-      const rToggle = e.target.closest(".sheet-toggle-reply-btn");
-      if (rToggle) {
-        const cid = String(rToggle.getAttribute("data-cid") || "");
-        const box = cmtSheetBody.querySelector(`form[data-rform="${CSS.escape(cid)}"] input[name="replyBody"]`);
-        if (box) box.focus();
-        return;
-      }
-
-      const delCmt = e.target.closest(".del-cmt");
-      if (delCmt) {
-        const cid = String(delCmt.getAttribute("data-cid"));
-        const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
-        const cmt = (commentsByPost[activeCommentPostId] || []).find(c => String(c.id) === cid);
-        if (!cmt || !canDeleteComment(cmt, post)) {
-          alert("غير مسموح لك حذف هذا التعليق.");
-          return;
-        }
-        if (!confirm("حذف التعليق؟")) return;
-        const { error } = await db.from("comments").delete().eq("id", cid);
-        if (!error) {
-          await loadData();
-          renderCommentsSheetContent();
-        }
+      const delBtn = e.target.closest(".del-cmt");
+      if (delBtn && confirm("حذف التعليق؟")) {
+        await db.from("comments").delete().eq("id", delBtn.dataset.cid);
+        await loadData(); renderCommentsSheetContent();
       }
     };
 
     cmtSheetBody.onsubmit = (e) => {
-      const rform = e.target.closest("[data-rform]");
-      if (!rform) return;
+      const f = e.target.closest("[data-rform]");
+      if (!f) return;
       e.preventDefault();
-      const cid = String(rform.getAttribute("data-rform") || "");
-      const inp = rform.querySelector('input[name="replyBody"]');
-      const body = inp?.value.trim() || "";
-      if (!cid || !body) return;
-      const author = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const chk = scanContent(`${author} ${body}`, 1, true);
-      if (!chk.safe) { alert(chk.reason); return; }
-      repliesByComment[cid] = [
-        ...(repliesByComment[cid] || []),
-        { author, body, time: new Date().toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" }) }
-      ];
+      const cid = f.dataset.rform, inp = f.querySelector("input"), body = inp.value.trim();
+      if (!body) return;
+      const chk = scanContent(body, 1, true);
+      if (!chk.safe) { alert(chk.reason); addLog(chk.reason); return; }
+      const author = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      repliesByComment[cid] = [...(repliesByComment[cid] || []), { author, body, ts: new Date().toISOString() }];
       saveJson(REPLIES_KEY, repliesByComment);
       inp.value = "";
       renderCommentsSheetContent();
@@ -1809,580 +1053,14 @@
       if (enforceAdminBanScreen() || !activeCommentPostId) return;
       const body = cmtSheetInput.value.trim();
       if (!body) return;
-      const commenter_name = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const chk = scanContent(`${commenter_name} ${body}`, 1, true);
-      if (!chk.safe) { alert(chk.reason); return; }
-
-      const { error } = await db.from("comments").insert([{
-        post_id: activeCommentPostId,
-        commenter_name,
-        body,
-        user_id: currentUser?.id || null,
-        commenter_email: currentUser?.email || null
-      }]);
-      if (!error) {
-        cmtSheetInput.value = "";
-        const targetPost = allPosts.find(p => String(p.id) === String(activeCommentPostId));
-        if (targetPost) {
-          const ownerKey = getPeerAccountKey(targetPost.author_name, targetPost.author_email, targetPost.user_id);
-          if (ownerKey !== getMyAccountKey()) {
-            pushNotificationForAccount(ownerKey, `علّق ${commenter_name} على منشورك "${targetPost.title}": "${body}".`, commenter_name, currentUser?.email || "", currentUser?.id || "");
-          }
-        }
-        await loadData();
-        renderCommentsSheetContent();
-      }
+      const chk = scanContent(body, 1, true);
+      if (!chk.safe) { alert(chk.reason); addLog(chk.reason); return; }
+      const name = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      const { error } = await db.from("comments").insert([{ post_id: activeCommentPostId, commenter_name: name, body, user_id: currentUser?.id || null, commenter_email: currentUser?.email || null }]);
+      if (!error) { cmtSheetInput.value = ""; await loadData(); renderCommentsSheetContent(); }
     };
 
-    /* Blocks & Admin Bans */
-    const getMyBlockedSet = () => {
-      const arr = userBlocksMap[getMyAccountKey()] || [];
-      return new Set(arr.map(x => String(x.key)));
-    };
-    const getMyBlockedEntries = () => Array.isArray(userBlocksMap[getMyAccountKey()]) ? userBlocksMap[getMyAccountKey()] : [];
-    const isBlockedByPeer = (peerKey) => {
-      if (!peerKey || isAdmin()) return false;
-      const peerList = Array.isArray(userBlocksMap[peerKey]) ? userBlocksMap[peerKey] : [];
-      const meKey = getMyAccountKey();
-      const meNameNorm = normalizeAdminIdentity(getCurrentActorName(itemAuthorNameInput?.value || ""));
-      return peerList.some(b => String(b.key) === meKey || (meNameNorm && b.nameNorm && b.nameNorm === meNameNorm));
-    };
-    const isHiddenDueToBlock = (nameValue, emailValue = "", userIdValue = "") => {
-      if (isAdmin()) return false;
-      const peerKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
-      return getMyBlockedSet().has(peerKey) || isBlockedByPeer(peerKey);
-    };
-
-    function toggleUserBlock(nameValue, emailValue = "", userIdValue = "") {
-      const peerKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
-      const myKey = getMyAccountKey();
-      if (!peerKey || peerKey === myKey || isAlwaysVerifiedEmail(emailValue)) return;
-      const safeName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
-      const currentList = getMyBlockedEntries();
-      const exists = currentList.some(item => String(item.key) === peerKey);
-      if (exists) {
-        userBlocksMap[myKey] = currentList.filter(item => String(item.key) !== peerKey);
-        saveJson(USER_BLOCKS_KEY, userBlocksMap);
-        pushMyNotification(`قمت بإلغاء حظر ${safeName}.`);
-      } else {
-        userBlocksMap[myKey] = [...currentList, { key: peerKey, name: safeName, email: emailValue || "", userId: userIdValue || "", nameNorm: normalizeAdminIdentity(safeName) }];
-        saveJson(USER_BLOCKS_KEY, userBlocksMap);
-        pushMyNotification(`قمت بحظر ${safeName}.`);
-      }
-      renderPosts();
-      if (profileModal.classList.contains("open")) openProfileModal();
-    }
-
-    function readLocalAdminBans() {
-      const parsed = safeParseJson(ADMIN_BANS_KEY, []);
-      return Array.isArray(parsed) ? parsed : [];
-    }
-
-    async function syncAdminBansFromCloud() {
-      try {
-        const { data, error } = await db.from("bans").select("*");
-        if (!error && Array.isArray(data)) {
-          const cloudMapped = data.map(row => ({
-            id: String(row.id || `${row.email || row.user_id || row.name || Math.random()}`),
-            name: String(row.name || row.target_name || "حساب محظور"),
-            email: String(row.email || row.target_email || "").trim().toLowerCase(),
-            userId: String(row.user_id || row.target_user_id || "").trim(),
-            nameNorm: normalizeAdminIdentity(row.name || row.target_name || ""),
-            bannedAt: row.created_at ? fmtDate(row.created_at) : ""
-          }));
-          const localList = readLocalAdminBans();
-          const merged = [...cloudMapped];
-          for (const lb of localList) {
-            if (!merged.some(m => (lb.email && m.email === lb.email) || (lb.userId && m.userId === lb.userId) || (lb.nameNorm && m.nameNorm === lb.nameNorm))) {
-              merged.push(lb);
-            }
-          }
-          adminFullBans = merged;
-          saveJson(ADMIN_BANS_KEY, adminFullBans);
-          enforceAdminBanScreen();
-        }
-      } catch (_) {}
-    }
-
-    function isAccountAdminBanned() {
-      if (isAdmin()) return false;
-      const bansList = [...adminFullBans, ...readLocalAdminBans()];
-      if (!bansList.length) return false;
-      const emails = new Set();
-      const ids = new Set();
-      const names = new Set();
-      if (currentUser?.email) emails.add(String(currentUser.email).trim().toLowerCase());
-      if (currentUser?.id) ids.add(String(currentUser.id).trim());
-      const actorNorm = normalizeAdminIdentity(getCurrentActorName(itemAuthorNameInput?.value || ""));
-      if (actorNorm) names.add(actorNorm);
-      return bansList.some(b =>
-        (b.email && emails.has(String(b.email).toLowerCase())) ||
-        (b.userId && ids.has(String(b.userId))) ||
-        (b.nameNorm && b.nameNorm !== "عضوفيالسوق" && names.has(b.nameNorm))
-      );
-    }
-
-    function enforceAdminBanScreen() {
-      const banned = isAccountAdminBanned();
-      adminBanLockScreen.classList.toggle("active", banned);
-      if (banned) {
-        adminBanLockDetails.textContent = "تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.";
-        document.body.style.overflow = "hidden";
-        return true;
-      }
-      if (!commentsSheetBg.classList.contains("open")) document.body.style.overflow = "";
-      return false;
-    }
-
-    async function applyAdminFullBan(targetName, targetEmail = "", targetUserId = "", targetPostId = "") {
-      if (!isAdmin() || isAlwaysVerifiedEmail(targetEmail)) return;
-      const cleanName = getSafeDisplayName(targetName, "حساب مخالف", targetEmail, targetUserId);
-      if (!confirm(`إعطاء باند كامل للحساب "${cleanName}"؟`)) return;
-      const entry = {
-        id: `${Date.now()}`,
-        name: cleanName,
-        email: String(targetEmail || "").toLowerCase(),
-        userId: String(targetUserId || ""),
-        nameNorm: normalizeAdminIdentity(cleanName),
-        bannedAt: new Date().toLocaleString("ar", { dateStyle: "medium", timeStyle: "short" })
-      };
-      adminFullBans = [entry, ...adminFullBans];
-      saveJson(ADMIN_BANS_KEY, adminFullBans);
-      try { await db.from("bans").insert([{ name: entry.name, email: entry.email || null, user_id: entry.userId || null }]); } catch (_) {}
-      if (targetPostId) {
-        await db.from("comments").delete().eq("post_id", targetPostId);
-        await db.from("posts").delete().eq("id", targetPostId);
-      }
-      await loadData();
-    }
-
-    async function removeAdminFullBan(banId) {
-      if (!isAdmin()) return;
-      const targetBan = adminFullBans.find(b => String(b.id) === String(banId));
-      adminFullBans = adminFullBans.filter(b => String(b.id) !== String(banId));
-      saveJson(ADMIN_BANS_KEY, adminFullBans);
-      if (targetBan?.email) try { await db.from("bans").delete().eq("email", targetBan.email); } catch (_) {}
-      openProfileModal();
-    }
-
-    /* Image AI Moderation */
-    function fileToHtmlImage(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("تعذر قراءة الصورة."));
-        reader.onload = (e) => {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onerror = () => reject(new Error("تعذر تحميل الصورة."));
-          img.onload = () => resolve(img);
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function loadNsfwAiModel() {
-      if (nsfwModelPromise) return await nsfwModelPromise;
-      nsfwModelPromise = (async () => {
-        const lib = window.nsfwjs;
-        if (!lib || typeof lib.load !== "function") return null;
-        try { return await lib.load(); } catch (_) { return null; }
-      })();
-      return await nsfwModelPromise;
-    }
-
-    async function isImageAllowed(file) {
-      if (!file) return { allowed: true, reason: "" };
-      if (!String(file.type || "").startsWith("image/")) return { allowed: false, reason: "يرجى اختيار صورة صالحة فقط." };
-      try {
-        const img = await fileToHtmlImage(file);
-        const model = await loadNsfwAiModel();
-        if (model) {
-          const preds = await model.classify(img);
-          const getProb = (n) => preds.find(p => String(p.className).toLowerCase() === n.toLowerCase())?.probability || 0;
-          if (getProb("Porn") >= 0.12 || getProb("Hentai") >= 0.12 || getProb("Sexy") >= 0.30) {
-            return { allowed: false, reason: "تم حظر الصورة بواسطة الذكاء الاصطناعي." };
-          }
-        }
-      } catch (_) {}
-      return { allowed: true, reason: "" };
-    }
-
-    async function prepareImageFile(file) {
-      if (!file) return null;
-      return new Promise((resolve) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        img.onload = () => {
-          const maxDim = 1280;
-          let w = img.naturalWidth, h = img.naturalHeight;
-          if (w > maxDim || h > maxDim) {
-            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-          }
-          const c = document.createElement("canvas");
-          c.width = w; c.height = h;
-          c.getContext("2d")?.drawImage(img, 0, 0, w, h);
-          c.toBlob((blob) => {
-            URL.revokeObjectURL(url);
-            resolve(blob ? new File([blob], "photo.jpg", { type: "image/jpeg" }) : file);
-          }, "image/jpeg", 0.82);
-        };
-        img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
-        img.src = url;
-      });
-    }
-
-    const readDataUrl = (f) => new Promise((res, rej) => {
-      const r = new FileReader();
-      r.onload = () => res(r.result);
-      r.onerror = () => rej(new Error("تعذر قراءة الصورة."));
-      r.readAsDataURL(f);
-    });
-
-    async function uploadImg(f) {
-      if (!f) return "";
-      const mod = await isImageAllowed(f);
-      if (!mod.allowed) throw new Error(mod.reason);
-      const ready = await prepareImageFile(f);
-      try {
-        const path = `posts/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
-        const { error } = await db.storage.from("market-images").upload(path, ready, { cacheControl: "3600", upsert: false });
-        if (!error) {
-          const { data } = db.storage.from("market-images").getPublicUrl(path);
-          if (data?.publicUrl) return data.publicUrl;
-        }
-      } catch (_) {}
-      return await readDataUrl(ready);
-    }
-
-    /* Avatars & Helpers */
-    const getAvatarSrc = (nameValue, emailValue = "", userIdValue = "", isSelf = false) => {
-      if (isSelf && avatarsMap[getMyAccountKey()]) return avatarsMap[getMyAccountKey()];
-      const candidates = [
-        emailValue ? `email:${String(emailValue).toLowerCase()}` : "",
-        userIdValue ? `uid:${String(userIdValue)}` : "",
-        nameValue ? `guest:${normalizeAdminIdentity(nameValue)}` : ""
-      ].filter(Boolean);
-      for (const k of candidates) if (avatarsMap[k]) return avatarsMap[k];
-      return "";
-    };
-
-    const renderAvatar = (nameValue, emailValue = "", userIdValue = "", isSelf = false, extraClass = "") => {
-      const src = getAvatarSrc(nameValue, emailValue, userIdValue, isSelf);
-      const label = esc((getSafeDisplayName(nameValue, "م", emailValue, userIdValue) || "م").trim().charAt(0) || "م");
-      if (src && /^data:image\/|^https?:\/\//i.test(src)) return `<img src="${esc(src)}" alt="صورة" class="avatar ${extraClass}" />`;
-      return `<span class="avatar ${extraClass}">${label}</span>`;
-    };
-
-    const renderVerifiedName = (nameValue, fallbackName, emailValue = "", userIdValue = "", isSelf = false, avatarExtra = "") => {
-      const verified = isVerifiedAdminRecord(emailValue, nameValue, userIdValue);
-      const safeName = esc(verified ? (nameValue || fallbackName || DEVELOPER_NAME) : getSafeDisplayName(nameValue, fallbackName, emailValue, userIdValue));
-      const badge = verified ? `<span class="v-badge">✓</span>` : "";
-      return `<span style="display:inline-flex;align-items:center;gap:6px">${renderAvatar(nameValue, emailValue, userIdValue, isSelf, avatarExtra)}<span>${safeName}</span>${badge}</span>`;
-    };
-
-    const renderUserProfileTrigger = (nameValue, fallbackName, emailValue = "", userIdValue = "", isSelf = false, avatarExtra = "") => {
-      const safeRawName = getSafeDisplayName(nameValue, fallbackName, emailValue, userIdValue);
-      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safeRawName)}" data-uemail="${esc(emailValue || "")}" data-uuid="${esc(userIdValue || "")}" data-uself="${isSelf ? "1" : "0"}">${renderVerifiedName(nameValue, fallbackName, emailValue, userIdValue, isSelf, avatarExtra)}</button>`;
-    };
-
-    const renderFollowButton = (nameValue, emailValue = "", userIdValue = "") => {
-      const targetKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
-      const selfKey = getMyAccountKey();
-      if (!targetKey || targetKey === selfKey) return "";
-      const active = isFollowingTarget(targetKey, selfKey);
-      const safeLabel = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
-      return `<button type="button" class="${active ? "btn-green" : "btn-fb"} btn-sm toggle-follow-btn" data-fkey="${esc(targetKey)}" data-fname="${esc(safeLabel)}" data-femail="${esc(emailValue || "")}" data-fuid="${esc(userIdValue || "")}">${active ? "متابَع ✓" : "+ متابعة"}</button>`;
-    };
-
-    const renderPeerActionButtons = (nameValue, emailValue = "", userIdValue = "", postId = "") => {
-      const peerKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
-      if (!peerKey || peerKey === getMyAccountKey() || isAlwaysVerifiedEmail(emailValue)) return "";
-      const safeName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
-      const blockedByMe = getMyBlockedSet().has(peerKey);
-      const blockBtnHtml = `<button type="button" class="${blockedByMe ? "btn-green" : "btn-soft"} btn-sm toggle-block-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}">${blockedByMe ? "فك الحظر" : "حظر"}</button>`;
-      const banBtnHtml = isAdmin() ? `<button type="button" class="btn-ban btn-sm admin-full-ban-btn" data-pname="${esc(safeName)}" data-pemail="${esc(emailValue || "")}" data-puid="${esc(userIdValue || "")}" data-pid="${esc(postId || "")}">باند كامل</button>` : "";
-      return `${blockBtnHtml}${banBtnHtml}`;
-    };
-
-    const toggleDrawer = (open) => {
-      if (enforceAdminBanScreen()) return;
-      if (open) renderDrawerCards();
-      drawer.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
-    };
-    document.getElementById("openDrawerBtn").onclick = () => toggleDrawer(true);
-    document.getElementById("closeDrawerBtn").onclick = () => toggleDrawer(false);
-    backdrop.onclick = () => toggleDrawer(false);
-
-    drawerAdminContactBtn.onclick = () => {
-      toggleDrawer(false);
-      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DEVELOPER_EMAIL)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    };
-
-    const fmtDate = (iso) => iso ? new Date(iso).toLocaleString("ar", { dateStyle: "medium", timeStyle: "short" }) : "";
-    const setStatus = (msg, err = false) => {
-      formStatus.textContent = msg;
-      formStatus.className = "status-msg " + (err ? "err" : "ok");
-    };
-
-    const isPostOwner = (post) => localOwnedPostIds.has(String(post.id)) || !!(currentUser && ((currentUser.id && String(currentUser.id) === String(post.user_id)) || (currentUser.email && String(currentUser.email).toLowerCase() === String(post.author_email).toLowerCase())));
-    const canDeletePost = (post) => isAdmin() || isPostOwner(post);
-    const canDeleteComment = (cmt, post) => isAdmin() || (post && isPostOwner(post)) || (currentUser?.id && String(currentUser.id) === String(cmt.user_id)) || (!cmt.user_id && !isAlwaysVerifiedEmail(cmt.commenter_email));
-
-    /* Profile & User Pages */
-    function openProfileModal() {
-      if (enforceAdminBanScreen()) return;
-      toggleDrawer(false);
-      ensureCurrentActorRegistered();
-      const meKey = getMyAccountKey();
-      const mine = allPosts.filter(p => isPostOwner(p));
-      const actorName = getCurrentActorName(itemAuthorNameInput?.value || "");
-      const followersList = getFollowersList(meKey, actorName, currentUser?.email || "", currentUser?.id || "");
-      const followingCount = getFollowingList(meKey).length;
-
-      profileSummary.innerHTML = `
-        <div>${renderVerifiedName(actorName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true)}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button type="button" class="btn-soft btn-sm" id="openMyFollowersListBtn">المتابعون (${followersList.length})</button>
-          <button type="button" class="btn-soft btn-sm" id="openMyFollowingListBtn">أتابع (${followingCount})</button>
-          <span class="btn-soft btn-sm">منشوراتي (${mine.length})</span>
-        </div>
-        <div class="meta" style="margin-top:8px"><strong>الحساب:</strong> ${esc(currentUser?.email || "غير مسجل (اختياري)")}</div>
-      `;
-
-      profileSummary.querySelector("#openMyFollowersListBtn").onclick = () => {
-        followingInspectBox.style.display = "block";
-        followingInspectBox.innerHTML = `<strong>المتابعون (${followersList.length})</strong>` + (followersList.length ? followersList.map(f => `<div class="list-item-row" style="margin-top:6px"><span>${esc(f.name)}</span>${renderFollowButton(f.name, f.email, f.userId)}</div>`).join("") : '<div class="meta">لا يوجد متابعون بعد.</div>');
-      };
-      profileSummary.querySelector("#openMyFollowingListBtn").onclick = () => {
-        const list = getFollowingList(meKey);
-        followingInspectBox.style.display = "block";
-        followingInspectBox.innerHTML = `<strong>أتابع (${list.length})</strong>` + (list.length ? list.map(f => `<div class="list-item-row" style="margin-top:6px"><span>${esc(f.name)}</span>${renderFollowButton(f.name, f.email, f.userId)}</div>`).join("") : '<div class="meta">لا تتابع أحداً بعد.</div>');
-      };
-
-      const myBlocked = getMyBlockedEntries();
-      blockedUsersContainer.innerHTML = myBlocked.length
-        ? myBlocked.map(b => `<div class="list-item-row"><strong>${esc(b.name)}</strong><button type="button" class="btn-green btn-sm unban-peer-btn" data-pkey="${esc(b.key)}">فك الحظر</button></div>`).join("")
-        : '<div class="meta">لم تقم بحظر أي حساب.</div>';
-
-      adminBannedListBox.style.display = isAdmin() ? "block" : "none";
-      if (isAdmin()) {
-        adminBannedUsersContainer.innerHTML = adminFullBans.length
-          ? adminFullBans.map(b => `<div class="list-item-row"><strong>${esc(b.name)}</strong><button type="button" class="btn-soft btn-sm remove-admin-ban-btn" data-bid="${esc(b.id)}">إلغاء الباند</button></div>`).join("")
-          : '<div class="meta">لا توجد حسابات موقوفة.</div>';
-      }
-
-      myPostsContainer.innerHTML = mine.length
-        ? mine.map(p => `<div class="list-item-row"><strong>${esc(p.title)} (${p.price}$)</strong><button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف</button></div>`).join("")
-        : '<div class="empty-box">لا توجد منشورات بعد.</div>';
-
-      profileModal.classList.add("open");
-    }
-
-    function openUserProfilePage(nameValue, emailValue = "", userIdValue = "", isSelf = false) {
-      if (enforceAdminBanScreen()) return;
-      toggleDrawer(false);
-      const targetKey = getPeerAccountKey(nameValue, emailValue, userIdValue);
-      const safeName = getSafeDisplayName(nameValue, "عضو في السوق", emailValue, userIdValue);
-      activeViewedUser = { key: targetKey, name: safeName, email: emailValue || "", userId: userIdValue || "", isSelf };
-
-      const followersList = getFollowersList(targetKey, safeName, emailValue, userIdValue);
-      const followingCount = getFollowingList(targetKey).length;
-      const userPosts = allPosts.filter(p => getPeerAccountKey(p.author_name, p.author_email, p.user_id) === targetKey);
-
-      userPageTitle.textContent = `صفحة ${safeName}`;
-      userPageFollowersBox.style.display = "none";
-      userPageHeader.innerHTML = `
-        <div class="post-header">
-          <div>${renderVerifiedName(safeName, "عضو في السوق", emailValue, userIdValue, isSelf)}</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            ${renderFollowButton(safeName, emailValue, userIdValue)}
-            ${renderPeerActionButtons(safeName, emailValue, userIdValue)}
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <span class="btn-soft btn-sm">المتابعون (${followersList.length})</span>
-          <span class="btn-soft btn-sm">يتابع (${followingCount})</span>
-          <span class="btn-soft btn-sm">المنشورات (${userPosts.length})</span>
-        </div>
-      `;
-
-      userPagePosts.innerHTML = userPosts.length
-        ? userPosts.map(p => `<div class="list-item-row" style="display:block"><strong>${esc(p.title)}</strong> <span class="price-pill">${p.price}$</span><p class="post-desc">${esc(cleanDescWithoutPhone(p.description))}</p></div>`).join("")
-        : '<div class="empty-box">لا توجد منشورات لهذا الحساب حالياً.</div>';
-
-      userPageModal.classList.add("open");
-    }
-
-    closeUserPageBtn.onclick = () => { userPageModal.classList.remove("open"); activeViewedUser = null; };
-    userPageModal.onclick = (e) => { if (e.target === userPageModal) { userPageModal.classList.remove("open"); activeViewedUser = null; } };
-    userPageModal.addEventListener("click", (e) => {
-      const fBtn = e.target.closest(".toggle-follow-btn");
-      if (fBtn) toggleFollowUser(fBtn.getAttribute("data-fkey"), fBtn.getAttribute("data-fname"), fBtn.getAttribute("data-femail"), fBtn.getAttribute("data-fuid"));
-      const bBtn = e.target.closest(".toggle-block-btn");
-      if (bBtn) toggleUserBlock(bBtn.getAttribute("data-pname"), bBtn.getAttribute("data-pemail"), bBtn.getAttribute("data-puid"));
-    });
-
-    document.addEventListener("click", (e) => {
-      const trigger = e.target.closest(".open-user-page-btn");
-      if (trigger) {
-        openUserProfilePage(trigger.getAttribute("data-uname") || "", trigger.getAttribute("data-uemail") || "", trigger.getAttribute("data-uuid") || "", trigger.getAttribute("data-uself") === "1");
-      }
-    });
-
-    openProfileDrawerBtn.onclick = openProfileModal;
-    openVerifiedProfileBtn.onclick = openProfileModal;
-    closeProfileBtn.onclick = () => profileModal.classList.remove("open");
-    profileModal.onclick = (e) => { if (e.target === profileModal) profileModal.classList.remove("open"); };
-
-    profilePhotoInput.onchange = async () => {
-      const f = profilePhotoInput.files?.[0];
-      if (!f) return;
-      const mod = await isImageAllowed(f);
-      if (!mod.allowed) { profilePhotoStatus.textContent = mod.reason; profilePhotoStatus.className = "status-msg err"; return; }
-      const ready = await prepareImageFile(f);
-      avatarsMap[getMyAccountKey()] = await readDataUrl(ready);
-      saveJson(AVATAR_MAP_KEY, avatarsMap);
-      profilePhotoStatus.textContent = "تم تحديث صورة ملفك.";
-      profilePhotoStatus.className = "status-msg ok";
-      refreshAuth(); renderPosts(); openProfileModal();
-    };
-    removeProfilePhotoBtn.onclick = () => {
-      delete avatarsMap[getMyAccountKey()];
-      saveJson(AVATAR_MAP_KEY, avatarsMap);
-      refreshAuth(); renderPosts(); openProfileModal();
-    };
-
-    blockedUsersContainer.onclick = (e) => {
-      const btn = e.target.closest(".unban-peer-btn");
-      if (!btn) return;
-      const myKey = getMyAccountKey();
-      userBlocksMap[myKey] = getMyBlockedEntries().filter(x => String(x.key) !== String(btn.getAttribute("data-pkey")));
-      saveJson(USER_BLOCKS_KEY, userBlocksMap);
-      renderPosts(); openProfileModal();
-    };
-    adminBannedUsersContainer.onclick = (e) => {
-      const btn = e.target.closest(".remove-admin-ban-btn");
-      if (btn) removeAdminFullBan(btn.getAttribute("data-bid"));
-    };
-
-    function extractPhoneFromPost(post) {
-      if (post.contact_phone) return String(post.contact_phone).trim();
-      const match = String(post.description || "").match(/رقم التواصل:\s*([^\n]+)/);
-      return match ? match[1].trim() : "";
-    }
-    function cleanDescWithoutPhone(desc) {
-      return String(desc || "").replace(/\n?رقم التواصل:\s*[^\n]+/g, "").trim();
-    }
-
-    const normalizeText = (t) => String(t || "").normalize("NFKC").toLowerCase()
-      .replace(/[\u064B-\u065F\u0670ـ]/g, "")
-      .replace(/[أإآٱ]/g, "ا").replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه");
-
-    const blockedTerms = ["يلعن","شرموط","قحبة","منيوك","عاهرة","كس امك","طيز","زب","قضيب","نيك","سكس","اباحي","fuck","bitch","porn","sex"];
-    function scanContent(text, price, checkImpersonation = true) {
-      if (checkImpersonation && hasAdminImpersonation(text)) return { safe: false, reason: "ممنوع انتحال اسم أو صفة الإدارة." };
-      const norm = normalizeText(text);
-      for (const w of blockedTerms) {
-        if (norm.includes(w)) return { safe: false, reason: "تم حظر المحتوى: ألفاظ غير لائقة." };
-      }
-      if (Number(price) <= 0) return { safe: false, reason: "السعر يجب أن يكون أكبر من صفر." };
-      return { safe: true };
-    }
-
-    /* Search & Feed */
-    function renderPosts() {
-      if (enforceAdminBanScreen()) return;
-      const qRaw = searchInput.value.trim();
-      const qNorm = normalizeText(qRaw);
-
-      const list = allPosts.filter(p => {
-        if (isHiddenDueToBlock(p.author_name, p.author_email, p.user_id)) return false;
-        if (!qNorm) return true;
-        const safeAuthor = normalizeText(getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id));
-        const titleNorm = normalizeText(p.title || "");
-        const descNorm = normalizeText(p.description || "");
-        const phoneNorm = normalizeText(extractPhoneFromPost(p));
-        return titleNorm.includes(qNorm) || descNorm.includes(qNorm) || safeAuthor.includes(qNorm) || phoneNorm.includes(qNorm);
-      });
-
-      if (qRaw) {
-        searchResultHint.style.display = "block";
-        searchResultHint.textContent = `نتائج البحث عن "${qRaw}": ${list.length} منشور`;
-      } else {
-        searchResultHint.style.display = "none";
-      }
-
-      if (!list.length) {
-        postsList.innerHTML = `<div class="fb-card empty-box">${qRaw ? `لا توجد منتجات مطابقة للبحث "${esc(qRaw)}".` : "لا توجد منشورات بعد."}</div>`;
-        return;
-      }
-
-      postsList.innerHTML = list.map(p => {
-        const visibleCmts = (commentsByPost[p.id] || []).filter(c => !isHiddenDueToBlock(c.commenter_name, c.commenter_email, c.user_id));
-        const img = (p.image_url || "").trim();
-        const okImg = /^https?:\/\//i.test(img) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(img);
-        const liked = likedIds.has(String(p.id));
-        const likes = Number(p.likes_count || 0);
-        const phone = extractPhoneFromPost(p);
-        const telHref = phone.replace(/[^+\d]/g, "");
-        const authorKey = getPeerAccountKey(p.author_name, p.author_email, p.user_id);
-        const authorFollowersCount = getFollowersList(authorKey, p.author_name, p.author_email, p.user_id).length;
-
-        return `
-          <article class="fb-card">
-            <div class="post-header">
-              <div>
-                <div>${renderUserProfileTrigger(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</div>
-                <div class="meta">${authorFollowersCount} متابع • ${esc(fmtDate(p.created_at))}</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <span class="price-pill">${esc(String(p.price))} $</span>
-                ${renderFollowButton(p.author_name, p.author_email, p.user_id)}
-              </div>
-            </div>
-
-            <h3 class="post-title-line">${esc(p.title)}</h3>
-            ${phone ? `<div class="phone-chip">📞 ${telHref ? `<a href="tel:${esc(telHref)}">${esc(phone)}</a>` : `<span>${esc(phone)}</span>`}</div>` : ""}
-            <p class="post-desc">${esc(cleanDescWithoutPhone(p.description))}</p>
-            ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-photo" loading="lazy" />` : ""}
-
-            <div class="counts-bar">
-              <div class="counts-right">
-                <span class="like-badge-icon">👍</span>
-                <span>${likes}</span>
-              </div>
-              <div class="counts-left">
-                <button type="button" class="link-stat open-cmt-sheet-btn" data-pid="${esc(p.id)}">${visibleCmts.length} تعليق</button>
-                <button type="button" class="link-stat contact-post-btn" data-pid="${esc(p.id)}">طلب المنتج</button>
-              </div>
-            </div>
-
-            <div class="fb-actions-row">
-              <button type="button" class="fb-act-btn like-btn ${liked ? "liked" : ""}" data-id="${esc(p.id)}" data-likes="${likes}">
-                <span>👍</span><span>${liked ? "أعجبني" : "إعجاب"}</span>
-              </button>
-              <button type="button" class="fb-act-btn open-cmt-sheet-btn" data-pid="${esc(p.id)}">
-                <span>💬</span><span>تعليق</span>
-              </button>
-              <button type="button" class="fb-act-btn contact-post-btn" data-pid="${esc(p.id)}">
-                <span>✉️</span><span>تواصل</span>
-              </button>
-            </div>
-
-            <div class="secondary-post-bar">
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                ${renderPeerActionButtons(p.author_name, p.author_email, p.user_id, p.id)}
-              </div>
-              ${canDeletePost(p) ? `<button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف المنشور</button>` : ""}
-            </div>
-          </article>`;
-      }).join("");
-    }
-
+    /* Load & Events */
     async function loadData() {
       await syncAdminBansFromCloud();
       if (enforceAdminBanScreen()) return;
@@ -2390,7 +1068,7 @@
       if (error) { postsList.innerHTML = `<div class="fb-card status-msg err">${esc(error.message)}</div>`; return; }
       const { data: comments } = await db.from("comments").select("*").order("created_at", { ascending: true });
       commentsByPost = {};
-      (comments || []).forEach(c => { (commentsByPost[c.post_id] ||= []).push(c); });
+      (comments || []).forEach(c => (commentsByPost[c.post_id] ||= []).push(c));
       allPosts = posts || [];
       allPosts.forEach(p => syncActorNode(getPeerAccountKey(p.author_name, p.author_email, p.user_id), p.author_name, p.author_email, p.user_id));
       saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
@@ -2398,179 +1076,178 @@
     }
 
     postsList.onclick = async (e) => {
-      if (enforceAdminBanScreen()) return;
       if (e.target.closest(".open-user-page-btn")) return;
-
       const cmtBtn = e.target.closest(".open-cmt-sheet-btn");
-      if (cmtBtn) { openCommentsSheet(cmtBtn.getAttribute("data-pid")); return; }
-
+      if (cmtBtn) { openCommentsSheet(cmtBtn.dataset.pid); return; }
       const fBtn = e.target.closest(".toggle-follow-btn");
-      if (fBtn) { toggleFollowUser(fBtn.getAttribute("data-fkey"), fBtn.getAttribute("data-fname"), fBtn.getAttribute("data-femail"), fBtn.getAttribute("data-fuid")); return; }
-
-      const bBtn = e.target.closest(".toggle-block-btn");
-      if (bBtn) { toggleUserBlock(bBtn.getAttribute("data-pname"), bBtn.getAttribute("data-pemail"), bBtn.getAttribute("data-puid")); return; }
-
-      const banBtn = e.target.closest(".admin-full-ban-btn");
-      if (banBtn) { await applyAdminFullBan(banBtn.getAttribute("data-pname"), banBtn.getAttribute("data-pemail"), banBtn.getAttribute("data-puid"), banBtn.getAttribute("data-pid")); return; }
-
-      const contactBtn = e.target.closest(".contact-post-btn");
-      if (contactBtn) {
-        const post = allPosts.find(p => String(p.id) === String(contactBtn.getAttribute("data-pid")));
-        if (post) {
-          activeProduct = post;
-          modalTitle.textContent = `طلب: ${post.title} (${post.price}$)`;
-          modalSellerInfo.innerHTML = `العارض: <strong>${esc(getSafeDisplayName(post.author_name, "عضو في السوق", post.author_email, post.user_id))}</strong>`;
-          buyerMsg.value = `مرحباً، بدي "${post.title}" بسعر ${post.price}$، هل ما زال متوفراً؟`;
-          contactModal.classList.add("open");
-        }
-        return;
-      }
-
+      if (fBtn) { toggleFollowUser(fBtn.dataset.fkey, fBtn.dataset.fname, fBtn.dataset.femail, fBtn.dataset.fuid); return; }
       const likeBtn = e.target.closest(".like-btn");
       if (likeBtn) {
-        const id = String(likeBtn.getAttribute("data-id"));
-        const cur = Number(likeBtn.getAttribute("data-likes") || 0);
-        const has = likedIds.has(id);
-        const next = has ? Math.max(0, cur - 1) : cur + 1;
-        likeBtn.disabled = true;
+        const id = String(likeBtn.dataset.id), cur = Number(likeBtn.dataset.likes || 0), has = likedIds.has(id), next = has ? Math.max(0, cur - 1) : cur + 1;
         const { error } = await db.from("posts").update({ likes_count: next }).eq("id", id);
-        likeBtn.disabled = false;
-        if (!error) {
-          has ? likedIds.delete(id) : likedIds.add(id);
-          saveSet(LIKED_KEY, likedIds);
-          const item = allPosts.find(p => String(p.id) === id);
-          if (item) {
-            item.likes_count = next;
-            if (!has) {
-              const actor = getCurrentActorName(itemAuthorNameInput?.value || "");
-              pushNotificationForAccount(getPeerAccountKey(item.author_name, item.author_email, item.user_id), `أعجب ${actor} بمنشورك "${item.title}".`, actor, currentUser?.email || "", currentUser?.id || "");
-            }
-          }
-          renderPosts();
+        if (!error) { has ? likedIds.delete(id) : likedIds.add(id); saveSet(LIKED_KEY, likedIds); const it = allPosts.find(p => String(p.id) === id); if (it) it.likes_count = next; renderPosts(); }
+        return;
+      }
+      const contactBtn = e.target.closest(".contact-post-btn");
+      if (contactBtn) {
+        const post = allPosts.find(p => String(p.id) === String(contactBtn.dataset.pid));
+        if (post) {
+          activeProduct = post;
+          document.getElementById("modalTitle").textContent = `طلب: ${post.title} (${post.price}$)`;
+          document.getElementById("modalSellerInfo").textContent = `العارض: ${getSafeDisplayName(post.author_name, "عضو في السوق", post.author_email, post.user_id)}`;
+          document.getElementById("buyerMsg").value = `مرحباً، بدي "${post.title}" بسعر ${post.price}$`;
+          document.getElementById("contactModal").classList.add("open");
         }
         return;
       }
-
       const delPost = e.target.closest(".del-post");
-      if (delPost) {
-        const pid = String(delPost.getAttribute("data-pid"));
-        if (!confirm(`حذف "${delPost.getAttribute("data-ptitle")}"؟`)) return;
-        await db.from("comments").delete().eq("post_id", pid);
-        await db.from("posts").delete().eq("id", pid);
+      if (delPost && confirm(`حذف "${delPost.dataset.ptitle}"؟`)) {
+        await db.from("comments").delete().eq("post_id", delPost.dataset.pid);
+        await db.from("posts").delete().eq("id", delPost.dataset.pid);
         await loadData();
       }
     };
 
-    postForm.onsubmit = async (e) => {
+    document.getElementById("postForm").onsubmit = async (e) => {
       e.preventDefault();
       if (enforceAdminBanScreen()) return;
-      ensureCurrentActorRegistered();
-      const author_name = getCurrentActorName(itemAuthorNameInput?.value || "");
+      const author_name = getCurrentActorName(document.getElementById("itemAuthorName").value);
       const title = document.getElementById("itemTitle").value.trim();
       const price = Number(document.getElementById("itemPrice").value);
       const phone = document.getElementById("itemPhone").value.trim();
-      const file = itemImageFile.files?.[0] || null;
       const description = document.getElementById("itemDesc").value.trim();
       const chk = scanContent(`${author_name} ${title} ${phone} ${description}`, price, true);
-      if (!chk.safe) { setStatus(chk.reason, true); return; }
-      publishBtn.disabled = true;
+      if (!chk.safe) { const s = document.getElementById("formStatus"); s.textContent = chk.reason; s.className = "status-msg err"; addLog(chk.reason); return; }
+      const file = document.getElementById("itemImageFile").files?.[0] || null;
       let image_url = "";
-      try { image_url = await uploadImg(file); } catch (err) { publishBtn.disabled = false; setStatus(err.message, true); return; }
-      const { data: inserted, error } = await db.from("posts").insert([{
-        author_name, title, price, description: phone ? `${description}\nرقم التواصل: ${phone}` : description,
-        image_url, likes_count: 0, user_id: currentUser?.id || null, author_email: currentUser?.email || null
-      }]).select();
-      publishBtn.disabled = false;
-      if (error) { setStatus(error.message, true); return; }
-      if (inserted?.[0]?.id != null) { localOwnedPostIds.add(String(inserted[0].id)); saveSet(LOCAL_POSTS_KEY, localOwnedPostIds); }
-      postForm.reset();
-      imagePreview.style.display = "none";
-      setStatus("تم النشر بنجاح!");
+      if (file) {
+        const r = new FileReader();
+        image_url = await new Promise(res => { r.onload = () => res(r.result); r.readAsDataURL(file); });
+      }
+      const { data: ins, error } = await db.from("posts").insert([{ author_name, title, price, description: phone ? `${description}\nرقم التواصل: ${phone}` : description, image_url, likes_count: 0, user_id: currentUser?.id || null, author_email: currentUser?.email || null }]).select();
+      if (!error) {
+        if (ins?.[0]?.id != null) { localOwnedPostIds.add(String(ins[0].id)); saveSet(LOCAL_POSTS_KEY, localOwnedPostIds); }
+        e.target.reset(); document.getElementById("imagePreview").style.display = "none";
+        await loadData();
+      }
+    };
+
+    document.getElementById("buyerInquiryForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!activeProduct) return;
+      const msg = document.getElementById("buyerMsg").value.trim();
+      const chk = scanContent(msg, 1, true);
+      if (!chk.safe) { alert(chk.reason); return; }
+      const sender = getCurrentActorName(document.getElementById("buyerSenderName").value);
+      await db.from("comments").insert([{ post_id: activeProduct.id, commenter_name: sender, body: `[طلب شراء من ${sender}]: ${msg}`, user_id: currentUser?.id || null, commenter_email: currentUser?.email || null }]);
+      document.getElementById("contactModal").classList.remove("open");
       await loadData();
     };
 
-    buyerInquiryForm.onsubmit = async (e) => {
-      e.preventDefault();
-      if (!activeProduct) return;
-      const sender = getCurrentActorName(buyerSenderNameInput.value.trim());
-      const msg = buyerMsg.value.trim();
-      const { error } = await db.from("comments").insert([{
-        post_id: activeProduct.id, commenter_name: sender, body: `[طلب شراء من ${sender}]: ${msg}`,
-        user_id: currentUser?.id || null, commenter_email: currentUser?.email || null
-      }]);
-      if (!error) {
-        pushNotificationForAccount(getPeerAccountKey(activeProduct.author_name, activeProduct.author_email, activeProduct.user_id), `طلب جديد من ${sender} على "${activeProduct.title}".`, sender, currentUser?.email || "", currentUser?.id || "");
-        await loadData();
-        contactModal.classList.remove("open");
-      }
-    };
-    closeModalBtn.onclick = () => contactModal.classList.remove("open");
+    /* Drawer, Social, Notifications, Profile, User Page */
+    const toggleDrawer = (open) => { if (open) renderDrawerCards(); document.getElementById("drawer").classList.toggle("open", open); document.getElementById("backdrop").classList.toggle("open", open); };
+    document.getElementById("openDrawerBtn").onclick = () => toggleDrawer(true);
+    document.getElementById("closeDrawerBtn").onclick = () => toggleDrawer(false);
+    document.getElementById("backdrop").onclick = () => toggleDrawer(false);
+    document.getElementById("closeModalBtn").onclick = () => document.getElementById("contactModal").classList.remove("open");
+    document.getElementById("drawerAdminContactBtn").onclick = () => window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DEVELOPER_EMAIL)}`, "_blank");
 
-    itemImageFile.onchange = async () => {
-      const f = itemImageFile.files?.[0];
-      if (!f) { imagePreview.style.display = "none"; return; }
+    function renderSocialPanel() {
+      const meKey = getMyAccountKey();
+      const list = socialSubTab === "following" ? getFollowingList(meKey) : socialSubTab === "discover" ? Object.values(followGraphMap).filter(n => n.key !== meKey) : getFollowersList(meKey);
+      document.getElementById("socialPanelList").innerHTML = list.length ? list.map(p => `<div class="list-item-row">${renderUserTrigger(p.name, "عضو في السوق", p.email, p.userId)}${renderFollowBtn(p.name, p.email, p.userId)}</div>`).join("") : '<div class="empty-box">لا توجد حسابات في هذا القسم.</div>';
+    }
+    document.getElementById("socialPanelList").onclick = (e) => { const b = e.target.closest(".toggle-follow-btn"); if (b) toggleFollowUser(b.dataset.fkey, b.dataset.fname, b.dataset.femail, b.dataset.fuid); };
+    document.querySelectorAll(".social-sub-btn").forEach(b => b.onclick = () => { socialSubTab = b.dataset.sub; renderSocialPanel(); });
+
+    const openSocialTab = () => { toggleDrawer(false); const c = document.getElementById("socialPanelCard"); c.style.display = "block"; renderSocialPanel(); c.scrollIntoView({ behavior: "smooth" }); };
+    document.getElementById("navSocialBtn").onclick = openSocialTab;
+    document.getElementById("menuGoSocialBtn").onclick = openSocialTab;
+    document.getElementById("closeSocialPanelBtn").onclick = () => document.getElementById("socialPanelCard").style.display = "none";
+
+    const openNotifs = () => {
+      toggleDrawer(false);
+      const list = notificationsByAccount[getMyAccountKey()] || [];
+      document.getElementById("notifList").innerHTML = list.length ? list.map(n => `<div class="notif-card ${n.read ? "" : "unread"}"><div>${esc(n.text)}</div><div class="meta">${esc(fmtShortTime(new Date(n.ts).toISOString()))}</div></div>`).join("") : '<div class="empty-box">لا توجد إشعارات.</div>';
+      document.getElementById("notifModal").classList.add("open");
+    };
+    document.getElementById("navNotifsBtn").onclick = openNotifs;
+    document.getElementById("openNotifDrawerBtn").onclick = openNotifs;
+    document.getElementById("closeNotifBtn").onclick = () => document.getElementById("notifModal").classList.remove("open");
+    document.getElementById("markAllReadBtn").onclick = () => { notificationsByAccount[getMyAccountKey()] = (notificationsByAccount[getMyAccountKey()] || []).map(n => ({ ...n, read: true })); saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount); renderNotificationBadge(); openNotifs(); };
+
+    const openProfile = () => {
+      toggleDrawer(false);
+      const meKey = getMyAccountKey();
+      const mine = allPosts.filter(p => localOwnedPostIds.has(String(p.id)) || (currentUser && String(currentUser.id) === String(p.user_id)));
+      document.getElementById("profileSummary").innerHTML = `${renderUserTrigger(getCurrentActorName(document.getElementById("itemAuthorName").value), "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true)}<div class="meta" style="margin-top:6px">المتابعون: ${getFollowersList(meKey).length} • أتابع: ${getFollowingList(meKey).length} • منشوراتي: ${mine.length}</div>`;
+      document.getElementById("myPostsContainer").innerHTML = mine.length ? mine.map(p => `<div class="list-item-row"><strong>${esc(p.title)} (${p.price}$)</strong><span class="meta">${esc(fmtShortTime(p.created_at))}</span></div>`).join("") : '<div class="empty-box">لا توجد منشورات.</div>';
+      document.getElementById("profileModal").classList.add("open");
+    };
+    document.getElementById("navProfileBtn").onclick = openProfile;
+    document.getElementById("openProfileDrawerBtn").onclick = openProfile;
+    document.getElementById("menuGoProfileBtn").onclick = openProfile;
+    document.getElementById("openVerifiedProfileBtn").onclick = openProfile;
+    document.getElementById("closeProfileBtn").onclick = () => document.getElementById("profileModal").classList.remove("open");
+
+    function openUserProfilePage(name, email = "", uid = "", isSelf = false) {
+      toggleDrawer(false);
+      const tk = getPeerAccountKey(name, email, uid);
+      activeViewedUser = { key: tk, name, email, userId: uid, isSelf };
+      const fCount = getFollowersList(tk, name, email, uid).length;
+      const posts = allPosts.filter(p => getPeerAccountKey(p.author_name, p.author_email, p.user_id) === tk);
+      document.getElementById("userPageTitle").textContent = `صفحة ${name}`;
+      document.getElementById("userPageHeader").innerHTML = `<div class="post-header">${renderUserTrigger(name, "عضو في السوق", email, uid, isSelf)}${renderFollowBtn(name, email, uid)}</div><div class="meta">المتابعون: ${fCount} • المنشورات: ${posts.length}</div>`;
+      document.getElementById("userPagePosts").innerHTML = posts.length ? posts.map(p => `<div class="list-item-row" style="display:block"><strong>${esc(p.title)} (${p.price}$)</strong><div class="meta">${esc(fmtShortTime(p.created_at))}</div></div>`).join("") : '<div class="empty-box">لا توجد منشورات.</div>';
+      document.getElementById("userPageModal").classList.add("open");
+    }
+    document.addEventListener("click", (e) => { const t = e.target.closest(".open-user-page-btn"); if (t) openUserProfilePage(t.dataset.uname, t.dataset.uemail, t.dataset.uuid, t.dataset.uself === "1"); });
+    document.getElementById("closeUserPageBtn").onclick = () => { document.getElementById("userPageModal").classList.remove("open"); activeViewedUser = null; };
+
+    document.getElementById("profilePhotoInput").onchange = async (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { imagePreview.src = r.result; imagePreview.style.display = "block"; };
+      r.onload = () => { avatarsMap[getMyAccountKey()] = r.result; saveJson(AVATAR_MAP_KEY, avatarsMap); renderDrawerCards(); renderPosts(); };
       r.readAsDataURL(f);
     };
+    document.getElementById("removeProfilePhotoBtn").onclick = () => { delete avatarsMap[getMyAccountKey()]; saveJson(AVATAR_MAP_KEY, avatarsMap); renderDrawerCards(); renderPosts(); };
 
-    aiFabBtn.onclick = () => aiChatPanel.classList.toggle("open");
-    closeAiBtn.onclick = () => aiChatPanel.classList.remove("open");
-    aiChatForm.onsubmit = (e) => {
+    document.getElementById("navFeedBtn").onclick = () => { document.getElementById("socialPanelCard").style.display = "none"; window.scrollTo({ top: 0, behavior: "smooth" }); };
+    document.getElementById("menuGoFeedBtn").onclick = () => { toggleDrawer(false); document.getElementById("navFeedBtn").click(); };
+    const goCreate = () => { toggleDrawer(false); document.getElementById("composerCard").scrollIntoView({ behavior: "smooth" }); };
+    document.getElementById("navCreateBtn").onclick = goCreate; document.getElementById("topQuickPostBtn").onclick = goCreate; document.getElementById("menuGoCreateBtn").onclick = goCreate;
+    const goSearch = () => { toggleDrawer(false); searchInput.scrollIntoView({ behavior: "smooth", block: "center" }); searchInput.focus(); };
+    document.getElementById("topSearchToggleBtn").onclick = goSearch; document.getElementById("menuGoSearchBtn").onclick = goSearch;
+    document.getElementById("searchNowBtn").onclick = renderPosts;
+    searchInput.oninput = renderPosts;
+    document.getElementById("refreshBtn").onclick = loadData;
+
+    document.getElementById("aiFabBtn").onclick = () => document.getElementById("aiChatPanel").classList.toggle("open");
+    document.getElementById("closeAiBtn").onclick = () => document.getElementById("aiChatPanel").classList.remove("open");
+    document.getElementById("aiChatForm").onsubmit = (e) => {
       e.preventDefault();
-      const t = aiChatInput.value.trim();
-      if (!t) return;
-      aiChatInput.value = "";
-      const u = document.createElement("div"); u.className = "bub bub-u"; u.textContent = t; aiChatMessages.appendChild(u);
-      const hits = allPosts.filter(p => normalizeText(p.title + " " + p.description).includes(normalizeText(t)));
-      const a = document.createElement("div"); a.className = "bub bub-ai";
-      a.textContent = hits.length ? hits.slice(0, 3).map(p => `• ${p.title} (${p.price}$)`).join("\n") : `يوجد ${allPosts.length} منتج معروض حالياً.`;
-      aiChatMessages.appendChild(a);
+      const inp = document.getElementById("aiChatInput"), t = inp.value.trim(); if (!t) return; inp.value = "";
+      const box = document.getElementById("aiChatMessages");
+      box.innerHTML += `<div class="bub bub-u">${esc(t)}</div>`;
+      const hits = allPosts.filter(p => normalizeProfanity(p.title + " " + p.description).includes(normalizeProfanity(t)));
+      box.innerHTML += `<div class="bub bub-ai">${esc(hits.length ? hits.slice(0, 3).map(p => `• ${p.title} (${p.price}$)`).join("\n") : `يوجد ${allPosts.length} منتج معروض حالياً.`)}</div>`;
     };
 
-    googleLoginBtn.onclick = async () => { await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.href } }); };
-    googleLogoutBtn.onclick = async () => { await db.auth.signOut(); currentUser = null; refreshAuth(); renderPosts(); };
+    document.getElementById("googleLoginBtn").onclick = () => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
+    document.getElementById("googleLogoutBtn").onclick = async () => { await db.auth.signOut(); currentUser = null; refreshAuth(); };
 
     async function refreshAuth() {
       const { data } = await db.auth.getUser();
       currentUser = data?.user || null;
-      await syncAdminBansFromCloud();
-      if (enforceAdminBanScreen()) return;
       ensureCurrentActorRegistered();
-      adminRibbon.classList.toggle("active", isAdmin());
-      authStatus.textContent = currentUser?.email ? `متصل: ${currentUser.email}` : "وضع التصفح والنشر المباشر (جيميل اختياري)";
-      googleLoginBtn.style.display = currentUser ? "none" : "block";
-      googleLogoutBtn.style.display = currentUser ? "block" : "none";
-      renderNotificationBadge();
-      renderDrawerCards();
+      document.getElementById("adminRibbon").classList.toggle("active", isAdmin());
+      document.getElementById("authStatus").textContent = currentUser?.email ? `متصل: ${currentUser.email}` : "وضع التصفح والنشر المباشر (جيميل اختياري)";
+      document.getElementById("googleLoginBtn").style.display = currentUser ? "none" : "block";
+      document.getElementById("googleLogoutBtn").style.display = currentUser ? "block" : "none";
+      renderNotificationBadge(); renderDrawerCards();
     }
 
-    searchInput.addEventListener("input", renderPosts);
-    refreshBtn.onclick = loadData;
-    window.addEventListener("storage", () => {
-      notificationsByAccount = safeParseJson(NOTIF_BY_ACC_KEY, {});
-      followGraphMap = safeParseJson(FOLLOW_GRAPH_KEY, {});
-      renderNotificationBadge();
-      renderDrawerCards();
-      renderPosts();
-    });
-    if (syncChannel) {
-      syncChannel.onmessage = () => {
-        notificationsByAccount = safeParseJson(NOTIF_BY_ACC_KEY, {});
-        followGraphMap = safeParseJson(FOLLOW_GRAPH_KEY, {});
-        renderNotificationBadge();
-        renderDrawerCards();
-        renderPosts();
-      };
-    }
-
-    (async () => {
-      await syncAdminBansFromCloud();
-      ensureCurrentActorRegistered();
-      refreshAuth();
-      loadData();
-      loadNsfwAiModel();
-    })();
+    (async () => { await refreshAuth(); await loadData(); })();
   </script>
 </body>
 </html>
