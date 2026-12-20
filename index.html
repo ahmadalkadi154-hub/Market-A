@@ -470,7 +470,7 @@
 
     <!-- Advertisers Story Manager Shortcut -->
     <div class="menu-admin-card">
-      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين فقط (3 أيام 1$ • 5 أيام 3$ • شهر 20$)</div>
+      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين فقط (يوم 1$ • 5 أيام 4$ • شهر 20$)</div>
       <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%">📢 إدارة / نشر قصة للمعلنين</button>
     </div>
 
@@ -551,19 +551,19 @@
       </div>
 
       <div class="plan-grid" id="storyPlanOptions">
-        <button type="button" class="plan-option-btn active" data-plan="3d" data-days="3" data-price="1">
+        <button type="button" class="plan-option-btn active" data-plan="1d" data-days="1" data-price="1">
           <span class="plan-price">1 $</span>
-          <strong>3 أيام</strong>
+          <strong>باقة 1 يوم</strong>
           <span class="plan-sub">باقة إعلانية</span>
         </button>
-        <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="3">
-          <span class="plan-price">3 $</span>
-          <strong>5 أيام</strong>
+        <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="4">
+          <span class="plan-price">4 $</span>
+          <strong>باقة 5 أيام</strong>
           <span class="plan-sub">باقة إعلانية</span>
         </button>
         <button type="button" class="plan-option-btn" data-plan="30d" data-days="30" data-price="20">
           <span class="plan-price">20 $</span>
-          <strong>شهر كامل</strong>
+          <strong>باقة شهر كامل</strong>
           <span class="plan-sub">معلنين فقط</span>
         </button>
       </div>
@@ -571,7 +571,7 @@
       <div id="storyAdvertiserOnlyNotice" style="display:none">
         <div class="empty-box" style="padding:12px">
           <strong style="display:block;margin-bottom:6px;color:var(--gold)">ميزات المعلنين محجوبة عن المستخدم المجاني</strong>
-          <p class="meta">نشر القصص، رفع الفيديو الإعلاني، والباقات (3 أيام 1$ • 5 أيام 3$ • شهر 20$) متاحة للمعلنين المعتمدين والإدارة فقط.</p>
+          <p class="meta">نشر القصص، رفع الفيديو الإعلاني، والباقات (1 يوم 1$ • 5 أيام 4$ • شهر كامل 20$) متاحة للمعلنين المعتمدين والإدارة فقط.</p>
           <button type="button" class="btn-gold" id="requestAdvertiserBtn" style="margin-top:8px">طلب تفعيل حساب معلن</button>
         </div>
       </div>
@@ -591,7 +591,7 @@
           <img id="storyImgPreview" alt="معاينة صورة القصة" class="prev-img" />
           <video id="storyVideoPreview" controls class="prev-img" style="display:none"></video>
         </div>
-        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%">نشر القصة (3 أيام - 1$)</button>
+        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%">نشر القصة (باقة 1 يوم - 1$)</button>
         <div id="storyStatus" class="status-msg"></div>
       </form>
 
@@ -984,11 +984,11 @@
     const AD_REVENUES_KEY = "market_ad_revenues_admin_only_v1";
 
     const STORY_PLANS = {
-      "3d": { days: 3, price: 1, label: "3 أيام" },
-      "5d": { days: 5, price: 3, label: "5 أيام" },
-      "30d": { days: 30, price: 20, label: "شهر كامل" }
+      "1d": { days: 1, price: 1, label: "باقة 1 يوم" },
+      "5d": { days: 5, price: 4, label: "باقة 5 أيام" },
+      "30d": { days: 30, price: 20, label: "باقة شهر كامل" }
     };
-    let selectedStoryPlanKey = "3d";
+    let selectedStoryPlanKey = "1d";
 
     ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((evt) => {
       document.addEventListener(evt, (e) => {
@@ -1347,7 +1347,7 @@
 
     function syncStoryPlanUI() {
       const adv = isAdvertiser();
-      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["3d"];
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
       document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
         const active = btn.dataset.plan === selectedStoryPlanKey;
         btn.classList.toggle("active", active);
@@ -1394,7 +1394,7 @@
     document.getElementById("drawerOpenStoryBtn").onclick = () => openStoryModal();
     document.getElementById("closeStoryModalBtn").onclick = () => storyModal.classList.remove("open");
     document.getElementById("requestAdvertiserBtn").onclick = () => {
-      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["3d"];
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
       storyModal.classList.remove("open");
       openAdminMessageModal("طلب تفعيل حساب معلن للقصص", `مرحباً إدارة السوق العام، أرغب بتفعيل حسابي كمعلن لباقة القصص (${plan.label} - ${plan.price}$).`);
     };
@@ -1441,7 +1441,7 @@
     document.getElementById("storyForm").onsubmit = (e) => {
       e.preventDefault();
       if (!isAdvertiser()) { alert("ميزات نشر القصص محجوبة عن المستخدم المجاني."); return; }
-      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["3d"];
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
       const author = document.getElementById("storyAuthorInp").value.trim();
       const text = document.getElementById("storyTextInp").value.trim();
       const chk = scanContent(`${author} ${text}`, plan.price, true);
