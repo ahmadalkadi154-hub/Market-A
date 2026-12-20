@@ -204,6 +204,7 @@
 
     .user-trigger{background:transparent;padding:0;color:var(--text);font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-align:right}
     .user-trigger:hover{text-decoration:underline}
+    .name-bidi{unicode-bidi:isolate}
 
     .avatar{width:38px;height:38px;border-radius:999px;object-fit:cover;background:#dbeafe;color:#1d4ed8;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;flex-shrink:0}
     .avatar-sm{width:34px;height:34px;font-size:.84rem}
@@ -409,7 +410,7 @@
 
     <!-- Official Admin Account at the top -->
     <div class="menu-admin-card" id="drawerAdminCard">
-      <div class="admin-official-badge"><span class="v-badge-slot"></span><span>حساب الإدارة الرسمي</span></div>
+      <div class="admin-official-badge"><span>حساب الإدارة الرسمي</span><span class="v-badge-slot"></span></div>
       <div id="drawerAdminProfileSlot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"></div>
       <div class="admin-contact-row">
         <div class="meta" style="font-weight:800;color:var(--text)">للتواصل مع الإدارة عبر هذا الحساب</div>
@@ -619,7 +620,7 @@
   <main class="feed-container" id="mainFeedContainer">
     <section class="admin-ribbon" id="adminRibbon">
       <div>
-        <strong>أحمد القاضي</strong><span class="v-badge-slot"></span>
+        <strong class="name-bidi">أحمد القاضي</strong><span class="v-badge-slot"></span>
         <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span>
         <div class="meta">جلسة الإدارة مفعّلة لحساب <strong>ahmadalkadi154@gmail.com</strong></div>
       </div>
@@ -710,7 +711,7 @@
     </section>
 
     <footer class="fb-footer">
-      تطوير <strong>أحمد القاضي</strong><span class="v-badge-slot"></span> — السوق العام
+      تطوير <strong class="name-bidi">أحمد القاضي</strong><span class="v-badge-slot"></span> — السوق العام
     </footer>
   </main>
 
@@ -1045,7 +1046,7 @@
     const renderUserTrigger = (name, fallback, email = "", uid = "", isSelf = false, cls = "") => {
       const safe = getSafeDisplayName(name, fallback, email, uid);
       const v = isAlwaysVerifiedEmail(email) ? VERIFIED_BADGE_SVG : "";
-      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span>${esc(safe)}</span>${v}</button>`;
+      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span class="name-bidi">${esc(safe)}</span>${v}</button>`;
     };
     const renderFollowBtn = (name, email = "", uid = "") => {
       const tk = getPeerAccountKey(name, email, uid);
@@ -1269,7 +1270,7 @@
 
       document.getElementById("profileTopTitle").textContent = meName;
       document.getElementById("profileBigAvatar").innerHTML = avatarSrc ? `<img src="${esc(avatarSrc)}" alt="" />` : esc(meName.charAt(0) || "م");
-      document.getElementById("profileBigNameRow").innerHTML = `${esc(meName)}${isAdmin() ? VERIFIED_BADGE_SVG : ""}`;
+      document.getElementById("profileBigNameRow").innerHTML = `<span class="name-bidi">${esc(meName)}</span>${isAdmin() ? VERIFIED_BADGE_SVG : ""}`;
       document.getElementById("profileBigStats").textContent = `المتابعون: ${followersCount} • أتابع: ${followingCount} • منشوراتي: ${mine.length}`;
 
       const box = document.getElementById("profileTabContent");
