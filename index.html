@@ -204,7 +204,11 @@
 
     .user-trigger{background:transparent;padding:0;color:var(--text);font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-align:right}
     .user-trigger:hover{text-decoration:underline}
-    .name-bidi{unicode-bidi:isolate}
+
+    /* Keeps badge always at the end of the name regardless of Arabic/Latin script */
+    .name-badge-group{display:inline-flex;align-items:center;gap:4px;unicode-bidi:isolate}
+    .name-badge-group.ltr{direction:ltr}
+    .name-badge-group.rtl{direction:rtl}
 
     .avatar{width:38px;height:38px;border-radius:999px;object-fit:cover;background:#dbeafe;color:#1d4ed8;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;flex-shrink:0}
     .avatar-sm{width:34px;height:34px;font-size:.84rem}
@@ -212,7 +216,7 @@
     /* Meta/Facebook-style scalloped blue verified badge */
     .v-badge{
       display:inline-flex;align-items:center;justify-content:center;
-      width:18px;height:18px;margin:0 3px;vertical-align:middle;flex-shrink:0;
+      width:18px;height:18px;vertical-align:middle;flex-shrink:0;
       color:var(--fb);
     }
     .v-badge svg{width:100%;height:100%;display:block}
@@ -620,7 +624,7 @@
   <main class="feed-container" id="mainFeedContainer">
     <section class="admin-ribbon" id="adminRibbon">
       <div>
-        <strong class="name-bidi">أحمد القاضي</strong><span class="v-badge-slot"></span>
+        <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span>
         <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span>
         <div class="meta">جلسة الإدارة مفعّلة لحساب <strong>ahmadalkadi154@gmail.com</strong></div>
       </div>
@@ -711,7 +715,7 @@
     </section>
 
     <footer class="fb-footer">
-      تطوير <strong class="name-bidi">أحمد القاضي</strong><span class="v-badge-slot"></span> — السوق العام
+      تطوير <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span> — السوق العام
     </footer>
   </main>
 
@@ -769,6 +773,12 @@
 
     const VERIFIED_BADGE_SVG = `<span class="v-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.33 2.33 5.26-5.26 1.42 1.42-6.66 6.13z"/></svg></span>`;
     document.querySelectorAll(".v-badge-slot").forEach(el => { el.outerHTML = VERIFIED_BADGE_SVG; });
+
+    const isLatinName = (str) => /^[A-Za-z0-9\s._-]+$/.test(String(str || "").trim()) && /[A-Za-z]/.test(String(str || ""));
+    const renderNameWithBadge = (name, showBadge) => {
+      const dirCls = isLatinName(name) ? "ltr" : "rtl";
+      return `<span class="name-badge-group ${dirCls}"><span>${esc(name)}</span>${showBadge ? VERIFIED_BADGE_SVG : ""}</span>`;
+    };
 
     let currentUser = null, allPosts = [], commentsByPost = {}, activeCommentPostId = null, activeProduct = null;
     let openReplyBoxIds = new Set(), socialSubTab = "followers", profileSubTab = "posts";
@@ -1045,8 +1055,8 @@
     };
     const renderUserTrigger = (name, fallback, email = "", uid = "", isSelf = false, cls = "") => {
       const safe = getSafeDisplayName(name, fallback, email, uid);
-      const v = isAlwaysVerifiedEmail(email) ? VERIFIED_BADGE_SVG : "";
-      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span class="name-bidi">${esc(safe)}</span>${v}</button>`;
+      const v = isAlwaysVerifiedEmail(email);
+      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}${renderNameWithBadge(safe, v)}</button>`;
     };
     const renderFollowBtn = (name, email = "", uid = "") => {
       const tk = getPeerAccountKey(name, email, uid);
@@ -1270,7 +1280,7 @@
 
       document.getElementById("profileTopTitle").textContent = meName;
       document.getElementById("profileBigAvatar").innerHTML = avatarSrc ? `<img src="${esc(avatarSrc)}" alt="" />` : esc(meName.charAt(0) || "م");
-      document.getElementById("profileBigNameRow").innerHTML = `<span class="name-bidi">${esc(meName)}</span>${isAdmin() ? VERIFIED_BADGE_SVG : ""}`;
+      document.getElementById("profileBigNameRow").innerHTML = renderNameWithBadge(meName, isAdmin());
       document.getElementById("profileBigStats").textContent = `المتابعون: ${followersCount} • أتابع: ${followingCount} • منشوراتي: ${mine.length}`;
 
       const box = document.getElementById("profileTabContent");
