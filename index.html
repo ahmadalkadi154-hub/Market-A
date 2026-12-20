@@ -43,6 +43,13 @@
       --bubble:#3a3b3c;
       --reply-bg:#303134;
     }
+    html,body,body *:not(input):not(textarea):not(select){
+      -webkit-user-select:none !important;
+      -moz-user-select:none !important;
+      -ms-user-select:none !important;
+      user-select:none !important;
+      -webkit-touch-callout:none !important;
+    }
     *{box-sizing:border-box}
     body{
       margin:0;
@@ -52,6 +59,25 @@
       line-height:1.45;
       overflow-x:hidden;
       transition:background-color .2s ease,color .2s ease;
+    }
+    input,textarea,select{
+      -webkit-user-select:text !important;
+      -moz-user-select:text !important;
+      -ms-user-select:text !important;
+      user-select:text !important;
+      -webkit-touch-callout:default !important;
+    }
+
+    /* Compact AI Strict Monitoring Banner */
+    .ai-strict-banner{
+      background:#111827;
+      color:#e5e7eb;
+      font-size:.68rem;
+      font-weight:700;
+      text-align:center;
+      padding:4px 10px;
+      line-height:1.3;
+      border-bottom:1px solid rgba(255,255,255,.12);
     }
 
     /* Top Header & Tabs */
@@ -121,7 +147,7 @@
       border:3px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:auto auto -18px;
     }
 
-    /* Quick Composer Bar (FB style) */
+    /* Quick Composer Bar */
     .quick-post-row{display:flex;align-items:center;gap:10px}
     .quick-post-trigger{
       flex:1;text-align:right;background:var(--surface2);color:var(--muted);border:1px solid var(--border);
@@ -189,7 +215,7 @@
     label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
     input,textarea,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:.92rem;font-family:inherit;background:var(--surface2);color:var(--text)}
     input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fb);background:var(--surface)}
-    textarea{min-height:78px;resize:vertical}
+    textarea{min-height:92px;resize:vertical}
     .fld{margin-bottom:10px}
 
     button{font-family:inherit;font-weight:700;border:none;border-radius:8px;padding:8px 12px;font-size:.86rem;cursor:pointer}
@@ -205,7 +231,6 @@
     .user-trigger{background:transparent;padding:0;color:var(--text);font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-align:right}
     .user-trigger:hover{text-decoration:underline}
 
-    /* Keeps badge always at the end of the name regardless of Arabic/Latin script */
     .name-badge-group{display:inline-flex;align-items:center;gap:4px;unicode-bidi:isolate}
     .name-badge-group.ltr{direction:ltr}
     .name-badge-group.rtl{direction:rtl}
@@ -246,7 +271,7 @@
     .fb-act-btn:hover{background:var(--surface2)}
     .fb-act-btn.liked{color:var(--fb)}
 
-    /* Reactions Picker (FB style) */
+    /* Reactions Picker */
     .react-wrap{position:relative;display:flex}
     .react-picker{
       display:none;position:absolute;bottom:42px;right:0;background:var(--surface);border:1px solid var(--border);
@@ -260,7 +285,7 @@
     .search-row{display:flex;gap:8px;align-items:center}
     .search-row input{border-radius:999px;padding:10px 16px}
 
-    /* Bottom App Bar (Mobile FB style) */
+    /* Bottom App Bar */
     .fb-bottom-bar{
       position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--surface);border-top:1px solid var(--border);
       display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:4px 6px;
@@ -275,7 +300,7 @@
     .cmt-sheet-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:90;align-items:flex-end;justify-content:center}
     .cmt-sheet-bg.open{display:flex}
     .cmt-sheet{width:min(640px,100%);height:88vh;max-height:88vh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.35);transform:translateY(0);transition:transform .22s ease;touch-action:pan-y}
-    .cmt-sheet-drag-area{padding:8px 14px 10px;border-bottom:1px solid var(--border);background:var(--surface);user-select:none;cursor:grab;touch-action:none}
+    .cmt-sheet-drag-area{padding:8px 14px 10px;border-bottom:1px solid var(--border);background:var(--surface);cursor:grab;touch-action:none}
     .cmt-grab-bar{width:44px;height:5px;border-radius:999px;background:var(--border);margin:0 auto 10px}
     .cmt-sheet-head{display:flex;align-items:center;justify-content:space-between;font-size:.92rem;font-weight:800}
     .cmt-sheet-body{flex:1;overflow-y:auto;padding:12px 14px;-webkit-overflow-scrolling:touch}
@@ -310,7 +335,7 @@
     .menu-profile-card,.menu-admin-card{background:var(--surface);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
     .menu-profile-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .menu-admin-card{border:1px solid var(--border)}
-    .admin-official-badge{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:900;color:var(--fb);background:var(--fb-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px}
+    .admin-official-badge{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:900;color:var(--fb);background:var(--fb-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;cursor:pointer}
     .admin-contact-row{margin-top:8px;display:flex;flex-direction:column;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
     .drawer-activity-btns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
     .menu-list{display:flex;flex-direction:column;gap:6px}
@@ -344,8 +369,17 @@
     .empty-box{text-align:center;color:var(--muted);padding:24px 12px;font-size:.92rem}
     .fb-footer{text-align:center;color:var(--muted);font-size:.84rem;font-weight:700;padding:14px}
 
-    .modal-box{width:min(560px,100%);max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:12px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.35);border:1px solid var(--border)}
-    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:10px}
+    .modal-box{width:min(540px,100%);max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:16px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.35);border:1px solid var(--border)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:12px}
+
+    /* Screenshot-matched Bug Report Card */
+    .bug-card-title{text-align:center;font-size:1.35rem;font-weight:900;margin:2px 0 14px;color:var(--text)}
+    .bug-admin-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.95rem;font-weight:800;margin-bottom:14px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--border)}
+    .bug-mail-link{display:inline-flex;align-items:center;gap:6px;color:var(--fb);font-weight:900;text-decoration:none;cursor:pointer;background:transparent;padding:0;font-size:.92rem}
+    .bug-mail-link:hover{text-decoration:underline}
+    .bug-actions-col{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:12px}
+    .bug-send-btn{background:var(--fb);color:#fff;padding:11px 22px;border-radius:12px;font-size:.96rem;font-weight:900}
+    .bug-mail-pill{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:12px 14px;border-radius:12px;font-size:.92rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
 
     .ai-fab{position:fixed;left:16px;bottom:72px;width:50px;height:50px;border-radius:999px;background:var(--fb);color:#fff;font-weight:900;font-size:.86rem;box-shadow:0 6px 18px rgba(24,119,242,.38);z-index:55}
     @media(min-width:720px){.ai-fab{bottom:18px}}
@@ -365,6 +399,10 @@
   </style>
 </head>
 <body>
+  <div class="ai-strict-banner" role="note">
+    فرض المطور مراقبة صارمة بالذكاء الاصطناعي: أي محاولة غش أو احتيال أو نشر شيء مسيء يتم رصدها وحظرها في اللحظة نفسها.
+  </div>
+
   <div class="ban-lock-screen" id="adminBanLockScreen" aria-live="assertive">
     <div class="ban-lock-card">
       <h2 style="margin:0 0 8px;color:#fca5a5">تم حظرك من واسطة الإدارة</h2>
@@ -414,12 +452,14 @@
 
     <!-- Official Admin Account at the top -->
     <div class="menu-admin-card" id="drawerAdminCard">
-      <div class="admin-official-badge"><span>حساب الإدارة الرسمي</span><span class="v-badge-slot"></span></div>
+      <div class="admin-official-badge" id="adminBadgeMailTrigger" title="إرسال رسالة إلى حساب الإدارة">
+        <span>حساب الإدارة الرسمي</span><span class="v-badge-slot"></span>
+      </div>
       <div id="drawerAdminProfileSlot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"></div>
       <div class="admin-contact-row">
         <div class="meta" style="font-weight:800;color:var(--text)">للتواصل مع الإدارة عبر هذا الحساب</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
-          <span class="meta" style="font-weight:800;color:var(--fb)">ahmadalkadi154@gmail.com</span>
+          <button type="button" class="bug-mail-link" id="drawerAdminMailLink">ahmadalkadi154@gmail.com</button>
           <button type="button" class="btn-fb btn-sm" id="drawerAdminContactBtn">تواصل</button>
         </div>
       </div>
@@ -450,6 +490,14 @@
       <button type="button" class="menu-tile" id="menuGoProfileBtn"><span class="menu-tile-icon">👤</span><span>ملفي الشخصي</span></button>
     </div>
 
+    <!-- Report Problem / Bug inside Drawer -->
+    <div class="menu-list">
+      <button type="button" class="menu-row-btn" id="drawerReportBugBtn">
+        <span class="menu-row-left"><span>🐞</span><span>الإبلاغ عن مشكلة أو خطأ</span></span>
+        <span class="meta">›</span>
+      </button>
+    </div>
+
     <!-- Settings & Privacy -->
     <div class="menu-list">
       <button type="button" class="menu-row-btn" id="drawerSettingsBtn">
@@ -458,7 +506,7 @@
       </button>
       <div class="settings-panel" id="settingsPanel">
         <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:4px">إعدادات الحساب والتطبيق</div>
-        <div class="meta">حساب الإدارة الرسمي: ahmadalkadi154@gmail.com</div>
+        <button type="button" class="bug-mail-link" id="settingsAdminMailBtn">حساب الإدارة الرسمي: ahmadalkadi154@gmail.com</button>
       </div>
 
       <button type="button" class="menu-row-btn" id="drawerPrivacySettingsBtn">
@@ -484,6 +532,47 @@
       </div>
     </div>
   </aside>
+
+  <!-- Report Problem / Bug Modal (Screenshot-matched layout + Admin Email + Verified Badge + Image) -->
+  <div class="modal-bg" id="reportBugModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="name-badge-group rtl"><strong>الإدارة</strong><span class="v-badge-slot"></span></span>
+        <button type="button" class="btn-soft btn-sm" id="closeReportBugModalBtn">إغلاق</button>
+      </div>
+      <h2 class="bug-card-title">الإبلاغ عن مشكلة أو خطأ</h2>
+      <div class="bug-admin-line">
+        <span class="name-badge-group rtl">
+          <span>بريد الإدارة المباشر:</span>
+          <span class="v-badge-slot"></span>
+        </span>
+        <button type="button" class="bug-mail-link" id="bugModalAdminMailBtn">ahmadalkadi154@gmail.com</button>
+      </div>
+      <form id="reportBugForm">
+        <div class="fld">
+          <label for="bugReporterName">اسمك / حسابك (من)</label>
+          <input type="text" id="bugReporterName" placeholder="اكتب اسمك أو بريدك..." required />
+        </div>
+        <div class="fld">
+          <label for="bugDetails">تفاصيل المشكلة أو الخطأ</label>
+          <textarea id="bugDetails" placeholder="اكتب وصف الخطأ أو المشكلة التي واجهتك..." required></textarea>
+        </div>
+        <div class="fld">
+          <label for="bugImageInput">إرفاق صورة (اختياري)</label>
+          <input type="file" id="bugImageInput" accept="image/*" />
+          <img id="bugImagePreview" alt="معاينة صورة البلاغ" class="prev-img" />
+        </div>
+        <div class="bug-actions-col">
+          <button type="submit" class="bug-send-btn">إرسال البلاغ للمطور</button>
+          <button type="button" class="bug-mail-pill" id="bugModalDirectMailBtn">
+            <span>إرسال إلى: ahmadalkadi154@gmail.com</span>
+            <span class="v-badge-slot"></span>
+          </button>
+        </div>
+        <div id="bugReportStatus" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
 
   <!-- Drawer Activity Modal -->
   <div class="modal-bg" id="activityModal">
@@ -528,7 +617,7 @@
           <input type="file" id="profilePhotoInput" accept="image/*" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
             <button type="button" class="btn-red btn-sm" id="removeProfilePhotoBtn">إزالة الصورة</button>
-            <a class="btn-soft btn-sm" style="text-decoration:none;display:inline-flex;align-items:center" href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadalkadi154@gmail.com" target="_blank" rel="noopener noreferrer">تواصل مع الإدارة (Gmail)</a>
+            <button type="button" class="btn-soft btn-sm" id="profileContactAdminBtn">تواصل مع الإدارة (Gmail)</button>
           </div>
           <div id="profilePhotoStatus" class="status-msg"></div>
         </div>
@@ -645,7 +734,7 @@
     </section>
 
     <div class="alert-strip" role="alert">
-      ⚠️ تحذير أمني: فلتر صارم للكلام البذيء والمسبات وألفاظ الحيوانات + فحص صور بالذكاء الاصطناعي.
+      ⚠️ تحذير أمني: فلتر صارم للكلام البذيء والمسبات وألفاظ الحيوانات + فحص صور بالذكاء الاصطناعي + حظر انتحال الإدارة.
     </div>
 
     <section class="fb-card" id="searchCard">
@@ -711,7 +800,7 @@
 
     <section class="fb-card">
       <h2 class="section-h">سجل المراقبة والفلترة</h2>
-      <div id="securityLogs"><div class="meta">فلتر الكلام البذيء والمسبات وألفاظ الحيوانات نشط.</div></div>
+      <div id="securityLogs"><div class="meta">فلتر الكلام البذيء والمسبات وألفاظ الحيوانات وانتحال الإدارة نشط.</div></div>
     </section>
 
     <footer class="fb-footer">
@@ -751,7 +840,10 @@
     const DEVELOPER_NAME = "أحمد القاضي";
     const DEVELOPER_KEY = `email:${DEVELOPER_EMAIL}`;
     const ALWAYS_VERIFIED_EMAILS = ["ahmadalkadi154@gmail.com"];
-    const PROTECTED_ADMIN_NAMES = ["أحمد القاضي","احمد القاضي","ahmadalkadi154","ahmad alkadi","الادارة","الإدارة","المطور"];
+    const PROTECTED_ADMIN_NAMES = [
+      "أحمد القاضي","احمد القاضي","إحمد القاضي","ٱحمد القاضي","ءحمد القاضي","آحمد القاضي",
+      "ahmadalkadi154","ahmad alkadi","الادارة","الإدارة","المطور"
+    ];
 
     const LIKED_KEY = "market_liked_posts_v1";
     const REACTIONS_KEY = "market_post_reactions_v1";
@@ -765,6 +857,14 @@
     const OPINION_KEY = "market_comment_opinions_v1";
     const USER_BLOCKS_KEY = "market_user_blocks_v1";
     const THEME_KEY = "market_theme_mode_v1";
+    const BUG_REPORTS_KEY = "market_bug_reports_v1";
+
+    /* Disable text copy, cut, drag, long-press selection, and context menu */
+    ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (!e.target.closest("input, textarea, select")) e.preventDefault();
+      });
+    });
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const safeParseJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch (_) { return fb; } };
@@ -848,7 +948,11 @@
     }
 
     const normalizeProfanity = (t) => String(t || "").normalize("NFKD").toLowerCase()
-      .replace(/[\u064B-\u065F\u0670ـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه")
+      .replace(/[\u064B-\u065F\u0670ـ]/g, "")
+      .replace(/[أإآٱءآ]/g, "ا")
+      .replace(/[ىئ]/g, "ي")
+      .replace(/ؤ/g, "و")
+      .replace(/ة/g, "ه")
       .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t")
       .replace(/(.)\1+/g, "$1");
 
@@ -868,12 +972,15 @@
     const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
     const isProtectedAdminName = (v) => {
       const c = normalizeProfanity(v).replace(/[^a-z0-9\u0621-\u064a]+/g, "");
-      return PROTECTED_ADMIN_NAMES.some(n => { const cn = normalizeProfanity(n).replace(/[^a-z0-9\u0621-\u064a]+/g, ""); return cn && (c === cn || c.includes(cn)); });
+      return PROTECTED_ADMIN_NAMES.some(n => {
+        const cn = normalizeProfanity(n).replace(/[^a-z0-9\u0621-\u064a]+/g, "");
+        return cn && (c === cn || c.includes(cn));
+      });
     };
     const hasAdminImpersonation = (t) => !isAdmin() && (String(t || "").toLowerCase().includes(DEVELOPER_EMAIL) || isProtectedAdminName(t));
 
     function scanContent(text, price = 1, checkImpersonation = true) {
-      if (checkImpersonation && hasAdminImpersonation(text)) return { safe: false, reason: "ممنوع انتحال اسم أو صفة الإدارة." };
+      if (checkImpersonation && hasAdminImpersonation(text)) return { safe: false, reason: "ممنوع انتحال اسم أو صفة الإدارة (أحمد القاضي)." };
       const norm = normalizeProfanity(text), compact = norm.replace(/[^a-z\u0621-\u064a]+/g, "");
       for (const w of BAD_WORDS) {
         const nw = normalizeProfanity(w), cw = nw.replace(/[^a-z\u0621-\u064a]+/g, "");
@@ -1075,6 +1182,59 @@
         <div>${isAdmin() ? "" : renderFollowBtn(DEVELOPER_NAME, DEVELOPER_EMAIL, "")}</div>
       `;
     }
+
+    function openAdminMailComposer(senderName = "", extraSubject = "", extraBody = "") {
+      const fromName = senderName || getCurrentActorName(document.getElementById("itemAuthorName")?.value || "") || (currentUser?.email || "مستخدم السوق العام");
+      const subject = encodeURIComponent(extraSubject || `رسالة من ${fromName} إلى ${DEVELOPER_EMAIL}`);
+      const body = encodeURIComponent(`من: ${fromName}\nإلى: ${DEVELOPER_EMAIL}\n\n${extraBody || "مرحباً بالإدارة، أود التواصل معكم بخصوص السوق العام."}`);
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DEVELOPER_EMAIL)}&su=${subject}&body=${body}`;
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      window.location.href = `mailto:${DEVELOPER_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    /* Report Bug / Problem Modal */
+    const reportBugModal = document.getElementById("reportBugModal");
+    const bugImageInput = document.getElementById("bugImageInput");
+    const bugImagePreview = document.getElementById("bugImagePreview");
+    let bugImageDataUrl = "";
+
+    document.getElementById("drawerReportBugBtn").onclick = () => {
+      toggleDrawer(false);
+      const me = currentUser?.email || getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      document.getElementById("bugReporterName").value = me === "عضو في السوق" ? "" : me;
+      document.getElementById("bugReportStatus").textContent = "";
+      reportBugModal.classList.add("open");
+    };
+    document.getElementById("closeReportBugModalBtn").onclick = () => reportBugModal.classList.remove("open");
+    bugImageInput.onchange = () => {
+      const f = bugImageInput.files?.[0];
+      if (!f) { bugImageDataUrl = ""; bugImagePreview.style.display = "none"; return; }
+      const r = new FileReader();
+      r.onload = () => { bugImageDataUrl = r.result; bugImagePreview.src = r.result; bugImagePreview.style.display = "block"; };
+      r.readAsDataURL(f);
+    };
+    document.getElementById("reportBugForm").onsubmit = (e) => {
+      e.preventDefault();
+      const sender = document.getElementById("bugReporterName").value.trim() || "مستخدم";
+      const details = document.getElementById("bugDetails").value.trim();
+      if (!details) return;
+      const reports = safeParseJson(BUG_REPORTS_KEY, []);
+      reports.unshift({ sender, details, hasImage: !!bugImageDataUrl, ts: new Date().toISOString() });
+      saveJson(BUG_REPORTS_KEY, reports.slice(0, 50));
+      const statusEl = document.getElementById("bugReportStatus");
+      statusEl.textContent = "تم تجهيز البلاغ وتحويله إلى Gmail الإدارة (ahmadalkadi154@gmail.com).";
+      statusEl.className = "status-msg ok";
+      openAdminMailComposer(
+        sender,
+        `بلاغ مشكلة/خطأ من ${sender} إلى ${DEVELOPER_EMAIL}`,
+        `من: ${sender}\nإلى: ${DEVELOPER_EMAIL}\n\nتفاصيل المشكلة أو الخطأ:\n${details}\n\nمرفق صورة: ${bugImageDataUrl ? "نعم (يرجى إرفاق الصورة المحددة في رسالة Gmail)" : "لا"}`
+      );
+    };
+    document.getElementById("bugModalAdminMailBtn").onclick = () => openAdminMailComposer(document.getElementById("bugReporterName").value.trim());
+    document.getElementById("bugModalDirectMailBtn").onclick = () => openAdminMailComposer(document.getElementById("bugReporterName").value.trim(), "رسالة مباشرة إلى الإدارة", document.getElementById("bugDetails").value.trim());
+    document.getElementById("drawerAdminMailLink").onclick = () => openAdminMailComposer();
+    document.getElementById("settingsAdminMailBtn").onclick = () => openAdminMailComposer();
+    document.getElementById("profileContactAdminBtn").onclick = () => openAdminMailComposer();
 
     function renderStoriesStrip() {
       const featured = allPosts.slice(0, 6);
@@ -1480,7 +1640,14 @@
 
     document.getElementById("postForm").onsubmit = async (e) => {
       e.preventDefault();
-      const author_name = getCurrentActorName(document.getElementById("itemAuthorName").value);
+      const rawAuthor = document.getElementById("itemAuthorName").value.trim();
+      if (hasAdminImpersonation(rawAuthor)) {
+        const s = document.getElementById("formStatus");
+        s.textContent = "ممنوع استخدام اسم الإدارة أو أي صيغة مشابهة لأحمد القاضي.";
+        s.className = "status-msg err";
+        return;
+      }
+      const author_name = getCurrentActorName(rawAuthor);
       const title = document.getElementById("itemTitle").value.trim();
       const price = Number(document.getElementById("itemPrice").value);
       const phone = document.getElementById("itemPhone").value.trim();
@@ -1510,11 +1677,8 @@
     document.getElementById("backdrop").onclick = () => toggleDrawer(false);
     document.getElementById("closeModalBtn").onclick = () => document.getElementById("contactModal").classList.remove("open");
 
-    document.getElementById("drawerAdminContactBtn").onclick = () => {
-      const subject = encodeURIComponent("تواصل مع الإدارة - السوق العام");
-      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DEVELOPER_EMAIL)}&su=${subject}`, "_blank", "noopener,noreferrer");
-      window.location.href = `mailto:${DEVELOPER_EMAIL}?subject=${subject}`;
-    };
+    document.getElementById("drawerAdminContactBtn").onclick = () => openAdminMailComposer();
+    document.getElementById("adminBadgeMailTrigger").onclick = () => openAdminMailComposer();
 
     document.getElementById("navProfileBtn").onclick = () => activatePage("profile");
     document.getElementById("openProfileDrawerBtn").onclick = () => activatePage("profile");
@@ -1601,6 +1765,7 @@
       const t = e.target.closest(".open-user-page-btn"); if (!t) return;
       if (t.dataset.uself === "1") { activatePage("profile"); return; }
       const name = t.dataset.uname, email = t.dataset.uemail, uid = t.dataset.uuid, tk = getPeerAccountKey(name, email, uid);
+      if (isAlwaysVerifiedEmail(email)) { openAdminMailComposer(); return; }
       const fCount = getFollowersList(tk, name, email, uid).length;
       const posts = allPosts.filter(p => getPeerAccountKey(p.author_name, p.author_email, p.user_id) === tk);
       document.getElementById("userPageTitle").textContent = `صفحة ${name}`;
