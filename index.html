@@ -228,6 +228,12 @@
     button:disabled{opacity:.55;cursor:not-allowed}
     .btn-fb{background:var(--fb);color:#fff}
     .btn-fb:hover:not(:disabled){background:var(--fb-dark)}
+    .btn-admin-open{
+      background:var(--ok);
+      color:#fff;
+      opacity:1 !important;
+      cursor:pointer !important;
+    }
     .btn-gold{background:#f59e0b;color:#fff}
     .btn-soft{background:var(--hover);color:var(--text)}
     .btn-soft:hover:not(:disabled){filter:brightness(.96)}
@@ -1483,9 +1489,9 @@
       }
 
       const allowed = isAdvertiser();
-      document.getElementById("storyMediaFile").disabled = !allowed || isPaymentLoading;
+      document.getElementById("storyMediaFile").disabled = isPaymentLoading ? true : !allowed;
       const subBtn = document.getElementById("storySubmitBtn");
-      subBtn.disabled = !allowed || isPaymentLoading;
+      subBtn.disabled = isPaymentLoading ? true : !allowed;
       subBtn.textContent = isAdmin()
         ? `نشر القصة مجاناً (حساب الإدارة - ${plan.label})`
         : (allowed
@@ -1493,10 +1499,11 @@
           : `ادفع ${plan.price}$ عبر بوابة مؤكدة لفتح النشر`);
 
       const payBtn = document.getElementById("instantEmailPayBtn");
-      payBtn.disabled = isPaymentLoading || isAdmin();
+      payBtn.disabled = isPaymentLoading;
+      payBtn.classList.toggle("btn-admin-open", isAdmin());
       payBtn.textContent = isPaymentLoading
         ? "جاري التحميل..."
-        : (isAdmin() ? "نشر مفتوح للإدارة" : `دفع ${plan.price}$ عبر الإيميل`);
+        : (isAdmin() ? "فتح نموذج النشر الآن ✓" : `دفع ${plan.price}$ عبر الإيميل`);
       if (emailInp && isAdmin() && !emailInp.value) emailInp.value = DEVELOPER_EMAIL;
     }
 
@@ -1531,9 +1538,12 @@
       const msg = document.getElementById("paymentStatusMsg");
 
       if (isAdmin()) {
-        msg.textContent = "حساب الإدارة الموثق لديه نشر مفتوح ولا يحتاج إلى دفع.";
+        msg.textContent = "تم فتح النشر لحساب الإدارة. أكمل النموذج بالأسفل واضغط نشر القصة.";
         msg.className = "status-msg ok";
         syncStoryPlanUI();
+        const authorInp = document.getElementById("storyAuthorInp");
+        authorInp?.scrollIntoView({ behavior: "smooth", block: "center" });
+        authorInp?.focus();
         return;
       }
 
