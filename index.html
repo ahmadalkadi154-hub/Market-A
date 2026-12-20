@@ -107,7 +107,7 @@
     .feed-container{max-width:680px;margin:0 auto;padding:10px 0 84px}
     @media(min-width:720px){.feed-container{padding:14px 12px 84px}}
 
-    /* Stories Strip (Advertisers 24h Only) */
+    /* Stories Strip (Advertisers Only) */
     .stories-strip{
       display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px;scrollbar-width:none;
     }
@@ -118,7 +118,8 @@
       box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between;padding:8px;
     }
     .story-card.create-story{background:var(--surface);color:var(--text);border:2px solid #f59e0b}
-    .story-card img.story-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+    .story-card img.story-bg,
+    .story-card video.story-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
     .story-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),transparent 55%)}
     .story-card.create-story::after{display:none}
     .story-ttl-badge{
@@ -133,6 +134,18 @@
       position:relative;z-index:3;width:36px;height:36px;border-radius:999px;background:#f59e0b;color:#fff;
       border:3px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:auto auto -18px;
     }
+
+    /* Plan Options inside Story Modal */
+    .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+    @media(max-width:520px){.plan-grid{grid-template-columns:1fr}}
+    .plan-option-btn{
+      border:2px solid var(--border);background:var(--surface2);color:var(--text);
+      border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;
+    }
+    .plan-option-btn.active{border-color:#f59e0b;background:var(--gold-bg);color:var(--gold)}
+    .plan-option-btn.locked{opacity:.72;border-style:dashed}
+    .plan-price{font-size:1.05rem;font-weight:900}
+    .plan-sub{font-size:.76rem;color:var(--muted);font-weight:700}
 
     /* Quick Composer Bar */
     .quick-post-row{display:flex;align-items:center;gap:10px}
@@ -348,7 +361,7 @@
     .status-msg.ok{color:var(--ok)}
     .status-msg.err{color:var(--err)}
     .ai-note{margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:var(--ok);font-size:.8rem;font-weight:700}
-    .prev-img{max-width:220px;max-height:150px;border-radius:8px;border:1px solid var(--border);display:none;margin-top:6px}
+    .prev-img{max-width:240px;max-height:170px;border-radius:8px;border:1px solid var(--border);display:none;margin-top:6px;object-fit:cover}
     .empty-box{text-align:center;color:var(--muted);padding:24px 12px;font-size:.92rem}
     .fb-footer{text-align:center;color:var(--muted);font-size:.84rem;font-weight:700;padding:14px}
 
@@ -457,7 +470,7 @@
 
     <!-- Advertisers Story Manager Shortcut -->
     <div class="menu-admin-card">
-      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين فقط (تُحذف بعد 24 ساعة)</div>
+      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين فقط (3 أيام 1$ • 5 أيام 3$ • شهر 20$)</div>
       <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%">📢 إدارة / نشر قصة للمعلنين</button>
     </div>
 
@@ -529,20 +542,40 @@
     </div>
   </aside>
 
-  <!-- Separate 24-Hour Story Modal (Advertisers & Admin Only) -->
+  <!-- Advertiser Story Modal (Plans + Image/Video + Advertiser Lock) -->
   <div class="modal-bg" id="storyModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>📢 قصة المعلنين فقط (تُحذف بعد 24 ساعة)</strong>
+        <strong>📢 قائمة قصص المعلنين (صور وفيديو)</strong>
         <button type="button" class="btn-soft btn-sm" id="closeStoryModalBtn">إغلاق</button>
       </div>
+
+      <div class="plan-grid" id="storyPlanOptions">
+        <button type="button" class="plan-option-btn active" data-plan="3d" data-days="3" data-price="1">
+          <span class="plan-price">1 $</span>
+          <strong>3 أيام</strong>
+          <span class="plan-sub">باقة إعلانية</span>
+        </button>
+        <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="3">
+          <span class="plan-price">3 $</span>
+          <strong>5 أيام</strong>
+          <span class="plan-sub">باقة إعلانية</span>
+        </button>
+        <button type="button" class="plan-option-btn" data-plan="30d" data-days="30" data-price="20">
+          <span class="plan-price">20 $</span>
+          <strong>شهر كامل</strong>
+          <span class="plan-sub">معلنين فقط</span>
+        </button>
+      </div>
+
       <div id="storyAdvertiserOnlyNotice" style="display:none">
         <div class="empty-box" style="padding:12px">
-          <strong style="display:block;margin-bottom:6px;color:var(--gold)">قسم القصص مخصص للمعلنين فقط</strong>
-          <p class="meta">نشر القصص متاح للمعلنين المعتمدين والإدارة فقط. يمكنك تصفح قصص المعلنين الحالية أو التواصل مع الإدارة لاعتماد حسابك كمعلن.</p>
-          <button type="button" class="btn-gold" id="requestAdvertiserBtn" style="margin-top:8px">تواصل مع الإدارة للإعلان في القصص</button>
+          <strong style="display:block;margin-bottom:6px;color:var(--gold)">ميزات المعلنين محجوبة عن المستخدم المجاني</strong>
+          <p class="meta">نشر القصص، رفع الفيديو الإعلاني، والباقات (3 أيام 1$ • 5 أيام 3$ • شهر 20$) متاحة للمعلنين المعتمدين والإدارة فقط.</p>
+          <button type="button" class="btn-gold" id="requestAdvertiserBtn" style="margin-top:8px">طلب تفعيل حساب معلن</button>
         </div>
       </div>
+
       <form id="storyForm">
         <div class="fld">
           <label for="storyAuthorInp">اسم المعلن / المتجر</label>
@@ -550,16 +583,18 @@
         </div>
         <div class="fld">
           <label for="storyTextInp">نص القصة الإعلانية</label>
-          <textarea id="storyTextInp" placeholder="اكتب عرضاً سريعاً لمدة 24 ساعة..." required></textarea>
+          <textarea id="storyTextInp" placeholder="اكتب عرضك الإعلاني..." required></textarea>
         </div>
         <div class="fld">
-          <label for="storyImgFile">صورة القصة (اختياري)</label>
-          <input type="file" id="storyImgFile" accept="image/*" />
-          <img id="storyImgPreview" alt="معاينة القصة" class="prev-img" />
+          <label for="storyMediaFile">صورة أو فيديو القصة (ميزة للمعلنين فقط)</label>
+          <input type="file" id="storyMediaFile" accept="image/*,video/*" />
+          <img id="storyImgPreview" alt="معاينة صورة القصة" class="prev-img" />
+          <video id="storyVideoPreview" controls class="prev-img" style="display:none"></video>
         </div>
-        <button type="submit" class="btn-gold" style="width:100%">نشر قصة معلنين لمدة 24 ساعة فقط</button>
+        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%">نشر القصة (3 أيام - 1$)</button>
         <div id="storyStatus" class="status-msg"></div>
       </form>
+
       <div id="adminAdvertisersBox" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
         <div class="meta" style="font-weight:800;margin-bottom:6px">إدارة حسابات المعلنين المسموح لها بالنشر (للإدارة فقط):</div>
         <div style="display:flex;gap:6px">
@@ -605,7 +640,7 @@
     </div>
   </div>
 
-  <!-- Story Viewer Modal -->
+  <!-- Story Viewer Modal (Supports Image & Video) -->
   <div class="modal-bg" id="storyViewerModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -614,8 +649,9 @@
       </div>
       <div id="storyViewerMeta" class="meta" style="margin-bottom:8px;color:var(--gold);font-weight:800"></div>
       <img id="storyViewerImg" alt="" class="post-photo" style="display:none;margin:0 0 10px;width:100%;border-radius:10px" />
+      <video id="storyViewerVideo" controls playsinline class="post-photo" style="display:none;margin:0 0 10px;width:100%;border-radius:10px"></video>
       <p id="storyViewerText" class="post-desc"></p>
-      <div id="storyViewerActions" style="margin-top:10px"></div>
+      <div id="storyViewerActions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
     </div>
   </div>
 
@@ -943,10 +979,16 @@
     const USER_BLOCKS_KEY = "market_user_blocks_v1";
     const THEME_KEY = "market_theme_mode_v1";
     const BUG_REPORTS_KEY = "market_bug_reports_v1";
-    const STORIES_24H_KEY = "market_stories_24h_advertisers_v1";
+    const STORIES_KEY = "market_stories_advertisers_v1";
     const ADVERTISERS_KEY = "market_approved_advertisers_v1";
     const AD_REVENUES_KEY = "market_ad_revenues_admin_only_v1";
-    const STORY_TTL_MS = 24 * 60 * 60 * 1000;
+
+    const STORY_PLANS = {
+      "3d": { days: 3, price: 1, label: "3 أيام" },
+      "5d": { days: 5, price: 3, label: "5 أيام" },
+      "30d": { days: 30, price: 20, label: "شهر كامل" }
+    };
+    let selectedStoryPlanKey = "3d";
 
     ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((evt) => {
       document.addEventListener(evt, (e) => {
@@ -1260,18 +1302,20 @@
       document.getElementById("drawerAdRevenueCard").style.display = isAdmin() ? "block" : "none";
     }
 
-    /* Separate 24-Hour Stories Engine (Advertisers Only — Auto-Deleted After 24h) */
+    /* Advertisers Story Plans + Image/Video + Advertiser-Only Lock */
     function getValidStories() {
       const now = Date.now();
-      const raw = safeParseJson(STORIES_24H_KEY, []);
+      const raw = safeParseJson(STORIES_KEY, []);
       const valid = raw.filter(s => s && Number(s.expiresAt) > now);
-      if (valid.length !== raw.length) saveJson(STORIES_24H_KEY, valid);
+      if (valid.length !== raw.length) saveJson(STORIES_KEY, valid);
       return valid;
     }
     function fmtStoryRemaining(expiresAt) {
       const rem = Math.max(0, Number(expiresAt) - Date.now());
-      const h = Math.floor(rem / 3600000);
+      const d = Math.floor(rem / 86400000);
+      const h = Math.floor((rem % 86400000) / 3600000);
       const m = Math.floor((rem % 3600000) / 60000);
+      if (d > 0) return `باقي ${d}ي ${h}س`;
       return h > 0 ? `باقي ${h}س` : `باقي ${m}د`;
     }
     function renderStoriesStrip() {
@@ -1281,22 +1325,43 @@
         <div class="story-card create-story" id="storyActionCard">
           <div style="flex:1;background:var(--gold-bg);margin:-8px -8px 0;display:flex;align-items:center;justify-content:center;font-size:1.75rem">📢</div>
           <div class="story-plus">${canPublishStory ? "＋" : "🔒"}</div>
-          <div class="story-create-bottom">${canPublishStory ? "قصة معلن (24س)" : "قصص المعلنين"}</div>
+          <div class="story-create-bottom">${canPublishStory ? "باقات المعلنين" : "قصص المعلنين"}</div>
         </div>`;
       const cards = stories.map(s => {
-        const okImg = /^https?:\/\//i.test(s.img || "") || /^data:image\//i.test(s.img || "");
+        const isVid = s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl || "");
+        const okMedia = /^https?:\/\//i.test(s.mediaUrl || "") || /^data:(image|video)\//i.test(s.mediaUrl || "");
         return `
           <div class="story-card open-story-viewer" data-sid="${esc(s.id)}">
-            ${okImg ? `<img src="${esc(s.img)}" alt="" class="story-bg" />` : ""}
-            <span class="story-ttl-badge">معلن • ${esc(fmtStoryRemaining(s.expiresAt))}</span>
-            <div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 38))}</div>
+            ${okMedia ? (isVid
+              ? `<video src="${esc(s.mediaUrl)}" class="story-bg" muted playsinline preload="metadata"></video>`
+              : `<img src="${esc(s.mediaUrl)}" alt="" class="story-bg" />`) : ""}
+            <span class="story-ttl-badge">${isVid ? "🎬 " : ""}${esc(s.planLabel || "معلن")} • ${esc(fmtStoryRemaining(s.expiresAt))}</span>
+            <div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 36))}</div>
           </div>`;
       });
       document.getElementById("storiesStrip").innerHTML = actionCard + cards.join("");
     }
 
     const storyModal = document.getElementById("storyModal");
-    let storyImgDataUrl = "";
+    let storyMediaDataUrl = "", storyMediaType = "";
+
+    function syncStoryPlanUI() {
+      const adv = isAdvertiser();
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["3d"];
+      document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
+        const active = btn.dataset.plan === selectedStoryPlanKey;
+        btn.classList.toggle("active", active);
+        btn.classList.toggle("locked", !adv);
+      });
+      const mediaInp = document.getElementById("storyMediaFile");
+      mediaInp.disabled = !adv;
+      const subBtn = document.getElementById("storySubmitBtn");
+      subBtn.disabled = !adv;
+      subBtn.textContent = adv
+        ? `نشر القصة (${plan.label} - ${plan.price}$)`
+        : "ميزات المعلنين محجوبة عن الحساب المجاني";
+    }
+
     function renderAdvertisersAdminList() {
       const box = document.getElementById("adminAdvertisersBox");
       if (!isAdmin()) { box.style.display = "none"; return; }
@@ -1306,20 +1371,32 @@
         ? list.map(em => `<div class="list-item-row" style="padding:6px 10px"><span>${esc(em)}</span><button type="button" class="btn-red btn-sm remove-adv-btn" data-em="${esc(em)}">إلغاء</button></div>`).join("")
         : '<div class="meta">لا يوجد معلنون مضافون بعد.</div>';
     }
-    function openStoryModal() {
+
+    function openStoryModal(presetPlanKey = "") {
       toggleDrawer(false);
+      if (presetPlanKey && STORY_PLANS[presetPlanKey]) selectedStoryPlanKey = presetPlanKey;
       const allowed = isAdvertiser();
       document.getElementById("storyForm").style.display = allowed ? "block" : "none";
       document.getElementById("storyAdvertiserOnlyNotice").style.display = allowed ? "none" : "block";
       document.getElementById("storyStatus").textContent = "";
+      syncStoryPlanUI();
       renderAdvertisersAdminList();
       storyModal.classList.add("open");
     }
-    document.getElementById("drawerOpenStoryBtn").onclick = openStoryModal;
+
+    document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
+      btn.onclick = () => {
+        selectedStoryPlanKey = btn.dataset.plan;
+        syncStoryPlanUI();
+      };
+    });
+
+    document.getElementById("drawerOpenStoryBtn").onclick = () => openStoryModal();
     document.getElementById("closeStoryModalBtn").onclick = () => storyModal.classList.remove("open");
     document.getElementById("requestAdvertiserBtn").onclick = () => {
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["3d"];
       storyModal.classList.remove("open");
-      openAdminMessageModal("طلب تفعيل حساب معلن للقصص", "مرحباً إدارة السوق العام، أرغب بتفعيل حسابي كمعلن لنشر قصة إعلانية لمدة 24 ساعة.");
+      openAdminMessageModal("طلب تفعيل حساب معلن للقصص", `مرحباً إدارة السوق العام، أرغب بتفعيل حسابي كمعلن لباقة القصص (${plan.label} - ${plan.price}$).`);
     };
     document.getElementById("addAdvEmailBtn").onclick = () => {
       if (!isAdmin()) return;
@@ -1336,19 +1413,38 @@
       saveSet(ADVERTISERS_KEY, approvedAdvertisers);
       renderAdvertisersAdminList();
     };
-    document.getElementById("storyImgFile").onchange = (e) => {
-      const f = e.target.files?.[0], prev = document.getElementById("storyImgPreview");
-      if (!f) { storyImgDataUrl = ""; prev.style.display = "none"; return; }
+    document.getElementById("storyMediaFile").onchange = (e) => {
+      if (!isAdvertiser()) { e.target.value = ""; return; }
+      const f = e.target.files?.[0];
+      const imgPrev = document.getElementById("storyImgPreview");
+      const vidPrev = document.getElementById("storyVideoPreview");
+      if (!f) {
+        storyMediaDataUrl = ""; storyMediaType = "";
+        imgPrev.style.display = "none"; vidPrev.style.display = "none";
+        return;
+      }
+      const isVid = f.type.startsWith("video/");
+      storyMediaType = isVid ? "video" : "image";
       const r = new FileReader();
-      r.onload = () => { storyImgDataUrl = r.result; prev.src = r.result; prev.style.display = "block"; };
+      r.onload = () => {
+        storyMediaDataUrl = r.result;
+        if (isVid) {
+          imgPrev.style.display = "none";
+          vidPrev.src = r.result; vidPrev.style.display = "block";
+        } else {
+          vidPrev.style.display = "none";
+          imgPrev.src = r.result; imgPrev.style.display = "block";
+        }
+      };
       r.readAsDataURL(f);
     };
     document.getElementById("storyForm").onsubmit = (e) => {
       e.preventDefault();
-      if (!isAdvertiser()) { alert("القصص مخصصة للمعلنين فقط."); return; }
+      if (!isAdvertiser()) { alert("ميزات نشر القصص محجوبة عن المستخدم المجاني."); return; }
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["3d"];
       const author = document.getElementById("storyAuthorInp").value.trim();
       const text = document.getElementById("storyTextInp").value.trim();
-      const chk = scanContent(`${author} ${text}`, 1, true);
+      const chk = scanContent(`${author} ${text}`, plan.price, true);
       if (!chk.safe) { alert(chk.reason); return; }
       const now = Date.now();
       const stories = getValidStories();
@@ -1356,36 +1452,81 @@
         id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
         author,
         text,
-        img: storyImgDataUrl,
+        mediaUrl: storyMediaDataUrl,
+        mediaType: storyMediaType || "image",
+        planKey: selectedStoryPlanKey,
+        planLabel: plan.label,
+        planPrice: plan.price,
         createdAt: now,
-        expiresAt: now + STORY_TTL_MS,
+        expiresAt: now + plan.days * 86400000,
         ownerKey: getMyAccountKey()
       });
-      saveJson(STORIES_24H_KEY, stories.slice(0, 30));
+      saveJson(STORIES_KEY, stories.slice(0, 40));
+
+      if (isAdmin()) {
+        const revList = getAdRevenues();
+        revList.unshift({
+          id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
+          advertiser: author,
+          amount: plan.price,
+          note: `قصة معلن (${plan.label})`,
+          createdAt: new Date().toISOString()
+        });
+        saveJson(AD_REVENUES_KEY, revList);
+      }
+
       e.target.reset();
-      storyImgDataUrl = "";
+      storyMediaDataUrl = ""; storyMediaType = "";
       document.getElementById("storyImgPreview").style.display = "none";
+      document.getElementById("storyVideoPreview").style.display = "none";
       storyModal.classList.remove("open");
       renderStoriesStrip();
     };
+
     function openStoryViewer(sid) {
       const s = getValidStories().find(x => String(x.id) === String(sid));
       if (!s) { renderStoriesStrip(); return; }
       document.getElementById("storyViewerTitle").textContent = `قصة معلن: ${s.author}`;
-      document.getElementById("storyViewerMeta").textContent = `${fmtStoryRemaining(s.expiresAt)} وتُحذف تلقائياً`;
+      document.getElementById("storyViewerMeta").textContent = `${s.planLabel || "معلن"} (${s.planPrice || ""}$) • ${fmtStoryRemaining(s.expiresAt)}`;
       const img = document.getElementById("storyViewerImg");
-      if (s.img) { img.src = s.img; img.style.display = "block"; } else { img.style.display = "none"; }
+      const vid = document.getElementById("storyViewerVideo");
+      vid.pause();
+      if (s.mediaUrl && (s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl))) {
+        img.style.display = "none";
+        vid.src = s.mediaUrl; vid.style.display = "block";
+      } else if (s.mediaUrl) {
+        vid.style.display = "none";
+        img.src = s.mediaUrl; img.style.display = "block";
+      } else {
+        img.style.display = "none"; vid.style.display = "none";
+      }
       document.getElementById("storyViewerText").textContent = s.text;
       const canDel = isAdmin() || s.ownerKey === getMyAccountKey();
-      document.getElementById("storyViewerActions").innerHTML = canDel
-        ? `<button type="button" class="btn-red btn-sm" id="deleteThisStoryBtn" data-sid="${esc(s.id)}">حذف القصة الآن</button>`
-        : "";
+      const actions = [];
+      if (isAdvertiser()) {
+        actions.push(`<button type="button" class="btn-gold btn-sm" id="viewerOpenPlansBtn">اختيار باقة / نشر قصة</button>`);
+      }
+      if (canDel) {
+        actions.push(`<button type="button" class="btn-red btn-sm" id="deleteThisStoryBtn" data-sid="${esc(s.id)}">حذف القصة الآن</button>`);
+      }
+      document.getElementById("storyViewerActions").innerHTML = actions.join("");
       document.getElementById("storyViewerModal").classList.add("open");
     }
-    document.getElementById("closeStoryViewerBtn").onclick = () => document.getElementById("storyViewerModal").classList.remove("open");
+    document.getElementById("closeStoryViewerBtn").onclick = () => {
+      document.getElementById("storyViewerVideo").pause();
+      document.getElementById("storyViewerModal").classList.remove("open");
+    };
     document.getElementById("storyViewerActions").onclick = (e) => {
+      const planBtn = e.target.closest("#viewerOpenPlansBtn");
+      if (planBtn) {
+        document.getElementById("storyViewerVideo").pause();
+        document.getElementById("storyViewerModal").classList.remove("open");
+        openStoryModal();
+        return;
+      }
       const b = e.target.closest("#deleteThisStoryBtn"); if (!b) return;
-      saveJson(STORIES_24H_KEY, getValidStories().filter(x => String(x.id) !== String(b.dataset.sid)));
+      document.getElementById("storyViewerVideo").pause();
+      saveJson(STORIES_KEY, getValidStories().filter(x => String(x.id) !== String(b.dataset.sid)));
       document.getElementById("storyViewerModal").classList.remove("open");
       renderStoriesStrip();
     };
