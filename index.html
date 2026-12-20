@@ -143,9 +143,18 @@
       border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;
     }
     .plan-option-btn.active{border-color:#f59e0b;background:var(--gold-bg);color:var(--gold)}
-    .plan-option-btn.locked{opacity:.72;border-style:dashed}
     .plan-price{font-size:1.05rem;font-weight:900}
     .plan-sub{font-size:.76rem;color:var(--muted);font-weight:700}
+
+    .email-pay-box{
+      background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+      padding:12px;margin-bottom:12px;
+    }
+    .pass-active-chip{
+      display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.15);
+      color:var(--ok);border:1px solid rgba(16,185,129,.35);border-radius:999px;
+      padding:4px 10px;font-size:.8rem;font-weight:900;margin-bottom:8px;
+    }
 
     /* Quick Composer Bar */
     .quick-post-row{display:flex;align-items:center;gap:10px}
@@ -470,8 +479,8 @@
 
     <!-- Advertisers Story Manager Shortcut -->
     <div class="menu-admin-card">
-      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين فقط (يوم 1$ • 5 أيام 4$ • شهر 20$)</div>
-      <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%">📢 إدارة / نشر قصة للمعلنين</button>
+      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين (يوم 1$ • 5 أيام 4$ • شهر 20$)</div>
+      <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%">📢 باقات ودفع قصة المعلنين</button>
     </div>
 
     <!-- Admin-Only Ad Revenues Shortcut (Hidden completely for non-admins) -->
@@ -542,11 +551,11 @@
     </div>
   </aside>
 
-  <!-- Advertiser Story Modal (Plans + Image/Video + Advertiser Lock) -->
+  <!-- Advertiser Story Modal (Instant Email Checkout + Unlock + Image/Video) -->
   <div class="modal-bg" id="storyModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>📢 قائمة قصص المعلنين (صور وفيديو)</strong>
+        <strong>📢 باقات ودفع قصص المعلنين</strong>
         <button type="button" class="btn-soft btn-sm" id="closeStoryModalBtn">إغلاق</button>
       </div>
 
@@ -554,26 +563,32 @@
         <button type="button" class="plan-option-btn active" data-plan="1d" data-days="1" data-price="1">
           <span class="plan-price">1 $</span>
           <strong>باقة 1 يوم</strong>
-          <span class="plan-sub">باقة إعلانية</span>
+          <span class="plan-sub">تفعيل فوري</span>
         </button>
         <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="4">
           <span class="plan-price">4 $</span>
           <strong>باقة 5 أيام</strong>
-          <span class="plan-sub">باقة إعلانية</span>
+          <span class="plan-sub">تفعيل فوري</span>
         </button>
         <button type="button" class="plan-option-btn" data-plan="30d" data-days="30" data-price="20">
           <span class="plan-price">20 $</span>
           <strong>باقة شهر كامل</strong>
-          <span class="plan-sub">معلنين فقط</span>
+          <span class="plan-sub">تفعيل فوري</span>
         </button>
       </div>
 
-      <div id="storyAdvertiserOnlyNotice" style="display:none">
-        <div class="empty-box" style="padding:12px">
-          <strong style="display:block;margin-bottom:6px;color:var(--gold)">ميزات المعلنين محجوبة عن المستخدم المجاني</strong>
-          <p class="meta">نشر القصص، رفع الفيديو الإعلاني، والباقات (1 يوم 1$ • 5 أيام 4$ • شهر كامل 20$) متاحة للمعلنين المعتمدين والإدارة فقط.</p>
-          <button type="button" class="btn-gold" id="requestAdvertiserBtn" style="margin-top:8px">طلب تفعيل حساب معلن</button>
+      <!-- Direct Email Payment Box (No request/approval needed) -->
+      <div class="email-pay-box" id="storyEmailPayBox">
+        <div id="activePassBadgeWrap"></div>
+        <label for="payerEmailInp">إيميل الدفع (يُفتح عليه الباقة تلقائياً بعد الدفع)</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <input type="email" id="payerEmailInp" placeholder="name@gmail.com" style="flex:1;min-width:190px" required />
+          <button type="button" class="btn-fb" id="instantEmailPayBtn">دفع عبر الإيميل وتفعيل الباقة</button>
         </div>
+        <div class="meta" style="margin-top:6px">
+          التحويل إلى حساب الإدارة الموثق: <strong>ahmadalkadi154@gmail.com</strong> — ملاحظة: التحويل المالي الفعلي بين حسابات البريد يتطلب ربط بوابة دفع خادمية، وبمجرد إتمام الخطوة هنا تُفتح الباقة فوراً.
+        </div>
+        <div id="paymentStatusMsg" class="status-msg"></div>
       </div>
 
       <form id="storyForm">
@@ -586,7 +601,7 @@
           <textarea id="storyTextInp" placeholder="اكتب عرضك الإعلاني..." required></textarea>
         </div>
         <div class="fld">
-          <label for="storyMediaFile">صورة أو فيديو القصة (ميزة للمعلنين فقط)</label>
+          <label for="storyMediaFile">صورة أو فيديو القصة</label>
           <input type="file" id="storyMediaFile" accept="image/*,video/*" />
           <img id="storyImgPreview" alt="معاينة صورة القصة" class="prev-img" />
           <video id="storyVideoPreview" controls class="prev-img" style="display:none"></video>
@@ -594,15 +609,6 @@
         <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%">نشر القصة (باقة 1 يوم - 1$)</button>
         <div id="storyStatus" class="status-msg"></div>
       </form>
-
-      <div id="adminAdvertisersBox" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
-        <div class="meta" style="font-weight:800;margin-bottom:6px">إدارة حسابات المعلنين المسموح لها بالنشر (للإدارة فقط):</div>
-        <div style="display:flex;gap:6px">
-          <input type="email" id="addAdvEmailInp" placeholder="بريد المعلن (example@gmail.com)" />
-          <button type="button" class="btn-fb btn-sm" id="addAdvEmailBtn">تفعيل</button>
-        </div>
-        <div id="advEmailsList" style="margin-top:8px"></div>
-      </div>
     </div>
   </div>
 
@@ -980,7 +986,7 @@
     const THEME_KEY = "market_theme_mode_v1";
     const BUG_REPORTS_KEY = "market_bug_reports_v1";
     const STORIES_KEY = "market_stories_advertisers_v1";
-    const ADVERTISERS_KEY = "market_approved_advertisers_v1";
+    const ADVERTISER_PASSES_KEY = "market_advertiser_passes_v1";
     const AD_REVENUES_KEY = "market_ad_revenues_admin_only_v1";
 
     const STORY_PLANS = {
@@ -998,8 +1004,8 @@
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const safeParseJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch (_) { return fb; } };
-    const saveSet = (k, s) => localStorage.setItem(k, JSON.stringify(Array.from(s)));
     const saveJson = (k, o) => localStorage.setItem(k, JSON.stringify(o));
+    const saveSet = (k, s) => localStorage.setItem(k, JSON.stringify(Array.from(s)));
 
     const VERIFIED_BADGE_SVG = `<span class="v-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.33 2.33 5.26-5.26 1.42 1.42-6.66 6.13z"/></svg></span>`;
     document.querySelectorAll(".v-badge-slot").forEach(el => { el.outerHTML = VERIFIED_BADGE_SVG; });
@@ -1023,7 +1029,9 @@
     let repliesByComment = safeParseJson(REPLIES_KEY, {});
     let commentOpinions = safeParseJson(OPINION_KEY, {});
     let userBlocksMap = safeParseJson(USER_BLOCKS_KEY, {});
-    let approvedAdvertisers = new Set(safeParseJson(ADVERTISERS_KEY, []).map(e => String(e).toLowerCase()));
+    let advertiserPasses = safeParseJson(ADVERTISER_PASSES_KEY, {});
+    let syncedStoriesCache = safeParseJson(STORIES_KEY, []);
+    let syncedRevenuesCache = safeParseJson(AD_REVENUES_KEY, []);
 
     const mainFeedContainer = document.getElementById("mainFeedContainer");
     const myProfilePage = document.getElementById("myProfilePage");
@@ -1087,7 +1095,6 @@
 
     const isAlwaysVerifiedEmail = (email) => ALWAYS_VERIFIED_EMAILS.includes(String(email || "").trim().toLowerCase());
     const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
-    const isAdvertiser = () => isAdmin() || !!(currentUser?.email && approvedAdvertisers.has(String(currentUser.email).toLowerCase()));
     const isProtectedAdminName = (v) => {
       const c = normalizeProfanity(v).replace(/[^a-z0-9\u0621-\u064a]+/g, "");
       return PROTECTED_ADMIN_NAMES.some(n => {
@@ -1096,6 +1103,15 @@
       });
     };
     const hasAdminImpersonation = (t) => !isAdmin() && (String(t || "").toLowerCase().includes(DEVELOPER_EMAIL) || isProtectedAdminName(t));
+
+    function getActivePassForEmail(email) {
+      const em = String(email || currentUser?.email || document.getElementById("payerEmailInp")?.value || "").trim().toLowerCase();
+      if (!em) return null;
+      const pass = advertiserPasses[em];
+      if (!pass || Number(pass.expiresAt) <= Date.now()) return null;
+      return pass;
+    }
+    const isAdvertiser = () => isAdmin() || !!getActivePassForEmail();
 
     function scanContent(text, price = 1, checkImpersonation = true) {
       if (checkImpersonation && hasAdminImpersonation(text)) return { safe: false, reason: "ممنوع انتحال اسم أو صفة الإدارة (أحمد القاضي)." };
@@ -1302,13 +1318,134 @@
       document.getElementById("drawerAdRevenueCard").style.display = isAdmin() ? "block" : "none";
     }
 
-    /* Advertisers Story Plans + Image/Video + Advertiser-Only Lock */
+    /* Cloud Sync Helpers for Stories, Passes & Revenues (with localStorage fallback) */
+    async function syncStoriesFromCloud() {
+      const now = Date.now();
+      let list = safeParseJson(STORIES_KEY, []);
+      try {
+        const { data, error } = await db.from("stories").select("*").order("created_at", { ascending: false });
+        if (!error && Array.isArray(data)) {
+          list = data.map(row => ({
+            id: String(row.id),
+            author: row.author || "معلن",
+            text: row.text || "",
+            mediaUrl: row.media_url || "",
+            mediaType: row.media_type || "image",
+            planKey: row.plan_key || "1d",
+            planLabel: row.plan_label || "باقة 1 يوم",
+            planPrice: Number(row.plan_price || 1),
+            createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+            expiresAt: Number(row.expires_at || 0),
+            ownerKey: row.owner_key || ""
+          }));
+        }
+      } catch (_) {}
+      syncedStoriesCache = list.filter(s => s && Number(s.expiresAt) > now);
+      saveJson(STORIES_KEY, syncedStoriesCache);
+    }
+
+    async function saveStoryToCloud(story) {
+      syncedStoriesCache = [story, ...syncedStoriesCache.filter(x => String(x.id) !== String(story.id))].slice(0, 60);
+      saveJson(STORIES_KEY, syncedStoriesCache);
+      try {
+        await db.from("stories").upsert([{
+          id: story.id,
+          author: story.author,
+          text: story.text,
+          media_url: story.mediaUrl || "",
+          media_type: story.mediaType || "image",
+          plan_key: story.planKey,
+          plan_label: story.planLabel,
+          plan_price: story.planPrice,
+          expires_at: story.expiresAt,
+          owner_key: story.ownerKey,
+          created_at: new Date(story.createdAt).toISOString()
+        }]);
+      } catch (_) {}
+    }
+
+    async function deleteStoryFromCloud(sid) {
+      syncedStoriesCache = syncedStoriesCache.filter(x => String(x.id) !== String(sid));
+      saveJson(STORIES_KEY, syncedStoriesCache);
+      try { await db.from("stories").delete().eq("id", sid); } catch (_) {}
+    }
+
+    async function syncPassesFromCloud() {
+      const now = Date.now();
+      try {
+        const { data, error } = await db.from("advertiser_passes").select("*");
+        if (!error && Array.isArray(data)) {
+          const next = { ...advertiserPasses };
+          data.forEach(r => {
+            if (r.email && Number(r.expires_at) > now) {
+              next[String(r.email).toLowerCase()] = {
+                planKey: r.plan_key,
+                planLabel: r.plan_label,
+                price: Number(r.price || 0),
+                expiresAt: Number(r.expires_at)
+              };
+            }
+          });
+          advertiserPasses = next;
+          saveJson(ADVERTISER_PASSES_KEY, advertiserPasses);
+        }
+      } catch (_) {}
+    }
+
+    async function savePassForEmail(email, planKey, plan) {
+      const em = String(email || "").trim().toLowerCase();
+      if (!em) return;
+      const expiresAt = Date.now() + plan.days * 86400000;
+      advertiserPasses[em] = { planKey, planLabel: plan.label, price: plan.price, expiresAt };
+      saveJson(ADVERTISER_PASSES_KEY, advertiserPasses);
+      try {
+        await db.from("advertiser_passes").upsert([{
+          email: em,
+          plan_key: planKey,
+          plan_label: plan.label,
+          price: plan.price,
+          expires_at: expiresAt,
+          updated_at: new Date().toISOString()
+        }]);
+      } catch (_) {}
+    }
+
+    async function syncRevenuesFromCloud() {
+      if (!isAdmin()) return;
+      try {
+        const { data, error } = await db.from("ad_revenues").select("*").order("created_at", { ascending: false });
+        if (!error && Array.isArray(data)) {
+          syncedRevenuesCache = data.map(r => ({
+            id: String(r.id),
+            advertiser: r.advertiser,
+            amount: Number(r.amount || 0),
+            note: r.note || "",
+            createdAt: r.created_at || new Date().toISOString()
+          }));
+          saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
+        }
+      } catch (_) {}
+    }
+
+    async function addRevenueRecord(entry) {
+      syncedRevenuesCache = [entry, ...syncedRevenuesCache];
+      saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
+      try {
+        await db.from("ad_revenues").insert([{
+          id: entry.id,
+          advertiser: entry.advertiser,
+          amount: entry.amount,
+          note: entry.note,
+          created_at: entry.createdAt
+        }]);
+      } catch (_) {}
+    }
+
+    /* Advertisers Story Plans + Instant Email Payment + Image/Video */
     function getValidStories() {
       const now = Date.now();
-      const raw = safeParseJson(STORIES_KEY, []);
-      const valid = raw.filter(s => s && Number(s.expiresAt) > now);
-      if (valid.length !== raw.length) saveJson(STORIES_KEY, valid);
-      return valid;
+      syncedStoriesCache = (syncedStoriesCache || []).filter(s => s && Number(s.expiresAt) > now);
+      return syncedStoriesCache;
     }
     function fmtStoryRemaining(expiresAt) {
       const rem = Math.max(0, Number(expiresAt) - Date.now());
@@ -1320,12 +1457,11 @@
     }
     function renderStoriesStrip() {
       const stories = getValidStories();
-      const canPublishStory = isAdvertiser();
       const actionCard = `
         <div class="story-card create-story" id="storyActionCard">
           <div style="flex:1;background:var(--gold-bg);margin:-8px -8px 0;display:flex;align-items:center;justify-content:center;font-size:1.75rem">📢</div>
-          <div class="story-plus">${canPublishStory ? "＋" : "🔒"}</div>
-          <div class="story-create-bottom">${canPublishStory ? "باقات المعلنين" : "قصص المعلنين"}</div>
+          <div class="story-plus">＋</div>
+          <div class="story-create-bottom">باقات المعلنين</div>
         </div>`;
       const cards = stories.map(s => {
         const isVid = s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl || "");
@@ -1346,41 +1482,38 @@
     let storyMediaDataUrl = "", storyMediaType = "";
 
     function syncStoryPlanUI() {
-      const adv = isAdvertiser();
       const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
       document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
-        const active = btn.dataset.plan === selectedStoryPlanKey;
-        btn.classList.toggle("active", active);
-        btn.classList.toggle("locked", !adv);
+        btn.classList.toggle("active", btn.dataset.plan === selectedStoryPlanKey);
       });
-      const mediaInp = document.getElementById("storyMediaFile");
-      mediaInp.disabled = !adv;
+      const emailInp = document.getElementById("payerEmailInp");
+      const pass = getActivePassForEmail(emailInp.value || currentUser?.email || "");
+      const badgeWrap = document.getElementById("activePassBadgeWrap");
+      if (isAdmin()) {
+        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ حساب الإدارة الموثق — نشر مفتوح</div>`;
+      } else if (pass) {
+        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ باقة مفعّلة: ${esc(pass.planLabel)} (${esc(fmtStoryRemaining(pass.expiresAt))})</div>`;
+      } else {
+        badgeWrap.innerHTML = "";
+      }
+      const allowed = isAdvertiser();
+      document.getElementById("storyMediaFile").disabled = !allowed;
       const subBtn = document.getElementById("storySubmitBtn");
-      subBtn.disabled = !adv;
-      subBtn.textContent = adv
+      subBtn.disabled = !allowed;
+      subBtn.textContent = allowed
         ? `نشر القصة (${plan.label} - ${plan.price}$)`
-        : "ميزات المعلنين محجوبة عن الحساب المجاني";
-    }
-
-    function renderAdvertisersAdminList() {
-      const box = document.getElementById("adminAdvertisersBox");
-      if (!isAdmin()) { box.style.display = "none"; return; }
-      box.style.display = "block";
-      const list = Array.from(approvedAdvertisers);
-      document.getElementById("advEmailsList").innerHTML = list.length
-        ? list.map(em => `<div class="list-item-row" style="padding:6px 10px"><span>${esc(em)}</span><button type="button" class="btn-red btn-sm remove-adv-btn" data-em="${esc(em)}">إلغاء</button></div>`).join("")
-        : '<div class="meta">لا يوجد معلنون مضافون بعد.</div>';
+        : `ادفع ${plan.price}$ عبر الإيميل لفتح النشر`;
+      document.getElementById("instantEmailPayBtn").textContent = `دفع ${plan.price}$ عبر الإيميل`;
     }
 
     function openStoryModal(presetPlanKey = "") {
       toggleDrawer(false);
       if (presetPlanKey && STORY_PLANS[presetPlanKey]) selectedStoryPlanKey = presetPlanKey;
-      const allowed = isAdvertiser();
-      document.getElementById("storyForm").style.display = allowed ? "block" : "none";
-      document.getElementById("storyAdvertiserOnlyNotice").style.display = allowed ? "none" : "block";
+      const emailInp = document.getElementById("payerEmailInp");
+      if (!emailInp.value && currentUser?.email) emailInp.value = currentUser.email;
+      document.getElementById("paymentStatusMsg").textContent = "";
       document.getElementById("storyStatus").textContent = "";
       syncStoryPlanUI();
-      renderAdvertisersAdminList();
       storyModal.classList.add("open");
     }
 
@@ -1391,28 +1524,39 @@
       };
     });
 
+    document.getElementById("payerEmailInp").oninput = syncStoryPlanUI;
+
+    document.getElementById("instantEmailPayBtn").onclick = async () => {
+      const emailInp = document.getElementById("payerEmailInp");
+      const em = emailInp.value.trim().toLowerCase();
+      if (!em || !em.includes("@")) {
+        const msg = document.getElementById("paymentStatusMsg");
+        msg.textContent = "أدخل بريداً إلكترونياً صحيحاً لإتمام الدفع.";
+        msg.className = "status-msg err";
+        return;
+      }
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
+      await savePassForEmail(em, selectedStoryPlanKey, plan);
+      await addRevenueRecord({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        advertiser: em,
+        amount: plan.price,
+        note: `دفع إيميل فوري (${plan.label}) → ${DEVELOPER_EMAIL}`,
+        createdAt: new Date().toISOString()
+      });
+
+      const mailUrl = `mailto:${DEVELOPER_EMAIL}?subject=${encodeURIComponent(`دفع باقة قصة (${plan.label} - ${plan.price}$)`)}&body=${encodeURIComponent(`من إيميل المعلن: ${em}\nإلى حساب الإدارة الموثق: ${DEVELOPER_EMAIL}\nالباقة: ${plan.label} (${plan.price}$)`)}`;
+      window.open(mailUrl, "_blank");
+
+      const msg = document.getElementById("paymentStatusMsg");
+      msg.textContent = `تم فتح ${plan.label} للإيميل ${em} فوراً! يمكنك نشر صورتك أو فيديوك الآن.`;
+      msg.className = "status-msg ok";
+      syncStoryPlanUI();
+    };
+
     document.getElementById("drawerOpenStoryBtn").onclick = () => openStoryModal();
     document.getElementById("closeStoryModalBtn").onclick = () => storyModal.classList.remove("open");
-    document.getElementById("requestAdvertiserBtn").onclick = () => {
-      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
-      storyModal.classList.remove("open");
-      openAdminMessageModal("طلب تفعيل حساب معلن للقصص", `مرحباً إدارة السوق العام، أرغب بتفعيل حسابي كمعلن لباقة القصص (${plan.label} - ${plan.price}$).`);
-    };
-    document.getElementById("addAdvEmailBtn").onclick = () => {
-      if (!isAdmin()) return;
-      const em = document.getElementById("addAdvEmailInp").value.trim().toLowerCase();
-      if (!em) return;
-      approvedAdvertisers.add(em);
-      saveSet(ADVERTISERS_KEY, approvedAdvertisers);
-      document.getElementById("addAdvEmailInp").value = "";
-      renderAdvertisersAdminList();
-    };
-    document.getElementById("advEmailsList").onclick = (e) => {
-      const b = e.target.closest(".remove-adv-btn"); if (!b || !isAdmin()) return;
-      approvedAdvertisers.delete(b.dataset.em);
-      saveSet(ADVERTISERS_KEY, approvedAdvertisers);
-      renderAdvertisersAdminList();
-    };
+
     document.getElementById("storyMediaFile").onchange = (e) => {
       if (!isAdvertiser()) { e.target.value = ""; return; }
       const f = e.target.files?.[0];
@@ -1438,17 +1582,17 @@
       };
       r.readAsDataURL(f);
     };
-    document.getElementById("storyForm").onsubmit = (e) => {
+
+    document.getElementById("storyForm").onsubmit = async (e) => {
       e.preventDefault();
-      if (!isAdvertiser()) { alert("ميزات نشر القصص محجوبة عن المستخدم المجاني."); return; }
+      if (!isAdvertiser()) { alert("ادفع الباقة عبر الإيميل أولاً لفتح النشر."); return; }
       const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
       const author = document.getElementById("storyAuthorInp").value.trim();
       const text = document.getElementById("storyTextInp").value.trim();
       const chk = scanContent(`${author} ${text}`, plan.price, true);
       if (!chk.safe) { alert(chk.reason); return; }
       const now = Date.now();
-      const stories = getValidStories();
-      stories.unshift({
+      const story = {
         id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
         author,
         text,
@@ -1460,21 +1604,8 @@
         createdAt: now,
         expiresAt: now + plan.days * 86400000,
         ownerKey: getMyAccountKey()
-      });
-      saveJson(STORIES_KEY, stories.slice(0, 40));
-
-      if (isAdmin()) {
-        const revList = getAdRevenues();
-        revList.unshift({
-          id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
-          advertiser: author,
-          amount: plan.price,
-          note: `قصة معلن (${plan.label})`,
-          createdAt: new Date().toISOString()
-        });
-        saveJson(AD_REVENUES_KEY, revList);
-      }
-
+      };
+      await saveStoryToCloud(story);
       e.target.reset();
       storyMediaDataUrl = ""; storyMediaType = "";
       document.getElementById("storyImgPreview").style.display = "none";
@@ -1502,10 +1633,9 @@
       }
       document.getElementById("storyViewerText").textContent = s.text;
       const canDel = isAdmin() || s.ownerKey === getMyAccountKey();
-      const actions = [];
-      if (isAdvertiser()) {
-        actions.push(`<button type="button" class="btn-gold btn-sm" id="viewerOpenPlansBtn">اختيار باقة / نشر قصة</button>`);
-      }
+      const actions = [
+        `<button type="button" class="btn-gold btn-sm" id="viewerOpenPlansBtn">اختيار باقة / نشر قصة</button>`
+      ];
       if (canDel) {
         actions.push(`<button type="button" class="btn-red btn-sm" id="deleteThisStoryBtn" data-sid="${esc(s.id)}">حذف القصة الآن</button>`);
       }
@@ -1516,7 +1646,7 @@
       document.getElementById("storyViewerVideo").pause();
       document.getElementById("storyViewerModal").classList.remove("open");
     };
-    document.getElementById("storyViewerActions").onclick = (e) => {
+    document.getElementById("storyViewerActions").onclick = async (e) => {
       const planBtn = e.target.closest("#viewerOpenPlansBtn");
       if (planBtn) {
         document.getElementById("storyViewerVideo").pause();
@@ -1526,7 +1656,7 @@
       }
       const b = e.target.closest("#deleteThisStoryBtn"); if (!b) return;
       document.getElementById("storyViewerVideo").pause();
-      saveJson(STORIES_KEY, getValidStories().filter(x => String(x.id) !== String(b.dataset.sid)));
+      await deleteStoryFromCloud(b.dataset.sid);
       document.getElementById("storyViewerModal").classList.remove("open");
       renderStoriesStrip();
     };
@@ -1534,14 +1664,10 @@
     /* Admin-Only Ad Revenues List */
     const adRevenueModal = document.getElementById("adRevenueModal");
     function getAdRevenues() {
-      const list = safeParseJson(AD_REVENUES_KEY, []);
-      return Array.isArray(list) ? list : [];
+      return Array.isArray(syncedRevenuesCache) ? syncedRevenuesCache : [];
     }
     function renderAdRevenueModal() {
-      if (!isAdmin()) {
-        adRevenueModal.classList.remove("open");
-        return;
-      }
+      if (!isAdmin()) { adRevenueModal.classList.remove("open"); return; }
       const list = getAdRevenues();
       const total = list.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       document.getElementById("adRevenueTotalAmount").textContent = `${total.toLocaleString("en-US")} $`;
@@ -1561,33 +1687,33 @@
         </div>
       `).join("");
     }
-    function openAdRevenueModal() {
+    async function openAdRevenueModal() {
       if (!isAdmin()) return;
       toggleDrawer(false);
+      await syncRevenuesFromCloud();
       renderAdRevenueModal();
       adRevenueModal.classList.add("open");
     }
     document.getElementById("drawerOpenAdRevenueBtn").onclick = openAdRevenueModal;
     document.getElementById("ribbonAdRevenueBtn").onclick = openAdRevenueModal;
     document.getElementById("closeAdRevenueModalBtn").onclick = () => adRevenueModal.classList.remove("open");
-    document.getElementById("addAdRevenueForm").onsubmit = (e) => {
+    document.getElementById("addAdRevenueForm").onsubmit = async (e) => {
       e.preventDefault();
       if (!isAdmin()) return;
       const advertiser = document.getElementById("revAdvertiserInp").value.trim();
       const amount = Number(document.getElementById("revAmountInp").value);
       const note = document.getElementById("revNoteInp").value.trim();
       if (!advertiser || !(amount > 0)) return;
-      const list = getAdRevenues();
-      list.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, advertiser, amount, note, createdAt: new Date().toISOString() });
-      saveJson(AD_REVENUES_KEY, list);
+      await addRevenueRecord({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, advertiser, amount, note, createdAt: new Date().toISOString() });
       e.target.reset();
       renderAdRevenueModal();
     };
-    document.getElementById("adRevenueList").onclick = (e) => {
+    document.getElementById("adRevenueList").onclick = async (e) => {
       const btn = e.target.closest(".del-rev-btn");
       if (!btn || !isAdmin()) return;
-      const next = getAdRevenues().filter(r => String(r.id) !== String(btn.dataset.rid));
-      saveJson(AD_REVENUES_KEY, next);
+      syncedRevenuesCache = syncedRevenuesCache.filter(r => String(r.id) !== String(btn.dataset.rid));
+      saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
+      try { await db.from("ad_revenues").delete().eq("id", btn.dataset.rid); } catch (_) {}
       renderAdRevenueModal();
     };
 
@@ -1982,6 +2108,9 @@
       allPosts.forEach(p => syncActorNode(getPeerAccountKey(p.author_name, p.author_email, p.user_id), p.author_name, p.author_email, p.user_id));
       saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
       syncCommentsFromServer();
+      await syncStoriesFromCloud();
+      await syncPassesFromCloud();
+      if (isAdmin()) await syncRevenuesFromCloud();
       renderPosts();
       if (myProfilePage.classList.contains("active")) renderMyProfilePage();
     }
@@ -2157,6 +2286,17 @@
     document.getElementById("googleLoginBtn").onclick = () => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
     document.getElementById("googleLogoutBtn").onclick = async () => { await db.auth.signOut(); currentUser = null; refreshAuth(); };
 
+    function subscribeRealtime() {
+      try {
+        db.channel("market-realtime")
+          .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, () => loadData())
+          .on("postgres_changes", { event: "*", schema: "public", table: "comments" }, () => loadData())
+          .on("postgres_changes", { event: "*", schema: "public", table: "stories" }, async () => { await syncStoriesFromCloud(); renderStoriesStrip(); })
+          .on("postgres_changes", { event: "*", schema: "public", table: "advertiser_passes" }, async () => { await syncPassesFromCloud(); syncStoryPlanUI(); })
+          .subscribe();
+      } catch (_) {}
+    }
+
     async function refreshAuth() {
       const { data } = await db.auth.getUser();
       currentUser = data?.user || null;
@@ -2172,7 +2312,7 @@
     }
 
     setInterval(renderStoriesStrip, 60000);
-    (async () => { await refreshAuth(); await loadData(); })();
+    (async () => { await refreshAuth(); await loadData(); subscribeRealtime(); })();
   </script>
 </body>
 </html>
