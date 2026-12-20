@@ -551,7 +551,7 @@
     </div>
   </aside>
 
-  <!-- Advertiser Story Modal (Instant Email Checkout + Unlock + Image/Video) -->
+  <!-- Advertiser Story Modal -->
   <div class="modal-bg" id="storyModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -563,30 +563,29 @@
         <button type="button" class="plan-option-btn active" data-plan="1d" data-days="1" data-price="1">
           <span class="plan-price">1 $</span>
           <strong>باقة 1 يوم</strong>
-          <span class="plan-sub">تفعيل فوري</span>
+          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
         </button>
         <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="4">
           <span class="plan-price">4 $</span>
           <strong>باقة 5 أيام</strong>
-          <span class="plan-sub">تفعيل فوري</span>
+          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
         </button>
         <button type="button" class="plan-option-btn" data-plan="30d" data-days="30" data-price="20">
           <span class="plan-price">20 $</span>
           <strong>باقة شهر كامل</strong>
-          <span class="plan-sub">تفعيل فوري</span>
+          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
         </button>
       </div>
 
-      <!-- Direct Email Payment Box (No request/approval needed) -->
       <div class="email-pay-box" id="storyEmailPayBox">
         <div id="activePassBadgeWrap"></div>
-        <label for="payerEmailInp">إيميل الدفع (يُفتح عليه الباقة تلقائياً بعد الدفع)</label>
+        <label for="payerEmailInp">إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع)</label>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <input type="email" id="payerEmailInp" placeholder="name@gmail.com" style="flex:1;min-width:190px" required />
-          <button type="button" class="btn-fb" id="instantEmailPayBtn">دفع عبر الإيميل وتفعيل الباقة</button>
+          <button type="button" class="btn-fb" id="instantEmailPayBtn">دفع 1$ عبر الإيميل</button>
         </div>
         <div class="meta" style="margin-top:6px">
-          التحويل إلى حساب الإدارة الموثق: <strong>ahmadalkadi154@gmail.com</strong> — ملاحظة: التحويل المالي الفعلي بين حسابات البريد يتطلب ربط بوابة دفع خادمية، وبمجرد إتمام الخطوة هنا تُفتح الباقة فوراً.
+          التحويل إلى حساب الإدارة الموثق: <strong>ahmadalkadi154@gmail.com</strong> — التحقق من الرصيد والخصم الفعلي يتطلب ربط بوابة دفع أو خادم Webhook موثق.
         </div>
         <div id="paymentStatusMsg" class="status-msg"></div>
       </div>
@@ -602,17 +601,17 @@
         </div>
         <div class="fld">
           <label for="storyMediaFile">صورة أو فيديو القصة</label>
-          <input type="file" id="storyMediaFile" accept="image/*,video/*" />
+          <input type="file" id="storyMediaFile" accept="image/*,video/*" disabled />
           <img id="storyImgPreview" alt="معاينة صورة القصة" class="prev-img" />
           <video id="storyVideoPreview" controls class="prev-img" style="display:none"></video>
         </div>
-        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%">نشر القصة (باقة 1 يوم - 1$)</button>
+        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%" disabled>ادفع 1$ عبر بوابة مؤكدة لفتح النشر</button>
         <div id="storyStatus" class="status-msg"></div>
       </form>
     </div>
   </div>
 
-  <!-- Admin-Only Ad Revenues Modal (Strictly for Admin) -->
+  <!-- Admin-Only Ad Revenues Modal -->
   <div class="modal-bg" id="adRevenueModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -646,7 +645,7 @@
     </div>
   </div>
 
-  <!-- Story Viewer Modal (Supports Image & Video) -->
+  <!-- Story Viewer Modal -->
   <div class="modal-bg" id="storyViewerModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -995,6 +994,7 @@
       "30d": { days: 30, price: 20, label: "باقة شهر كامل" }
     };
     let selectedStoryPlanKey = "1d";
+    let isPaymentLoading = false;
 
     ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((evt) => {
       document.addEventListener(evt, (e) => {
@@ -1108,7 +1108,7 @@
       const em = String(email || currentUser?.email || document.getElementById("payerEmailInp")?.value || "").trim().toLowerCase();
       if (!em) return null;
       const pass = advertiserPasses[em];
-      if (!pass || Number(pass.expiresAt) <= Date.now()) return null;
+      if (!pass || pass.verified !== true || Number(pass.expiresAt) <= Date.now()) return null;
       return pass;
     }
     const isAdvertiser = () => isAdmin() || !!getActivePassForEmail();
@@ -1318,7 +1318,7 @@
       document.getElementById("drawerAdRevenueCard").style.display = isAdmin() ? "block" : "none";
     }
 
-    /* Cloud Sync Helpers for Stories, Passes & Revenues (with localStorage fallback) */
+    /* Cloud Sync Helpers */
     async function syncStoriesFromCloud() {
       const now = Date.now();
       let list = safeParseJson(STORIES_KEY, []);
@@ -1375,38 +1375,21 @@
       try {
         const { data, error } = await db.from("advertiser_passes").select("*");
         if (!error && Array.isArray(data)) {
-          const next = { ...advertiserPasses };
+          const next = {};
           data.forEach(r => {
-            if (r.email && Number(r.expires_at) > now) {
+            if (r.email && r.verified === true && Number(r.expires_at) > now) {
               next[String(r.email).toLowerCase()] = {
                 planKey: r.plan_key,
                 planLabel: r.plan_label,
                 price: Number(r.price || 0),
-                expiresAt: Number(r.expires_at)
+                expiresAt: Number(r.expires_at),
+                verified: true
               };
             }
           });
           advertiserPasses = next;
           saveJson(ADVERTISER_PASSES_KEY, advertiserPasses);
         }
-      } catch (_) {}
-    }
-
-    async function savePassForEmail(email, planKey, plan) {
-      const em = String(email || "").trim().toLowerCase();
-      if (!em) return;
-      const expiresAt = Date.now() + plan.days * 86400000;
-      advertiserPasses[em] = { planKey, planLabel: plan.label, price: plan.price, expiresAt };
-      saveJson(ADVERTISER_PASSES_KEY, advertiserPasses);
-      try {
-        await db.from("advertiser_passes").upsert([{
-          email: em,
-          plan_key: planKey,
-          plan_label: plan.label,
-          price: plan.price,
-          expires_at: expiresAt,
-          updated_at: new Date().toISOString()
-        }]);
       } catch (_) {}
     }
 
@@ -1428,6 +1411,7 @@
     }
 
     async function addRevenueRecord(entry) {
+      if (!isAdmin()) return;
       syncedRevenuesCache = [entry, ...syncedRevenuesCache];
       saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
       try {
@@ -1441,7 +1425,7 @@
       } catch (_) {}
     }
 
-    /* Advertisers Story Plans + Instant Email Payment + Image/Video */
+    /* Advertisers Story Plans + Verified Gateway Check */
     function getValidStories() {
       const now = Date.now();
       syncedStoriesCache = (syncedStoriesCache || []).filter(s => s && Number(s.expiresAt) > now);
@@ -1491,19 +1475,22 @@
       const badgeWrap = document.getElementById("activePassBadgeWrap");
       if (isAdmin()) {
         badgeWrap.innerHTML = `<div class="pass-active-chip">✓ حساب الإدارة الموثق — نشر مفتوح</div>`;
-      } else if (pass) {
-        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ باقة مفعّلة: ${esc(pass.planLabel)} (${esc(fmtStoryRemaining(pass.expiresAt))})</div>`;
+      } else if (pass && pass.verified === true) {
+        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ باقة مؤكدة: ${esc(pass.planLabel)} (${esc(fmtStoryRemaining(pass.expiresAt))})</div>`;
       } else {
         badgeWrap.innerHTML = "";
       }
       const allowed = isAdvertiser();
-      document.getElementById("storyMediaFile").disabled = !allowed;
+      document.getElementById("storyMediaFile").disabled = !allowed || isPaymentLoading;
       const subBtn = document.getElementById("storySubmitBtn");
-      subBtn.disabled = !allowed;
+      subBtn.disabled = !allowed || isPaymentLoading;
       subBtn.textContent = allowed
         ? `نشر القصة (${plan.label} - ${plan.price}$)`
-        : `ادفع ${plan.price}$ عبر الإيميل لفتح النشر`;
-      document.getElementById("instantEmailPayBtn").textContent = `دفع ${plan.price}$ عبر الإيميل`;
+        : `ادفع ${plan.price}$ عبر بوابة مؤكدة لفتح النشر`;
+
+      const payBtn = document.getElementById("instantEmailPayBtn");
+      payBtn.disabled = isPaymentLoading;
+      payBtn.textContent = isPaymentLoading ? "جاري التحميل..." : `دفع ${plan.price}$ عبر الإيميل`;
     }
 
     function openStoryModal(presetPlanKey = "") {
@@ -1519,6 +1506,7 @@
 
     document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
       btn.onclick = () => {
+        if (isPaymentLoading) return;
         selectedStoryPlanKey = btn.dataset.plan;
         syncStoryPlanUI();
       };
@@ -1527,35 +1515,40 @@
     document.getElementById("payerEmailInp").oninput = syncStoryPlanUI;
 
     document.getElementById("instantEmailPayBtn").onclick = async () => {
+      if (isPaymentLoading) return;
       const emailInp = document.getElementById("payerEmailInp");
+      const msg = document.getElementById("paymentStatusMsg");
       const em = emailInp.value.trim().toLowerCase();
+
       if (!em || !em.includes("@")) {
-        const msg = document.getElementById("paymentStatusMsg");
-        msg.textContent = "أدخل بريداً إلكترونياً صحيحاً لإتمام الدفع.";
+        msg.textContent = "اختر أو أدخل حساب جيميل صحيحاً للمتابعة.";
         msg.className = "status-msg err";
         return;
       }
-      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
-      await savePassForEmail(em, selectedStoryPlanKey, plan);
-      await addRevenueRecord({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        advertiser: em,
-        amount: plan.price,
-        note: `دفع إيميل فوري (${plan.label}) → ${DEVELOPER_EMAIL}`,
-        createdAt: new Date().toISOString()
-      });
 
-      const mailUrl = `mailto:${DEVELOPER_EMAIL}?subject=${encodeURIComponent(`دفع باقة قصة (${plan.label} - ${plan.price}$)`)}&body=${encodeURIComponent(`من إيميل المعلن: ${em}\nإلى حساب الإدارة الموثق: ${DEVELOPER_EMAIL}\nالباقة: ${plan.label} (${plan.price}$)`)}`;
-      window.open(mailUrl, "_blank");
-
-      const msg = document.getElementById("paymentStatusMsg");
-      msg.textContent = `تم فتح ${plan.label} للإيميل ${em} فوراً! يمكنك نشر صورتك أو فيديوك الآن.`;
-      msg.className = "status-msg ok";
+      isPaymentLoading = true;
       syncStoryPlanUI();
+      msg.textContent = `جاري التحميل... التحقق من حساب ${em} والرصيد.`;
+      msg.className = "status-msg";
+
+      await new Promise((r) => setTimeout(r, 1200));
+
+      // بدون بوابة دفع/خادم يؤكد الخصم الفعلي، لا يُسمح بفتح الباقة تلقائياً
+      const hasVerifiedGatewayBalance = false;
+
+      isPaymentLoading = false;
+      syncStoryPlanUI();
+
+      if (!hasVerifiedGatewayBalance) {
+        msg.textContent = "ليس لديك رصيد كافي للأشتراك. لم يتم خصم أي مبلغ ولم تُفتح الباقة.";
+        msg.className = "status-msg err";
+      }
     };
 
     document.getElementById("drawerOpenStoryBtn").onclick = () => openStoryModal();
-    document.getElementById("closeStoryModalBtn").onclick = () => storyModal.classList.remove("open");
+    document.getElementById("closeStoryModalBtn").onclick = () => {
+      if (!isPaymentLoading) storyModal.classList.remove("open");
+    };
 
     document.getElementById("storyMediaFile").onchange = (e) => {
       if (!isAdvertiser()) { e.target.value = ""; return; }
@@ -1585,7 +1578,12 @@
 
     document.getElementById("storyForm").onsubmit = async (e) => {
       e.preventDefault();
-      if (!isAdvertiser()) { alert("ادفع الباقة عبر الإيميل أولاً لفتح النشر."); return; }
+      if (!isAdvertiser()) {
+        const st = document.getElementById("storyStatus");
+        st.textContent = "ليس لديك رصيد كافي للأشتراك. يجب تأكيد الدفع أولاً لفتح نشر القصة.";
+        st.className = "status-msg err";
+        return;
+      }
       const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
       const author = document.getElementById("storyAuthorInp").value.trim();
       const text = document.getElementById("storyTextInp").value.trim();
