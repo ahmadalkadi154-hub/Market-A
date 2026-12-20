@@ -579,7 +579,7 @@
 
       <div class="email-pay-box" id="storyEmailPayBox">
         <div id="activePassBadgeWrap"></div>
-        <label for="payerEmailInp">إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع)</label>
+        <label for="payerEmailInp">إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع — أو نشر مفتوح للإدارة)</label>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <input type="email" id="payerEmailInp" placeholder="name@gmail.com" style="flex:1;min-width:190px" required />
           <button type="button" class="btn-fb" id="instantEmailPayBtn">دفع 1$ عبر الإيميل</button>
@@ -1105,7 +1105,7 @@
     const hasAdminImpersonation = (t) => !isAdmin() && (String(t || "").toLowerCase().includes(DEVELOPER_EMAIL) || isProtectedAdminName(t));
 
     function getActivePassForEmail(email) {
-      const em = String(email || currentUser?.email || document.getElementById("payerEmailInp")?.value || "").trim().toLowerCase();
+      const em = String(email || currentUser?.email || "").trim().toLowerCase();
       if (!em) return null;
       const pass = advertiserPasses[em];
       if (!pass || pass.verified !== true || Number(pass.expiresAt) <= Date.now()) return null;
@@ -1425,7 +1425,7 @@
       } catch (_) {}
     }
 
-    /* Advertisers Story Plans + Verified Gateway Check */
+    /* Advertisers Story Plans + Admin-Only Open Publishing */
     function getValidStories() {
       const now = Date.now();
       syncedStoriesCache = (syncedStoriesCache || []).filter(s => s && Number(s.expiresAt) > now);
@@ -1471,8 +1471,9 @@
         btn.classList.toggle("active", btn.dataset.plan === selectedStoryPlanKey);
       });
       const emailInp = document.getElementById("payerEmailInp");
-      const pass = getActivePassForEmail(emailInp.value || currentUser?.email || "");
+      const pass = getActivePassForEmail(currentUser?.email || "");
       const badgeWrap = document.getElementById("activePassBadgeWrap");
+
       if (isAdmin()) {
         badgeWrap.innerHTML = `<div class="pass-active-chip">✓ حساب الإدارة الموثق — نشر مفتوح</div>`;
       } else if (pass && pass.verified === true) {
@@ -1480,24 +1481,34 @@
       } else {
         badgeWrap.innerHTML = "";
       }
+
       const allowed = isAdvertiser();
       document.getElementById("storyMediaFile").disabled = !allowed || isPaymentLoading;
       const subBtn = document.getElementById("storySubmitBtn");
       subBtn.disabled = !allowed || isPaymentLoading;
-      subBtn.textContent = allowed
-        ? `نشر القصة (${plan.label} - ${plan.price}$)`
-        : `ادفع ${plan.price}$ عبر بوابة مؤكدة لفتح النشر`;
+      subBtn.textContent = isAdmin()
+        ? `نشر القصة مجاناً (حساب الإدارة - ${plan.label})`
+        : (allowed
+          ? `نشر القصة (${plan.label} - ${plan.price}$)`
+          : `ادفع ${plan.price}$ عبر بوابة مؤكدة لفتح النشر`);
 
       const payBtn = document.getElementById("instantEmailPayBtn");
-      payBtn.disabled = isPaymentLoading;
-      payBtn.textContent = isPaymentLoading ? "جاري التحميل..." : `دفع ${plan.price}$ عبر الإيميل`;
+      payBtn.disabled = isPaymentLoading || isAdmin();
+      payBtn.textContent = isPaymentLoading
+        ? "جاري التحميل..."
+        : (isAdmin() ? "نشر مفتوح للإدارة" : `دفع ${plan.price}$ عبر الإيميل`);
+      if (emailInp && isAdmin() && !emailInp.value) emailInp.value = DEVELOPER_EMAIL;
     }
 
     function openStoryModal(presetPlanKey = "") {
       toggleDrawer(false);
       if (presetPlanKey && STORY_PLANS[presetPlanKey]) selectedStoryPlanKey = presetPlanKey;
       const emailInp = document.getElementById("payerEmailInp");
-      if (!emailInp.value && currentUser?.email) emailInp.value = currentUser.email;
+      if (isAdmin()) {
+        emailInp.value = DEVELOPER_EMAIL;
+      } else if (!emailInp.value && currentUser?.email) {
+        emailInp.value = currentUser.email;
+      }
       document.getElementById("paymentStatusMsg").textContent = "";
       document.getElementById("storyStatus").textContent = "";
       syncStoryPlanUI();
@@ -1518,8 +1529,15 @@
       if (isPaymentLoading) return;
       const emailInp = document.getElementById("payerEmailInp");
       const msg = document.getElementById("paymentStatusMsg");
-      const em = emailInp.value.trim().toLowerCase();
 
+      if (isAdmin()) {
+        msg.textContent = "حساب الإدارة الموثق لديه نشر مفتوح ولا يحتاج إلى دفع.";
+        msg.className = "status-msg ok";
+        syncStoryPlanUI();
+        return;
+      }
+
+      const em = emailInp.value.trim().toLowerCase();
       if (!em || !em.includes("@")) {
         msg.textContent = "اختر أو أدخل حساب جيميل صحيحاً للمتابعة.";
         msg.className = "status-msg err";
@@ -1533,7 +1551,7 @@
 
       await new Promise((r) => setTimeout(r, 1200));
 
-      // بدون بوابة دفع/خادم يؤكد الخصم الفعلي، لا يُسمح بفتح الباقة تلقائياً
+      // بدون بوابة دفع/خادم يؤكد الخصم الفعلي، لا يُسمح بفتح الباقة تلقائياً لغير الإدارة
       const hasVerifiedGatewayBalance = false;
 
       isPaymentLoading = false;
@@ -1580,7 +1598,7 @@
       e.preventDefault();
       if (!isAdvertiser()) {
         const st = document.getElementById("storyStatus");
-        st.textContent = "ليس لديك رصيد كافي للأشتراك. يجب تأكيد الدفع أولاً لفتح نشر القصة.";
+        st.textContent = "ليس لديك رصيد كافي للأشتراك. النشر المفتوح متاح لحساب الإدارة فقط.";
         st.className = "status-msg err";
         return;
       }
@@ -1597,8 +1615,8 @@
         mediaUrl: storyMediaDataUrl,
         mediaType: storyMediaType || "image",
         planKey: selectedStoryPlanKey,
-        planLabel: plan.label,
-        planPrice: plan.price,
+        planLabel: isAdmin() ? `${plan.label} (الإدارة)` : plan.label,
+        planPrice: isAdmin() ? 0 : plan.price,
         createdAt: now,
         expiresAt: now + plan.days * 86400000,
         ownerKey: getMyAccountKey()
@@ -1616,7 +1634,7 @@
       const s = getValidStories().find(x => String(x.id) === String(sid));
       if (!s) { renderStoriesStrip(); return; }
       document.getElementById("storyViewerTitle").textContent = `قصة معلن: ${s.author}`;
-      document.getElementById("storyViewerMeta").textContent = `${s.planLabel || "معلن"} (${s.planPrice || ""}$) • ${fmtStoryRemaining(s.expiresAt)}`;
+      document.getElementById("storyViewerMeta").textContent = `${s.planLabel || "معلن"} (${s.planPrice || 0}$) • ${fmtStoryRemaining(s.expiresAt)}`;
       const img = document.getElementById("storyViewerImg");
       const vid = document.getElementById("storyViewerVideo");
       vid.pause();
@@ -2306,7 +2324,7 @@
       document.getElementById("authStatus").textContent = currentUser?.email ? `متصل: ${currentUser.email}` : "وضع التصفح والنشر المباشر (جيميل اختياري)";
       document.getElementById("googleLoginBtn").style.display = currentUser ? "none" : "block";
       document.getElementById("googleLogoutBtn").style.display = currentUser ? "block" : "none";
-      renderNotificationBadge(); renderDrawerCards(); renderStoriesStrip();
+      renderNotificationBadge(); renderDrawerCards(); renderStoriesStrip(); syncStoryPlanUI();
     }
 
     setInterval(renderStoriesStrip, 60000);
