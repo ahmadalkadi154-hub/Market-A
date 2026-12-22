@@ -1,125 +1,2344 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#081321">
-  <meta name="description" content="عين AI — افحص المعلومات وافهم مؤشرات المخاطر قبل اتخاذ القرار.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <title>عين AI | AI Trust Intelligence</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/nsfwjs@4.1.0/dist/nsfwjs.min.js"></script>
+  <title>السوق العام</title>
+  <style>
+    :root{
+      --bg:#f0f2f5;
+      --surface:#ffffff;
+      --surface2:#f7f8fa;
+      --hover:#e4e6eb;
+      --text:#050505;
+      --muted:#65676b;
+      --fb:#1877f2;
+      --fb-dark:#166fe5;
+      --fb-soft:#e7f3ff;
+      --gold:#b45309;
+      --gold-bg:#fef3c7;
+      --border:#dddfe2;
+      --err:#dc2626;
+      --ok:#059669;
+      --bubble:#f0f2f5;
+      --reply-bg:#f7f8fa;
+    }
+    html[data-theme="dark"]{
+      --bg:#18191a;
+      --surface:#242526;
+      --surface2:#303134;
+      --hover:#3a3b3c;
+      --text:#e4e6eb;
+      --muted:#b0b3b8;
+      --fb:#2d88ff;
+      --fb-dark:#1877f2;
+      --fb-soft:rgba(45,136,255,.18);
+      --gold:#fbbf24;
+      --gold-bg:rgba(245,158,11,.18);
+      --border:#3e4042;
+      --err:#f87171;
+      --ok:#34d399;
+      --bubble:#3a3b3c;
+      --reply-bg:#303134;
+    }
+    html,body,body *:not(input):not(textarea):not(select){
+      -webkit-user-select:none !important;
+      -moz-user-select:none !important;
+      -ms-user-select:none !important;
+      user-select:none !important;
+      -webkit-touch-callout:none !important;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      overflow-x:hidden;
+      transition:background-color .2s ease,color .2s ease;
+    }
+    input,textarea,select{
+      -webkit-user-select:text !important;
+      -moz-user-select:text !important;
+      -ms-user-select:text !important;
+      user-select:text !important;
+      -webkit-touch-callout:default !important;
+    }
+
+    /* Top Header & Tabs */
+    .fb-top-wrap{
+      position:sticky;top:0;z-index:40;background:var(--surface);
+      box-shadow:0 2px 4px rgba(0,0,0,.12);
+    }
+    .fb-brand-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      padding:8px 12px;max-width:760px;margin:0 auto;
+    }
+    .fb-logo{margin:0;font-size:1.42rem;font-weight:900;color:var(--fb);letter-spacing:-.4px}
+    .fb-top-actions{display:flex;align-items:center;gap:8px}
+    .fb-circle-btn{
+      width:38px;height:38px;border-radius:999px;background:var(--hover);color:var(--text);
+      border:none;display:inline-flex;align-items:center;justify-content:center;
+      font-size:1.05rem;font-weight:800;cursor:pointer;
+    }
+    .fb-circle-btn:hover{filter:brightness(.95)}
+
+    .fb-nav-tabs{
+      display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:0 auto;border-top:1px solid var(--border);
+    }
+    .fb-tab-btn{
+      background:transparent;border:none;border-bottom:3px solid transparent;border-radius:0;
+      padding:9px 4px;color:var(--muted);font-size:.76rem;font-weight:800;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative;
+    }
+    .fb-tab-btn.active{color:var(--fb);border-bottom-color:var(--fb)}
+    .fb-tab-icon{font-size:1.12rem;line-height:1.1}
+    .badge-dot{
+      position:absolute;top:4px;right:calc(50% - 18px);background:#e41e3f;color:#fff;
+      font-size:.66rem;font-weight:900;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+      display:inline-flex;align-items:center;justify-content:center;
+    }
+    .badge-dot.zero{display:none}
+
+    /* Main Feed */
+    .feed-container{max-width:680px;margin:0 auto;padding:10px 0 84px}
+    @media(min-width:720px){.feed-container{padding:14px 12px 84px}}
+
+    /* Stories Strip (Advertisers Only) */
+    .stories-strip{
+      display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px;scrollbar-width:none;
+    }
+    .stories-strip::-webkit-scrollbar{display:none}
+    .story-card{
+      position:relative;flex:0 0 112px;height:176px;border-radius:14px;overflow:hidden;
+      background:linear-gradient(160deg,#1d4ed8,#0f172a);color:#fff;cursor:pointer;
+      box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between;padding:8px;
+    }
+    .story-card.create-story{background:var(--surface);color:var(--text);border:2px solid #f59e0b}
+    .story-card img.story-bg,
+    .story-card video.story-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+    .story-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),transparent 55%)}
+    .story-card.create-story::after{display:none}
+    .story-ttl-badge{
+      position:relative;z-index:2;font-size:.66rem;font-weight:900;background:rgba(0,0,0,.62);
+      color:#fde68a;padding:2px 6px;border-radius:999px;align-self:flex-start;
+    }
+    .story-label{position:relative;z-index:2;font-size:.76rem;font-weight:800;line-height:1.25}
+    .story-create-bottom{
+      position:relative;z-index:2;background:var(--surface);margin:-8px;padding:22px 8px 10px;text-align:center;font-weight:900;font-size:.78rem;
+    }
+    .story-plus{
+      position:relative;z-index:3;width:36px;height:36px;border-radius:999px;background:#f59e0b;color:#fff;
+      border:3px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:auto auto -18px;
+    }
+
+    /* Plan Options inside Story Modal */
+    .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+    @media(max-width:520px){.plan-grid{grid-template-columns:1fr}}
+    .plan-option-btn{
+      border:2px solid var(--border);background:var(--surface2);color:var(--text);
+      border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;
+    }
+    .plan-option-btn.active{border-color:#f59e0b;background:var(--gold-bg);color:var(--gold)}
+    .plan-price{font-size:1.05rem;font-weight:900}
+    .plan-sub{font-size:.76rem;color:var(--muted);font-weight:700}
+
+    .email-pay-box{
+      background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+      padding:12px;margin-bottom:12px;
+    }
+    .pass-active-chip{
+      display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.15);
+      color:var(--ok);border:1px solid rgba(16,185,129,.35);border-radius:999px;
+      padding:4px 10px;font-size:.8rem;font-weight:900;margin-bottom:8px;
+    }
+
+    /* Quick Composer Bar */
+    .quick-post-row{display:flex;align-items:center;gap:10px}
+    .quick-post-trigger{
+      flex:1;text-align:right;background:var(--surface2);color:var(--muted);border:1px solid var(--border);
+      border-radius:999px;padding:10px 14px;font-size:.92rem;font-weight:700;
+    }
+    .quick-post-trigger:hover{background:var(--hover)}
+    .quick-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+    .quick-tool-btn{background:transparent;color:var(--muted);padding:7px;border-radius:8px;font-size:.86rem;font-weight:800}
+    .quick-tool-btn:hover{background:var(--surface2);color:var(--text)}
+
+    /* Full-Page Profile View */
+    .fb-page-view{display:none;min-height:calc(100vh - 112px);background:var(--bg);padding-bottom:84px}
+    .fb-page-view.active{display:block}
+    .fb-page-shell{max-width:760px;margin:0 auto;background:var(--surface);min-height:100%}
+    .fb-page-topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:104px;z-index:20;
+    }
+    .fb-cover-box{
+      position:relative;z-index:1;height:190px;
+      background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 60%,#0f172a 100%);overflow:hidden;
+    }
+    .fb-profile-head{position:relative;z-index:5;padding:0 16px 14px;border-bottom:1px solid var(--border);background:var(--surface)}
+    .fb-avatar-stack{position:relative;z-index:10;width:146px;height:146px;margin:-76px auto 10px}
+    .fb-profile-avatar-wrap{
+      position:relative;z-index:10;width:146px;height:146px;border-radius:999px;border:5px solid var(--surface);
+      background:#dbeafe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;
+      overflow:hidden;font-size:3rem;font-weight:900;box-shadow:0 4px 16px rgba(0,0,0,.22);
+    }
+    .fb-profile-avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .fb-avatar-cam-btn{
+      position:absolute;bottom:4px;left:4px;z-index:15;width:38px;height:38px;border-radius:999px;
+      background:var(--hover);color:var(--text);border:3px solid var(--surface);display:inline-flex;align-items:center;justify-content:center;
+    }
+    .fb-profile-name-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1.45rem;font-weight:900}
+    .fb-profile-stats{text-align:center;color:var(--muted);font-size:.9rem;font-weight:700;margin-top:4px}
+    .fb-profile-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .fb-profile-subtabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+    .fb-subtab-pill{background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:800}
+    .fb-subtab-pill.active{background:var(--fb-soft);color:var(--fb)}
+    .fb-profile-section{padding:12px 14px;background:var(--bg)}
+
+    /* Notifications Page */
+    .notif-page-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
+    .notif-page-item.unread{background:var(--fb-soft)}
+    .notif-page-item:hover{background:var(--surface2)}
+    .notif-badge-icon{width:44px;height:44px;border-radius:999px;background:var(--fb);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+
+    .fb-card{
+      background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+      margin-bottom:10px;padding:12px 14px;
+    }
+    @media(min-width:720px){.fb-card{border:1px solid var(--border);border-radius:10px}}
+
+    .admin-ribbon{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--fb-soft);border:1px solid var(--border);padding:10px 14px;margin-bottom:10px}
+    .admin-ribbon.active{display:flex}
+    @media(min-width:720px){.admin-ribbon{border-radius:10px}}
+
+    .section-h{margin:0 0 10px;font-size:1.02rem;font-weight:800;color:var(--text)}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+    label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+    input,textarea,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:.92rem;font-family:inherit;background:var(--surface2);color:var(--text)}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fb);background:var(--surface)}
+    textarea{min-height:92px;resize:vertical}
+    .fld{margin-bottom:10px}
+
+    button{font-family:inherit;font-weight:700;border:none;border-radius:8px;padding:8px 12px;font-size:.86rem;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .btn-fb{background:var(--fb);color:#fff}
+    .btn-fb:hover:not(:disabled){background:var(--fb-dark)}
+    .btn-admin-open{
+      background:var(--ok);
+      color:#fff;
+      opacity:1 !important;
+      cursor:pointer !important;
+    }
+    .btn-gold{background:#f59e0b;color:#fff}
+    .btn-soft{background:var(--hover);color:var(--text)}
+    .btn-soft:hover:not(:disabled){filter:brightness(.96)}
+    .btn-green{background:rgba(16,185,129,.16);color:var(--ok)}
+    .btn-red{background:rgba(239,68,68,.16);color:var(--err)}
+    .btn-sm{padding:5px 10px;font-size:.78rem;border-radius:6px}
+
+    .user-trigger{background:transparent;padding:0;color:var(--text);font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-align:right}
+    .user-trigger:hover{text-decoration:underline}
+
+    .name-badge-group{display:inline-flex;align-items:center;gap:4px;unicode-bidi:isolate}
+    .name-badge-group.ltr{direction:ltr}
+    .name-badge-group.rtl{direction:rtl}
+
+    .avatar{width:38px;height:38px;border-radius:999px;object-fit:cover;background:#dbeafe;color:#1d4ed8;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;flex-shrink:0}
+    .avatar-sm{width:34px;height:34px;font-size:.84rem}
+
+    .v-badge{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:18px;height:18px;vertical-align:middle;flex-shrink:0;
+      color:var(--fb);
+    }
+    .v-badge svg{width:100%;height:100%;display:block}
+    .fb-profile-name-row .v-badge{width:22px;height:22px}
+    .dev-note{font-size:.72rem;color:var(--fb);font-weight:800}
+    .fb-top-wrap .dev-note{display:none}
+
+    .post-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+    .post-title-line{margin:4px 0;font-size:1.06rem;font-weight:800;color:var(--text)}
+    .price-pill{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(245,158,11,.35);font-weight:900;font-size:.92rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+    .meta{font-size:.78rem;color:var(--muted)}
+    .post-desc{margin:6px 0 8px;white-space:pre-line;font-size:.94rem;color:var(--text)}
+    .phone-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.14);color:var(--ok);border:1px solid rgba(16,185,129,.35);padding:4px 10px;border-radius:8px;font-size:.82rem;font-weight:800;margin-bottom:8px}
+    .phone-chip a{color:var(--ok);text-decoration:none}
+
+    .post-photo{display:block;max-height:460px;object-fit:cover;background:var(--surface2);margin:8px -14px;width:calc(100% + 28px)}
+    @media(min-width:720px){.post-photo{margin:8px 0;width:100%;border-radius:8px}}
+
+    .counts-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 2px;font-size:.84rem;color:var(--muted);border-bottom:1px solid var(--border)}
+    .like-badge-icon{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:999px;background:var(--fb);color:#fff;font-size:.7rem}
+    .counts-right,.counts-left{display:flex;align-items:center;gap:8px}
+    .link-stat{background:transparent;color:var(--muted);padding:2px 4px;font-size:.83rem;font-weight:700}
+    .link-stat:hover{text-decoration:underline;color:var(--text)}
+
+    .fb-actions-row{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}
+    .fb-act-btn{background:transparent;color:var(--muted);padding:7px 6px;border-radius:6px;font-size:.86rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .fb-act-btn:hover{background:var(--surface2)}
+    .fb-act-btn.liked{color:var(--fb)}
+
+    .react-wrap{position:relative;display:flex}
+    .react-picker{
+      display:none;position:absolute;bottom:42px;right:0;background:var(--surface);border:1px solid var(--border);
+      border-radius:999px;padding:4px 8px;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:25;
+    }
+    .react-wrap:hover .react-picker,.react-wrap.open .react-picker{display:flex}
+    .react-pick-btn{background:transparent;padding:3px 5px;font-size:1.22rem;border-radius:999px;transition:transform .12s}
+    .react-pick-btn:hover{transform:scale(1.28)}
+
+    .secondary-post-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+    .search-row{display:flex;gap:8px;align-items:center}
+    .search-row input{border-radius:999px;padding:10px 16px}
+
+    /* Bottom App Bar */
+    .fb-bottom-bar{
+      position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--surface);border-top:1px solid var(--border);
+      display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:4px 6px;
+      box-shadow:0 -2px 8px rgba(0,0,0,.12);
+    }
+    @media(min-width:720px){.fb-bottom-bar{display:none}}
+    .fb-btm-btn{background:transparent;color:var(--muted);padding:5px 2px;font-size:.68rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:1px}
+    .fb-btm-btn.active{color:var(--fb)}
+    .fb-btm-plus{width:38px;height:30px;border-radius:10px;background:var(--fb);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem}
+
+    /* Comments Bottom Sheet */
+    .cmt-sheet-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:90;align-items:flex-end;justify-content:center}
+    .cmt-sheet-bg.open{display:flex}
+    .cmt-sheet{width:min(640px,100%);height:88vh;max-height:88vh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.35);transform:translateY(0);transition:transform .22s ease;touch-action:pan-y}
+    .cmt-sheet-drag-area{padding:8px 14px 10px;border-bottom:1px solid var(--border);background:var(--surface);cursor:grab;touch-action:none}
+    .cmt-grab-bar{width:44px;height:5px;border-radius:999px;background:var(--border);margin:0 auto 10px}
+    .cmt-sheet-head{display:flex;align-items:center;justify-content:space-between;font-size:.92rem;font-weight:800}
+    .cmt-sheet-body{flex:1;overflow-y:auto;padding:12px 14px;-webkit-overflow-scrolling:touch}
+
+    .cmt-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:14px}
+    .cmt-content-wrap{flex:1;min-width:0}
+    .cmt-bubble-fb{background:var(--bubble);border-radius:16px;padding:8px 12px;display:inline-block;max-width:100%}
+    .cmt-author-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.86rem;font-weight:800;color:var(--text)}
+    .cmt-time-short{font-size:.76rem;color:var(--muted);font-weight:700}
+    .cmt-text-fb{margin-top:2px;font-size:.93rem;color:var(--text);white-space:pre-line;word-break:break-word}
+    .cmt-actions-fb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px;padding-right:8px;font-size:.78rem;color:var(--muted);font-weight:800}
+    .cmt-action-link{background:transparent;padding:1px 0;font-size:.78rem;font-weight:800;color:var(--muted)}
+    .cmt-action-link:hover{text-decoration:underline}
+    .cmt-action-link.active{color:var(--fb)}
+    .cmt-replies-fb{margin-top:6px;padding-right:10px;border-right:2px solid var(--border);display:flex;flex-direction:column;gap:6px}
+    .cmt-reply-item{background:var(--reply-bg);border-radius:12px;padding:6px 10px;font-size:.84rem}
+    .reply-inline-form{display:none;gap:6px;align-items:center;margin-top:6px}
+    .reply-inline-form.open{display:flex}
+    .reply-inline-form input{border-radius:999px;padding:6px 12px;background:var(--bubble);border:none;font-size:.84rem}
+
+    .cmt-emoji-bar{display:flex;justify-content:space-around;align-items:center;padding:6px 10px;border-top:1px solid var(--border);background:var(--surface)}
+    .emoji-btn{background:transparent;padding:2px 6px;font-size:1.3rem;border-radius:999px}
+    .emoji-btn:hover{background:var(--surface2)}
+    .cmt-sheet-footer{padding:8px 12px 12px;border-top:1px solid var(--border);background:var(--surface);display:flex;align-items:center;gap:8px}
+    .cmt-sheet-footer input{border-radius:999px;padding:10px 14px;background:var(--bubble);border:none}
+
+    /* Drawer & Modals */
+    .backdrop,.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:70}
+    .backdrop.open,.modal-bg.open{display:flex;align-items:center;justify-content:center;padding:14px}
+    .fb-drawer{position:fixed;top:0;right:-360px;width:340px;max-width:92vw;height:100%;background:var(--bg);z-index:85;padding:12px;transition:right .22s ease;display:flex;flex-direction:column;gap:10px;overflow-y:auto;box-shadow:-4px 0 24px rgba(0,0,0,.28)}
+    .fb-drawer.open{right:0}
+    .menu-profile-card,.menu-admin-card{background:var(--surface);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+    .menu-profile-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .menu-admin-card{border:1px solid var(--border)}
+    .admin-official-badge{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:900;color:var(--fb);background:var(--fb-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;cursor:pointer}
+    .admin-contact-row{margin-top:8px;display:flex;flex-direction:column;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+    .drawer-activity-btns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+    .menu-list{display:flex;flex-direction:column;gap:6px}
+    .menu-row-btn{
+      width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;
+      padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-size:.9rem;font-weight:800;color:var(--text);text-align:right;
+    }
+    .menu-row-btn:hover{background:var(--surface2)}
+    .menu-row-left{display:flex;align-items:center;gap:10px}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .menu-tile{background:var(--surface);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:.88rem;font-weight:800;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);text-align:right}
+    .menu-tile:hover{background:var(--surface2)}
+    .menu-tile-icon{font-size:1.3rem}
+
+    .settings-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:6px}
+    .settings-panel.open{display:block}
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+    .switch-btn{
+      min-width:64px;padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:900;
+      background:var(--hover);color:var(--text);
+    }
+    .switch-btn.on{background:var(--fb);color:#fff}
+
+    .list-item-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);margin-bottom:8px}
+    .status-msg{margin-top:8px;font-size:.85rem;font-weight:700}
+    .status-msg.ok{color:var(--ok)}
+    .status-msg.err{color:var(--err)}
+    .ai-note{margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:var(--ok);font-size:.8rem;font-weight:700}
+    .prev-img{max-width:240px;max-height:170px;border-radius:8px;border:1px solid var(--border);display:none;margin-top:6px;object-fit:cover}
+    .empty-box{text-align:center;color:var(--muted);padding:24px 12px;font-size:.92rem}
+    .fb-footer{text-align:center;color:var(--muted);font-size:.84rem;font-weight:700;padding:14px}
+
+    .modal-box{width:min(540px,100%);max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:16px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.35);border:1px solid var(--border)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:12px}
+
+    .revenue-summary-box{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:12px;border-radius:12px;background:var(--gold-bg);color:var(--gold);
+      border:1px solid rgba(245,158,11,.35);font-weight:900;margin-bottom:12px
+    }
+
+    .bug-card-title{text-align:center;font-size:1.35rem;font-weight:900;margin:2px 0 14px;color:var(--text)}
+    .bug-admin-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.95rem;font-weight:800;margin-bottom:14px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--border)}
+    .bug-mail-link{display:inline-flex;align-items:center;gap:6px;color:var(--fb);font-weight:900;text-decoration:none;cursor:pointer;background:transparent;padding:0;font-size:.92rem}
+    .bug-mail-link:hover{text-decoration:underline}
+    .bug-actions-col{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:12px}
+    .bug-send-btn{background:var(--fb);color:#fff;padding:11px 22px;border-radius:12px;font-size:.96rem;font-weight:900}
+    .bug-mail-pill{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:12px 14px;border-radius:12px;font-size:.92rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
+
+    .ai-fab{position:fixed;left:16px;bottom:72px;width:50px;height:50px;border-radius:999px;background:var(--fb);color:#fff;font-weight:900;font-size:.86rem;box-shadow:0 6px 18px rgba(24,119,242,.38);z-index:55}
+    @media(min-width:720px){.ai-fab{bottom:18px}}
+    .ai-panel{display:none;position:fixed;left:16px;bottom:130px;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.3);z-index:55;overflow:hidden;flex-direction:column}
+    @media(min-width:720px){.ai-panel{bottom:78px}}
+    .ai-panel.open{display:flex}
+    .ai-hdr{background:var(--fb);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+    .ai-msgs{padding:10px;max-height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;background:var(--bg)}
+    .bub{padding:8px 11px;border-radius:12px;font-size:.85rem;white-space:pre-line;max-width:86%}
+    .bub-ai{background:var(--surface);color:var(--text);border:1px solid var(--border);align-self:flex-start}
+    .bub-u{background:var(--fb);color:#fff;font-weight:700;align-self:flex-end}
+    .ai-form{display:flex;gap:6px;padding:8px;background:var(--surface);border-top:1px solid var(--border)}
+
+    .ban-lock-screen{display:none;position:fixed;inset:0;background:#111827;z-index:999999;align-items:center;justify-content:center;padding:20px;text-align:center}
+    .ban-lock-screen.active{display:flex}
+    .ban-lock-card{max-width:460px;width:100%;background:#1f0910;border:2px solid #ef4444;border-radius:14px;padding:24px 18px;color:#ffe4e6}
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="عين AI">
-      <span class="brand-mark">◉</span>
-      <span><b>عين AI</b><small>AI TRUST INTELLIGENCE</small></span>
-    </a>
-    <div class="top-actions">
-      <select id="language" aria-label="Language">
-        <option value="ar">العربية</option><option value="en">English</option>
-        <option value="fr">Français</option><option value="es">Español</option>
-        <option value="tr">Türkçe</option>
-      </select>
-      <button id="accountBtn" class="button ghost">الحساب</button>
+  <div class="ban-lock-screen" id="adminBanLockScreen" aria-live="assertive">
+    <div class="ban-lock-card">
+      <h2 style="margin:0 0 8px;color:#fca5a5">تم حظرك من واسطة الإدارة</h2>
+      <p style="margin:0;font-weight:700">تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.</p>
     </div>
-  </header>
+  </div>
 
-  <main class="shell">
-    <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">منصة ذكاء للتحقق وفهم المخاطر</span></div>
-      <h1 data-i18n="headline">قبل أن تصدّق، <em>افحص.</em></h1>
-      <p data-i18n="subhead">حلّل الرسائل والصور والروابط والمستندات في مكان واحد، وافهم ما الذي يستحق التحقق.</p>
-    </section>
+  <!-- Top Bar & Tabs -->
+  <div class="fb-top-wrap">
+    <div class="fb-brand-bar">
+      <h1 class="fb-logo">السوق العام</h1>
+      <div class="fb-top-actions">
+        <button type="button" class="fb-circle-btn" id="topQuickPostBtn" title="إضافة منشور جديد">＋</button>
+        <button type="button" class="fb-circle-btn" id="topSearchToggleBtn" title="بحث عن منتج">🔍</button>
+        <button type="button" class="fb-circle-btn" id="refreshBtn" title="تحديث">↻</button>
+        <button type="button" class="fb-circle-btn" id="openDrawerBtn" title="القائمة">☰</button>
+      </div>
+    </div>
 
-    <section class="workspace">
-      <div class="panel input-panel">
-        <div class="panel-heading">
-          <div><span class="step">01</span><h2 data-i18n="newScan">ابدأ فحصاً جديداً</h2></div>
-          <span class="secure-label">● <span data-i18n="private">تحليل آمن</span></span>
+    <nav class="fb-nav-tabs" aria-label="التنقل العلوي">
+      <button type="button" class="fb-tab-btn active" data-nav="feed" id="navFeedBtn">
+        <span class="fb-tab-icon">🏠</span><span>الرئيسية</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="social" id="navSocialBtn">
+        <span class="fb-tab-icon">👥</span><span>المتابعون</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="create" id="navCreateBtn">
+        <span class="fb-tab-icon">🛒</span><span>نشر إعلان</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="notifs" id="navNotifsBtn">
+        <span class="fb-tab-icon">🔔</span><span>الإشعارات</span>
+        <span class="badge-dot zero" id="notifBadge">0</span>
+      </button>
+      <button type="button" class="fb-tab-btn" data-nav="profile" id="navProfileBtn">
+        <span class="fb-tab-icon" id="headerAvatarSlot">👤</span><span id="headerProfileLabel">ملفي</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Side Menu Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="fb-drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:1.2rem">القائمة</strong>
+      <button type="button" class="btn-soft btn-sm" id="closeDrawerBtn">إغلاق ✕</button>
+    </div>
+
+    <!-- Official Admin Account at the top -->
+    <div class="menu-admin-card" id="drawerAdminCard">
+      <div class="admin-official-badge" id="adminBadgeMailTrigger" title="إرسال رسالة إلى حساب الإدارة">
+        <span>حساب الإدارة الرسمي</span><span class="v-badge-slot"></span>
+      </div>
+      <div id="drawerAdminProfileSlot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"></div>
+      <div class="admin-contact-row">
+        <div class="meta" style="font-weight:800;color:var(--text)">للتواصل مع الإدارة عبر هذا الحساب</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <button type="button" class="bug-mail-link" id="drawerAdminMailLink">ahmadalkadi154@gmail.com</button>
+          <button type="button" class="btn-fb btn-sm" id="drawerAdminContactBtn">تواصل</button>
         </div>
+      </div>
+    </div>
 
-        <label class="field-label" for="scanType" data-i18n="typeLabel">نوع المحتوى</label>
-        <select id="scanType" class="field">
-          <option value="text" data-i18n="typeText">رسالة أو نص</option>
-          <option value="url">رابط موقع</option>
-          <option value="image">صورة</option>
-          <option value="pdf">PDF / مستند</option>
-          <option value="audio">تسجيل صوتي</option>
-        </select>
+    <!-- User Self Profile Card -->
+    <div class="menu-profile-card" id="drawerSelfCard">
+      <div id="drawerSelfInfo" style="display:flex;align-items:center;gap:10px"></div>
+      <button type="button" class="btn-soft btn-sm" id="openProfileDrawerBtn">ملفي</button>
+    </div>
 
-        <div id="textWrap">
-          <label class="field-label" for="content" data-i18n="contentLabel">الصق النص أو الرسالة أو الرابط</label>
-          <textarea id="content" class="field textarea" rows="7" placeholder="الصق هنا محتوى الرسالة أو تفاصيل العرض..."></textarea>
-        </div>
+    <!-- Advertisers Story Manager Shortcut -->
+    <div class="menu-admin-card">
+      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين (يوم 1$ • 5 أيام 4$ • شهر 20$)</div>
+      <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%">📢 باقات ودفع قصة المعلنين</button>
+    </div>
 
-        <div id="fileWrap" class="file-wrap hidden">
-          <label class="field-label" for="fileInput" data-i18n="fileLabel">اختر ملفاً للفحص</label>
-          <label class="dropzone" for="fileInput">
-            <span class="upload-icon">↑</span>
-            <b data-i18n="chooseFile">اضغط لاختيار ملف</b>
-            <small id="fileHint">PNG, JPG, WEBP, PDF, MP3, WAV — حتى 8MB</small>
-          </label>
-          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,audio/*" hidden>
-          <div id="fileName" class="file-name"></div>
-        </div>
+    <!-- Admin-Only Ad Revenues Shortcut (Hidden completely for non-admins) -->
+    <div class="menu-admin-card" id="drawerAdRevenueCard" style="display:none">
+      <div class="meta" style="font-weight:800;color:var(--gold);margin-bottom:6px">الإدارة فقط: قائمة الإيرادات من الإعلانات</div>
+      <button type="button" class="btn-fb btn-sm" id="drawerOpenAdRevenueBtn" style="width:100%">💰 قائمة الإيرادات من الإعلانات</button>
+    </div>
 
-        <div class="consent">
-          <input id="consent" type="checkbox">
-          <label for="consent" data-i18n="consent">أوافق على إرسال المحتوى إلى خدمة الذكاء الاصطناعي لتحليله. لن أرفع بيانات حساسة أو صوراً لا أملك حق مشاركتها، ولن أرفع أي مادة يُشتبه بأنها تتضمن استغلالاً جنسياً لقاصر.</label>
-        </div>
-        <button id="analyzeBtn" class="button primary full"><span>✦</span><span data-i18n="analyze">حلّل المحتوى</span></button>
-        <p class="microcopy" data-i18n="disclaimer">النتيجة تقدير آلي للمؤشرات وليست إثباتاً قاطعاً أو استشارة قانونية أو مالية.</p>
+    <!-- Comments History inside Drawer -->
+    <div class="menu-admin-card">
+      <div class="meta" style="font-weight:800;color:var(--text)">سجل التعليقات والإعجابات</div>
+      <div class="drawer-activity-btns">
+        <button type="button" class="btn-fb btn-sm" id="drawerViewCommentsBtn">💬 تعليقاتي</button>
+        <button type="button" class="btn-soft btn-sm" id="drawerViewLikesBtn">👍 الإعجابات</button>
+      </div>
+    </div>
+
+    <div style="font-size:.86rem;font-weight:800;color:var(--muted);padding:0 4px">اختصاراتك</div>
+    <div class="menu-grid">
+      <button type="button" class="menu-tile" id="menuGoFeedBtn"><span class="menu-tile-icon">🏠</span><span>الرئيسية</span></button>
+      <button type="button" class="menu-tile" id="menuGoSearchBtn"><span class="menu-tile-icon">🔍</span><span>بحث عن منتج</span></button>
+      <button type="button" class="menu-tile" id="menuGoCreateBtn"><span class="menu-tile-icon">🛒</span><span>نشر إعلان</span></button>
+      <button type="button" class="menu-tile" id="menuGoSocialBtn"><span class="menu-tile-icon">👥</span><span>المتابعون</span></button>
+      <button type="button" class="menu-tile" id="openNotifDrawerBtn"><span class="menu-tile-icon">🔔</span><span>الإشعارات</span></button>
+      <button type="button" class="menu-tile" id="menuGoProfileBtn"><span class="menu-tile-icon">👤</span><span>ملفي الشخصي</span></button>
+    </div>
+
+    <!-- Report Problem / Bug inside Drawer -->
+    <div class="menu-list">
+      <button type="button" class="menu-row-btn" id="drawerReportBugBtn">
+        <span class="menu-row-left"><span>🐞</span><span>الإبلاغ عن مشكلة أو خطأ</span></span>
+        <span class="meta">›</span>
+      </button>
+    </div>
+
+    <!-- Settings & Privacy -->
+    <div class="menu-list">
+      <button type="button" class="menu-row-btn" id="drawerSettingsBtn">
+        <span class="menu-row-left"><span>⚙️</span><span>الإعدادات</span></span>
+        <span class="meta">▾</span>
+      </button>
+      <div class="settings-panel" id="settingsPanel">
+        <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:4px">إعدادات الحساب والتطبيق</div>
+        <button type="button" class="bug-mail-link" id="settingsAdminMailBtn">حساب الإدارة الرسمي: ahmadalkadi154@gmail.com</button>
       </div>
 
-      <div class="panel result-panel">
-        <div class="panel-heading">
-          <div><span class="step">02</span><h2 data-i18n="report">تقرير التحليل</h2></div>
-          <span id="status" class="status" data-i18n="waiting">بانتظار المحتوى</span>
+      <button type="button" class="menu-row-btn" id="drawerPrivacySettingsBtn">
+        <span class="menu-row-left"><span>🛡️</span><span>الإعدادات والخصوصية</span></span>
+        <span class="meta">▾</span>
+      </button>
+      <div class="settings-panel" id="privacySettingsPanel">
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:800;font-size:.9rem">الوضع الداكن</div>
+            <div class="meta">تحويل لون التطبيق إلى داكن بضغطة زر</div>
+          </div>
+          <button type="button" class="switch-btn" id="darkModeToggleBtn">إيقاف</button>
         </div>
-        <div id="emptyState" class="empty-state">
-          <div class="radar"><span></span><i></i><b>◉</b></div>
-          <h3 data-i18n="emptyTitle">مساحة التحليل جاهزة</h3>
-          <p data-i18n="emptyText">أدخل المحتوى واختر «حلّل» للحصول على تقرير يشرح المؤشرات والأسباب والخطوات التالية.</p>
+      </div>
+    </div>
+
+    <div class="menu-admin-card">
+      <div id="authStatus" class="meta" style="font-weight:700">وضع التصفح والنشر المباشر (جيميل اختياري)</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+        <button type="button" class="btn-green" id="googleLoginBtn">دخول بحساب Google / Gmail</button>
+        <button type="button" class="btn-red" id="googleLogoutBtn" style="display:none">تسجيل الخروج</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Advertiser Story Modal -->
+  <div class="modal-bg" id="storyModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>📢 باقات ودفع قصص المعلنين</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeStoryModalBtn">إغلاق</button>
+      </div>
+
+      <div class="plan-grid" id="storyPlanOptions">
+        <button type="button" class="plan-option-btn active" data-plan="1d" data-days="1" data-price="1">
+          <span class="plan-price">1 $</span>
+          <strong>باقة 1 يوم</strong>
+          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
+        </button>
+        <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="4">
+          <span class="plan-price">4 $</span>
+          <strong>باقة 5 أيام</strong>
+          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
+        </button>
+        <button type="button" class="plan-option-btn" data-plan="30d" data-days="30" data-price="20">
+          <span class="plan-price">20 $</span>
+          <strong>باقة شهر كامل</strong>
+          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
+        </button>
+      </div>
+
+      <div class="email-pay-box" id="storyEmailPayBox">
+        <div id="activePassBadgeWrap"></div>
+        <label for="payerEmailInp">إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع — أو نشر مفتوح للإدارة)</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <input type="email" id="payerEmailInp" placeholder="name@gmail.com" style="flex:1;min-width:190px" required />
+          <button type="button" class="btn-fb" id="instantEmailPayBtn">دفع 1$ عبر الإيميل</button>
         </div>
-        <div id="loading" class="loading hidden"><div class="spinner"></div><b data-i18n="analyzing">جارٍ تحليل المحتوى...</b><small data-i18n="wait">قد يستغرق ذلك بعض الوقت حسب نوع الملف.</small></div>
-        <article id="report" class="report hidden"></article>
+        <div class="meta" style="margin-top:6px">
+          التحويل إلى حساب الإدارة الموثق: <strong>ahmadalkadi154@gmail.com</strong> — التحقق من الرصيد والخصم الفعلي يتطلب ربط بوابة دفع أو خادم Webhook موثق.
+        </div>
+        <div id="paymentStatusMsg" class="status-msg"></div>
+      </div>
+
+      <form id="storyForm">
+        <div class="fld">
+          <label for="storyAuthorInp">اسم المعلن / المتجر</label>
+          <input type="text" id="storyAuthorInp" placeholder="اسم محلك أو إعلانك..." required />
+        </div>
+        <div class="fld">
+          <label for="storyTextInp">نص القصة الإعلانية</label>
+          <textarea id="storyTextInp" placeholder="اكتب عرضك الإعلاني..." required></textarea>
+        </div>
+        <div class="fld">
+          <label for="storyMediaFile">صورة أو فيديو القصة</label>
+          <input type="file" id="storyMediaFile" accept="image/*,video/*" disabled />
+          <img id="storyImgPreview" alt="معاينة صورة القصة" class="prev-img" />
+          <video id="storyVideoPreview" controls class="prev-img" style="display:none"></video>
+        </div>
+        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%" disabled>ادفع 1$ عبر بوابة مؤكدة لفتح النشر</button>
+        <div id="storyStatus" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin-Only Ad Revenues Modal -->
+  <div class="modal-bg" id="adRevenueModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>💰 قائمة الإيرادات من الإعلانات (للإدارة فقط)</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeAdRevenueModalBtn">إغلاق</button>
+      </div>
+      <div id="adRevenueAdminContent">
+        <div class="revenue-summary-box">
+          <span>إجمالي الإيرادات من الإعلانات</span>
+          <span id="adRevenueTotalAmount">0 $</span>
+        </div>
+        <form id="addAdRevenueForm" style="margin-bottom:14px">
+          <div class="grid2">
+            <div class="fld">
+              <label for="revAdvertiserInp">اسم المعلن / الحملة</label>
+              <input type="text" id="revAdvertiserInp" placeholder="مثال: متجر التقنية" required />
+            </div>
+            <div class="fld">
+              <label for="revAmountInp">قيمة الإيراد ($)</label>
+              <input type="number" id="revAmountInp" step="any" min="0.01" required />
+            </div>
+          </div>
+          <div class="fld">
+            <label for="revNoteInp">ملاحظة (اختياري)</label>
+            <input type="text" id="revNoteInp" placeholder="مدة الإعلان أو تفاصيل الدفع..." />
+          </div>
+          <button type="submit" class="btn-fb btn-sm" style="width:100%">+ إضافة إيراد إعلاني</button>
+        </form>
+        <div id="adRevenueList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story Viewer Modal -->
+  <div class="modal-bg" id="storyViewerModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="storyViewerTitle">قصة إعلانية للمعلنين</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeStoryViewerBtn">إغلاق</button>
+      </div>
+      <div id="storyViewerMeta" class="meta" style="margin-bottom:8px;color:var(--gold);font-weight:800"></div>
+      <img id="storyViewerImg" alt="" class="post-photo" style="display:none;margin:0 0 10px;width:100%;border-radius:10px" />
+      <video id="storyViewerVideo" controls playsinline class="post-photo" style="display:none;margin:0 0 10px;width:100%;border-radius:10px"></video>
+      <p id="storyViewerText" class="post-desc"></p>
+      <div id="storyViewerActions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+
+  <!-- In-App Admin Message / Bug Modal -->
+  <div class="modal-bg" id="reportBugModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="name-badge-group rtl"><strong>الإدارة</strong><span class="v-badge-slot"></span></span>
+        <button type="button" class="btn-soft btn-sm" id="closeReportBugModalBtn">إغلاق</button>
+      </div>
+      <h2 class="bug-card-title" id="bugModalHeading">الإبلاغ عن مشكلة أو خطأ</h2>
+      <div class="bug-admin-line">
+        <span class="name-badge-group rtl">
+          <span>إلى: ahmadalkadi154@gmail.com</span>
+          <span class="v-badge-slot"></span>
+        </span>
+        <span class="meta" style="font-weight:800">مراسلة مباشرة</span>
+      </div>
+      <form id="reportBugForm">
+        <div class="fld">
+          <label for="bugReporterName">من (اسمك أو بريدك)</label>
+          <input type="text" id="bugReporterName" placeholder="اكتب اسمك أو بريدك..." required />
+        </div>
+        <div class="fld">
+          <label for="bugDetails">تفاصيل الرسالة أو المشكلة</label>
+          <textarea id="bugDetails" placeholder="اكتب رسالتك أو وصف الخطأ الذي واجهته..." required></textarea>
+        </div>
+        <div class="fld">
+          <label for="bugImageInput">إرفاق صورة (اختياري)</label>
+          <input type="file" id="bugImageInput" accept="image/*" />
+          <img id="bugImagePreview" alt="معاينة صورة البلاغ" class="prev-img" />
+        </div>
+        <div class="bug-actions-col">
+          <button type="submit" class="bug-send-btn">إرسال الرسالة إلى الإدارة</button>
+          <a class="bug-mail-pill" id="bugModalMailtoLink" href="mailto:ahmadalkadi154@gmail.com">
+            <span>فتح تطبيق البريد (mailto: ahmadalkadi154@gmail.com)</span>
+            <span class="v-badge-slot"></span>
+          </a>
+        </div>
+        <div id="bugReportStatus" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drawer Activity Modal -->
+  <div class="modal-bg" id="activityModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="activityModalTitle">سجل النشاط</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeActivityModalBtn">إغلاق</button>
+      </div>
+      <div id="activityUserFilterWrap" class="fld" style="display:none">
+        <label for="activityUserSelect">اختر المستخدم لعرض تعليقاته المحفوظة</label>
+        <select id="activityUserSelect"></select>
+      </div>
+      <div id="activityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Page Profile View -->
+  <section class="fb-page-view" id="myProfilePage" aria-label="الملف الشخصي">
+    <div class="fb-page-shell">
+      <div class="fb-page-topbar">
+        <button type="button" class="btn-soft btn-sm" id="backFromProfileBtn">← الرئيسية</button>
+        <strong id="profileTopTitle">ملفي الشخصي</strong>
+        <button type="button" class="btn-fb btn-sm" id="profileQuickPostBtn">＋ إعلان</button>
+      </div>
+
+      <div class="fb-cover-box"></div>
+      <div class="fb-profile-head">
+        <div class="fb-avatar-stack">
+          <div class="fb-profile-avatar-wrap" id="profileBigAvatar">م</div>
+          <button type="button" class="fb-avatar-cam-btn" id="camAvatarTriggerBtn" title="تغيير صورة الملف">📷</button>
+        </div>
+        <div class="fb-profile-name-row" id="profileBigNameRow"></div>
+        <div class="fb-profile-stats" id="profileBigStats"></div>
+
+        <div class="fb-profile-btns">
+          <button type="button" class="btn-fb" id="profileAddPostBtn">＋ إضافة إلى الإعلانات</button>
+          <button type="button" class="btn-soft" id="toggleEditProfileBtn">✎ تعديل الملف الشخصي</button>
+        </div>
+
+        <div class="fb-card" id="profileEditDrawerBox" style="display:none;margin-top:12px;border-radius:10px">
+          <label for="profilePhotoInput">تغيير صورة الملف الشخصي</label>
+          <input type="file" id="profilePhotoInput" accept="image/*" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" class="btn-red btn-sm" id="removeProfilePhotoBtn">إزالة الصورة</button>
+            <button type="button" class="btn-soft btn-sm" id="profileContactAdminBtn">مراسلة الإدارة</button>
+          </div>
+          <div id="profilePhotoStatus" class="status-msg"></div>
+        </div>
+      </div>
+
+      <div class="fb-profile-subtabs">
+        <button type="button" class="fb-subtab-pill active" data-ptab="posts">الكل / منشوراتي</button>
+        <button type="button" class="fb-subtab-pill" data-ptab="photos">الصور</button>
+        <button type="button" class="fb-subtab-pill" data-ptab="blocks">المحظورون</button>
+      </div>
+
+      <div class="fb-profile-section" id="profileTabContent"></div>
+    </div>
+  </section>
+
+  <!-- Full-Page Notifications View -->
+  <section class="fb-page-view" id="notifsPage" aria-label="الإشعارات">
+    <div class="fb-page-shell">
+      <div class="fb-page-topbar">
+        <button type="button" class="btn-soft btn-sm" id="backFromNotifsBtn">← الرئيسية</button>
+        <strong>الإشعارات</strong>
+        <button type="button" class="btn-soft btn-sm" id="markAllReadBtn">قراءة الكل</button>
+      </div>
+      <div id="notifsPageList"></div>
+    </div>
+  </section>
+
+  <!-- Comments Bottom Sheet -->
+  <div class="cmt-sheet-bg" id="commentsSheetBg">
+    <div class="cmt-sheet" id="commentsSheet">
+      <div class="cmt-sheet-drag-area" id="cmtDragArea">
+        <div class="cmt-grab-bar"></div>
+        <div class="cmt-sheet-head">
+          <span id="cmtSheetStats">👍 0</span>
+          <span id="cmtSheetTitle" class="meta" style="font-weight:800">0 تعليق</span>
+          <button type="button" class="btn-soft btn-sm" id="closeCmtSheetBtn">إغلاق</button>
+        </div>
+      </div>
+      <div class="cmt-sheet-body" id="cmtSheetBody"></div>
+      <div class="cmt-emoji-bar" id="cmtEmojiBar">
+        <button type="button" class="emoji-btn" data-em="😂">😂</button>
+        <button type="button" class="emoji-btn" data-em="😮">😮</button>
+        <button type="button" class="emoji-btn" data-em="😍">😍</button>
+        <button type="button" class="emoji-btn" data-em="😢">😢</button>
+        <button type="button" class="emoji-btn" data-em="👏">👏</button>
+        <button type="button" class="emoji-btn" data-em="🔥">🔥</button>
+        <button type="button" class="emoji-btn" data-em="🙏">🙏</button>
+        <button type="button" class="emoji-btn" data-em="❤️">❤️</button>
+      </div>
+      <form class="cmt-sheet-footer" id="cmtSheetForm">
+        <input type="text" id="cmtSheetInput" placeholder="اكتب تعليقاً..." required />
+        <button type="submit" class="btn-fb btn-sm">إرسال</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-bg" id="contactModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">تواصل بخصوص المنتج</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeModalBtn">إغلاق</button>
+      </div>
+      <div id="modalSellerInfo" class="meta" style="margin-bottom:10px"></div>
+      <form id="buyerInquiryForm">
+        <div class="fld">
+          <label for="buyerSenderName">اسمك (اختياري)</label>
+          <input type="text" id="buyerSenderName" placeholder="اكتب اسمك أو اتركه تلقائياً..." />
+        </div>
+        <div class="fld">
+          <label for="buyerMsg">رسالتك أو طلبك للمنتج</label>
+          <textarea id="buyerMsg" required></textarea>
+        </div>
+        <button type="submit" class="btn-fb" style="width:100%">إرسال رسالة الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Other User Page Modal -->
+  <div class="modal-bg" id="userPageModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="userPageTitle">صفحة المستخدم</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeUserPageBtn">إغلاق</button>
+      </div>
+      <div id="userPageHeader" class="list-item-row" style="display:block"></div>
+      <h3 class="section-h" style="font-size:.92rem">منشورات هذا الحساب</h3>
+      <div id="userPagePosts"></div>
+    </div>
+  </div>
+
+  <!-- Main Feed -->
+  <main class="feed-container" id="mainFeedContainer">
+    <section class="admin-ribbon" id="adminRibbon">
+      <div>
+        <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span>
+        <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span>
+        <div class="meta">جلسة الإدارة مفعّلة لحساب <strong>ahmadalkadi154@gmail.com</strong></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn-gold btn-sm" id="ribbonAdRevenueBtn">💰 الإيرادات</button>
+        <button type="button" class="btn-fb btn-sm" id="openVerifiedProfileBtn">ملفي الإداري</button>
       </div>
     </section>
 
-    <section class="bottom-grid">
-      <div class="mini-card"><span class="mini-icon">⌕</span><div><b data-i18n="evidenceTitle">أسباب واضحة</b><p data-i18n="evidenceText">كل ملاحظة يجب أن ترتبط بما ورد في المحتوى.</p></div></div>
-      <div class="mini-card"><span class="mini-icon">◇</span><div><b data-i18n="privacyTitle">خصوصية أولاً</b><p data-i18n="privacyText">لا تضع مفاتيح الخدمات السرية داخل التطبيق.</p></div></div>
-      <div class="mini-card"><span class="mini-icon">◎</span><div><b data-i18n="humanTitle">القرار لك</b><p data-i18n="humanText">عين يساعدك على التحقق ولا يتخذ القرار بدلاً منك.</p></div></div>
+    <div class="stories-strip" id="storiesStrip"></div>
+
+    <section class="fb-card" id="quickComposerBar">
+      <div class="quick-post-row">
+        <span id="quickComposerAvatar"></span>
+        <button type="button" class="quick-post-trigger" id="quickComposerTrigger">بماذا تفكر؟ اعرض منتجك أو إعلانك...</button>
+      </div>
+      <div class="quick-tools">
+        <button type="button" class="quick-tool-btn" id="quickPhotoBtn">🖼️ صورة</button>
+        <button type="button" class="quick-tool-btn" id="quickSearchBtn">🔍 بحث</button>
+      </div>
     </section>
 
-    <section class="history panel">
-      <div class="panel-heading"><div><span class="step">03</span><h2 data-i18n="history">آخر الفحوصات على هذا الجهاز</h2></div><button id="clearHistory" class="button ghost small" data-i18n="clear">مسح السجل</button></div>
-      <div id="historyList" class="history-list"><p class="muted" data-i18n="noHistory">لا توجد فحوصات محفوظة بعد.</p></div>
+    <section class="fb-card" id="searchCard">
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="🔍 ابحث عن منتج، جوال، وصف، رقم، أو اسم العارض..." />
+        <button type="button" class="btn-fb btn-sm" id="searchNowBtn">بحث</button>
+      </div>
+      <div id="searchResultHint" class="meta" style="margin-top:6px;display:none"></div>
     </section>
+
+    <section class="fb-card" id="socialPanelCard" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h2 class="section-h" style="margin:0">المتابعون</h2>
+        <button type="button" class="btn-soft btn-sm" id="closeSocialPanelBtn">العودة للمنشورات</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button type="button" class="btn-fb btn-sm social-sub-btn" data-sub="followers">المتابعون</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="following">أتابعهم</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="discover">أعضاء السوق</button>
+      </div>
+      <div id="socialPanelList"></div>
+    </section>
+
+    <section class="fb-card" id="composerCard">
+      <h2 class="section-h">إنشاء منشور / إعلان جديد</h2>
+      <form id="postForm">
+        <div class="grid2">
+          <div class="fld">
+            <label for="itemAuthorName">اسم العارض (اختياري)</label>
+            <input type="text" id="itemAuthorName" placeholder="اكتب اسمك أو يُترك تلقائياً..." />
+          </div>
+          <div class="fld">
+            <label for="itemTitle">اسم الغرض / الجوال</label>
+            <input type="text" id="itemTitle" required />
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="fld">
+            <label for="itemPrice">السعر ($)</label>
+            <input type="number" id="itemPrice" step="any" min="0.01" required />
+          </div>
+          <div class="fld">
+            <label for="itemPhone">رقم الهاتف للتواصل</label>
+            <input type="tel" id="itemPhone" required />
+          </div>
+        </div>
+        <div class="fld">
+          <label for="itemImageFile">صورة المنشور (اختياري)</label>
+          <input type="file" id="itemImageFile" accept="image/*" />
+          <img id="imagePreview" alt="معاينة" class="prev-img" />
+          <div class="ai-note">أي منشور أو صورة تمر بفحص الذكاء الاصطناعي قبل اعتمادها.</div>
+        </div>
+        <div class="fld">
+          <label for="itemDesc">الوصف والتفاصيل</label>
+          <textarea id="itemDesc" required></textarea>
+        </div>
+        <button type="submit" class="btn-fb" id="publishBtn">نشر الآن</button>
+        <div id="formStatus" class="status-msg"></div>
+      </form>
+    </section>
+
+    <section id="postsList"><div class="fb-card empty-box">جاري تحميل المنشورات...</div></section>
+
+    <section class="fb-card">
+      <h2 class="section-h">سجل المراقبة والفلترة</h2>
+      <div id="securityLogs"><div class="meta">فلتر الكلام البذيء والمسبات وألفاظ الحيوانات وانتحال الإدارة نشط.</div></div>
+    </section>
+
+    <footer class="fb-footer">
+      تطوير <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span> — السوق العام
+    </footer>
   </main>
 
-  <dialog id="accountDialog" class="dialog">
-    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
-    <h2 data-i18n="accountTitle">ربط حسابك</h2>
-    <p data-i18n="accountIntro">أدخل بيانات مشروع Supabase لتفعيل تسجيل الدخول وحفظ السجل السحابي. يمكنك تجربة الواجهة دونها، لكن التحليل يتطلب إعداد الخادم.</p>
-    <label class="field-label" for="supabaseUrl">Supabase Project URL</label>
-    <input id="supabaseUrl" class="field" placeholder="https://YOUR-PROJECT.supabase.co">
-    <label class="field-label" for="supabaseKey">Supabase Publishable / Anon Key</label>
-    <input id="supabaseKey" class="field" placeholder="sb_publishable_... أو anon key">
-    <label class="field-label" for="email">Email</label>
-    <input id="email" class="field" type="email" placeholder="you@example.com">
-    <label class="field-label" for="password">Password</label>
-    <input id="password" class="field" type="password" placeholder="8+ characters">
-    <div class="dialog-actions"><button id="signUp" class="button ghost" type="button">إنشاء حساب</button><button id="signIn" class="button primary" type="button">تسجيل الدخول</button></div>
-    <button id="signOut" class="button ghost full hidden" type="button">تسجيل الخروج</button>
-    <p id="accountMessage" class="microcopy"></p>
-    <p class="microcopy" data-i18n="keyWarning">مهم: المفتاح العام فقط هنا. لا تضع OpenAI API Key أو Supabase Secret Key في المتصفح.</p>
-  </dialog>
-  <footer><span>عين AI © 2026</span><span data-i18n="footer">تحقق بذكاء. قرر بوعي.</span></footer>
+  <!-- Mobile Bottom App Bar -->
+  <nav class="fb-bottom-bar" aria-label="شريط سفلي">
+    <button type="button" class="fb-btm-btn active" data-btm="feed"><span>🏠</span><span>الرئيسية</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="social"><span>👥</span><span>المتابعون</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="create"><span class="fb-btm-plus">＋</span><span>نشر</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="notifs"><span>🔔</span><span>الإشعارات</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="profile"><span>👤</span><span>ملفي</span></button>
+  </nav>
+
+  <button type="button" class="ai-fab" id="aiFabBtn">AI</button>
+  <aside class="ai-panel" id="aiChatPanel">
+    <div class="ai-hdr">
+      <strong style="font-size:.9rem">مساعد السوق العام</strong>
+      <button type="button" class="btn-soft btn-sm" id="closeAiBtn">إغلاق</button>
+    </div>
+    <div class="ai-msgs" id="aiChatMessages">
+      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي منتج أو سعر.</div>
+    </div>
+    <form class="ai-form" id="aiChatForm">
+      <input type="text" id="aiChatInput" placeholder="اسأل عن منتج..." required />
+      <button type="submit" class="btn-fb btn-sm">إرسال</button>
+    </form>
+  </aside>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
-  <script src="./app.js" type="module"></script>
+  <script>
+    const SUPABASE_URL = "https://ojekozahaddeovocnurx.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_7cPWWnSHvG5qq4BDOrbJPA_B-vUHxCh";
+    const DEVELOPER_EMAIL = "ahmadalkadi154@gmail.com";
+    const DEVELOPER_NAME = "أحمد القاضي";
+    const DEVELOPER_KEY = `email:${DEVELOPER_EMAIL}`;
+    const ALWAYS_VERIFIED_EMAILS = ["ahmadalkadi154@gmail.com"];
+    const PROTECTED_ADMIN_NAMES = [
+      "أحمد القاضي","احمد القاضي","إحمد القاضي","ٱحمد القاضي","ءحمد القاضي","آحمد القاضي",
+      "ahmadalkadi154","ahmad alkadi","الادارة","الإدارة","المطور"
+    ];
+
+    const LIKED_KEY = "market_liked_posts_v1";
+    const REACTIONS_KEY = "market_post_reactions_v1";
+    const LOCAL_POSTS_KEY = "market_local_posts_v1";
+    const GUEST_NAME_KEY = "market_guest_name_v1";
+    const FOLLOW_GRAPH_KEY = "market_follow_graph_v1";
+    const AVATAR_MAP_KEY = "market_avatars_v1";
+    const NOTIF_BY_ACC_KEY = "market_notifications_by_account_v1";
+    const USER_COMMENTS_KEY = "market_user_comments_by_account_v1";
+    const REPLIES_KEY = "market_comment_replies_v1";
+    const OPINION_KEY = "market_comment_opinions_v1";
+    const USER_BLOCKS_KEY = "market_user_blocks_v1";
+    const THEME_KEY = "market_theme_mode_v1";
+    const BUG_REPORTS_KEY = "market_bug_reports_v1";
+    const STORIES_KEY = "market_stories_advertisers_v1";
+    const ADVERTISER_PASSES_KEY = "market_advertiser_passes_v1";
+    const AD_REVENUES_KEY = "market_ad_revenues_admin_only_v1";
+
+    const STORY_PLANS = {
+      "1d": { days: 1, price: 1, label: "باقة 1 يوم" },
+      "5d": { days: 5, price: 4, label: "باقة 5 أيام" },
+      "30d": { days: 30, price: 20, label: "باقة شهر كامل" }
+    };
+    let selectedStoryPlanKey = "1d";
+    let isPaymentLoading = false;
+
+    ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (!e.target.closest("input, textarea, select")) e.preventDefault();
+      });
+    });
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const safeParseJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch (_) { return fb; } };
+    const saveJson = (k, o) => localStorage.setItem(k, JSON.stringify(o));
+    const saveSet = (k, s) => localStorage.setItem(k, JSON.stringify(Array.from(s)));
+
+    const VERIFIED_BADGE_SVG = `<span class="v-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.33 2.33 5.26-5.26 1.42 1.42-6.66 6.13z"/></svg></span>`;
+    document.querySelectorAll(".v-badge-slot").forEach(el => { el.outerHTML = VERIFIED_BADGE_SVG; });
+
+    const isLatinName = (str) => /^[A-Za-z0-9\s._-]+$/.test(String(str || "").trim()) && /[A-Za-z]/.test(String(str || ""));
+    const renderNameWithBadge = (name, showBadge) => {
+      const dirCls = isLatinName(name) ? "ltr" : "rtl";
+      return `<span class="name-badge-group ${dirCls}"><span>${esc(name)}</span>${showBadge ? VERIFIED_BADGE_SVG : ""}</span>`;
+    };
+
+    let currentUser = null, allPosts = [], commentsByPost = {}, activeCommentPostId = null, activeProduct = null;
+    let openReplyBoxIds = new Set(), socialSubTab = "followers", profileSubTab = "posts";
+    let likedIds = new Set(safeParseJson(LIKED_KEY, []).map(String));
+    let reactionsMap = safeParseJson(REACTIONS_KEY, {});
+    let localOwnedPostIds = new Set(safeParseJson(LOCAL_POSTS_KEY, []).map(String));
+    let guestDisplayName = localStorage.getItem(GUEST_NAME_KEY) || "";
+    let followGraphMap = safeParseJson(FOLLOW_GRAPH_KEY, {});
+    let avatarsMap = safeParseJson(AVATAR_MAP_KEY, {});
+    let notificationsByAccount = safeParseJson(NOTIF_BY_ACC_KEY, {});
+    let userCommentsByAccount = safeParseJson(USER_COMMENTS_KEY, {});
+    let repliesByComment = safeParseJson(REPLIES_KEY, {});
+    let commentOpinions = safeParseJson(OPINION_KEY, {});
+    let userBlocksMap = safeParseJson(USER_BLOCKS_KEY, {});
+    let advertiserPasses = safeParseJson(ADVERTISER_PASSES_KEY, {});
+    let syncedStoriesCache = safeParseJson(STORIES_KEY, []);
+    let syncedRevenuesCache = safeParseJson(AD_REVENUES_KEY, []);
+
+    const mainFeedContainer = document.getElementById("mainFeedContainer");
+    const myProfilePage = document.getElementById("myProfilePage");
+    const notifsPage = document.getElementById("notifsPage");
+    const postsList = document.getElementById("postsList");
+    const searchInput = document.getElementById("searchInput");
+    const searchResultHint = document.getElementById("searchResultHint");
+    const notifBadge = document.getElementById("notifBadge");
+    const commentsSheetBg = document.getElementById("commentsSheetBg");
+    const commentsSheet = document.getElementById("commentsSheet");
+    const cmtDragArea = document.getElementById("cmtDragArea");
+    const cmtSheetStats = document.getElementById("cmtSheetStats");
+    const cmtSheetTitle = document.getElementById("cmtSheetTitle");
+    const cmtSheetBody = document.getElementById("cmtSheetBody");
+    const cmtSheetForm = document.getElementById("cmtSheetForm");
+    const cmtSheetInput = document.getElementById("cmtSheetInput");
+
+    const esc = (s) => { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; };
+
+    function applyTheme(mode) {
+      const dark = mode === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+      const btn = document.getElementById("darkModeToggleBtn");
+      if (btn) { btn.textContent = dark ? "مفعّل ✓" : "إيقاف"; btn.classList.toggle("on", dark); }
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
+
+    document.getElementById("darkModeToggleBtn").onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") !== "dark" ? "dark" : "light");
+    document.getElementById("drawerSettingsBtn").onclick = () => document.getElementById("settingsPanel").classList.toggle("open");
+    document.getElementById("drawerPrivacySettingsBtn").onclick = () => document.getElementById("privacySettingsPanel").classList.toggle("open");
+
+    function fmtShortTime(iso) {
+      if (!iso) return "الآن";
+      const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (s < 10) return "الآن";
+      if (s < 60) return `${s} ث`;
+      const m = Math.floor(s / 60); if (m < 60) return `${m} د`;
+      const h = Math.floor(m / 60); if (h < 24) return `${h} س`;
+      const d = Math.floor(h / 24); if (d < 7) return `${d} ي`;
+      return `${Math.floor(d / 7)} أ`;
+    }
+
+    const normalizeProfanity = (t) => String(t || "").normalize("NFKD").toLowerCase()
+      .replace(/[\u064B-\u065F\u0670ـ]/g, "")
+      .replace(/[أإآٱءآ]/g, "ا").replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه")
+      .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t")
+      .replace(/(.)\1+/g, "$1");
+
+    const BAD_WORDS = [
+      "يلعن","يلعنك","يلعنكم","لعنة","ملعون","تافه","حقير","سافل","واطي","نذل","زبالة","وسخ","اوسخ",
+      "غبي","متخلف","معتوه","اهبل","احمق","مغفل","بهيمة","بهايم","حشرة","زفت","خرا","خراء","احا",
+      "ابن الكلب","ابن الحرام","عاهر","عاهرة","قحبة","قحاب","شرموط","شرموطة","شراميط","منيوك","منيك",
+      "كس","كسمك","كسختك","طيز","طيزك","زب","زبي","قضيب","نيك","سكس","اباحي","اباحية","لواط","سحاق","شاذ",
+      "جحش","جحاش","جحشنة","حمار","حمير","حمارة","كلب","كلاب","كلبة","خنزير","خنازير","بغل","بغال",
+      "تيس","تيوس","بقرة","ابقار","ثور","ثيران","عجل","عجول","صرسور","صراصير","قرد","قرود","ضبع","ضباع",
+      "نعامة","فأر","فار","جرذ","ثعلب","عرسة",
+      "fuck","fucking","fucker","bitch","bitches","asshole","bastard","idiot","idiots","shit","shitty",
+      "slut","whore","dick","cock","pussy","cunt","moron","stupid","dumb","porn","sex","nude","naked","donkey","pig","dog"
+    ];
+
+    const isAlwaysVerifiedEmail = (email) => ALWAYS_VERIFIED_EMAILS.includes(String(email || "").trim().toLowerCase());
+    const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
+    const isProtectedAdminName = (v) => {
+      const c = normalizeProfanity(v).replace(/[^a-z0-9\u0621-\u064a]+/g, "");
+      return PROTECTED_ADMIN_NAMES.some(n => {
+        const cn = normalizeProfanity(n).replace(/[^a-z0-9\u0621-\u064a]+/g, "");
+        return cn && (c === cn || c.includes(cn));
+      });
+    };
+    const hasAdminImpersonation = (t) => !isAdmin() && (String(t || "").toLowerCase().includes(DEVELOPER_EMAIL) || isProtectedAdminName(t));
+
+    function getActivePassForEmail(email) {
+      const em = String(email || currentUser?.email || "").trim().toLowerCase();
+      if (!em) return null;
+      const pass = advertiserPasses[em];
+      if (!pass || pass.verified !== true || Number(pass.expiresAt) <= Date.now()) return null;
+      return pass;
+    }
+    const isAdvertiser = () => isAdmin() || !!getActivePassForEmail();
+
+    function scanContent(text, price = 1, checkImpersonation = true) {
+      if (checkImpersonation && hasAdminImpersonation(text)) return { safe: false, reason: "ممنوع انتحال اسم أو صفة الإدارة (أحمد القاضي)." };
+      const norm = normalizeProfanity(text), compact = norm.replace(/[^a-z\u0621-\u064a]+/g, "");
+      for (const w of BAD_WORDS) {
+        const nw = normalizeProfanity(w), cw = nw.replace(/[^a-z\u0621-\u064a]+/g, "");
+        if ((cw.length >= 2 && compact.includes(cw)) || (nw.length >= 2 && norm.includes(nw))) {
+          return { safe: false, reason: "تم منع النص: الفلتر يحظر الكلام البذيء والمسبات وألفاظ الحيوانات." };
+        }
+      }
+      if (Number(price) <= 0) return { safe: false, reason: "السعر يجب أن يكون أكبر من صفر." };
+      return { safe: true };
+    }
+
+    const getSafeDisplayName = (name, fallback, email = "", uid = "") => {
+      if (isAlwaysVerifiedEmail(email) || (isAdmin() && uid && String(currentUser?.id) === String(uid))) return String(name || "").trim() || DEVELOPER_NAME;
+      const r = String(name || "").trim();
+      if (!r || isProtectedAdminName(r) || isAlwaysVerifiedEmail(email)) return fallback || "عضو في السوق";
+      return r;
+    };
+    const getCurrentActorName = (custom = "") => {
+      const typed = String(custom || "").trim();
+      if (currentUser) {
+        const uName = String(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email.split("@")[0] || "").trim();
+        if (isAdmin()) return uName || DEVELOPER_NAME;
+        if (typed && !hasAdminImpersonation(typed)) return typed;
+        return (!isProtectedAdminName(uName) && uName) || "عضو في السوق";
+      }
+      if (typed && !hasAdminImpersonation(typed)) { guestDisplayName = typed; localStorage.setItem(GUEST_NAME_KEY, typed); return typed; }
+      return (guestDisplayName && !hasAdminImpersonation(guestDisplayName)) ? guestDisplayName : "عضو في السوق";
+    };
+
+    const getMyAccountKey = () => currentUser?.email ? `email:${currentUser.email.toLowerCase()}` : (currentUser?.id ? `uid:${currentUser.id}` : `guest:${normalizeProfanity(getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""))}`);
+    const getPeerAccountKey = (name, email = "", uid = "") => email ? `email:${email.toLowerCase()}` : (uid ? `uid:${uid}` : `guest:${normalizeProfanity(getSafeDisplayName(name, "عضو في السوق", email, uid))}`);
+
+    function canDeletePost(post) {
+      if (!post) return false;
+      if (isAdmin()) return true;
+      if (localOwnedPostIds.has(String(post.id))) return true;
+      if (currentUser?.id && post.user_id && String(currentUser.id) === String(post.user_id)) return true;
+      if (currentUser?.email && post.author_email && String(currentUser.email).toLowerCase() === String(post.author_email).toLowerCase()) return true;
+      return false;
+    }
+
+    function syncActorNode(key, name = "", email = "", uid = "") {
+      if (!key) return;
+      const ex = followGraphMap[key] || { key, name: "", email: "", userId: "", following: {} };
+      followGraphMap[key] = { key, name: getSafeDisplayName(name || ex.name, "عضو في السوق", email || ex.email, uid || ex.userId), email: email || ex.email || "", userId: uid || ex.userId || "", following: ex.following || {} };
+    }
+    function ensureCurrentActorRegistered() {
+      syncActorNode(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL, "");
+      syncActorNode(getMyAccountKey(), getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""), currentUser?.email || "", currentUser?.id || "");
+      saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
+    }
+    const getFollowingMap = (k = getMyAccountKey()) => followGraphMap[k]?.following || {};
+    const getFollowingList = (k = getMyAccountKey()) => Object.values(getFollowingMap(k));
+    function getFollowersList(targetKey, targetName = "", targetEmail = "", targetUid = "") {
+      const targetNorm = normalizeProfanity(targetName || followGraphMap[targetKey]?.name || "");
+      const out = new Map();
+      Object.entries(followGraphMap).forEach(([fKey, node]) => {
+        if (!node?.following) return;
+        const matched = Object.entries(node.following).some(([tk, obj]) => {
+          if (String(tk) === String(targetKey) || String(obj?.key) === String(targetKey)) return true;
+          if (targetEmail && obj?.email && String(obj.email).toLowerCase() === String(targetEmail).toLowerCase()) return true;
+          const on = normalizeProfanity(obj?.name || "");
+          return !!(targetNorm && on && targetNorm === on);
+        });
+        if (matched && !out.has(fKey)) out.set(fKey, { key: fKey, name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId), email: node.email || "", userId: node.userId || "" });
+      });
+      return Array.from(out.values());
+    }
+    function isFollowingTarget(targetKey, followerKey = getMyAccountKey()) {
+      const following = getFollowingMap(followerKey);
+      if (following[targetKey]) return true;
+      const targetNode = followGraphMap[targetKey];
+      const targetEmail = String(targetNode?.email || "").toLowerCase();
+      const targetNorm = normalizeProfanity(targetNode?.name || "");
+      return Object.values(following).some(obj => {
+        if (!obj) return false;
+        if (String(obj.key) === String(targetKey)) return true;
+        if (targetEmail && obj.email && String(obj.email).toLowerCase() === targetEmail) return true;
+        return !!(targetNorm && normalizeProfanity(obj.name || "") === targetNorm);
+      });
+    }
+
+    function pushNotificationForAccount(targetKey, text, postId = "") {
+      const key = targetKey || getMyAccountKey();
+      const arr = Array.isArray(notificationsByAccount[key]) ? notificationsByAccount[key] : [];
+      notificationsByAccount[key] = [{ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ts: Date.now(), text, postId: String(postId || ""), read: false }, ...arr].slice(0, 80);
+      saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
+      renderNotificationBadge();
+    }
+    function getMyNotifications() {
+      const meKey = getMyAccountKey();
+      if (Array.isArray(notificationsByAccount[meKey]) && notificationsByAccount[meKey].length) return notificationsByAccount[meKey];
+      const meName = normalizeProfanity(getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""));
+      if (!meName) return [];
+      const fallbackKey = Object.keys(notificationsByAccount).find(k => k.startsWith("guest:") && normalizeProfanity(k.slice(6)) === meName);
+      return fallbackKey ? notificationsByAccount[fallbackKey] : [];
+    }
+    const renderNotificationBadge = () => {
+      const unread = getMyNotifications().filter(n => !n.read).length;
+      notifBadge.textContent = String(unread);
+      notifBadge.classList.toggle("zero", unread === 0);
+    };
+
+    function recordUserComment(actorKey, actorName, post, body) {
+      const key = actorKey || getMyAccountKey();
+      const entry = userCommentsByAccount[key] || { name: actorName || "عضو في السوق", items: [] };
+      entry.name = actorName || entry.name || "عضو في السوق";
+      entry.items = [{
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        postId: String(post?.id || ""),
+        postTitle: post?.title || "منشور",
+        postAuthor: getSafeDisplayName(post?.author_name, "عضو في السوق", post?.author_email, post?.user_id),
+        body,
+        ts: new Date().toISOString()
+      }, ...(entry.items || [])].slice(0, 120);
+      userCommentsByAccount[key] = entry;
+      saveJson(USER_COMMENTS_KEY, userCommentsByAccount);
+    }
+
+    function syncCommentsFromServer() {
+      const nextMap = {};
+      Object.values(commentsByPost).flat().forEach(c => {
+        const key = getPeerAccountKey(c.commenter_name, c.commenter_email, c.user_id);
+        const post = allPosts.find(p => String(p.id) === String(c.post_id));
+        const cur = nextMap[key] || { name: getSafeDisplayName(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id), items: [] };
+        cur.items.push({
+          id: String(c.id),
+          postId: String(c.post_id || ""),
+          postTitle: post?.title || "منشور",
+          postAuthor: post ? getSafeDisplayName(post.author_name, "عضو في السوق", post.author_email, post.user_id) : "عضو في السوق",
+          body: c.body || "",
+          ts: c.created_at || new Date().toISOString()
+        });
+        nextMap[key] = cur;
+      });
+      Object.entries(userCommentsByAccount).forEach(([key, data]) => {
+        const existing = nextMap[key] || { name: data?.name || "عضو في السوق", items: [] };
+        const seen = new Set(existing.items.map(i => `${i.postId}|${i.body}`));
+        (data?.items || []).forEach(i => {
+          const sig = `${i.postId}|${i.body}`;
+          if (!seen.has(sig)) { seen.add(sig); existing.items.push(i); }
+        });
+        existing.items.sort((a, b) => new Date(b.ts || 0) - new Date(a.ts || 0));
+        nextMap[key] = existing;
+      });
+      userCommentsByAccount = nextMap;
+      saveJson(USER_COMMENTS_KEY, userCommentsByAccount);
+    }
+
+    function toggleFollowUser(targetKey, targetName, targetEmail = "", targetUid = "") {
+      ensureCurrentActorRegistered();
+      const meKey = getMyAccountKey(), meName = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      if (!targetKey || targetKey === meKey) return;
+      syncActorNode(targetKey, targetName, targetEmail, targetUid);
+      const following = { ...getFollowingMap(meKey) };
+      if (following[targetKey]) {
+        delete following[targetKey]; followGraphMap[meKey].following = following;
+        pushNotificationForAccount(targetKey, `قام ${meName} بإلغاء متابعة حسابك.`);
+      } else {
+        following[targetKey] = { key: targetKey, name: followGraphMap[targetKey].name, email: targetEmail, userId: targetUid };
+        followGraphMap[meKey].following = following;
+        pushNotificationForAccount(targetKey, `قام ${meName} بمتابعة حسابك الآن!`);
+      }
+      saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
+      renderDrawerCards(); renderPosts();
+      if (document.getElementById("socialPanelCard").style.display !== "none") renderSocialPanel();
+      if (myProfilePage.classList.contains("active")) renderMyProfilePage();
+    }
+
+    const getAvatarSrc = (name, email = "", uid = "", isSelf = false) => {
+      if (isSelf && avatarsMap[getMyAccountKey()]) return avatarsMap[getMyAccountKey()];
+      for (const k of [email ? `email:${email.toLowerCase()}` : "", uid ? `uid:${uid}` : "", name ? `guest:${normalizeProfanity(name)}` : ""].filter(Boolean)) if (avatarsMap[k]) return avatarsMap[k];
+      return "";
+    };
+    const renderAvatar = (name, email = "", uid = "", isSelf = false, cls = "") => {
+      const src = getAvatarSrc(name, email, uid, isSelf);
+      const ch = esc((getSafeDisplayName(name, "م", email, uid) || "م").charAt(0));
+      return src ? `<img src="${esc(src)}" alt="" class="avatar ${cls}" />` : `<span class="avatar ${cls}">${ch}</span>`;
+    };
+    const renderUserTrigger = (name, fallback, email = "", uid = "", isSelf = false, cls = "") => {
+      const safe = getSafeDisplayName(name, fallback, email, uid);
+      const v = isAlwaysVerifiedEmail(email);
+      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}${renderNameWithBadge(safe, v)}</button>`;
+    };
+    const renderFollowBtn = (name, email = "", uid = "") => {
+      const tk = getPeerAccountKey(name, email, uid);
+      if (!tk || tk === getMyAccountKey()) return "";
+      const active = isFollowingTarget(tk);
+      return `<button type="button" class="${active ? "btn-green" : "btn-fb"} btn-sm toggle-follow-btn" data-fkey="${esc(tk)}" data-fname="${esc(getSafeDisplayName(name, "عضو في السوق", email, uid))}" data-femail="${esc(email)}" data-fuid="${esc(uid)}">${active ? "تتابعه ✓" : "+ متابعة"}</button>`;
+    };
+
+    function renderDrawerCards() {
+      const meName = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      document.getElementById("drawerSelfInfo").innerHTML = renderUserTrigger(meName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true);
+      document.getElementById("quickComposerAvatar").innerHTML = renderAvatar(meName, currentUser?.email || "", currentUser?.id || "", true);
+      const adminFollowers = getFollowersList(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL, "").length;
+      document.getElementById("drawerAdminProfileSlot").innerHTML = `
+        <div>${renderUserTrigger(DEVELOPER_NAME, DEVELOPER_NAME, DEVELOPER_EMAIL, "", isAdmin(), "avatar-sm")}<div class="meta">${adminFollowers} متابع</div></div>
+        <div>${isAdmin() ? "" : renderFollowBtn(DEVELOPER_NAME, DEVELOPER_EMAIL, "")}</div>
+      `;
+      document.getElementById("drawerAdRevenueCard").style.display = isAdmin() ? "block" : "none";
+    }
+
+    /* Cloud Sync Helpers */
+    async function syncStoriesFromCloud() {
+      const now = Date.now();
+      let list = safeParseJson(STORIES_KEY, []);
+      try {
+        const { data, error } = await db.from("stories").select("*").order("created_at", { ascending: false });
+        if (!error && Array.isArray(data)) {
+          list = data.map(row => ({
+            id: String(row.id),
+            author: row.author || "معلن",
+            text: row.text || "",
+            mediaUrl: row.media_url || "",
+            mediaType: row.media_type || "image",
+            planKey: row.plan_key || "1d",
+            planLabel: row.plan_label || "باقة 1 يوم",
+            planPrice: Number(row.plan_price || 1),
+            createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+            expiresAt: Number(row.expires_at || 0),
+            ownerKey: row.owner_key || ""
+          }));
+        }
+      } catch (_) {}
+      syncedStoriesCache = list.filter(s => s && Number(s.expiresAt) > now);
+      saveJson(STORIES_KEY, syncedStoriesCache);
+    }
+
+    async function saveStoryToCloud(story) {
+      syncedStoriesCache = [story, ...syncedStoriesCache.filter(x => String(x.id) !== String(story.id))].slice(0, 60);
+      saveJson(STORIES_KEY, syncedStoriesCache);
+      try {
+        await db.from("stories").upsert([{
+          id: story.id,
+          author: story.author,
+          text: story.text,
+          media_url: story.mediaUrl || "",
+          media_type: story.mediaType || "image",
+          plan_key: story.planKey,
+          plan_label: story.planLabel,
+          plan_price: story.planPrice,
+          expires_at: story.expiresAt,
+          owner_key: story.ownerKey,
+          created_at: new Date(story.createdAt).toISOString()
+        }]);
+      } catch (_) {}
+    }
+
+    async function deleteStoryFromCloud(sid) {
+      syncedStoriesCache = syncedStoriesCache.filter(x => String(x.id) !== String(sid));
+      saveJson(STORIES_KEY, syncedStoriesCache);
+      try { await db.from("stories").delete().eq("id", sid); } catch (_) {}
+    }
+
+    async function syncPassesFromCloud() {
+      const now = Date.now();
+      try {
+        const { data, error } = await db.from("advertiser_passes").select("*");
+        if (!error && Array.isArray(data)) {
+          const next = {};
+          data.forEach(r => {
+            if (r.email && r.verified === true && Number(r.expires_at) > now) {
+              next[String(r.email).toLowerCase()] = {
+                planKey: r.plan_key,
+                planLabel: r.plan_label,
+                price: Number(r.price || 0),
+                expiresAt: Number(r.expires_at),
+                verified: true
+              };
+            }
+          });
+          advertiserPasses = next;
+          saveJson(ADVERTISER_PASSES_KEY, advertiserPasses);
+        }
+      } catch (_) {}
+    }
+
+    async function syncRevenuesFromCloud() {
+      if (!isAdmin()) return;
+      try {
+        const { data, error } = await db.from("ad_revenues").select("*").order("created_at", { ascending: false });
+        if (!error && Array.isArray(data)) {
+          syncedRevenuesCache = data.map(r => ({
+            id: String(r.id),
+            advertiser: r.advertiser,
+            amount: Number(r.amount || 0),
+            note: r.note || "",
+            createdAt: r.created_at || new Date().toISOString()
+          }));
+          saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
+        }
+      } catch (_) {}
+    }
+
+    async function addRevenueRecord(entry) {
+      if (!isAdmin()) return;
+      syncedRevenuesCache = [entry, ...syncedRevenuesCache];
+      saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
+      try {
+        await db.from("ad_revenues").insert([{
+          id: entry.id,
+          advertiser: entry.advertiser,
+          amount: entry.amount,
+          note: entry.note,
+          created_at: entry.createdAt
+        }]);
+      } catch (_) {}
+    }
+
+    /* Advertisers Story Plans + Admin-Only Open Publishing */
+    function getValidStories() {
+      const now = Date.now();
+      syncedStoriesCache = (syncedStoriesCache || []).filter(s => s && Number(s.expiresAt) > now);
+      return syncedStoriesCache;
+    }
+    function fmtStoryRemaining(expiresAt) {
+      const rem = Math.max(0, Number(expiresAt) - Date.now());
+      const d = Math.floor(rem / 86400000);
+      const h = Math.floor((rem % 86400000) / 3600000);
+      const m = Math.floor((rem % 3600000) / 60000);
+      if (d > 0) return `باقي ${d}ي ${h}س`;
+      return h > 0 ? `باقي ${h}س` : `باقي ${m}د`;
+    }
+    function renderStoriesStrip() {
+      const stories = getValidStories();
+      const actionCard = `
+        <div class="story-card create-story" id="storyActionCard">
+          <div style="flex:1;background:var(--gold-bg);margin:-8px -8px 0;display:flex;align-items:center;justify-content:center;font-size:1.75rem">📢</div>
+          <div class="story-plus">＋</div>
+          <div class="story-create-bottom">باقات المعلنين</div>
+        </div>`;
+      const cards = stories.map(s => {
+        const isVid = s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl || "");
+        const okMedia = /^https?:\/\//i.test(s.mediaUrl || "") || /^data:(image|video)\//i.test(s.mediaUrl || "");
+        return `
+          <div class="story-card open-story-viewer" data-sid="${esc(s.id)}">
+            ${okMedia ? (isVid
+              ? `<video src="${esc(s.mediaUrl)}" class="story-bg" muted playsinline preload="metadata"></video>`
+              : `<img src="${esc(s.mediaUrl)}" alt="" class="story-bg" />`) : ""}
+            <span class="story-ttl-badge">${isVid ? "🎬 " : ""}${esc(s.planLabel || "معلن")} • ${esc(fmtStoryRemaining(s.expiresAt))}</span>
+            <div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 36))}</div>
+          </div>`;
+      });
+      document.getElementById("storiesStrip").innerHTML = actionCard + cards.join("");
+    }
+
+    const storyModal = document.getElementById("storyModal");
+    let storyMediaDataUrl = "", storyMediaType = "";
+
+    function syncStoryPlanUI() {
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
+      document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.plan === selectedStoryPlanKey);
+      });
+      const emailInp = document.getElementById("payerEmailInp");
+      const pass = getActivePassForEmail(currentUser?.email || "");
+      const badgeWrap = document.getElementById("activePassBadgeWrap");
+
+      if (isAdmin()) {
+        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ حساب الإدارة الموثق — نشر مفتوح</div>`;
+      } else if (pass && pass.verified === true) {
+        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ باقة مؤكدة: ${esc(pass.planLabel)} (${esc(fmtStoryRemaining(pass.expiresAt))})</div>`;
+      } else {
+        badgeWrap.innerHTML = "";
+      }
+
+      const allowed = isAdvertiser();
+      document.getElementById("storyMediaFile").disabled = isPaymentLoading ? true : !allowed;
+      const subBtn = document.getElementById("storySubmitBtn");
+      subBtn.disabled = isPaymentLoading ? true : !allowed;
+      subBtn.textContent = isAdmin()
+        ? `نشر القصة مجاناً (حساب الإدارة - ${plan.label})`
+        : (allowed
+          ? `نشر القصة (${plan.label} - ${plan.price}$)`
+          : `ادفع ${plan.price}$ عبر بوابة مؤكدة لفتح النشر`);
+
+      const payBtn = document.getElementById("instantEmailPayBtn");
+      payBtn.disabled = isPaymentLoading;
+      payBtn.classList.toggle("btn-admin-open", isAdmin());
+      payBtn.textContent = isPaymentLoading
+        ? "جاري التحميل..."
+        : (isAdmin() ? "فتح نموذج النشر الآن ✓" : `دفع ${plan.price}$ عبر الإيميل`);
+      if (emailInp && isAdmin() && !emailInp.value) emailInp.value = DEVELOPER_EMAIL;
+    }
+
+    function openStoryModal(presetPlanKey = "") {
+      toggleDrawer(false);
+      if (presetPlanKey && STORY_PLANS[presetPlanKey]) selectedStoryPlanKey = presetPlanKey;
+      const emailInp = document.getElementById("payerEmailInp");
+      if (isAdmin()) {
+        emailInp.value = DEVELOPER_EMAIL;
+      } else if (!emailInp.value && currentUser?.email) {
+        emailInp.value = currentUser.email;
+      }
+      document.getElementById("paymentStatusMsg").textContent = "";
+      document.getElementById("storyStatus").textContent = "";
+      syncStoryPlanUI();
+      storyModal.classList.add("open");
+    }
+
+    document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (isPaymentLoading) return;
+        selectedStoryPlanKey = btn.dataset.plan;
+        syncStoryPlanUI();
+      };
+    });
+
+    document.getElementById("payerEmailInp").oninput = syncStoryPlanUI;
+
+    document.getElementById("instantEmailPayBtn").onclick = async () => {
+      if (isPaymentLoading) return;
+      const emailInp = document.getElementById("payerEmailInp");
+      const msg = document.getElementById("paymentStatusMsg");
+
+      if (isAdmin()) {
+        msg.textContent = "تم فتح النشر لحساب الإدارة. أكمل النموذج بالأسفل واضغط نشر القصة.";
+        msg.className = "status-msg ok";
+        syncStoryPlanUI();
+        const authorInp = document.getElementById("storyAuthorInp");
+        authorInp?.scrollIntoView({ behavior: "smooth", block: "center" });
+        authorInp?.focus();
+        return;
+      }
+
+      const em = emailInp.value.trim().toLowerCase();
+      if (!em || !em.includes("@")) {
+        msg.textContent = "اختر أو أدخل حساب جيميل صحيحاً للمتابعة.";
+        msg.className = "status-msg err";
+        return;
+      }
+
+      isPaymentLoading = true;
+      syncStoryPlanUI();
+      msg.textContent = `جاري التحميل... التحقق من حساب ${em} والرصيد.`;
+      msg.className = "status-msg";
+
+      await new Promise((r) => setTimeout(r, 1200));
+
+      // بدون بوابة دفع/خادم يؤكد الخصم الفعلي، لا يُسمح بفتح الباقة تلقائياً لغير الإدارة
+      const hasVerifiedGatewayBalance = false;
+
+      isPaymentLoading = false;
+      syncStoryPlanUI();
+
+      if (!hasVerifiedGatewayBalance) {
+        msg.textContent = "ليس لديك رصيد كافي للأشتراك. لم يتم خصم أي مبلغ ولم تُفتح الباقة.";
+        msg.className = "status-msg err";
+      }
+    };
+
+    document.getElementById("drawerOpenStoryBtn").onclick = () => openStoryModal();
+    document.getElementById("closeStoryModalBtn").onclick = () => {
+      if (!isPaymentLoading) storyModal.classList.remove("open");
+    };
+
+    document.getElementById("storyMediaFile").onchange = (e) => {
+      if (!isAdvertiser()) { e.target.value = ""; return; }
+      const f = e.target.files?.[0];
+      const imgPrev = document.getElementById("storyImgPreview");
+      const vidPrev = document.getElementById("storyVideoPreview");
+      if (!f) {
+        storyMediaDataUrl = ""; storyMediaType = "";
+        imgPrev.style.display = "none"; vidPrev.style.display = "none";
+        return;
+      }
+      const isVid = f.type.startsWith("video/");
+      storyMediaType = isVid ? "video" : "image";
+      const r = new FileReader();
+      r.onload = () => {
+        storyMediaDataUrl = r.result;
+        if (isVid) {
+          imgPrev.style.display = "none";
+          vidPrev.src = r.result; vidPrev.style.display = "block";
+        } else {
+          vidPrev.style.display = "none";
+          imgPrev.src = r.result; imgPrev.style.display = "block";
+        }
+      };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("storyForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!isAdvertiser()) {
+        const st = document.getElementById("storyStatus");
+        st.textContent = "ليس لديك رصيد كافي للأشتراك. النشر المفتوح متاح لحساب الإدارة فقط.";
+        st.className = "status-msg err";
+        return;
+      }
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
+      const author = document.getElementById("storyAuthorInp").value.trim();
+      const text = document.getElementById("storyTextInp").value.trim();
+      const chk = scanContent(`${author} ${text}`, plan.price, true);
+      if (!chk.safe) { alert(chk.reason); return; }
+      const now = Date.now();
+      const story = {
+        id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
+        author,
+        text,
+        mediaUrl: storyMediaDataUrl,
+        mediaType: storyMediaType || "image",
+        planKey: selectedStoryPlanKey,
+        planLabel: isAdmin() ? `${plan.label} (الإدارة)` : plan.label,
+        planPrice: isAdmin() ? 0 : plan.price,
+        createdAt: now,
+        expiresAt: now + plan.days * 86400000,
+        ownerKey: getMyAccountKey()
+      };
+      await saveStoryToCloud(story);
+      e.target.reset();
+      storyMediaDataUrl = ""; storyMediaType = "";
+      document.getElementById("storyImgPreview").style.display = "none";
+      document.getElementById("storyVideoPreview").style.display = "none";
+      storyModal.classList.remove("open");
+      renderStoriesStrip();
+    };
+
+    function openStoryViewer(sid) {
+      const s = getValidStories().find(x => String(x.id) === String(sid));
+      if (!s) { renderStoriesStrip(); return; }
+      document.getElementById("storyViewerTitle").textContent = `قصة معلن: ${s.author}`;
+      document.getElementById("storyViewerMeta").textContent = `${s.planLabel || "معلن"} (${s.planPrice || 0}$) • ${fmtStoryRemaining(s.expiresAt)}`;
+      const img = document.getElementById("storyViewerImg");
+      const vid = document.getElementById("storyViewerVideo");
+      vid.pause();
+      if (s.mediaUrl && (s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl))) {
+        img.style.display = "none";
+        vid.src = s.mediaUrl; vid.style.display = "block";
+      } else if (s.mediaUrl) {
+        vid.style.display = "none";
+        img.src = s.mediaUrl; img.style.display = "block";
+      } else {
+        img.style.display = "none"; vid.style.display = "none";
+      }
+      document.getElementById("storyViewerText").textContent = s.text;
+      const canDel = isAdmin() || s.ownerKey === getMyAccountKey();
+      const actions = [
+        `<button type="button" class="btn-gold btn-sm" id="viewerOpenPlansBtn">اختيار باقة / نشر قصة</button>`
+      ];
+      if (canDel) {
+        actions.push(`<button type="button" class="btn-red btn-sm" id="deleteThisStoryBtn" data-sid="${esc(s.id)}">حذف القصة الآن</button>`);
+      }
+      document.getElementById("storyViewerActions").innerHTML = actions.join("");
+      document.getElementById("storyViewerModal").classList.add("open");
+    }
+    document.getElementById("closeStoryViewerBtn").onclick = () => {
+      document.getElementById("storyViewerVideo").pause();
+      document.getElementById("storyViewerModal").classList.remove("open");
+    };
+    document.getElementById("storyViewerActions").onclick = async (e) => {
+      const planBtn = e.target.closest("#viewerOpenPlansBtn");
+      if (planBtn) {
+        document.getElementById("storyViewerVideo").pause();
+        document.getElementById("storyViewerModal").classList.remove("open");
+        openStoryModal();
+        return;
+      }
+      const b = e.target.closest("#deleteThisStoryBtn"); if (!b) return;
+      document.getElementById("storyViewerVideo").pause();
+      await deleteStoryFromCloud(b.dataset.sid);
+      document.getElementById("storyViewerModal").classList.remove("open");
+      renderStoriesStrip();
+    };
+
+    /* Admin-Only Ad Revenues List */
+    const adRevenueModal = document.getElementById("adRevenueModal");
+    function getAdRevenues() {
+      return Array.isArray(syncedRevenuesCache) ? syncedRevenuesCache : [];
+    }
+    function renderAdRevenueModal() {
+      if (!isAdmin()) { adRevenueModal.classList.remove("open"); return; }
+      const list = getAdRevenues();
+      const total = list.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      document.getElementById("adRevenueTotalAmount").textContent = `${total.toLocaleString("en-US")} $`;
+      const box = document.getElementById("adRevenueList");
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-box">لا توجد إيرادات إعلانية مسجلة بعد.</div>';
+        return;
+      }
+      box.innerHTML = list.map(r => `
+        <div class="list-item-row">
+          <div>
+            <strong>${esc(r.advertiser)}</strong> — <span style="color:var(--ok);font-weight:900">${esc(String(r.amount))} $</span>
+            ${r.note ? `<div class="meta">${esc(r.note)}</div>` : ""}
+            <div class="meta">${esc(fmtShortTime(r.createdAt))}</div>
+          </div>
+          <button type="button" class="btn-red btn-sm del-rev-btn" data-rid="${esc(r.id)}">حذف</button>
+        </div>
+      `).join("");
+    }
+    async function openAdRevenueModal() {
+      if (!isAdmin()) return;
+      toggleDrawer(false);
+      await syncRevenuesFromCloud();
+      renderAdRevenueModal();
+      adRevenueModal.classList.add("open");
+    }
+    document.getElementById("drawerOpenAdRevenueBtn").onclick = openAdRevenueModal;
+    document.getElementById("ribbonAdRevenueBtn").onclick = openAdRevenueModal;
+    document.getElementById("closeAdRevenueModalBtn").onclick = () => adRevenueModal.classList.remove("open");
+    document.getElementById("addAdRevenueForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      const advertiser = document.getElementById("revAdvertiserInp").value.trim();
+      const amount = Number(document.getElementById("revAmountInp").value);
+      const note = document.getElementById("revNoteInp").value.trim();
+      if (!advertiser || !(amount > 0)) return;
+      await addRevenueRecord({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, advertiser, amount, note, createdAt: new Date().toISOString() });
+      e.target.reset();
+      renderAdRevenueModal();
+    };
+    document.getElementById("adRevenueList").onclick = async (e) => {
+      const btn = e.target.closest(".del-rev-btn");
+      if (!btn || !isAdmin()) return;
+      syncedRevenuesCache = syncedRevenuesCache.filter(r => String(r.id) !== String(btn.dataset.rid));
+      saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
+      try { await db.from("ad_revenues").delete().eq("id", btn.dataset.rid); } catch (_) {}
+      renderAdRevenueModal();
+    };
+
+    /* Open In-App Admin Message / Bug Modal */
+    const reportBugModal = document.getElementById("reportBugModal");
+    const bugImageInput = document.getElementById("bugImageInput");
+    const bugImagePreview = document.getElementById("bugImagePreview");
+    let bugImageDataUrl = "";
+
+    function openAdminMessageModal(modeTitle = "الإبلاغ عن مشكلة أو خطأ", presetText = "") {
+      toggleDrawer(false);
+      document.getElementById("bugModalHeading").textContent = modeTitle;
+      const me = currentUser?.email || getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      document.getElementById("bugReporterName").value = me === "عضو في السوق" ? "" : me;
+      document.getElementById("bugDetails").value = presetText;
+      const st = document.getElementById("bugReportStatus");
+      st.textContent = "";
+      st.className = "status-msg";
+      reportBugModal.classList.add("open");
+    }
+
+    document.getElementById("drawerReportBugBtn").onclick = () => openAdminMessageModal("الإبلاغ عن مشكلة أو خطأ");
+    document.getElementById("closeReportBugModalBtn").onclick = () => reportBugModal.classList.remove("open");
+    bugImageInput.onchange = () => {
+      const f = bugImageInput.files?.[0];
+      if (!f) { bugImageDataUrl = ""; bugImagePreview.style.display = "none"; return; }
+      const r = new FileReader();
+      r.onload = () => { bugImageDataUrl = r.result; bugImagePreview.src = r.result; bugImagePreview.style.display = "block"; };
+      r.readAsDataURL(f);
+    };
+    document.getElementById("reportBugForm").onsubmit = (e) => {
+      e.preventDefault();
+      const sender = document.getElementById("bugReporterName").value.trim() || "مستخدم";
+      const details = document.getElementById("bugDetails").value.trim();
+      if (!details) return;
+      const reports = safeParseJson(BUG_REPORTS_KEY, []);
+      reports.unshift({ from: sender, to: DEVELOPER_EMAIL, details, hasImage: !!bugImageDataUrl, ts: new Date().toISOString() });
+      saveJson(BUG_REPORTS_KEY, reports.slice(0, 50));
+      pushNotificationForAccount(DEVELOPER_KEY, `رسالة/بلاغ من ${sender} إلى ${DEVELOPER_EMAIL}: ${details.slice(0, 80)}`);
+      const mailto = document.getElementById("bugModalMailtoLink");
+      mailto.href = `mailto:${DEVELOPER_EMAIL}?subject=${encodeURIComponent(`رسالة من ${sender}`)}&body=${encodeURIComponent(`من: ${sender}\nإلى: ${DEVELOPER_EMAIL}\n\n${details}`)}`;
+      const statusEl = document.getElementById("bugReportStatus");
+      statusEl.textContent = `تم حفظ الرسالة (من: ${sender} → إلى: ${DEVELOPER_EMAIL}) وإرسال إشعار للإدارة بنجاح.`;
+      statusEl.className = "status-msg ok";
+    };
+
+    document.getElementById("drawerAdminMailLink").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
+    document.getElementById("drawerAdminContactBtn").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
+    document.getElementById("adminBadgeMailTrigger").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
+    document.getElementById("settingsAdminMailBtn").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
+    document.getElementById("profileContactAdminBtn").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
+
+    const extractPhone = (p) => p.contact_phone || (String(p.description || "").match(/رقم التواصل:\s*([^\n]+)/)?.[1]?.trim() || "");
+    const cleanDesc = (d) => String(d || "").replace(/\n?رقم التواصل:\s*[^\n]+/g, "").trim();
+
+    /* Activity Modal */
+    const activityModal = document.getElementById("activityModal");
+    const activityModalTitle = document.getElementById("activityModalTitle");
+    const activityUserFilterWrap = document.getElementById("activityUserFilterWrap");
+    const activityUserSelect = document.getElementById("activityUserSelect");
+    const activityModalBody = document.getElementById("activityModalBody");
+
+    function renderCommentsForSelectedUser(userKey) {
+      const items = userCommentsByAccount[userKey]?.items || [];
+      if (!items.length) { activityModalBody.innerHTML = '<div class="empty-box">لا توجد تعليقات محفوظة لهذا المستخدم.</div>'; return; }
+      activityModalBody.innerHTML = items.map(it => `
+        <div class="list-item-row" style="display:block">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+            <strong>على منشور: ${esc(it.postTitle)}</strong>
+            <span class="meta">${esc(fmtShortTime(it.ts))}</span>
+          </div>
+          <div class="meta" style="margin:2px 0 6px">صاحب المنشور: ${esc(it.postAuthor)}</div>
+          <div style="font-size:.92rem">${esc(it.body)}</div>
+          ${it.postId ? `<div style="margin-top:6px"><button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(it.postId)}">فتح التعليقات</button></div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function openActivityCommentsModal() {
+      syncCommentsFromServer();
+      toggleDrawer(false);
+      const meKey = getMyAccountKey();
+      const keys = Object.keys(userCommentsByAccount).filter(k => (userCommentsByAccount[k]?.items || []).length > 0);
+      if (!keys.includes(meKey)) keys.unshift(meKey);
+      activityModalTitle.textContent = "تعليقاتي وسجل التعليقات";
+      activityUserFilterWrap.style.display = "block";
+      activityUserSelect.innerHTML = keys.map(k => {
+        const count = (userCommentsByAccount[k]?.items || []).length;
+        const label = k === meKey ? `تعليقاتي (${count})` : `${userCommentsByAccount[k]?.name || k} (${count})`;
+        return `<option value="${esc(k)}">${esc(label)}</option>`;
+      }).join("");
+      activityUserSelect.value = keys.includes(meKey) ? meKey : (keys[0] || "");
+      renderCommentsForSelectedUser(activityUserSelect.value);
+      activityModal.classList.add("open");
+    }
+
+    function openActivityLikesModal() {
+      toggleDrawer(false);
+      activityModalTitle.textContent = "المنشورات التي أعجبك بها";
+      activityUserFilterWrap.style.display = "none";
+      const likedPosts = allPosts.filter(p => likedIds.has(String(p.id)));
+      activityModalBody.innerHTML = likedPosts.length
+        ? likedPosts.map(p => `<div class="list-item-row"><div><strong>${esc(p.title)}</strong><div class="meta">${esc(String(p.price))} $ • ${esc(getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id))}</div></div><button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(p.id)}">عرض</button></div>`).join("")
+        : '<div class="empty-box">لم تقم بالإعجاب بأي منشور بعد.</div>';
+      activityModal.classList.add("open");
+    }
+
+    document.getElementById("drawerViewCommentsBtn").onclick = openActivityCommentsModal;
+    document.getElementById("drawerViewLikesBtn").onclick = openActivityLikesModal;
+    document.getElementById("closeActivityModalBtn").onclick = () => activityModal.classList.remove("open");
+    activityUserSelect.onchange = () => renderCommentsForSelectedUser(activityUserSelect.value);
+    activityModalBody.onclick = (e) => {
+      const btn = e.target.closest(".open-cmt-from-activity"); if (!btn) return;
+      activityModal.classList.remove("open"); activatePage("feed"); openCommentsSheet(btn.dataset.pid);
+    };
+
+    function activatePage(page) {
+      toggleDrawer(false);
+      mainFeedContainer.style.display = page === "feed" ? "block" : "none";
+      myProfilePage.classList.toggle("active", page === "profile");
+      notifsPage.classList.toggle("active", page === "notifs");
+      document.querySelectorAll(".fb-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === page));
+      document.querySelectorAll(".fb-btm-btn").forEach(b => b.classList.toggle("active", b.dataset.btm === page));
+      if (page === "profile") renderMyProfilePage();
+      if (page === "notifs") renderNotifsPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderNotifsPage() {
+      const list = getMyNotifications();
+      const box = document.getElementById("notifsPageList");
+      if (!list.length) { box.innerHTML = '<div class="empty-box">لا توجد إشعارات جديدة حالياً.</div>'; return; }
+      box.innerHTML = list.map(n => `
+        <div class="notif-page-item ${n.read ? "" : "unread"}" data-nid="${esc(n.id)}" data-pid="${esc(n.postId || "")}">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="notif-badge-icon">🔔</span>
+            <div>
+              <div style="font-weight:800;font-size:.94rem">${esc(n.text)}</div>
+              <div class="meta" style="color:var(--fb);font-weight:700">منذ ${esc(fmtShortTime(new Date(n.ts).toISOString()))}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("notifsPageList").onclick = (e) => {
+      const item = e.target.closest(".notif-page-item"); if (!item) return;
+      const nid = item.dataset.nid, pid = item.dataset.pid, key = getMyAccountKey();
+      notificationsByAccount[key] = (notificationsByAccount[key] || []).map(n => n.id === nid ? { ...n, read: true } : n);
+      saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
+      renderNotificationBadge(); renderNotifsPage();
+      if (pid && allPosts.some(p => String(p.id) === String(pid))) openCommentsSheet(pid);
+    };
+
+    const REACTION_EMOJIS = { like: "👍", love: "❤️", haha: "😂", wow: "😮", sad: "😢" };
+    function REACTACTION_ICON(r) { return REACTION_EMOJIS[r] || "👍"; }
+
+    function renderPostCardHtml(p, showDelete) {
+      const cmts = commentsByPost[p.id] || [];
+      const img = (p.image_url || "").trim();
+      const okImg = /^https?:\/\//i.test(img) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(img);
+      const pid = String(p.id);
+      const myReact = reactionsMap[pid] || (likedIds.has(pid) ? "like" : "");
+      const likes = Number(p.likes_count || 0), phone = extractPhone(p);
+      const fCount = getFollowersList(getPeerAccountKey(p.author_name, p.author_email, p.user_id), p.author_name, p.author_email, p.user_id).length;
+
+      return `
+        <article class="fb-card">
+          <div class="post-header">
+            <div>
+              <div>${renderUserTrigger(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</div>
+              <div class="meta">${fCount} متابع • ${esc(fmtShortTime(p.created_at))}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="price-pill">${esc(String(p.price))} $</span>
+              ${renderFollowBtn(p.author_name, p.author_email, p.user_id)}
+            </div>
+          </div>
+          <h3 class="post-title-line">${esc(p.title)}</h3>
+          ${phone ? `<div class="phone-chip">📞 <a href="tel:${esc(phone.replace(/[^+\d]/g, ""))}">${esc(phone)}</a></div>` : ""}
+          <p class="post-desc">${esc(cleanDesc(p.description))}</p>
+          ${okImg ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="post-photo" loading="lazy" />` : ""}
+          <div class="counts-bar">
+            <div class="counts-right"><span class="like-badge-icon">${REACTACTION_ICON(myReact)}</span><span>${likes}</span></div>
+            <div class="counts-left">
+              <button type="button" class="link-stat open-cmt-sheet-btn" data-pid="${esc(p.id)}">${cmts.length} تعليق</button>
+              <button type="button" class="link-stat contact-post-btn" data-pid="${esc(p.id)}">طلب المنتج</button>
+            </div>
+          </div>
+          <div class="fb-actions-row">
+            <div class="react-wrap">
+              <div class="react-picker">
+                <button type="button" class="react-pick-btn" data-id="${esc(p.id)}" data-likes="${likes}" data-react="like">👍</button>
+                <button type="button" class="react-pick-btn" data-id="${esc(p.id)}" data-likes="${likes}" data-react="love">❤️</button>
+                <button type="button" class="react-pick-btn" data-id="${esc(p.id)}" data-likes="${likes}" data-react="haha">😂</button>
+                <button type="button" class="react-pick-btn" data-id="${esc(p.id)}" data-likes="${likes}" data-react="wow">😮</button>
+                <button type="button" class="react-pick-btn" data-id="${esc(p.id)}" data-likes="${likes}" data-react="sad">😢</button>
+              </div>
+              <button type="button" class="fb-act-btn like-btn ${myReact ? "liked" : ""}" style="width:100%" data-id="${esc(p.id)}" data-likes="${likes}" data-react="${myReact || "like"}">${REACTACTION_ICON(myReact)} ${myReact ? "أعجبني" : "إعجاب"}</button>
+            </div>
+            <button type="button" class="fb-act-btn open-cmt-sheet-btn" data-pid="${esc(p.id)}">💬 تعليق</button>
+            <button type="button" class="fb-act-btn contact-post-btn" data-pid="${esc(p.id)}">✉️ تواصل</button>
+          </div>
+          ${showDelete ? `<div class="secondary-post-bar"><button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف منشوري</button></div>` : ""}
+        </article>`;
+    }
+
+    function renderMyProfilePage() {
+      ensureCurrentActorRegistered();
+      const meKey = getMyAccountKey();
+      const meName = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      const mine = allPosts.filter(p => canDeletePost(p));
+      const followersCount = getFollowersList(meKey).length;
+      const followingCount = getFollowingList(meKey).length;
+      const avatarSrc = getAvatarSrc(meName, currentUser?.email || "", currentUser?.id || "", true);
+
+      document.getElementById("profileTopTitle").textContent = meName;
+      document.getElementById("profileBigAvatar").innerHTML = avatarSrc ? `<img src="${esc(avatarSrc)}" alt="" />` : esc(meName.charAt(0) || "م");
+      document.getElementById("profileBigNameRow").innerHTML = renderNameWithBadge(meName, isAdmin());
+      document.getElementById("profileBigStats").textContent = `المتابعون: ${followersCount} • أتابع: ${followingCount} • منشوراتي: ${mine.length}`;
+
+      const box = document.getElementById("profileTabContent");
+      if (profileSubTab === "photos") {
+        const photos = mine.filter(p => /^https?:\/\//i.test(p.image_url || "") || /^data:image\//i.test(p.image_url || ""));
+        box.innerHTML = photos.length ? `<div class="grid2">${photos.map(p => `<img src="${esc(p.image_url)}" alt="" style="width:100%;height:190px;object-fit:cover;border-radius:10px" />`).join("")}</div>` : '<div class="empty-box">لا توجد صور في منشوراتك.</div>';
+        return;
+      }
+      if (profileSubTab === "blocks") {
+        const blocked = userBlocksMap[meKey] || [];
+        box.innerHTML = blocked.length ? blocked.map(b => `<div class="list-item-row"><strong>${esc(b.name)}</strong><button type="button" class="btn-green btn-sm unban-peer-btn" data-pkey="${esc(b.key)}">فك الحظر</button></div>`).join("") : '<div class="empty-box">لا توجد حسابات محظورة.</div>';
+        return;
+      }
+      box.innerHTML = mine.length ? mine.map(p => renderPostCardHtml(p, canDeletePost(p))).join("") : '<div class="empty-box">لا توجد منشورات بعد.</div>';
+    }
+
+    function renderPosts() {
+      renderStoriesStrip();
+      const qRaw = searchInput.value.trim(), qNorm = normalizeProfanity(qRaw);
+      const list = allPosts.filter(p => !qNorm || normalizeProfanity(`${p.title} ${p.description} ${getSafeDisplayName(p.author_name, "", p.author_email, p.user_id)} ${extractPhone(p)}`).includes(qNorm));
+      searchResultHint.style.display = qRaw ? "block" : "none";
+      searchResultHint.textContent = `نتائج البحث عن "${qRaw}": ${list.length} منشور`;
+      if (!list.length) { postsList.innerHTML = '<div class="fb-card empty-box">لا توجد منشورات مطابقة.</div>'; return; }
+      postsList.innerHTML = list.map(p => renderPostCardHtml(p, canDeletePost(p))).join("");
+    }
+
+    function openCommentsSheet(postId) {
+      activeCommentPostId = String(postId);
+      commentsSheet.style.transform = "translateY(0)";
+      renderCommentsSheetContent();
+      commentsSheetBg.classList.add("open");
+      document.body.style.overflow = "hidden";
+      cmtSheetInput.placeholder = `تعليق باسم ${getCurrentActorName(document.getElementById("itemAuthorName")?.value || "")}...`;
+    }
+    function closeCommentsSheet() { commentsSheetBg.classList.remove("open"); commentsSheet.style.transform = "translateY(0)"; activeCommentPostId = null; document.body.style.overflow = ""; }
+    document.getElementById("closeCmtSheetBtn").onclick = closeCommentsSheet;
+    commentsSheetBg.onclick = (e) => { if (e.target === commentsSheetBg) closeCommentsSheet(); };
+    let dragStartY = 0, dragDY = 0, dragging = false;
+    cmtDragArea.addEventListener("touchstart", (e) => { dragging = true; dragStartY = e.touches[0].clientY; dragDY = 0; commentsSheet.style.transition = "none"; }, { passive: true });
+    cmtDragArea.addEventListener("touchmove", (e) => { if (!dragging) return; dragDY = Math.max(0, e.touches[0].clientY - dragStartY); commentsSheet.style.transform = `translateY(${dragDY}px)`; }, { passive: true });
+    cmtDragArea.addEventListener("touchend", () => { if (!dragging) return; dragging = false; commentsSheet.style.transition = "transform .22s ease"; dragDY > 110 ? closeCommentsSheet() : (commentsSheet.style.transform = "translateY(0)"); });
+    document.getElementById("cmtEmojiBar").onclick = (e) => { const b = e.target.closest(".emoji-btn"); if (b) { cmtSheetInput.value += b.dataset.em; cmtSheetInput.focus(); } };
+
+    function renderCommentsSheetContent() {
+      const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
+      const cmts = commentsByPost[activeCommentPostId] || [];
+      cmtSheetStats.textContent = `👍 ${post ? Number(post.likes_count || 0) : 0}`;
+      cmtSheetTitle.textContent = `${cmts.length} تعليق`;
+      if (!cmts.length) { cmtSheetBody.innerHTML = '<div class="empty-box">لا توجد تعليقات بعد.</div>'; return; }
+      cmtSheetBody.innerHTML = cmts.map(c => {
+        const cid = String(c.id), op = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" }, replies = repliesByComment[cid] || [], openR = openReplyBoxIds.has(cid);
+        const showDel = isAdmin() || (post && canDeletePost(post)) || (currentUser?.id && String(currentUser.id) === String(c.user_id));
+        return `
+          <div class="cmt-item">
+            ${renderAvatar(c.commenter_name, c.commenter_email, c.user_id, false, "avatar-sm")}
+            <div class="cmt-content-wrap">
+              <div class="cmt-bubble-fb">
+                <div class="cmt-author-line">${renderUserTrigger(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id)}<span class="cmt-time-short">${esc(fmtShortTime(c.created_at))}</span></div>
+                <div class="cmt-text-fb">${esc(c.body)}</div>
+              </div>
+              <div class="cmt-actions-fb">
+                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "agree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="agree">أعجبني ${op.agree ? `(${op.agree})` : ""}</button>
+                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "disagree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="disagree">غير موافق ${op.disagree ? `(${op.disagree})` : ""}</button>
+                <button type="button" class="cmt-action-link toggle-reply-btn" data-cid="${esc(cid)}">رد ${replies.length ? `(${replies.length})` : ""}</button>
+                ${showDel ? `<button type="button" class="cmt-action-link del-cmt" style="color:var(--err)" data-cid="${esc(cid)}">حذف</button>` : ""}
+              </div>
+              ${replies.length ? `<div class="cmt-replies-fb">${replies.map(r => `<div class="cmt-reply-item"><strong>${esc(r.author)}</strong> <span class="cmt-time-short">${esc(fmtShortTime(r.ts))}</span><div>${esc(r.body)}</div></div>`).join("")}</div>` : ""}
+              <form class="reply-inline-form ${openR ? "open" : ""}" data-rform="${esc(cid)}">
+                <input type="text" name="replyBody" placeholder="اكتب رداً..." required /><button type="submit" class="btn-fb btn-sm">رد</button>
+              </form>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    cmtSheetBody.onclick = async (e) => {
+      const opBtn = e.target.closest(".opinion-btn");
+      if (opBtn) { const cid = opBtn.dataset.cid, t = opBtn.dataset.op, cur = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" }; if (cur.mine === t) { cur[t] = Math.max(0, cur[t] - 1); cur.mine = ""; } else { if (cur.mine) cur[cur.mine] = Math.max(0, cur[cur.mine] - 1); cur[t] = (cur[t] || 0) + 1; cur.mine = t; } commentOpinions[cid] = cur; saveJson(OPINION_KEY, commentOpinions); renderCommentsSheetContent(); return; }
+      const rBtn = e.target.closest(".toggle-reply-btn");
+      if (rBtn) { const cid = rBtn.dataset.cid; openReplyBoxIds.has(cid) ? openReplyBoxIds.delete(cid) : openReplyBoxIds.add(cid); renderCommentsSheetContent(); cmtSheetBody.querySelector(`form[data-rform="${CSS.escape(cid)}"] input`)?.focus(); return; }
+      const delBtn = e.target.closest(".del-cmt");
+      if (delBtn && confirm("حذف التعليق؟")) { await db.from("comments").delete().eq("id", delBtn.dataset.cid); await loadData(); renderCommentsSheetContent(); }
+    };
+    cmtSheetBody.onsubmit = (e) => {
+      const f = e.target.closest("[data-rform]"); if (!f) return; e.preventDefault();
+      const cid = f.dataset.rform, inp = f.querySelector("input"), body = inp.value.trim(); if (!body) return;
+      const chk = scanContent(body, 1, true); if (!chk.safe) { alert(chk.reason); return; }
+      repliesByComment[cid] = [...(repliesByComment[cid] || []), { author: getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""), body, ts: new Date().toISOString() }];
+      saveJson(REPLIES_KEY, repliesByComment); inp.value = ""; renderCommentsSheetContent();
+    };
+    cmtSheetForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const body = cmtSheetInput.value.trim(); if (!body || !activeCommentPostId) return;
+      const chk = scanContent(body, 1, true); if (!chk.safe) { alert(chk.reason); return; }
+      const actor = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
+      const { error } = await db.from("comments").insert([{ post_id: activeCommentPostId, commenter_name: actor, body, user_id: currentUser?.id || null, commenter_email: currentUser?.email || null }]);
+      if (!error) {
+        const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
+        recordUserComment(getMyAccountKey(), actor, post, body);
+        cmtSheetInput.value = "";
+        await loadData();
+        renderCommentsSheetContent();
+      }
+    };
+
+    async function handlePostContainerClick(e) {
+      if (e.target.closest(".open-user-page-btn")) return;
+      const cmtBtn = e.target.closest(".open-cmt-sheet-btn"); if (cmtBtn) { openCommentsSheet(cmtBtn.dataset.pid); return; }
+      const fBtn = e.target.closest(".toggle-follow-btn"); if (fBtn) { toggleFollowUser(fBtn.dataset.fkey, fBtn.dataset.fname, fBtn.dataset.femail, fBtn.dataset.fuid); return; }
+      const reactBtn = e.target.closest(".react-pick-btn, .like-btn");
+      if (reactBtn) {
+        const id = String(reactBtn.dataset.id), cur = Number(reactBtn.dataset.likes || 0), chosen = reactBtn.dataset.react || "like";
+        const isPick = reactBtn.classList.contains("react-pick-btn");
+        const prev = reactionsMap[id] || (likedIds.has(id) ? "like" : "");
+        const removing = !isPick && !!prev;
+        const nextCount = removing ? Math.max(0, cur - 1) : (prev ? cur : cur + 1);
+        const { error } = await db.from("posts").update({ likes_count: nextCount }).eq("id", id);
+        if (!error) {
+          if (removing) { delete reactionsMap[id]; likedIds.delete(id); }
+          else { reactionsMap[id] = chosen; likedIds.add(id); }
+          saveJson(REACTIONS_KEY, reactionsMap); saveSet(LIKED_KEY, likedIds);
+          const it = allPosts.find(p => String(p.id) === id);
+          if (it) {
+            it.likes_count = nextCount;
+            if (!prev && !removing) pushNotificationForAccount(getPeerAccountKey(it.author_name, it.author_email, it.user_id), `قام ${getCurrentActorName(document.getElementById("itemAuthorName")?.value || "")} بالتفاعل مع منشورك "${it.title}"`, it.id);
+          }
+          renderPosts();
+          if (myProfilePage.classList.contains("active")) renderMyProfilePage();
+        }
+        return;
+      }
+      const contactBtn = e.target.closest(".contact-post-btn");
+      if (contactBtn) {
+        const post = allPosts.find(p => String(p.id) === String(contactBtn.dataset.pid));
+        if (post) {
+          activeProduct = post;
+          document.getElementById("modalTitle").textContent = `طلب: ${post.title} (${post.price}$)`;
+          document.getElementById("modalSellerInfo").textContent = `العارض: ${getSafeDisplayName(post.author_name, "عضو في السوق", post.author_email, post.user_id)}`;
+          document.getElementById("buyerMsg").value = `مرحباً، بدي "${post.title}" بسعر ${post.price}$`;
+          document.getElementById("contactModal").classList.add("open");
+        }
+        return;
+      }
+      const delPost = e.target.closest(".del-post");
+      if (delPost) {
+        const pid = delPost.dataset.pid, post = allPosts.find(p => String(p.id) === String(pid));
+        if (!post || !canDeletePost(post)) { alert("لا يمكنك حذف منشور لا يخصك."); return; }
+        if (!confirm(`حذف "${delPost.dataset.ptitle}"؟`)) return;
+        await db.from("comments").delete().eq("post_id", pid);
+        await db.from("posts").delete().eq("id", pid);
+        localOwnedPostIds.delete(String(pid)); saveSet(LOCAL_POSTS_KEY, localOwnedPostIds);
+        await loadData();
+      }
+    }
+    postsList.onclick = handlePostContainerClick;
+    document.getElementById("storiesStrip").onclick = (e) => {
+      if (e.target.closest("#storyActionCard")) { openStoryModal(); return; }
+      const card = e.target.closest(".open-story-viewer");
+      if (card) openStoryViewer(card.dataset.sid);
+    };
+    document.getElementById("profileTabContent").addEventListener("click", (e) => {
+      const unb = e.target.closest(".unban-peer-btn");
+      if (unb) { const meKey = getMyAccountKey(); userBlocksMap[meKey] = (userBlocksMap[meKey] || []).filter(x => String(x.key) !== String(unb.dataset.pkey)); saveJson(USER_BLOCKS_KEY, userBlocksMap); renderMyProfilePage(); return; }
+      handlePostContainerClick(e);
+    });
+
+    async function loadData() {
+      const { data: posts, error } = await db.from("posts").select("*").order("created_at", { ascending: false });
+      if (error) { postsList.innerHTML = `<div class="fb-card status-msg err">${esc(error.message)}</div>`; return; }
+      const { data: comments } = await db.from("comments").select("*").order("created_at", { ascending: true });
+      commentsByPost = {}; (comments || []).forEach(c => (commentsByPost[c.post_id] ||= []).push(c));
+      allPosts = posts || [];
+      allPosts.forEach(p => syncActorNode(getPeerAccountKey(p.author_name, p.author_email, p.user_id), p.author_name, p.author_email, p.user_id));
+      saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
+      syncCommentsFromServer();
+      await syncStoriesFromCloud();
+      await syncPassesFromCloud();
+      if (isAdmin()) await syncRevenuesFromCloud();
+      renderPosts();
+      if (myProfilePage.classList.contains("active")) renderMyProfilePage();
+    }
+
+    const itemImageFile = document.getElementById("itemImageFile");
+    const imagePreview = document.getElementById("imagePreview");
+    itemImageFile.onchange = () => {
+      const f = itemImageFile.files?.[0];
+      if (!f) { imagePreview.style.display = "none"; return; }
+      const r = new FileReader();
+      r.onload = () => { imagePreview.src = r.result; imagePreview.style.display = "block"; };
+      r.readAsDataURL(f);
+    };
+
+    function openGalleryForPost() {
+      activatePage("feed");
+      document.getElementById("composerCard").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => itemImageFile.click(), 180);
+    }
+
+    document.getElementById("postForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const rawAuthor = document.getElementById("itemAuthorName").value.trim();
+      if (hasAdminImpersonation(rawAuthor)) {
+        const s = document.getElementById("formStatus");
+        s.textContent = "ممنوع استخدام اسم الإدارة أو أي صيغة مشابهة لأحمد القاضي.";
+        s.className = "status-msg err";
+        return;
+      }
+      const author_name = getCurrentActorName(rawAuthor);
+      const title = document.getElementById("itemTitle").value.trim();
+      const price = Number(document.getElementById("itemPrice").value);
+      const phone = document.getElementById("itemPhone").value.trim();
+      const description = document.getElementById("itemDesc").value.trim();
+      const chk = scanContent(`${author_name} ${title} ${phone} ${description}`, price, true);
+      if (!chk.safe) { const s = document.getElementById("formStatus"); s.textContent = chk.reason; s.className = "status-msg err"; return; }
+      const file = itemImageFile.files?.[0] || null;
+      let image_url = "";
+      if (file) { const r = new FileReader(); image_url = await new Promise(res => { r.onload = () => res(r.result); r.readAsDataURL(file); }); }
+      const { data: ins, error } = await db.from("posts").insert([{ author_name, title, price, description: phone ? `${description}\nرقم التواصل: ${phone}` : description, image_url, likes_count: 0, user_id: currentUser?.id || null, author_email: currentUser?.email || null }]).select();
+      if (!error) { if (ins?.[0]?.id != null) { localOwnedPostIds.add(String(ins[0].id)); saveSet(LOCAL_POSTS_KEY, localOwnedPostIds); } e.target.reset(); imagePreview.style.display = "none"; await loadData(); }
+    };
+
+    document.getElementById("buyerInquiryForm").onsubmit = async (e) => {
+      e.preventDefault(); if (!activeProduct) return;
+      const msg = document.getElementById("buyerMsg").value.trim();
+      const chk = scanContent(msg, 1, true); if (!chk.safe) { alert(chk.reason); return; }
+      const sender = getCurrentActorName(document.getElementById("buyerSenderName").value);
+      await db.from("comments").insert([{ post_id: activeProduct.id, commenter_name: sender, body: `[طلب شراء من ${sender}]: ${msg}`, user_id: currentUser?.id || null, commenter_email: currentUser?.email || null }]);
+      pushNotificationForAccount(getPeerAccountKey(activeProduct.author_name, activeProduct.author_email, activeProduct.user_id), `قام ${sender} بإرسال طلب على منشورك "${activeProduct.title}"`, activeProduct.id);
+      document.getElementById("contactModal").classList.remove("open"); await loadData();
+    };
+
+    const toggleDrawer = (open) => { if (open) renderDrawerCards(); document.getElementById("drawer").classList.toggle("open", open); document.getElementById("backdrop").classList.toggle("open", open); };
+    document.getElementById("openDrawerBtn").onclick = () => toggleDrawer(true);
+    document.getElementById("closeDrawerBtn").onclick = () => toggleDrawer(false);
+    document.getElementById("backdrop").onclick = () => toggleDrawer(false);
+    document.getElementById("closeModalBtn").onclick = () => document.getElementById("contactModal").classList.remove("open");
+
+    document.getElementById("navProfileBtn").onclick = () => activatePage("profile");
+    document.getElementById("openProfileDrawerBtn").onclick = () => activatePage("profile");
+    document.getElementById("menuGoProfileBtn").onclick = () => activatePage("profile");
+    document.getElementById("openVerifiedProfileBtn").onclick = () => activatePage("profile");
+    document.getElementById("backFromProfileBtn").onclick = () => activatePage("feed");
+
+    document.getElementById("navNotifsBtn").onclick = () => activatePage("notifs");
+    document.getElementById("openNotifDrawerBtn").onclick = () => activatePage("notifs");
+    document.getElementById("backFromNotifsBtn").onclick = () => activatePage("feed");
+    document.getElementById("markAllReadBtn").onclick = () => {
+      const k = getMyAccountKey();
+      notificationsByAccount[k] = (notificationsByAccount[k] || []).map(n => ({ ...n, read: true }));
+      saveJson(NOTIF_BY_ACC_KEY, notificationsByAccount);
+      renderNotificationBadge(); renderNotifsPage();
+    };
+
+    document.querySelectorAll(".fb-subtab-pill").forEach(btn => btn.onclick = () => {
+      profileSubTab = btn.dataset.ptab;
+      document.querySelectorAll(".fb-subtab-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderMyProfilePage();
+    });
+    document.getElementById("toggleEditProfileBtn").onclick = () => {
+      const box = document.getElementById("profileEditDrawerBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    };
+    document.getElementById("camAvatarTriggerBtn").onclick = () => {
+      document.getElementById("profileEditDrawerBox").style.display = "block";
+      document.getElementById("profilePhotoInput").click();
+    };
+    const goCreateFromProfile = () => { activatePage("feed"); document.getElementById("composerCard").scrollIntoView({ behavior: "smooth" }); };
+    document.getElementById("profileAddPostBtn").onclick = goCreateFromProfile;
+    document.getElementById("profileQuickPostBtn").onclick = goCreateFromProfile;
+
+    document.getElementById("navFeedBtn").onclick = () => { activatePage("feed"); document.getElementById("socialPanelCard").style.display = "none"; window.scrollTo({ top: 0, behavior: "smooth" }); };
+    document.getElementById("menuGoFeedBtn").onclick = () => { toggleDrawer(false); document.getElementById("navFeedBtn").click(); };
+    const goCreate = () => { activatePage("feed"); document.getElementById("composerCard").scrollIntoView({ behavior: "smooth" }); };
+    document.getElementById("navCreateBtn").onclick = goCreate; document.getElementById("topQuickPostBtn").onclick = goCreate; document.getElementById("menuGoCreateBtn").onclick = goCreate; document.getElementById("quickComposerTrigger").onclick = goCreate;
+    document.getElementById("quickPhotoBtn").onclick = openGalleryForPost;
+    const goSearch = () => { activatePage("feed"); searchInput.scrollIntoView({ behavior: "smooth", block: "center" }); searchInput.focus(); };
+    document.getElementById("topSearchToggleBtn").onclick = goSearch; document.getElementById("menuGoSearchBtn").onclick = goSearch; document.getElementById("quickSearchBtn").onclick = goSearch;
+    document.getElementById("searchNowBtn").onclick = renderPosts; searchInput.oninput = renderPosts;
+    document.getElementById("refreshBtn").onclick = loadData;
+
+    const openSocialTab = () => {
+      activatePage("feed");
+      socialSubTab = "followers";
+      document.querySelectorAll(".social-sub-btn").forEach(b => {
+        const active = b.dataset.sub === "followers";
+        b.classList.toggle("btn-fb", active);
+        b.classList.toggle("btn-soft", !active);
+      });
+      const c = document.getElementById("socialPanelCard");
+      c.style.display = "block";
+      renderSocialPanel();
+      c.scrollIntoView({ behavior: "smooth" });
+    };
+    document.getElementById("navSocialBtn").onclick = openSocialTab; document.getElementById("menuGoSocialBtn").onclick = openSocialTab;
+    document.getElementById("closeSocialPanelBtn").onclick = () => document.getElementById("socialPanelCard").style.display = "none";
+    function renderSocialPanel() {
+      const meKey = getMyAccountKey();
+      const list = socialSubTab === "following" ? getFollowingList(meKey) : socialSubTab === "discover" ? Object.values(followGraphMap).filter(n => n.key !== meKey) : getFollowersList(meKey);
+      document.getElementById("socialPanelList").innerHTML = list.length ? list.map(p => `<div class="list-item-row">${renderUserTrigger(p.name, "عضو في السوق", p.email, p.userId)}${renderFollowBtn(p.name, p.email, p.userId)}</div>`).join("") : '<div class="empty-box">لا توجد حسابات في هذا القسم.</div>';
+    }
+    document.getElementById("socialPanelList").onclick = (e) => { const b = e.target.closest(".toggle-follow-btn"); if (b) toggleFollowUser(b.dataset.fkey, b.dataset.fname, b.dataset.femail, b.dataset.fuid); };
+    document.querySelectorAll(".social-sub-btn").forEach(b => b.onclick = () => {
+      socialSubTab = b.dataset.sub;
+      document.querySelectorAll(".social-sub-btn").forEach(x => {
+        const active = x === b;
+        x.classList.toggle("btn-fb", active);
+        x.classList.toggle("btn-soft", !active);
+      });
+      renderSocialPanel();
+    });
+
+    document.querySelectorAll(".fb-btm-btn").forEach(btn => btn.onclick = () => {
+      const target = btn.dataset.btm;
+      if (target === "social") openSocialTab();
+      else if (target === "create") openGalleryForPost();
+      else activatePage(target);
+    });
+
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest(".open-user-page-btn"); if (!t) return;
+      if (t.dataset.uself === "1") { activatePage("profile"); return; }
+      const name = t.dataset.uname, email = t.dataset.uemail, uid = t.dataset.uuid, tk = getPeerAccountKey(name, email, uid);
+      if (isAlwaysVerifiedEmail(email)) { openAdminMessageModal("إرسال رسالة إلى الإدارة"); return; }
+      const fCount = getFollowersList(tk, name, email, uid).length;
+      const posts = allPosts.filter(p => getPeerAccountKey(p.author_name, p.author_email, p.user_id) === tk);
+      document.getElementById("userPageTitle").textContent = `صفحة ${name}`;
+      document.getElementById("userPageHeader").innerHTML = `<div class="post-header">${renderUserTrigger(name, "عضو في السوق", email, uid)}${renderFollowBtn(name, email, uid)}</div><div class="meta">المتابعون: ${fCount} • المنشورات: ${posts.length}</div>`;
+      document.getElementById("userPagePosts").innerHTML = posts.length ? posts.map(p => `<div class="list-item-row" style="display:block"><strong>${esc(p.title)} (${p.price}$)</strong><div class="meta">${esc(fmtShortTime(p.created_at))}</div></div>`).join("") : '<div class="empty-box">لا توجد منشورات.</div>';
+      document.getElementById("userPageModal").classList.add("open");
+    });
+    document.getElementById("closeUserPageBtn").onclick = () => document.getElementById("userPageModal").classList.remove("open");
+
+    document.getElementById("profilePhotoInput").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { avatarsMap[getMyAccountKey()] = r.result; saveJson(AVATAR_MAP_KEY, avatarsMap); renderDrawerCards(); renderPosts(); renderMyProfilePage(); };
+      r.readAsDataURL(f);
+    };
+    document.getElementById("removeProfilePhotoBtn").onclick = () => { delete avatarsMap[getMyAccountKey()]; saveJson(AVATAR_MAP_KEY, avatarsMap); renderDrawerCards(); renderPosts(); renderMyProfilePage(); };
+
+    document.getElementById("aiFabBtn").onclick = () => document.getElementById("aiChatPanel").classList.toggle("open");
+    document.getElementById("closeAiBtn").onclick = () => document.getElementById("aiChatPanel").classList.remove("open");
+    document.getElementById("aiChatForm").onsubmit = (e) => {
+      e.preventDefault(); const inp = document.getElementById("aiChatInput"), t = inp.value.trim(); if (!t) return; inp.value = "";
+      const box = document.getElementById("aiChatMessages");
+      box.innerHTML += `<div class="bub bub-u">${esc(t)}</div>`;
+      const hits = allPosts.filter(p => normalizeProfanity(p.title + " " + p.description).includes(normalizeProfanity(t)));
+      box.innerHTML += `<div class="bub bub-ai">${esc(hits.length ? hits.slice(0, 3).map(p => `• ${p.title} (${p.price}$)`).join("\n") : `يوجد ${allPosts.length} منتج معروض حالياً.`)}</div>`;
+    };
+
+    document.getElementById("googleLoginBtn").onclick = () => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
+    document.getElementById("googleLogoutBtn").onclick = async () => { await db.auth.signOut(); currentUser = null; refreshAuth(); };
+
+    function subscribeRealtime() {
+      try {
+        db.channel("market-realtime")
+          .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, () => loadData())
+          .on("postgres_changes", { event: "*", schema: "public", table: "comments" }, () => loadData())
+          .on("postgres_changes", { event: "*", schema: "public", table: "stories" }, async () => { await syncStoriesFromCloud(); renderStoriesStrip(); })
+          .on("postgres_changes", { event: "*", schema: "public", table: "advertiser_passes" }, async () => { await syncPassesFromCloud(); syncStoryPlanUI(); })
+          .subscribe();
+      } catch (_) {}
+    }
+
+    async function refreshAuth() {
+      const { data } = await db.auth.getUser();
+      currentUser = data?.user || null;
+      ensureCurrentActorRegistered();
+      const admin = isAdmin();
+      document.getElementById("adminRibbon").classList.toggle("active", admin);
+      document.getElementById("drawerAdRevenueCard").style.display = admin ? "block" : "none";
+      if (!admin) adRevenueModal.classList.remove("open");
+      document.getElementById("authStatus").textContent = currentUser?.email ? `متصل: ${currentUser.email}` : "وضع التصفح والنشر المباشر (جيميل اختياري)";
+      document.getElementById("googleLoginBtn").style.display = currentUser ? "none" : "block";
+      document.getElementById("googleLogoutBtn").style.display = currentUser ? "block" : "none";
+      renderNotificationBadge(); renderDrawerCards(); renderStoriesStrip(); syncStoryPlanUI();
+    }
+
+    setInterval(renderStoriesStrip, 60000);
+    (async () => { await refreshAuth(); await loadData(); subscribeRealtime(); })();
+  </script>
 </body>
 </html>
