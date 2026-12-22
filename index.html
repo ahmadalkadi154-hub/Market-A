@@ -159,7 +159,7 @@
     /* Quick Composer Bar */
     .quick-post-row{display:flex;align-items:center;gap:10px}
     .quick-post-trigger{
-      flex:1;text-align:right;background:var(--surface2);color:var(--muted);border:1px solid var(--border);
+      flex:1;text-align:start;background:var(--surface2);color:var(--muted);border:1px solid var(--border);
       border-radius:999px;padding:10px 14px;font-size:.92rem;font-weight:700;
     }
     .quick-post-trigger:hover{background:var(--hover)}
@@ -188,13 +188,13 @@
     }
     .fb-profile-avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}
     .fb-avatar-cam-btn{
-      position:absolute;bottom:4px;left:4px;z-index:15;width:38px;height:38px;border-radius:999px;
+      position:absolute;bottom:4px;inset-inline-start:4px;z-index:15;width:38px;height:38px;border-radius:999px;
       background:var(--hover);color:var(--text);border:3px solid var(--surface);display:inline-flex;align-items:center;justify-content:center;
     }
     .fb-profile-name-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1.45rem;font-weight:900}
     .fb-profile-stats{text-align:center;color:var(--muted);font-size:.9rem;font-weight:700;margin-top:4px}
     .fb-profile-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-    .fb-profile-subtabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+    .fb-profile-subtabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
     .fb-subtab-pill{background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:800}
     .fb-subtab-pill.active{background:var(--fb-soft);color:var(--fb)}
     .fb-profile-section{padding:12px 14px;background:var(--bg)}
@@ -228,12 +228,7 @@
     button:disabled{opacity:.55;cursor:not-allowed}
     .btn-fb{background:var(--fb);color:#fff}
     .btn-fb:hover:not(:disabled){background:var(--fb-dark)}
-    .btn-admin-open{
-      background:var(--ok);
-      color:#fff;
-      opacity:1 !important;
-      cursor:pointer !important;
-    }
+    .btn-admin-open{background:var(--ok);color:#fff;opacity:1 !important;cursor:pointer !important}
     .btn-gold{background:#f59e0b;color:#fff}
     .btn-soft{background:var(--hover);color:var(--text)}
     .btn-soft:hover:not(:disabled){filter:brightness(.96)}
@@ -241,7 +236,7 @@
     .btn-red{background:rgba(239,68,68,.16);color:var(--err)}
     .btn-sm{padding:5px 10px;font-size:.78rem;border-radius:6px}
 
-    .user-trigger{background:transparent;padding:0;color:var(--text);font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-align:right}
+    .user-trigger{background:transparent;padding:0;color:var(--text);font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-align:start}
     .user-trigger:hover{text-decoration:underline}
 
     .name-badge-group{display:inline-flex;align-items:center;gap:4px;unicode-bidi:isolate}
@@ -285,7 +280,7 @@
 
     .react-wrap{position:relative;display:flex}
     .react-picker{
-      display:none;position:absolute;bottom:42px;right:0;background:var(--surface);border:1px solid var(--border);
+      display:none;position:absolute;bottom:42px;inset-inline-start:0;background:var(--surface);border:1px solid var(--border);
       border-radius:999px;padding:4px 8px;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:25;
     }
     .react-wrap:hover .react-picker,.react-wrap.open .react-picker{display:flex}
@@ -322,11 +317,11 @@
     .cmt-author-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.86rem;font-weight:800;color:var(--text)}
     .cmt-time-short{font-size:.76rem;color:var(--muted);font-weight:700}
     .cmt-text-fb{margin-top:2px;font-size:.93rem;color:var(--text);white-space:pre-line;word-break:break-word}
-    .cmt-actions-fb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px;padding-right:8px;font-size:.78rem;color:var(--muted);font-weight:800}
+    .cmt-actions-fb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px;padding-inline-start:8px;font-size:.78rem;color:var(--muted);font-weight:800}
     .cmt-action-link{background:transparent;padding:1px 0;font-size:.78rem;font-weight:800;color:var(--muted)}
     .cmt-action-link:hover{text-decoration:underline}
     .cmt-action-link.active{color:var(--fb)}
-    .cmt-replies-fb{margin-top:6px;padding-right:10px;border-right:2px solid var(--border);display:flex;flex-direction:column;gap:6px}
+    .cmt-replies-fb{margin-top:6px;padding-inline-start:10px;border-inline-start:2px solid var(--border);display:flex;flex-direction:column;gap:6px}
     .cmt-reply-item{background:var(--reply-bg);border-radius:12px;padding:6px 10px;font-size:.84rem}
     .reply-inline-form{display:none;gap:6px;align-items:center;margin-top:6px}
     .reply-inline-form.open{display:flex}
@@ -341,8 +336,8 @@
     /* Drawer & Modals */
     .backdrop,.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:70}
     .backdrop.open,.modal-bg.open{display:flex;align-items:center;justify-content:center;padding:14px}
-    .fb-drawer{position:fixed;top:0;right:-360px;width:340px;max-width:92vw;height:100%;background:var(--bg);z-index:85;padding:12px;transition:right .22s ease;display:flex;flex-direction:column;gap:10px;overflow-y:auto;box-shadow:-4px 0 24px rgba(0,0,0,.28)}
-    .fb-drawer.open{right:0}
+    .fb-drawer{position:fixed;top:0;inset-inline-end:-360px;width:340px;max-width:92vw;height:100%;background:var(--bg);z-index:85;padding:12px;transition:inset-inline-end .22s ease;display:flex;flex-direction:column;gap:10px;overflow-y:auto;box-shadow:0 0 24px rgba(0,0,0,.28)}
+    .fb-drawer.open{inset-inline-end:0}
     .menu-profile-card,.menu-admin-card{background:var(--surface);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
     .menu-profile-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .menu-admin-card{border:1px solid var(--border)}
@@ -353,22 +348,19 @@
     .menu-row-btn{
       width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;
       padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-      font-size:.9rem;font-weight:800;color:var(--text);text-align:right;
+      font-size:.9rem;font-weight:800;color:var(--text);text-align:start;
     }
     .menu-row-btn:hover{background:var(--surface2)}
     .menu-row-left{display:flex;align-items:center;gap:10px}
     .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .menu-tile{background:var(--surface);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:.88rem;font-weight:800;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);text-align:right}
+    .menu-tile{background:var(--surface);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:.88rem;font-weight:800;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);text-align:start}
     .menu-tile:hover{background:var(--surface2)}
     .menu-tile-icon{font-size:1.3rem}
 
     .settings-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:6px}
     .settings-panel.open{display:block}
     .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
-    .switch-btn{
-      min-width:64px;padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:900;
-      background:var(--hover);color:var(--text);
-    }
+    .switch-btn{min-width:64px;padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:900;background:var(--hover);color:var(--text)}
     .switch-btn.on{background:var(--fb);color:#fff}
 
     .list-item-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);margin-bottom:8px}
@@ -383,11 +375,7 @@
     .modal-box{width:min(540px,100%);max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:16px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.35);border:1px solid var(--border)}
     .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:12px}
 
-    .revenue-summary-box{
-      display:flex;align-items:center;justify-content:space-between;gap:10px;
-      padding:12px;border-radius:12px;background:var(--gold-bg);color:var(--gold);
-      border:1px solid rgba(245,158,11,.35);font-weight:900;margin-bottom:12px
-    }
+    .revenue-summary-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:var(--gold-bg);color:var(--gold);border:1px solid rgba(245,158,11,.35);font-weight:900;margin-bottom:12px}
 
     .bug-card-title{text-align:center;font-size:1.35rem;font-weight:900;margin:2px 0 14px;color:var(--text)}
     .bug-admin-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.95rem;font-weight:800;margin-bottom:14px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--border)}
@@ -397,9 +385,9 @@
     .bug-send-btn{background:var(--fb);color:#fff;padding:11px 22px;border-radius:12px;font-size:.96rem;font-weight:900}
     .bug-mail-pill{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:12px 14px;border-radius:12px;font-size:.92rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
 
-    .ai-fab{position:fixed;left:16px;bottom:72px;width:50px;height:50px;border-radius:999px;background:var(--fb);color:#fff;font-weight:900;font-size:.86rem;box-shadow:0 6px 18px rgba(24,119,242,.38);z-index:55}
+    .ai-fab{position:fixed;inset-inline-start:16px;bottom:72px;width:50px;height:50px;border-radius:999px;background:var(--fb);color:#fff;font-weight:900;font-size:.86rem;box-shadow:0 6px 18px rgba(24,119,242,.38);z-index:55}
     @media(min-width:720px){.ai-fab{bottom:18px}}
-    .ai-panel{display:none;position:fixed;left:16px;bottom:130px;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.3);z-index:55;overflow:hidden;flex-direction:column}
+    .ai-panel{display:none;position:fixed;inset-inline-start:16px;bottom:130px;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.3);z-index:55;overflow:hidden;flex-direction:column}
     @media(min-width:720px){.ai-panel{bottom:78px}}
     .ai-panel.open{display:flex}
     .ai-hdr{background:var(--fb);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
@@ -417,39 +405,39 @@
 <body>
   <div class="ban-lock-screen" id="adminBanLockScreen" aria-live="assertive">
     <div class="ban-lock-card">
-      <h2 style="margin:0 0 8px;color:#fca5a5">تم حظرك من واسطة الإدارة</h2>
-      <p style="margin:0;font-weight:700">تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.</p>
+      <h2 style="margin:0 0 8px;color:#fca5a5" data-i18n="bannedTitle">تم حظرك من واسطة الإدارة</h2>
+      <p style="margin:0;font-weight:700" data-i18n="bannedBody">تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.</p>
     </div>
   </div>
 
   <!-- Top Bar & Tabs -->
   <div class="fb-top-wrap">
     <div class="fb-brand-bar">
-      <h1 class="fb-logo">السوق العام</h1>
+      <h1 class="fb-logo" data-i18n="logo">السوق العام</h1>
       <div class="fb-top-actions">
-        <button type="button" class="fb-circle-btn" id="topQuickPostBtn" title="إضافة منشور جديد">＋</button>
-        <button type="button" class="fb-circle-btn" id="topSearchToggleBtn" title="بحث عن منتج">🔍</button>
-        <button type="button" class="fb-circle-btn" id="refreshBtn" title="تحديث">↻</button>
-        <button type="button" class="fb-circle-btn" id="openDrawerBtn" title="القائمة">☰</button>
+        <button type="button" class="fb-circle-btn" id="topQuickPostBtn" data-i18n-title="postAd">＋</button>
+        <button type="button" class="fb-circle-btn" id="topSearchToggleBtn" data-i18n-title="searchBtn">🔍</button>
+        <button type="button" class="fb-circle-btn" id="refreshBtn" data-i18n-title="refresh">↻</button>
+        <button type="button" class="fb-circle-btn" id="openDrawerBtn" data-i18n-title="menu">☰</button>
       </div>
     </div>
 
     <nav class="fb-nav-tabs" aria-label="التنقل العلوي">
       <button type="button" class="fb-tab-btn active" data-nav="feed" id="navFeedBtn">
-        <span class="fb-tab-icon">🏠</span><span>الرئيسية</span>
+        <span class="fb-tab-icon">🏠</span><span data-i18n="home">الرئيسية</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="social" id="navSocialBtn">
-        <span class="fb-tab-icon">👥</span><span>المتابعون</span>
+        <span class="fb-tab-icon">👥</span><span data-i18n="followers">المتابعون</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="create" id="navCreateBtn">
-        <span class="fb-tab-icon">🛒</span><span>نشر إعلان</span>
+        <span class="fb-tab-icon">🛒</span><span data-i18n="postAd">نشر إعلان</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="notifs" id="navNotifsBtn">
-        <span class="fb-tab-icon">🔔</span><span>الإشعارات</span>
+        <span class="fb-tab-icon">🔔</span><span data-i18n="notifs">الإشعارات</span>
         <span class="badge-dot zero" id="notifBadge">0</span>
       </button>
       <button type="button" class="fb-tab-btn" data-nav="profile" id="navProfileBtn">
-        <span class="fb-tab-icon" id="headerAvatarSlot">👤</span><span id="headerProfileLabel">ملفي</span>
+        <span class="fb-tab-icon" id="headerAvatarSlot">👤</span><span id="headerProfileLabel" data-i18n="myProfile">ملفي</span>
       </button>
     </nav>
   </div>
@@ -459,20 +447,20 @@
   <aside class="fb-drawer" id="drawer">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <strong style="font-size:1.2rem" data-i18n="menu">القائمة</strong>
-      <button type="button" class="btn-soft btn-sm" id="closeDrawerBtn">إغلاق ✕</button>
+      <button type="button" class="btn-soft btn-sm" id="closeDrawerBtn" data-i18n="close">إغلاق ✕</button>
     </div>
 
     <!-- Official Admin Account at the top -->
     <div class="menu-admin-card" id="drawerAdminCard">
-      <div class="admin-official-badge" id="adminBadgeMailTrigger" title="إرسال رسالة إلى حساب الإدارة">
-        <span>حساب الإدارة الرسمي</span><span class="v-badge-slot"></span>
+      <div class="admin-official-badge" id="adminBadgeMailTrigger">
+        <span data-i18n="officialAdmin">حساب الإدارة الرسمي</span><span class="v-badge-slot"></span>
       </div>
       <div id="drawerAdminProfileSlot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"></div>
       <div class="admin-contact-row">
-        <div class="meta" style="font-weight:800;color:var(--text)">للتواصل مع الإدارة عبر هذا الحساب</div>
+        <div class="meta" style="font-weight:800;color:var(--text)" data-i18n="contactAdminHint">للتواصل مع الإدارة عبر هذا الحساب</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
           <button type="button" class="bug-mail-link" id="drawerAdminMailLink">ahmadalkadi154@gmail.com</button>
-          <button type="button" class="btn-fb btn-sm" id="drawerAdminContactBtn">تواصل</button>
+          <button type="button" class="btn-fb btn-sm" id="drawerAdminContactBtn" data-i18n="contact">تواصل</button>
         </div>
       </div>
     </div>
@@ -480,49 +468,48 @@
     <!-- User Self Profile Card -->
     <div class="menu-profile-card" id="drawerSelfCard">
       <div id="drawerSelfInfo" style="display:flex;align-items:center;gap:10px"></div>
-      <button type="button" class="btn-soft btn-sm" id="openProfileDrawerBtn">ملفي</button>
+      <button type="button" class="btn-soft btn-sm" id="openProfileDrawerBtn" data-i18n="myProfile">ملفي</button>
     </div>
 
     <!-- Advertisers Story Manager Shortcut -->
     <div class="menu-admin-card">
-      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px">قصص المعلنين (يوم 1$ • 5 أيام 4$ • شهر 20$)</div>
-      <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%">📢 باقات ودفع قصة المعلنين</button>
+      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px" data-i18n="storiesPricingHint">قصص المعلنين (يوم 1$ • 5 أيام 4$ • شهر 20$)</div>
+      <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%" data-i18n="storiesBtn">📢 باقات ودفع قصة المعلنين</button>
     </div>
 
-    <!-- Admin-Only Ad Revenues Shortcut (Hidden completely for non-admins) -->
+    <!-- Admin-Only Ad Revenues Shortcut -->
     <div class="menu-admin-card" id="drawerAdRevenueCard" style="display:none">
-      <div class="meta" style="font-weight:800;color:var(--gold);margin-bottom:6px">الإدارة فقط: قائمة الإيرادات من الإعلانات</div>
-      <button type="button" class="btn-fb btn-sm" id="drawerOpenAdRevenueBtn" style="width:100%">💰 قائمة الإيرادات من الإعلانات</button>
+      <div class="meta" style="font-weight:800;color:var(--gold);margin-bottom:6px" data-i18n="adminRevenueHint">الإدارة فقط: قائمة الإيرادات من الإعلانات</div>
+      <button type="button" class="btn-fb btn-sm" id="drawerOpenAdRevenueBtn" style="width:100%" data-i18n="adminRevenueBtn">💰 قائمة الإيرادات من الإعلانات</button>
     </div>
 
     <!-- Comments History inside Drawer -->
     <div class="menu-admin-card">
-      <div class="meta" style="font-weight:800;color:var(--text)">سجل التعليقات والإعجابات</div>
+      <div class="meta" style="font-weight:800;color:var(--text)" data-i18n="activityLog">سجل التعليقات والإعجابات</div>
       <div class="drawer-activity-btns">
-        <button type="button" class="btn-fb btn-sm" id="drawerViewCommentsBtn">💬 تعليقاتي</button>
-        <button type="button" class="btn-soft btn-sm" id="drawerViewLikesBtn">👍 الإعجابات</button>
+        <button type="button" class="btn-fb btn-sm" id="drawerViewCommentsBtn" data-i18n="myComments">💬 تعليقاتي</button>
+        <button type="button" class="btn-soft btn-sm" id="drawerViewLikesBtn" data-i18n="likes">👍 الإعجابات</button>
       </div>
     </div>
 
-    <div style="font-size:.86rem;font-weight:800;color:var(--muted);padding:0 4px">اختصاراتك</div>
+    <div style="font-size:.86rem;font-weight:800;color:var(--muted);padding:0 4px" data-i18n="shortcuts">اختصاراتك</div>
     <div class="menu-grid">
-      <button type="button" class="menu-tile" id="menuGoFeedBtn"><span class="menu-tile-icon">🏠</span><span>الرئيسية</span></button>
-      <button type="button" class="menu-tile" id="menuGoSearchBtn"><span class="menu-tile-icon">🔍</span><span>بحث عن منتج</span></button>
-      <button type="button" class="menu-tile" id="menuGoCreateBtn"><span class="menu-tile-icon">🛒</span><span>نشر إعلان</span></button>
-      <button type="button" class="menu-tile" id="menuGoSocialBtn"><span class="menu-tile-icon">👥</span><span>المتابعون</span></button>
-      <button type="button" class="menu-tile" id="openNotifDrawerBtn"><span class="menu-tile-icon">🔔</span><span>الإشعارات</span></button>
-      <button type="button" class="menu-tile" id="menuGoProfileBtn"><span class="menu-tile-icon">👤</span><span>ملفي الشخصي</span></button>
+      <button type="button" class="menu-tile" id="menuGoFeedBtn"><span class="menu-tile-icon">🏠</span><span data-i18n="home">الرئيسية</span></button>
+      <button type="button" class="menu-tile" id="menuGoSearchBtn"><span class="menu-tile-icon">🔍</span><span data-i18n="searchProduct">بحث عن منتج</span></button>
+      <button type="button" class="menu-tile" id="menuGoCreateBtn"><span class="menu-tile-icon">🛒</span><span data-i18n="postAd">نشر إعلان</span></button>
+      <button type="button" class="menu-tile" id="menuGoSocialBtn"><span class="menu-tile-icon">👥</span><span data-i18n="followers">المتابعون</span></button>
+      <button type="button" class="menu-tile" id="openNotifDrawerBtn"><span class="menu-tile-icon">🔔</span><span data-i18n="notifs">الإشعارات</span></button>
+      <button type="button" class="menu-tile" id="menuGoProfileBtn"><span class="menu-tile-icon">👤</span><span data-i18n="myProfileFull">ملفي الشخصي</span></button>
     </div>
 
-    <!-- Report Problem / Bug inside Drawer -->
     <div class="menu-list">
       <button type="button" class="menu-row-btn" id="drawerReportBugBtn">
-        <span class="menu-row-left"><span>🐞</span><span>الإبلاغ عن مشكلة أو خطأ</span></span>
+        <span class="menu-row-left"><span>🐞</span><span data-i18n="reportBug">الإبلاغ عن مشكلة أو خطأ</span></span>
         <span class="meta">›</span>
       </button>
     </div>
 
-    <!-- Languages Menu inside Drawer -->
+    <!-- Languages Menu -->
     <div class="menu-list">
       <button type="button" class="menu-row-btn" id="drawerLanguagesBtn">
         <span class="menu-row-left"><span>🌐</span><span data-i18n="languages">اللغات</span></span>
@@ -548,23 +535,23 @@
     <!-- Settings & Privacy -->
     <div class="menu-list">
       <button type="button" class="menu-row-btn" id="drawerSettingsBtn">
-        <span class="menu-row-left"><span>⚙️</span><span>الإعدادات</span></span>
+        <span class="menu-row-left"><span>⚙️</span><span data-i18n="settings">الإعدادات</span></span>
         <span class="meta">▾</span>
       </button>
       <div class="settings-panel" id="settingsPanel">
-        <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:4px">إعدادات الحساب والتطبيق</div>
-        <button type="button" class="bug-mail-link" id="settingsAdminMailBtn">حساب الإدارة الرسمي: ahmadalkadi154@gmail.com</button>
+        <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:4px" data-i18n="accountSettings">إعدادات الحساب والتطبيق</div>
+        <button type="button" class="bug-mail-link" id="settingsAdminMailBtn">ahmadalkadi154@gmail.com</button>
       </div>
 
       <button type="button" class="menu-row-btn" id="drawerPrivacySettingsBtn">
-        <span class="menu-row-left"><span>🛡️</span><span>الإعدادات والخصوصية</span></span>
+        <span class="menu-row-left"><span>🛡️</span><span data-i18n="privacy">الإعدادات والخصوصية</span></span>
         <span class="meta">▾</span>
       </button>
       <div class="settings-panel" id="privacySettingsPanel">
         <div class="toggle-row">
           <div>
             <div style="font-weight:800;font-size:.9rem" data-i18n="darkMode">الوضع الداكن</div>
-            <div class="meta">تحويل لون التطبيق إلى داكن بضغطة زر</div>
+            <div class="meta" data-i18n="darkModeDesc">تحويل لون التطبيق إلى داكن بضغطة زر</div>
           </div>
           <button type="button" class="switch-btn" id="darkModeToggleBtn">إيقاف</button>
         </div>
@@ -572,10 +559,10 @@
     </div>
 
     <div class="menu-admin-card">
-      <div id="authStatus" class="meta" style="font-weight:700">وضع التصفح والنشر المباشر (جيميل اختياري)</div>
+      <div id="authStatus" class="meta" style="font-weight:700"></div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
-        <button type="button" class="btn-green" id="googleLoginBtn">دخول بحساب Google / Gmail</button>
-        <button type="button" class="btn-red" id="googleLogoutBtn" style="display:none">تسجيل الخروج</button>
+        <button type="button" class="btn-green" id="googleLoginBtn" data-i18n="googleLogin">دخول بحساب Google / Gmail</button>
+        <button type="button" class="btn-red" id="googleLogoutBtn" style="display:none" data-i18n="logout">تسجيل الخروج</button>
       </div>
     </div>
   </aside>
@@ -584,57 +571,57 @@
   <div class="modal-bg" id="storyModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>📢 باقات ودفع قصص المعلنين</strong>
-        <button type="button" class="btn-soft btn-sm" id="closeStoryModalBtn">إغلاق</button>
+        <strong data-i18n="storiesTitle">باقات ودفع قصص المعلنين</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeStoryModalBtn" data-i18n="closeModal">إغلاق</button>
       </div>
 
       <div class="plan-grid" id="storyPlanOptions">
         <button type="button" class="plan-option-btn active" data-plan="1d" data-days="1" data-price="1">
           <span class="plan-price">1 $</span>
-          <strong>باقة 1 يوم</strong>
-          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
+          <strong data-i18n="plan1d">باقة 1 يوم</strong>
+          <span class="plan-sub" data-i18n="planAfterPay">تفعيل بعد الدفع المؤكد</span>
         </button>
         <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="4">
           <span class="plan-price">4 $</span>
-          <strong>باقة 5 أيام</strong>
-          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
+          <strong data-i18n="plan5d">باقة 5 أيام</strong>
+          <span class="plan-sub" data-i18n="planAfterPay">تفعيل بعد الدفع المؤكد</span>
         </button>
         <button type="button" class="plan-option-btn" data-plan="30d" data-days="30" data-price="20">
           <span class="plan-price">20 $</span>
-          <strong>باقة شهر كامل</strong>
-          <span class="plan-sub">تفعيل بعد الدفع المؤكد</span>
+          <strong data-i18n="plan30d">باقة شهر كامل</strong>
+          <span class="plan-sub" data-i18n="planAfterPay">تفعيل بعد الدفع المؤكد</span>
         </button>
       </div>
 
       <div class="email-pay-box" id="storyEmailPayBox">
         <div id="activePassBadgeWrap"></div>
-        <label for="payerEmailInp">إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع — أو نشر مفتوح للإدارة)</label>
+        <label for="payerEmailInp" data-i18n="payerEmailLabel">إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع — أو نشر مفتوح للإدارة)</label>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <input type="email" id="payerEmailInp" placeholder="name@gmail.com" style="flex:1;min-width:190px" required />
           <button type="button" class="btn-fb" id="instantEmailPayBtn">دفع 1$ عبر الإيميل</button>
         </div>
-        <div class="meta" style="margin-top:6px">
-          التحويل إلى حساب الإدارة الموثق: <strong>ahmadalkadi154@gmail.com</strong> — التحقق من الرصيد والخصم الفعلي يتطلب ربط بوابة دفع أو خادم Webhook موثق.
+        <div class="meta" style="margin-top:6px" data-i18n="gatewayNote">
+          التحويل إلى حساب الإدارة الموثق: ahmadalkadi154@gmail.com — التحقق من الرصيد والخصم الفعلي يتطلب ربط بوابة دفع أو خادم Webhook موثق.
         </div>
         <div id="paymentStatusMsg" class="status-msg"></div>
       </div>
 
       <form id="storyForm">
         <div class="fld">
-          <label for="storyAuthorInp">اسم المعلن / المتجر</label>
-          <input type="text" id="storyAuthorInp" placeholder="اسم محلك أو إعلانك..." required />
+          <label for="storyAuthorInp" data-i18n="storyAuthor">اسم المعلن / المتجر</label>
+          <input type="text" id="storyAuthorInp" required />
         </div>
         <div class="fld">
-          <label for="storyTextInp">نص القصة الإعلانية</label>
-          <textarea id="storyTextInp" placeholder="اكتب عرضك الإعلاني..." required></textarea>
+          <label for="storyTextInp" data-i18n="storyText">نص القصة الإعلانية</label>
+          <textarea id="storyTextInp" required></textarea>
         </div>
         <div class="fld">
-          <label for="storyMediaFile">صورة أو فيديو القصة</label>
+          <label for="storyMediaFile" data-i18n="storyMedia">صورة أو فيديو القصة</label>
           <input type="file" id="storyMediaFile" accept="image/*,video/*" disabled />
-          <img id="storyImgPreview" alt="معاينة صورة القصة" class="prev-img" />
+          <img id="storyImgPreview" alt="" class="prev-img" />
           <video id="storyVideoPreview" controls class="prev-img" style="display:none"></video>
         </div>
-        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%" disabled>ادفع 1$ عبر بوابة مؤكدة لفتح النشر</button>
+        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%" disabled></button>
         <div id="storyStatus" class="status-msg"></div>
       </form>
     </div>
@@ -644,30 +631,30 @@
   <div class="modal-bg" id="adRevenueModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>💰 قائمة الإيرادات من الإعلانات (للإدارة فقط)</strong>
-        <button type="button" class="btn-soft btn-sm" id="closeAdRevenueModalBtn">إغلاق</button>
+        <strong data-i18n="adminRevenueTitle">💰 قائمة الإيرادات من الإعلانات (للإدارة فقط)</strong>
+        <button type="button" class="btn-soft btn-sm" id="closeAdRevenueModalBtn" data-i18n="closeModal">إغلاق</button>
       </div>
       <div id="adRevenueAdminContent">
         <div class="revenue-summary-box">
-          <span>إجمالي الإيرادات من الإعلانات</span>
+          <span data-i18n="totalRevenue">إجمالي الإيرادات من الإعلانات</span>
           <span id="adRevenueTotalAmount">0 $</span>
         </div>
         <form id="addAdRevenueForm" style="margin-bottom:14px">
           <div class="grid2">
             <div class="fld">
-              <label for="revAdvertiserInp">اسم المعلن / الحملة</label>
-              <input type="text" id="revAdvertiserInp" placeholder="مثال: متجر التقنية" required />
+              <label for="revAdvertiserInp" data-i18n="advertiserName">اسم المعلن / الحملة</label>
+              <input type="text" id="revAdvertiserInp" required />
             </div>
             <div class="fld">
-              <label for="revAmountInp">قيمة الإيراد ($)</label>
+              <label for="revAmountInp" data-i18n="revenueAmount">قيمة الإيراد ($)</label>
               <input type="number" id="revAmountInp" step="any" min="0.01" required />
             </div>
           </div>
           <div class="fld">
-            <label for="revNoteInp">ملاحظة (اختياري)</label>
-            <input type="text" id="revNoteInp" placeholder="مدة الإعلان أو تفاصيل الدفع..." />
+            <label for="revNoteInp" data-i18n="noteOptional">ملاحظة (اختياري)</label>
+            <input type="text" id="revNoteInp" />
           </div>
-          <button type="submit" class="btn-fb btn-sm" style="width:100%">+ إضافة إيراد إعلاني</button>
+          <button type="submit" class="btn-fb btn-sm" style="width:100%" data-i18n="addRevenue">+ إضافة إيراد إعلاني</button>
         </form>
         <div id="adRevenueList"></div>
       </div>
@@ -678,8 +665,8 @@
   <div class="modal-bg" id="storyViewerModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong id="storyViewerTitle">قصة إعلانية للمعلنين</strong>
-        <button type="button" class="btn-soft btn-sm" id="closeStoryViewerBtn">إغلاق</button>
+        <strong id="storyViewerTitle"></strong>
+        <button type="button" class="btn-soft btn-sm" id="closeStoryViewerBtn" data-i18n="closeModal">إغلاق</button>
       </div>
       <div id="storyViewerMeta" class="meta" style="margin-bottom:8px;color:var(--gold);font-weight:800"></div>
       <img id="storyViewerImg" alt="" class="post-photo" style="display:none;margin:0 0 10px;width:100%;border-radius:10px" />
@@ -693,35 +680,35 @@
   <div class="modal-bg" id="reportBugModal">
     <div class="modal-box">
       <div class="modal-head">
-        <span class="name-badge-group rtl"><strong>الإدارة</strong><span class="v-badge-slot"></span></span>
-        <button type="button" class="btn-soft btn-sm" id="closeReportBugModalBtn">إغلاق</button>
+        <span class="name-badge-group rtl"><strong data-i18n="adminLabel">الإدارة</strong><span class="v-badge-slot"></span></span>
+        <button type="button" class="btn-soft btn-sm" id="closeReportBugModalBtn" data-i18n="closeModal">إغلاق</button>
       </div>
-      <h2 class="bug-card-title" id="bugModalHeading">الإبلاغ عن مشكلة أو خطأ</h2>
+      <h2 class="bug-card-title" id="bugModalHeading" data-i18n="reportBug">الإبلاغ عن مشكلة أو خطأ</h2>
       <div class="bug-admin-line">
         <span class="name-badge-group rtl">
-          <span>إلى: ahmadalkadi154@gmail.com</span>
+          <span>ahmadalkadi154@gmail.com</span>
           <span class="v-badge-slot"></span>
         </span>
-        <span class="meta" style="font-weight:800">مراسلة مباشرة</span>
+        <span class="meta" style="font-weight:800" data-i18n="directMessage">مراسلة مباشرة</span>
       </div>
       <form id="reportBugForm">
         <div class="fld">
-          <label for="bugReporterName">من (اسمك أو بريدك)</label>
-          <input type="text" id="bugReporterName" placeholder="اكتب اسمك أو بريدك..." required />
+          <label for="bugReporterName" data-i18n="fromLabel">من (اسمك أو بريدك)</label>
+          <input type="text" id="bugReporterName" required />
         </div>
         <div class="fld">
-          <label for="bugDetails">تفاصيل الرسالة أو المشكلة</label>
-          <textarea id="bugDetails" placeholder="اكتب رسالتك أو وصف الخطأ الذي واجهته..." required></textarea>
+          <label for="bugDetails" data-i18n="bugDetailsLabel">تفاصيل الرسالة أو المشكلة</label>
+          <textarea id="bugDetails" required></textarea>
         </div>
         <div class="fld">
-          <label for="bugImageInput">إرفاق صورة (اختياري)</label>
+          <label for="bugImageInput" data-i18n="attachImage">إرفاق صورة (اختياري)</label>
           <input type="file" id="bugImageInput" accept="image/*" />
-          <img id="bugImagePreview" alt="معاينة صورة البلاغ" class="prev-img" />
+          <img id="bugImagePreview" alt="" class="prev-img" />
         </div>
         <div class="bug-actions-col">
-          <button type="submit" class="bug-send-btn">إرسال الرسالة إلى الإدارة</button>
+          <button type="submit" class="bug-send-btn" data-i18n="sendToAdmin">إرسال الرسالة إلى الإدارة</button>
           <a class="bug-mail-pill" id="bugModalMailtoLink" href="mailto:ahmadalkadi154@gmail.com">
-            <span>فتح تطبيق البريد (mailto: ahmadalkadi154@gmail.com)</span>
+            <span data-i18n="openMailApp">فتح تطبيق البريد (ahmadalkadi154@gmail.com)</span>
             <span class="v-badge-slot"></span>
           </a>
         </div>
@@ -734,11 +721,11 @@
   <div class="modal-bg" id="activityModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong id="activityModalTitle">سجل النشاط</strong>
-        <button type="button" class="btn-soft btn-sm" id="closeActivityModalBtn">إغلاق</button>
+        <strong id="activityModalTitle"></strong>
+        <button type="button" class="btn-soft btn-sm" id="closeActivityModalBtn" data-i18n="closeModal">إغلاق</button>
       </div>
       <div id="activityUserFilterWrap" class="fld" style="display:none">
-        <label for="activityUserSelect">اختر المستخدم لعرض تعليقاته المحفوظة</label>
+        <label for="activityUserSelect" data-i18n="selectUserComments">اختر المستخدم لعرض تعليقاته المحفوظة</label>
         <select id="activityUserSelect"></select>
       </div>
       <div id="activityModalBody"></div>
@@ -746,43 +733,43 @@
   </div>
 
   <!-- Full-Page Profile View -->
-  <section class="fb-page-view" id="myProfilePage" aria-label="الملف الشخصي">
+  <section class="fb-page-view" id="myProfilePage" aria-label="Profile">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
-        <button type="button" class="btn-soft btn-sm" id="backFromProfileBtn">← الرئيسية</button>
-        <strong id="profileTopTitle">ملفي الشخصي</strong>
-        <button type="button" class="btn-fb btn-sm" id="profileQuickPostBtn">＋ إعلان</button>
+        <button type="button" class="btn-soft btn-sm" id="backFromProfileBtn"></button>
+        <strong id="profileTopTitle"></strong>
+        <button type="button" class="btn-fb btn-sm" id="profileQuickPostBtn"></button>
       </div>
 
       <div class="fb-cover-box"></div>
       <div class="fb-profile-head">
         <div class="fb-avatar-stack">
           <div class="fb-profile-avatar-wrap" id="profileBigAvatar">م</div>
-          <button type="button" class="fb-avatar-cam-btn" id="camAvatarTriggerBtn" title="تغيير صورة الملف">📷</button>
+          <button type="button" class="fb-avatar-cam-btn" id="camAvatarTriggerBtn">📷</button>
         </div>
         <div class="fb-profile-name-row" id="profileBigNameRow"></div>
         <div class="fb-profile-stats" id="profileBigStats"></div>
 
         <div class="fb-profile-btns">
-          <button type="button" class="btn-fb" id="profileAddPostBtn">＋ إضافة إلى الإعلانات</button>
-          <button type="button" class="btn-soft" id="toggleEditProfileBtn">✎ تعديل الملف الشخصي</button>
+          <button type="button" class="btn-fb" id="profileAddPostBtn" data-i18n="addToAds">＋ إضافة إلى الإعلانات</button>
+          <button type="button" class="btn-soft" id="toggleEditProfileBtn" data-i18n="editProfile">✎ تعديل الملف الشخصي</button>
         </div>
 
         <div class="fb-card" id="profileEditDrawerBox" style="display:none;margin-top:12px;border-radius:10px">
-          <label for="profilePhotoInput">تغيير صورة الملف الشخصي</label>
+          <label for="profilePhotoInput" data-i18n="changeAvatar">تغيير صورة الملف الشخصي</label>
           <input type="file" id="profilePhotoInput" accept="image/*" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-            <button type="button" class="btn-red btn-sm" id="removeProfilePhotoBtn">إزالة الصورة</button>
-            <button type="button" class="btn-soft btn-sm" id="profileContactAdminBtn">مراسلة الإدارة</button>
+            <button type="button" class="btn-red btn-sm" id="removeProfilePhotoBtn" data-i18n="removeAvatar">إزالة الصورة</button>
+            <button type="button" class="btn-soft btn-sm" id="profileContactAdminBtn" data-i18n="contactAdmin">مراسلة الإدارة</button>
           </div>
           <div id="profilePhotoStatus" class="status-msg"></div>
         </div>
       </div>
 
       <div class="fb-profile-subtabs">
-        <button type="button" class="fb-subtab-pill active" data-ptab="posts">الكل / منشوراتي</button>
-        <button type="button" class="fb-subtab-pill" data-ptab="photos">الصور</button>
-        <button type="button" class="fb-subtab-pill" data-ptab="blocks">المحظورون</button>
+        <button type="button" class="fb-subtab-pill active" data-ptab="posts" data-i18n="allMyPosts">الكل / منشوراتي</button>
+        <button type="button" class="fb-subtab-pill" data-ptab="photos" data-i18n="photosTab">الصور</button>
+        <button type="button" class="fb-subtab-pill" data-ptab="blocks" data-i18n="blockedTab">المحظورون</button>
       </div>
 
       <div class="fb-profile-section" id="profileTabContent"></div>
@@ -790,12 +777,12 @@
   </section>
 
   <!-- Full-Page Notifications View -->
-  <section class="fb-page-view" id="notifsPage" aria-label="الإشعارات">
+  <section class="fb-page-view" id="notifsPage" aria-label="Notifications">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
-        <button type="button" class="btn-soft btn-sm" id="backFromNotifsBtn">← الرئيسية</button>
-        <strong>الإشعارات</strong>
-        <button type="button" class="btn-soft btn-sm" id="markAllReadBtn">قراءة الكل</button>
+        <button type="button" class="btn-soft btn-sm" id="backFromNotifsBtn"></button>
+        <strong data-i18n="notifs">الإشعارات</strong>
+        <button type="button" class="btn-soft btn-sm" id="markAllReadBtn" data-i18n="markAllRead">قراءة الكل</button>
       </div>
       <div id="notifsPageList"></div>
     </div>
@@ -808,8 +795,8 @@
         <div class="cmt-grab-bar"></div>
         <div class="cmt-sheet-head">
           <span id="cmtSheetStats">👍 0</span>
-          <span id="cmtSheetTitle" class="meta" style="font-weight:800">0 تعليق</span>
-          <button type="button" class="btn-soft btn-sm" id="closeCmtSheetBtn">إغلاق</button>
+          <span id="cmtSheetTitle" class="meta" style="font-weight:800"></span>
+          <button type="button" class="btn-soft btn-sm" id="closeCmtSheetBtn" data-i18n="closeModal">إغلاق</button>
         </div>
       </div>
       <div class="cmt-sheet-body" id="cmtSheetBody"></div>
@@ -824,8 +811,8 @@
         <button type="button" class="emoji-btn" data-em="❤️">❤️</button>
       </div>
       <form class="cmt-sheet-footer" id="cmtSheetForm">
-        <input type="text" id="cmtSheetInput" placeholder="اكتب تعليقاً..." required />
-        <button type="submit" class="btn-fb btn-sm">إرسال</button>
+        <input type="text" id="cmtSheetInput" required />
+        <button type="submit" class="btn-fb btn-sm" data-i18n="send">إرسال</button>
       </form>
     </div>
   </div>
@@ -834,20 +821,20 @@
   <div class="modal-bg" id="contactModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong id="modalTitle">تواصل بخصوص المنتج</strong>
-        <button type="button" class="btn-soft btn-sm" id="closeModalBtn">إغلاق</button>
+        <strong id="modalTitle"></strong>
+        <button type="button" class="btn-soft btn-sm" id="closeModalBtn" data-i18n="closeModal">إغلاق</button>
       </div>
       <div id="modalSellerInfo" class="meta" style="margin-bottom:10px"></div>
       <form id="buyerInquiryForm">
         <div class="fld">
-          <label for="buyerSenderName">اسمك (اختياري)</label>
-          <input type="text" id="buyerSenderName" placeholder="اكتب اسمك أو اتركه تلقائياً..." />
+          <label for="buyerSenderName" data-i18n="yourNameOpt">اسمك (اختياري)</label>
+          <input type="text" id="buyerSenderName" />
         </div>
         <div class="fld">
-          <label for="buyerMsg">رسالتك أو طلبك للمنتج</label>
+          <label for="buyerMsg" data-i18n="orderMsgLabel">رسالتك أو طلبك للمنتج</label>
           <textarea id="buyerMsg" required></textarea>
         </div>
-        <button type="submit" class="btn-fb" style="width:100%">إرسال رسالة الطلب</button>
+        <button type="submit" class="btn-fb" style="width:100%" data-i18n="sendOrder">إرسال رسالة الطلب</button>
       </form>
     </div>
   </div>
@@ -856,11 +843,11 @@
   <div class="modal-bg" id="userPageModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong id="userPageTitle">صفحة المستخدم</strong>
-        <button type="button" class="btn-soft btn-sm" id="closeUserPageBtn">إغلاق</button>
+        <strong id="userPageTitle"></strong>
+        <button type="button" class="btn-soft btn-sm" id="closeUserPageBtn" data-i18n="closeModal">إغلاق</button>
       </div>
       <div id="userPageHeader" class="list-item-row" style="display:block"></div>
-      <h3 class="section-h" style="font-size:.92rem">منشورات هذا الحساب</h3>
+      <h3 class="section-h" style="font-size:.92rem" data-i18n="userPosts">منشورات هذا الحساب</h3>
       <div id="userPagePosts"></div>
     </div>
   </div>
@@ -870,12 +857,11 @@
     <section class="admin-ribbon" id="adminRibbon">
       <div>
         <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span>
-        <span class="dev-note">المطور حصل على توثيق رسمي من شركة Google</span>
-        <div class="meta">جلسة الإدارة مفعّلة لحساب <strong>ahmadalkadi154@gmail.com</strong></div>
+        <div class="meta" data-i18n="adminSessionActive">جلسة الإدارة مفعّلة لحساب ahmadalkadi154@gmail.com</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn-gold btn-sm" id="ribbonAdRevenueBtn">💰 الإيرادات</button>
-        <button type="button" class="btn-fb btn-sm" id="openVerifiedProfileBtn">ملفي الإداري</button>
+        <button type="button" class="btn-gold btn-sm" id="ribbonAdRevenueBtn" data-i18n="revenuesShort">💰 الإيرادات</button>
+        <button type="button" class="btn-fb btn-sm" id="openVerifiedProfileBtn" data-i18n="adminProfile">ملفي الإداري</button>
       </div>
     </section>
 
@@ -884,106 +870,106 @@
     <section class="fb-card" id="quickComposerBar">
       <div class="quick-post-row">
         <span id="quickComposerAvatar"></span>
-        <button type="button" class="quick-post-trigger" id="quickComposerTrigger">بماذا تفكر؟ اعرض منتجك أو إعلانك...</button>
+        <button type="button" class="quick-post-trigger" id="quickComposerTrigger" data-i18n="quickPost">بماذا تفكر؟ اعرض منتجك أو إعلانك...</button>
       </div>
       <div class="quick-tools">
-        <button type="button" class="quick-tool-btn" id="quickPhotoBtn">🖼️ صورة</button>
-        <button type="button" class="quick-tool-btn" id="quickSearchBtn">🔍 بحث</button>
+        <button type="button" class="quick-tool-btn" id="quickPhotoBtn" data-i18n="photoTool">🖼️ صورة</button>
+        <button type="button" class="quick-tool-btn" id="quickSearchBtn" data-i18n="searchTool">🔍 بحث</button>
       </div>
     </section>
 
     <section class="fb-card" id="searchCard">
       <div class="search-row">
-        <input type="search" id="searchInput" placeholder="🔍 ابحث عن منتج، جوال، وصف، رقم، أو اسم العارض..." />
-        <button type="button" class="btn-fb btn-sm" id="searchNowBtn">بحث</button>
+        <input type="search" id="searchInput" />
+        <button type="button" class="btn-fb btn-sm" id="searchNowBtn" data-i18n="searchBtn">بحث</button>
       </div>
       <div id="searchResultHint" class="meta" style="margin-top:6px;display:none"></div>
     </section>
 
     <section class="fb-card" id="socialPanelCard" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <h2 class="section-h" style="margin:0">المتابعون</h2>
-        <button type="button" class="btn-soft btn-sm" id="closeSocialPanelBtn">العودة للمنشورات</button>
+        <h2 class="section-h" style="margin:0" data-i18n="followers">المتابعون</h2>
+        <button type="button" class="btn-soft btn-sm" id="closeSocialPanelBtn" data-i18n="backToPosts">العودة للمنشورات</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-        <button type="button" class="btn-fb btn-sm social-sub-btn" data-sub="followers">المتابعون</button>
-        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="following">أتابعهم</button>
-        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="discover">أعضاء السوق</button>
+        <button type="button" class="btn-fb btn-sm social-sub-btn" data-sub="followers" data-i18n="followers">المتابعون</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="following" data-i18n="followingTab">أتابعهم</button>
+        <button type="button" class="btn-soft btn-sm social-sub-btn" data-sub="discover" data-i18n="discoverTab">أعضاء السوق</button>
       </div>
       <div id="socialPanelList"></div>
     </section>
 
     <section class="fb-card" id="composerCard">
-      <h2 class="section-h">إنشاء منشور / إعلان جديد</h2>
+      <h2 class="section-h" data-i18n="createTitle">إنشاء منشور / إعلان جديد</h2>
       <form id="postForm">
         <div class="grid2">
           <div class="fld">
-            <label for="itemAuthorName">اسم العارض (اختياري)</label>
-            <input type="text" id="itemAuthorName" placeholder="اكتب اسمك أو يُترك تلقائياً..." />
+            <label for="itemAuthorName" data-i18n="authorOpt">اسم العارض (اختياري)</label>
+            <input type="text" id="itemAuthorName" />
           </div>
           <div class="fld">
-            <label for="itemTitle">اسم الغرض / الجوال</label>
+            <label for="itemTitle" data-i18n="itemTitleLabel">اسم الغرض / الجوال</label>
             <input type="text" id="itemTitle" required />
           </div>
         </div>
         <div class="grid2">
           <div class="fld">
-            <label for="itemPrice">السعر ($)</label>
+            <label for="itemPrice" data-i18n="priceLabel">السعر ($)</label>
             <input type="number" id="itemPrice" step="any" min="0.01" required />
           </div>
           <div class="fld">
-            <label for="itemPhone">رقم الهاتف للتواصل</label>
+            <label for="itemPhone" data-i18n="phoneLabel">رقم الهاتف للتواصل</label>
             <input type="tel" id="itemPhone" required />
           </div>
         </div>
         <div class="fld">
-          <label for="itemImageFile">صورة المنشور (اختياري)</label>
+          <label for="itemImageFile" data-i18n="postImageOpt">صورة المنشور (اختياري)</label>
           <input type="file" id="itemImageFile" accept="image/*" />
-          <img id="imagePreview" alt="معاينة" class="prev-img" />
-          <div class="ai-note">أي منشور أو صورة تمر بفحص الذكاء الاصطناعي قبل اعتمادها.</div>
+          <img id="imagePreview" alt="" class="prev-img" />
+          <div class="ai-note" data-i18n="aiScanNote">أي منشور أو صورة تمر بفحص الذكاء الاصطناعي قبل اعتمادها.</div>
         </div>
         <div class="fld">
-          <label for="itemDesc">الوصف والتفاصيل</label>
+          <label for="itemDesc" data-i18n="descLabel">الوصف والتفاصيل</label>
           <textarea id="itemDesc" required></textarea>
         </div>
-        <button type="submit" class="btn-fb" id="publishBtn">نشر الآن</button>
+        <button type="submit" class="btn-fb" id="publishBtn" data-i18n="publishBtn">نشر الآن</button>
         <div id="formStatus" class="status-msg"></div>
       </form>
     </section>
 
-    <section id="postsList"><div class="fb-card empty-box">جاري تحميل المنشورات...</div></section>
+    <section id="postsList"><div class="fb-card empty-box" data-i18n="loadingPosts">جاري تحميل المنشورات...</div></section>
 
     <section class="fb-card">
-      <h2 class="section-h">سجل المراقبة والفلترة</h2>
-      <div id="securityLogs"><div class="meta">فلتر الكلام البذيء والمسبات وألفاظ الحيوانات وانتحال الإدارة نشط.</div></div>
+      <h2 class="section-h" data-i18n="filterLogTitle">سجل المراقبة والفلترة</h2>
+      <div id="securityLogs"><div class="meta" data-i18n="filterLogDesc">فلتر الكلام البذيء والمسبات وألفاظ الحيوانات وانتحال الإدارة نشط.</div></div>
     </section>
 
     <footer class="fb-footer">
-      تطوير <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span> — السوق العام
+      <span data-i18n="developedBy">تطوير</span> <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span> — <span data-i18n="logo">السوق العام</span>
     </footer>
   </main>
 
   <!-- Mobile Bottom App Bar -->
-  <nav class="fb-bottom-bar" aria-label="شريط سفلي">
-    <button type="button" class="fb-btm-btn active" data-btm="feed"><span>🏠</span><span>الرئيسية</span></button>
-    <button type="button" class="fb-btm-btn" data-btm="social"><span>👥</span><span>المتابعون</span></button>
-    <button type="button" class="fb-btm-btn" data-btm="create"><span class="fb-btm-plus">＋</span><span>نشر</span></button>
-    <button type="button" class="fb-btm-btn" data-btm="notifs"><span>🔔</span><span>الإشعارات</span></button>
-    <button type="button" class="fb-btm-btn" data-btm="profile"><span>👤</span><span>ملفي</span></button>
+  <nav class="fb-bottom-bar" aria-label="Bottom bar">
+    <button type="button" class="fb-btm-btn active" data-btm="feed"><span>🏠</span><span data-i18n="home">الرئيسية</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="social"><span>👥</span><span data-i18n="followers">المتابعون</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="create"><span class="fb-btm-plus">＋</span><span data-i18n="postShort">نشر</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="notifs"><span>🔔</span><span data-i18n="notifs">الإشعارات</span></button>
+    <button type="button" class="fb-btm-btn" data-btm="profile"><span>👤</span><span data-i18n="myProfile">ملفي</span></button>
   </nav>
 
   <button type="button" class="ai-fab" id="aiFabBtn">AI</button>
   <aside class="ai-panel" id="aiChatPanel">
     <div class="ai-hdr">
-      <strong style="font-size:.9rem">مساعد السوق العام</strong>
-      <button type="button" class="btn-soft btn-sm" id="closeAiBtn">إغلاق</button>
+      <strong style="font-size:.9rem" data-i18n="aiTitle">مساعد السوق العام</strong>
+      <button type="button" class="btn-soft btn-sm" id="closeAiBtn" data-i18n="closeModal">إغلاق</button>
     </div>
     <div class="ai-msgs" id="aiChatMessages">
-      <div class="bub bub-ai">أهلاً بك في السوق العام. اسألني عن أي منتج أو سعر.</div>
+      <div class="bub bub-ai" data-i18n="aiWelcome">أهلاً بك في السوق العام. اسألني عن أي منتج أو سعر.</div>
     </div>
     <form class="ai-form" id="aiChatForm">
-      <input type="text" id="aiChatInput" placeholder="اسأل عن منتج..." required />
-      <button type="submit" class="btn-fb btn-sm">إرسال</button>
+      <input type="text" id="aiChatInput" required />
+      <button type="submit" class="btn-fb btn-sm" data-i18n="send">إرسال</button>
     </form>
   </aside>
 
@@ -1019,9 +1005,9 @@
     const LANG_KEY = "market_app_lang_v1";
 
     const STORY_PLANS = {
-      "1d": { days: 1, price: 1, label: "باقة 1 يوم" },
-      "5d": { days: 5, price: 4, label: "باقة 5 أيام" },
-      "30d": { days: 30, price: 20, label: "باقة شهر كامل" }
+      "1d": { days: 1, price: 1, key: "plan1d" },
+      "5d": { days: 5, price: 4, key: "plan5d" },
+      "30d": { days: 30, price: 20, key: "plan30d" }
     };
     let selectedStoryPlanKey = "1d";
     let isPaymentLoading = false;
@@ -1029,157 +1015,257 @@
     const APP_LANGS = {
       ar: {
         name: "العربية", dir: "rtl",
-        logo: "السوق العام", home: "الرئيسية", followers: "المتابعون", postAd: "نشر إعلان",
-        notifs: "الإشعارات", myProfile: "ملفي", menu: "القائمة", close: "إغلاق ✕",
+        logo: "السوق العام", home: "الرئيسية", followers: "المتابعون", postAd: "نشر إعلان", postShort: "نشر",
+        notifs: "الإشعارات", myProfile: "ملفي", myProfileFull: "ملفي الشخصي", menu: "القائمة", close: "إغلاق ✕", closeModal: "إغلاق",
+        refresh: "تحديث", shortcuts: "اختصاراتك", searchProduct: "بحث عن منتج",
         languages: "اللغات", chooseLanguage: "اختر لغة التطبيق (الرسمية: العربية)",
-        quickPost: "بماذا تفكر؟ اعرض منتجك أو إعلانك...", searchPlaceholder: "🔍 ابحث عن منتج، جوال، وصف، رقم، أو اسم العارض...",
-        searchBtn: "بحث", publishBtn: "نشر الآن", createTitle: "إنشاء منشور / إعلان جديد",
-        settings: "الإعدادات", privacy: "الإعدادات والخصوصية", darkMode: "الوضع الداكن",
-        reportBug: "الإبلاغ عن مشكلة أو خطأ", storiesTitle: "باقات ودفع قصة المعلنين",
-        myComments: "💬 تعليقاتي", likes: "👍 الإعجابات", aiTitle: "مساعد السوق العام"
+        quickPost: "بماذا تفكر؟ اعرض منتجك أو إعلانك...", photoTool: "🖼️ صورة", searchTool: "🔍 بحث",
+        searchPlaceholder: "🔍 ابحث عن منتج، جوال، وصف، رقم، أو اسم العارض...", searchBtn: "بحث",
+        searchResults: "نتائج البحث عن \"{q}\": {n} منشور", noMatchingPosts: "لا توجد منشورات مطابقة.",
+        loadingPosts: "جاري تحميل المنشورات...", publishBtn: "نشر الآن", createTitle: "إنشاء منشور / إعلان جديد",
+        authorOpt: "اسم العارض (اختياري)", authorPlaceholder: "اكتب اسمك أو يُترك تلقائياً...",
+        itemTitleLabel: "اسم الغرض / الجوال", priceLabel: "السعر ($)", phoneLabel: "رقم الهاتف للتواصل",
+        postImageOpt: "صورة المنشور (اختياري)", descLabel: "الوصف والتفاصيل",
+        aiScanNote: "أي منشور أو صورة تمر بفحص الذكاء الاصطناعي قبل اعتمادها.",
+        filterLogTitle: "سجل المراقبة والفلترة", filterLogDesc: "فلتر الكلام البذيء والمسبات وألفاظ الحيوانات وانتحال الإدارة نشط.",
+        developedBy: "تطوير", settings: "الإعدادات", accountSettings: "إعدادات الحساب والتطبيق",
+        privacy: "الإعدادات والخصوصية", darkMode: "الوضع الداكن", darkModeDesc: "تحويل لون التطبيق إلى داكن بضغطة زر",
+        darkOn: "مفعّل ✓", darkOff: "إيقاف", reportBug: "الإبلاغ عن مشكلة أو خطأ",
+        storiesTitle: "باقات ودفع قصص المعلنين", storiesBtn: "📢 باقات ودفع قصة المعلنين",
+        storiesPricingHint: "قصص المعلنين (يوم 1$ • 5 أيام 4$ • شهر 20$)", storiesCardLabel: "باقات المعلنين",
+        plan1d: "باقة 1 يوم", plan5d: "باقة 5 أيام", plan30d: "باقة شهر كامل", planAfterPay: "تفعيل بعد الدفع المؤكد",
+        payerEmailLabel: "إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع — أو نشر مفتوح للإدارة)",
+        payEmailBtn: "دفع {p}$ عبر الإيميل", payOpenBtn: "فتح نموذج النشر الآن ✓",
+        gatewayNote: "التحويل إلى حساب الإدارة الموثق: ahmadalkadi154@gmail.com — التحقق من الرصيد والخصم الفعلي يتطلب ربط بوابة دفع أو خادم Webhook موثق.",
+        storyAuthor: "اسم المعلن / المتجر", storyAuthorPh: "اسم محلك أو إعلانك...",
+        storyText: "نص القصة الإعلانية", storyTextPh: "اكتب عرضك الإعلاني...", storyMedia: "صورة أو فيديو القصة",
+        storySubmitPay: "ادفع {p}$ عبر بوابة مؤكدة لفتح النشر", storySubmitPaid: "نشر القصة ({plan} - {p}$)", storySubmitAdmin: "نشر القصة مجاناً (حساب الإدارة - {plan})",
+        activityLog: "سجل التعليقات والإعجابات", myComments: "💬 تعليقاتي", likes: "👍 الإعجابات",
+        officialAdmin: "حساب الإدارة الرسمي", contactAdminHint: "للتواصل مع الإدارة عبر هذا الحساب", contact: "تواصل",
+        adminRevenueHint: "الإدارة فقط: قائمة الإيرادات من الإعلانات", adminRevenueBtn: "💰 قائمة الإيرادات من الإعلانات",
+        adminRevenueTitle: "💰 قائمة الإيرادات من الإعلانات (للإدارة فقط)", totalRevenue: "إجمالي الإيرادات من الإعلانات",
+        advertiserName: "اسم المعلن / الحملة", revenueAmount: "قيمة الإيراد ($)", noteOptional: "ملاحظة (اختياري)",
+        addRevenue: "+ إضافة إيراد إعلاني", revenuesShort: "💰 الإيرادات", adminProfile: "ملفي الإداري",
+        adminSessionActive: "جلسة الإدارة مفعّلة لحساب ahmadalkadi154@gmail.com",
+        authGuest: "وضع التصفح والنشر المباشر (جيميل اختياري)", authConnected: "متصل: {email}",
+        googleLogin: "دخول بحساب Google / Gmail", logout: "تسجيل الخروج",
+        aiTitle: "مساعد السوق العام", aiWelcome: "أهلاً بك في السوق العام. اسألني عن أي منتج أو سعر.", aiPh: "اسأل عن منتج...",
+        send: "إرسال", followersCount: "{n} متابع", followBtn: "+ متابعة", followingBtn: "تتابعه ✓",
+        commentsCount: "{n} تعليق", orderProduct: "طلب المنتج", likeBtn: "إعجاب", likedBtn: "أعجبني",
+        commentTab: "💬 تعليق", contactTab: "✉️ تواصل", deleteMyPost: "حذف منشوري",
+        commentPh: "اكتب تعليقاً...", replyPh: "اكتب رداً...", agree: "أعجبني", disagree: "غير موافق", reply: "رد", delete: "حذف",
+        noComments: "لا توجد تعليقات بعد.", noNotifs: "لا توجد إشعارات جديدة حالياً.", markAllRead: "قراءة الكل",
+        backHome: "← الرئيسية", addAdShort: "＋ إعلان", addToAds: "＋ إضافة إلى الإعلانات", editProfile: "✎ تعديل الملف الشخصي",
+        changeAvatar: "تغيير صورة الملف الشخصي", removeAvatar: "إزالة الصورة", contactAdmin: "مراسلة الإدارة",
+        allMyPosts: "الكل / منشوراتي", photosTab: "الصور", blockedTab: "المحظورون", noPostsYet: "لا توجد منشورات بعد.",
+        noPhotos: "لا توجد صور في منشوراتك.", noBlocks: "لا توجد حسابات محظورة.", unblock: "فك الحظر",
+        followingTab: "أتابعهم", discoverTab: "أعضاء السوق", backToPosts: "العودة للمنشورات", emptySection: "لا توجد حسابات في هذا القسم.",
+        userPageTitle: "صفحة {name}", userPosts: "منشورات هذا الحساب", profileStats: "المتابعون: {f} • أتابع: {g} • منشوراتي: {p}",
+        userPageStats: "المتابعون: {f} • المنشورات: {p}", modalOrderTitle: "طلب: {title} ({price}$)", modalSeller: "العارض: {name}",
+        yourNameOpt: "اسمك (اختياري)", yourNamePh: "اكتب اسمك أو اتركه تلقائياً...", orderMsgLabel: "رسالتك أو طلبك للمنتج",
+        sendOrder: "إرسال رسالة الطلب", adminLabel: "الإدارة", directMessage: "مراسلة مباشرة",
+        fromLabel: "من (اسمك أو بريدك)", fromPh: "اكتب اسمك أو بريدك...", bugDetailsLabel: "تفاصيل الرسالة أو المشكلة",
+        bugDetailsPh: "اكتب رسالتك أو وصف الخطأ الذي واجهته...", attachImage: "إرفاق صورة (اختياري)",
+        sendToAdmin: "إرسال الرسالة إلى الإدارة", openMailApp: "فتح تطبيق البريد (ahmadalkadi154@gmail.com)",
+        selectUserComments: "اختر المستخدم لعرض تعليقاته المحفوظة", memberFallback: "عضو في السوق",
+        now: "الآن", sec: "ث", min: "د", hr: "س", day: "ي", wk: "أ",
+        remDayHr: "باقي {d}ي {h}س", remHr: "باقي {h}س", remMin: "باقي {m}د",
+        bannedTitle: "تم حظرك من واسطة الإدارة", bannedBody: "تم حظرك من واسطة الإدارة بشكل كامل ولا يمكنك استخدام التطبيق بأي شكل.",
+        aiNoHits: "يوجد {n} منتج معروض حالياً.", sendMsgAdmin: "إرسال رسالة إلى الإدارة"
       },
       en: {
         name: "English", dir: "ltr",
-        logo: "General Market", home: "Home", followers: "Followers", postAd: "Post Ad",
-        notifs: "Notifications", myProfile: "Profile", menu: "Menu", close: "Close ✕",
+        logo: "General Market", home: "Home", followers: "Followers", postAd: "Post Ad", postShort: "Post",
+        notifs: "Notifications", myProfile: "Profile", myProfileFull: "My Profile", menu: "Menu", close: "Close ✕", closeModal: "Close",
+        refresh: "Refresh", shortcuts: "Shortcuts", searchProduct: "Search product",
         languages: "Languages", chooseLanguage: "Choose app language (Official: Arabic)",
-        quickPost: "What are you selling? Post your product or ad...", searchPlaceholder: "🔍 Search product, phone, description, or seller...",
-        searchBtn: "Search", publishBtn: "Publish Now", createTitle: "Create New Post / Ad",
-        settings: "Settings", privacy: "Settings & Privacy", darkMode: "Dark Mode",
-        reportBug: "Report a problem or bug", storiesTitle: "Advertiser Story Plans",
-        myComments: "💬 My Comments", likes: "👍 Likes", aiTitle: "Market Assistant"
-      },
-      ru: {
-        name: "Русский", dir: "ltr",
-        logo: "Общий рынок", home: "Главная", followers: "Подписчики", postAd: "Подать",
-        notifs: "Уведомления", myProfile: "Профиль", menu: "Меню", close: "Закрыть ✕",
-        languages: "Языки", chooseLanguage: "Выберите язык (официальный: арабский)",
-        quickPost: "Что продаете? Добавьте объявление...", searchPlaceholder: "🔍 Поиск товара, телефона, описания...",
-        searchBtn: "Поиск", publishBtn: "Опубликовать", createTitle: "Новое объявление",
-        settings: "Настройки", privacy: "Настройки и приватность", darkMode: "Темная тема",
-        reportBug: "Сообщить о проблеме", storiesTitle: "Тарифы историй",
-        myComments: "💬 Мои комментарии", likes: "👍 Лайки", aiTitle: "Помощник рынка"
-      },
-      fr: {
-        name: "Français", dir: "ltr",
-        logo: "Marché Général", home: "Accueil", followers: "Abonnés", postAd: "Publier",
-        notifs: "Notifications", myProfile: "Profil", menu: "Menu", close: "Fermer ✕",
-        languages: "Langues", chooseLanguage: "Choisir la langue (Officielle : Arabe)",
-        quickPost: "Que vendez-vous ? Publiez votre annonce...", searchPlaceholder: "🔍 Rechercher produit, téléphone, vendeur...",
-        searchBtn: "Chercher", publishBtn: "Publier", createTitle: "Créer une annonce",
-        settings: "Paramètres", privacy: "Paramètres et confidentialité", darkMode: "Mode sombre",
-        reportBug: "Signaler un problème", storiesTitle: "Forfaits Stories",
-        myComments: "💬 Mes commentaires", likes: "👍 J'aime", aiTitle: "Assistant du Marché"
-      },
-      es: {
-        name: "Español", dir: "ltr",
-        logo: "Mercado General", home: "Inicio", followers: "Seguidores", postAd: "Publicar",
-        notifs: "Notificaciones", myProfile: "Perfil", menu: "Menú", close: "Cerrar ✕",
-        languages: "Idiomas", chooseLanguage: "Elige el idioma (Oficial: Árabe)",
-        quickPost: "¿Qué vendes? Publica tu producto...", searchPlaceholder: "🔍 Buscar producto, teléfono, descripción...",
-        searchBtn: "Buscar", publishBtn: "Publicar ahora", createTitle: "Crear nueva publicación",
-        settings: "Configuración", privacy: "Configuración y privacidad", darkMode: "Modo oscuro",
-        reportBug: "Reportar un problema", storiesTitle: "Planes de Historias",
-        myComments: "💬 Mis comentarios", likes: "👍 Me gusta", aiTitle: "Asistente del Mercado"
-      },
-      "es-AR": {
-        name: "Español (AR)", dir: "ltr",
-        logo: "Mercado General", home: "Inicio", followers: "Seguidores", postAd: "Publicar",
-        notifs: "Notificaciones", myProfile: "Mi perfil", menu: "Menú", close: "Cerrar ✕",
-        languages: "Idiomas", chooseLanguage: "Elegí el idioma (Oficial: Árabe)",
-        quickPost: "¿Qué querés vender? Publicá tu aviso...", searchPlaceholder: "🔍 Buscá producto, celu, descripción o vendedor...",
-        searchBtn: "Buscar", publishBtn: "Publicar ahora", createTitle: "Crear nuevo aviso",
-        settings: "Configuración", privacy: "Configuración y privacidad", darkMode: "Modo oscuro",
-        reportBug: "Informar un problema", storiesTitle: "Planes de Historias",
-        myComments: "💬 Mis comentarios", likes: "👍 Me gusta", aiTitle: "Asistente del Mercado"
-      },
-      tr: {
-        name: "Türkçe", dir: "ltr",
-        logo: "Genel Pazar", home: "Ana Sayfa", followers: "Takipçiler", postAd: "İlan Ver",
-        notifs: "Bildirimler", myProfile: "Profilim", menu: "Menü", close: "Kapat ✕",
-        languages: "Diller", chooseLanguage: "Uygulama dilini seç (Resmi: Arapça)",
-        quickPost: "Ne satıyorsunuz? İlanınızı paylaşın...", searchPlaceholder: "🔍 Ürün, telefon, açıklama veya satıcı ara...",
-        searchBtn: "Ara", publishBtn: "Şimdi Yayınla", createTitle: "Yeni İlan Oluştur",
-        settings: "Ayarlar", privacy: "Ayarlar ve Gizlilik", darkMode: "Karanlık Mod",
-        reportBug: "Sorun bildir", storiesTitle: "Reklam Hikaye Paketleri",
-        myComments: "💬 Yorumlarım", likes: "👍 Beğeniler", aiTitle: "Pazar Asistanı"
+        quickPost: "What are you selling? Post your product or ad...", photoTool: "🖼️ Photo", searchTool: "🔍 Search",
+        searchPlaceholder: "🔍 Search product, phone, description, or seller...", searchBtn: "Search",
+        searchResults: "Search results for \"{q}\": {n} posts", noMatchingPosts: "No matching posts.",
+        loadingPosts: "Loading posts...", publishBtn: "Publish Now", createTitle: "Create New Post / Ad",
+        authorOpt: "Seller name (optional)", authorPlaceholder: "Enter your name or leave auto...",
+        itemTitleLabel: "Item / Phone name", priceLabel: "Price ($)", phoneLabel: "Contact phone",
+        postImageOpt: "Post image (optional)", descLabel: "Description & details",
+        aiScanNote: "Every post or image goes through AI inspection before approval.",
+        filterLogTitle: "Moderation & Filter Log", filterLogDesc: "Profanity, slurs, animal terms, and admin impersonation filter is active.",
+        developedBy: "Developed by", settings: "Settings", accountSettings: "Account & app settings",
+        privacy: "Settings & Privacy", darkMode: "Dark Mode", darkModeDesc: "Switch app theme to dark with one tap",
+        darkOn: "On ✓", darkOff: "Off", reportBug: "Report a problem or bug",
+        storiesTitle: "Advertiser Story Plans", storiesBtn: "📢 Advertiser Story Plans & Payment",
+        storiesPricingHint: "Stories (1d $1 • 5d $4 • 30d $20)", storiesCardLabel: "Story Plans",
+        plan1d: "1-Day Plan", plan5d: "5-Day Plan", plan30d: "1-Month Plan", planAfterPay: "Active after confirmed payment",
+        payerEmailLabel: "Payment email (activated after gateway confirmation — or open for admin)",
+        payEmailBtn: "Pay ${p} via Email", payOpenBtn: "Open Publish Form Now ✓",
+        gatewayNote: "Transfer to verified admin: ahmadalkadi154@gmail.com — Balance verification requires a payment gateway or Webhook.",
+        storyAuthor: "Advertiser / Store Name", storyAuthorPh: "Your store or ad name...",
+        storyText: "Story ad text", storyTextPh: "Write your offer...", storyMedia: "Story image or video",
+        storySubmitPay: "Pay ${p} via verified gateway to unlock", storySubmitPaid: "Publish Story ({plan} - ${p})", storySubmitAdmin: "Publish Story Free (Admin - {plan})",
+        activityLog: "Comments & Likes History", myComments: "💬 My Comments", likes: "👍 Likes",
+        officialAdmin: "Official Admin Account", contactAdminHint: "Contact admin via this account", contact: "Contact",
+        adminRevenueHint: "Admin only: Ad revenues list", adminRevenueBtn: "💰 Ad Revenues List",
+        adminRevenueTitle: "💰 Ad Revenues List (Admin Only)", totalRevenue: "Total Ad Revenues",
+        advertiserName: "Advertiser / Campaign", revenueAmount: "Revenue ($)", noteOptional: "Note (optional)",
+        addRevenue: "+ Add Ad Revenue", revenuesShort: "💰 Revenues", adminProfile: "Admin Profile",
+        adminSessionActive: "Admin session active for ahmadalkadi154@gmail.com",
+        authGuest: "Direct browsing & posting mode (Gmail optional)", authConnected: "Signed in: {email}",
+        googleLogin: "Sign in with Google / Gmail", logout: "Sign out",
+        aiTitle: "Market Assistant", aiWelcome: "Welcome to General Market. Ask me about any product or price.", aiPh: "Ask about a product...",
+        send: "Send", followersCount: "{n} followers", followBtn: "+ Follow", followingBtn: "Following ✓",
+        commentsCount: "{n} comments", orderProduct: "Order Item", likeBtn: "Like", likedBtn: "Liked",
+        commentTab: "💬 Comment", contactTab: "✉️ Contact", deleteMyPost: "Delete my post",
+        commentPh: "Write a comment...", replyPh: "Write a reply...", agree: "Agree", disagree: "Disagree", reply: "Reply", delete: "Delete",
+        noComments: "No comments yet.", noNotifs: "No new notifications.", markAllRead: "Mark all read",
+        backHome: "← Home", addAdShort: "＋ Ad", addToAds: "＋ Add to Ads", editProfile: "✎ Edit Profile",
+        changeAvatar: "Change profile photo", removeAvatar: "Remove photo", contactAdmin: "Message Admin",
+        allMyPosts: "All / My Posts", photosTab: "Photos", blockedTab: "Blocked", noPostsYet: "No posts yet.",
+        noPhotos: "No photos in your posts.", noBlocks: "No blocked accounts.", unblock: "Unblock",
+        followingTab: "Following", discoverTab: "Members", backToPosts: "Back to posts", emptySection: "No accounts in this section.",
+        userPageTitle: "{name}'s Page", userPosts: "Posts by this account", profileStats: "Followers: {f} • Following: {g} • Posts: {p}",
+        userPageStats: "Followers: {f} • Posts: {p}", modalOrderTitle: "Order: {title} (${price})", modalSeller: "Seller: {name}",
+        yourNameOpt: "Your name (optional)", yourNamePh: "Enter your name or leave auto...", orderMsgLabel: "Your message or item request",
+        sendOrder: "Send Order Request", adminLabel: "Admin", directMessage: "Direct message",
+        fromLabel: "From (your name or email)", fromPh: "Enter your name or email...", bugDetailsLabel: "Message or bug details",
+        bugDetailsPh: "Describe the issue or message...", attachImage: "Attach image (optional)",
+        sendToAdmin: "Send Message to Admin", openMailApp: "Open Mail App (ahmadalkadi154@gmail.com)",
+        selectUserComments: "Select user to view saved comments", memberFallback: "Market Member",
+        now: "now", sec: "s", min: "m", hr: "h", day: "d", wk: "w",
+        remDayHr: "{d}d {h}h left", remHr: "{h}h left", remMin: "{m}m left",
+        bannedTitle: "Banned by Administration", bannedBody: "You have been completely banned by administration and cannot use the app.",
+        aiNoHits: "{n} products are currently listed.", sendMsgAdmin: "Send Message to Admin"
       },
       zh: {
         name: "中文", dir: "ltr",
-        logo: "综合市场", home: "首页", followers: "关注者", postAd: "发布",
-        notifs: "通知", myProfile: "我的", menu: "菜单", close: "关闭 ✕",
+        logo: "综合市场", home: "首页", followers: "关注者", postAd: "发布", postShort: "发布",
+        notifs: "通知", myProfile: "我的", myProfileFull: "个人主页", menu: "菜单", close: "关闭 ✕", closeModal: "关闭",
+        refresh: "刷新", shortcuts: "快捷方式", searchProduct: "搜索商品",
         languages: "语言", chooseLanguage: "选择应用语言（官方：阿拉伯语）",
-        quickPost: "想卖什么？发布您的商品或广告...", searchPlaceholder: "🔍 搜索商品、手机、描述或卖家...",
-        searchBtn: "搜索", publishBtn: "立即发布", createTitle: "发布新广告",
-        settings: "设置", privacy: "设置与隐私", darkMode: "深色模式",
-        reportBug: "报告问题", storiesTitle: "广告故事套餐",
-        myComments: "💬 我的评论", likes: "👍 点赞", aiTitle: "市场助手"
-      },
-      de: {
-        name: "Deutsch", dir: "ltr",
-        logo: "Allgemeiner Markt", home: "Start", followers: "Follower", postAd: "Inserieren",
-        notifs: "Mitteilungen", myProfile: "Profil", menu: "Menü", close: "Schließen ✕",
-        languages: "Sprachen", chooseLanguage: "Sprache wählen (Offiziell: Arabisch)",
-        quickPost: "Was verkaufst du? Anzeige erstellen...", searchPlaceholder: "🔍 Produkt, Telefon oder Verkäufer suchen...",
-        searchBtn: "Suchen", publishBtn: "Jetzt posten", createTitle: "Neue Anzeige erstellen",
-        settings: "Einstellungen", privacy: "Einstellungen & Datenschutz", darkMode: "Dunkelmodus",
-        reportBug: "Problem melden", storiesTitle: "Story-Pakete",
-        myComments: "💬 Meine Kommentare", likes: "👍 Likes", aiTitle: "Markt-Assistent"
-      },
-      pt: {
-        name: "Português", dir: "ltr",
-        logo: "Mercado Geral", home: "Início", followers: "Seguidores", postAd: "Publicar",
-        notifs: "Notificações", myProfile: "Perfil", menu: "Menu", close: "Fechar ✕",
-        languages: "Idiomas", chooseLanguage: "Escolha o idioma (Oficial: Árabe)",
-        quickPost: "O que você vende? Publique seu anúncio...", searchPlaceholder: "🔍 Buscar produto, telefone ou vendedor...",
-        searchBtn: "Buscar", publishBtn: "Publicar agora", createTitle: "Criar novo anúncio",
-        settings: "Configurações", privacy: "Configurações e privacidade", darkMode: "Modo escuro",
-        reportBug: "Relatar problema", storiesTitle: "Planos de Stories",
-        myComments: "💬 Meus comentários", likes: "👍 Curtidas", aiTitle: "Assistente do Mercado"
+        quickPost: "想卖什么？发布您的商品或广告...", photoTool: "🖼️ 图片", searchTool: "🔍 搜索",
+        searchPlaceholder: "🔍 搜索商品、手机、描述或卖家...", searchBtn: "搜索",
+        searchResults: "“{q}”的搜索结果：{n} 条", noMatchingPosts: "没有匹配的内容。",
+        loadingPosts: "正在加载帖子...", publishBtn: "立即发布", createTitle: "发布新广告",
+        authorOpt: "卖家名称（可选）", authorPlaceholder: "输入名称或自动填充...",
+        itemTitleLabel: "商品 / 手机名称", priceLabel: "价格 ($)", phoneLabel: "联系电话",
+        postImageOpt: "帖子图片（可选）", descLabel: "描述与详情",
+        aiScanNote: "所有帖子或图片在通过前都会经过 AI 检测。",
+        filterLogTitle: "审核与过滤记录", filterLogDesc: "脏话、辱骂、动物词汇及冒充管理员过滤器已启用。",
+        developedBy: "开发者", settings: "设置", accountSettings: "账号与应用设置",
+        privacy: "设置与隐私", darkMode: "深色模式", darkModeDesc: "一键切换深色主题",
+        darkOn: "已开启 ✓", darkOff: "已关闭", reportBug: "报告问题或错误",
+        storiesTitle: "广告故事套餐", storiesBtn: "📢 广告故事套餐与支付",
+        storiesPricingHint: "故事（1天 $1 • 5天 $4 • 30天 $20）", storiesCardLabel: "广告套餐",
+        plan1d: "1天套餐", plan5d: "5天套餐", plan30d: "包月套餐", planAfterPay: "确认支付后生效",
+        payerEmailLabel: "支付邮箱（支付确认后生效 — 管理员可直接发布）",
+        payEmailBtn: "通过邮箱支付 ${p}", payOpenBtn: "立即打开发布表单 ✓",
+        gatewayNote: "收款管理员：ahmadalkadi154@gmail.com — 余额核验需对接支付网关或 Webhook。",
+        storyAuthor: "广告主 / 店铺名称", storyAuthorPh: "输入店铺或广告名称...",
+        storyText: "故事广告文案", storyTextPh: "填写优惠内容...", storyMedia: "故事图片或视频",
+        storySubmitPay: "支付 ${p} 解锁发布", storySubmitPaid: "发布故事（{plan} - ${p}）", storySubmitAdmin: "免费发布故事（管理员 - {plan}）",
+        activityLog: "评论与点赞记录", myComments: "💬 我的评论", likes: "👍 点赞",
+        officialAdmin: "官方管理员账号", contactAdminHint: "通过此账号联系管理员", contact: "联系",
+        adminRevenueHint: "仅管理员：广告收入列表", adminRevenueBtn: "💰 广告收入列表",
+        adminRevenueTitle: "💰 广告收入列表（仅管理员）", totalRevenue: "广告总收入",
+        advertiserName: "广告主 / 活动", revenueAmount: "收入 ($)", noteOptional: "备注（可选）",
+        addRevenue: "+ 添加广告收入", revenuesShort: "💰 收入", adminProfile: "管理员主页",
+        adminSessionActive: "管理员会话已激活：ahmadalkadi154@gmail.com",
+        authGuest: "直接浏览与发布模式（Gmail 可选）", authConnected: "已登录：{email}",
+        googleLogin: "使用 Google / Gmail 登录", logout: "退出登录",
+        aiTitle: "市场助手", aiWelcome: "欢迎来到综合市场，请问有什么可以帮您？", aiPh: "询问商品...",
+        send: "发送", followersCount: "{n} 位关注者", followBtn: "+ 关注", followingBtn: "已关注 ✓",
+        commentsCount: "{n} 条评论", orderProduct: "订购商品", likeBtn: "点赞", likedBtn: "已赞",
+        commentTab: "💬 评论", contactTab: "✉️ 联系", deleteMyPost: "删除我的帖子",
+        commentPh: "写下评论...", replyPh: "写下回复...", agree: "赞同", disagree: "反对", reply: "回复", delete: "删除",
+        noComments: "暂无评论。", noNotifs: "暂无新通知。", markAllRead: "全部已读",
+        backHome: "← 首页", addAdShort: "＋ 广告", addToAds: "＋ 添加到广告", editProfile: "✎ 编辑资料",
+        changeAvatar: "更换头像", removeAvatar: "移除头像", contactAdmin: "联系管理员",
+        allMyPosts: "全部 / 我的帖子", photosTab: "图片", blockedTab: "已屏蔽", noPostsYet: "暂无帖子。",
+        noPhotos: "帖子中暂无图片。", noBlocks: "暂无屏蔽账号。", unblock: "取消屏蔽",
+        followingTab: "已关注", discoverTab: "成员", backToPosts: "返回帖子", emptySection: "该分类暂无账号。",
+        userPageTitle: "{name} 的主页", userPosts: "该账号的帖子", profileStats: "关注者：{f} • 已关注：{g} • 帖子：{p}",
+        userPageStats: "关注者：{f} • 帖子：{p}", modalOrderTitle: "订购：{title} (${price})", modalSeller: "卖家：{name}",
+        yourNameOpt: "您的姓名（可选）", yourNamePh: "输入姓名或留空...", orderMsgLabel: "留言或商品需求",
+        sendOrder: "发送订单请求", adminLabel: "管理员", directMessage: "直接留言",
+        fromLabel: "发件人（姓名或邮箱）", fromPh: "输入姓名或邮箱...", bugDetailsLabel: "消息或问题详情",
+        bugDetailsPh: "描述问题或留言...", attachImage: "附加图片（可选）",
+        sendToAdmin: "发送给管理员", openMailApp: "打开邮件应用 (ahmadalkadi154@gmail.com)",
+        selectUserComments: "选择用户查看已保存的评论", memberFallback: "市场成员",
+        now: "刚刚", sec: "秒", min: "分", hr: "时", day: "天", wk: "周",
+        remDayHr: "剩 {d}天{h}时", remHr: "剩 {h}时", remMin: "剩 {m}分",
+        bannedTitle: "已被管理员封禁", bannedBody: "您已被管理员完全封禁，无法使用本应用。",
+        aiNoHits: "当前共有 {n} 件商品。", sendMsgAdmin: "发送给管理员"
       }
     };
 
+    const FALLBACK_LANG_KEYS = ["ru","fr","es","es-AR","tr","de","pt"];
+    FALLBACK_LANG_KEYS.forEach(k => {
+      APP_LANGS[k] = { ...APP_LANGS.en };
+    });
+    APP_LANGS.ru.name = "Русский"; APP_LANGS.ru.logo = "Общий рынок"; APP_LANGS.ru.home = "Главная"; APP_LANGS.ru.followers = "Подписчики"; APP_LANGS.ru.postAd = "Подать"; APP_LANGS.ru.postShort = "Подать"; APP_LANGS.ru.notifs = "Уведомления"; APP_LANGS.ru.myProfile = "Профиль"; APP_LANGS.ru.menu = "Меню"; APP_LANGS.ru.close = "Закрыть ✕"; APP_LANGS.ru.closeModal = "Закрыть"; APP_LANGS.ru.languages = "Языки"; APP_LANGS.ru.darkMode = "Темная тема"; APP_LANGS.ru.reportBug = "Сообщить о проблеме"; APP_LANGS.ru.send = "Отправить";
+    APP_LANGS.fr.name = "Français"; APP_LANGS.fr.logo = "Marché Général"; APP_LANGS.fr.home = "Accueil"; APP_LANGS.fr.followers = "Abonnés"; APP_LANGS.fr.postAd = "Publier"; APP_LANGS.fr.postShort = "Publier"; APP_LANGS.fr.notifs = "Notifications"; APP_LANGS.fr.myProfile = "Profil"; APP_LANGS.fr.menu = "Menu"; APP_LANGS.fr.close = "Fermer ✕"; APP_LANGS.fr.closeModal = "Fermer"; APP_LANGS.fr.languages = "Langues"; APP_LANGS.fr.darkMode = "Mode sombre"; APP_LANGS.fr.reportBug = "Signaler un problème"; APP_LANGS.fr.send = "Envoyer";
+    APP_LANGS.es.name = "Español"; APP_LANGS.es.logo = "Mercado General"; APP_LANGS.es.home = "Inicio"; APP_LANGS.es.followers = "Seguidores"; APP_LANGS.es.postAd = "Publicar"; APP_LANGS.es.postShort = "Publicar"; APP_LANGS.es.notifs = "Notificaciones"; APP_LANGS.es.myProfile = "Perfil"; APP_LANGS.es.menu = "Menú"; APP_LANGS.es.close = "Cerrar ✕"; APP_LANGS.es.closeModal = "Cerrar"; APP_LANGS.es.languages = "Idiomas"; APP_LANGS.es.darkMode = "Modo oscuro"; APP_LANGS.es.reportBug = "Reportar un problema"; APP_LANGS.es.send = "Enviar";
+    APP_LANGS["es-AR"].name = "Español (AR)"; APP_LANGS["es-AR"].logo = "Mercado General"; APP_LANGS["es-AR"].home = "Inicio"; APP_LANGS["es-AR"].followers = "Seguidores"; APP_LANGS["es-AR"].postAd = "Publicar"; APP_LANGS["es-AR"].postShort = "Publicar"; APP_LANGS["es-AR"].notifs = "Notificaciones"; APP_LANGS["es-AR"].myProfile = "Mi perfil"; APP_LANGS["es-AR"].menu = "Menú"; APP_LANGS["es-AR"].close = "Cerrar ✕"; APP_LANGS["es-AR"].closeModal = "Cerrar"; APP_LANGS["es-AR"].languages = "Idiomas"; APP_LANGS["es-AR"].darkMode = "Modo oscuro"; APP_LANGS["es-AR"].reportBug = "Informar un problema"; APP_LANGS["es-AR"].send = "Enviar";
+    APP_LANGS.tr.name = "Türkçe"; APP_LANGS.tr.logo = "Genel Pazar"; APP_LANGS.tr.home = "Ana Sayfa"; APP_LANGS.tr.followers = "Takipçiler"; APP_LANGS.tr.postAd = "İlan Ver"; APP_LANGS.tr.postShort = "İlan"; APP_LANGS.tr.notifs = "Bildirimler"; APP_LANGS.tr.myProfile = "Profilim"; APP_LANGS.tr.menu = "Menü"; APP_LANGS.tr.close = "Kapat ✕"; APP_LANGS.tr.closeModal = "Kapat"; APP_LANGS.tr.languages = "Diller"; APP_LANGS.tr.darkMode = "Karanlık Mod"; APP_LANGS.tr.reportBug = "Sorun bildir"; APP_LANGS.tr.send = "Gönder";
+    APP_LANGS.de.name = "Deutsch"; APP_LANGS.de.logo = "Allgemeiner Markt"; APP_LANGS.de.home = "Start"; APP_LANGS.de.followers = "Follower"; APP_LANGS.de.postAd = "Inserieren"; APP_LANGS.de.postShort = "Post"; APP_LANGS.de.notifs = "Mitteilungen"; APP_LANGS.de.myProfile = "Profil"; APP_LANGS.de.menu = "Menü"; APP_LANGS.de.close = "Schließen ✕"; APP_LANGS.de.closeModal = "Schließen"; APP_LANGS.de.languages = "Sprachen"; APP_LANGS.de.darkMode = "Dunkelmodus"; APP_LANGS.de.reportBug = "Problem melden"; APP_LANGS.de.send = "Senden";
+    APP_LANGS.pt.name = "Português"; APP_LANGS.pt.logo = "Mercado Geral"; APP_LANGS.pt.home = "Início"; APP_LANGS.pt.followers = "Seguidores"; APP_LANGS.pt.postAd = "Publicar"; APP_LANGS.pt.postShort = "Postar"; APP_LANGS.pt.notifs = "Notificações"; APP_LANGS.pt.myProfile = "Perfil"; APP_LANGS.pt.menu = "Menu"; APP_LANGS.pt.close = "Fechar ✕"; APP_LANGS.pt.closeModal = "Fechar"; APP_LANGS.pt.languages = "Idiomas"; APP_LANGS.pt.darkMode = "Modo escuro"; APP_LANGS.pt.reportBug = "Relatar problema"; APP_LANGS.pt.send = "Enviar";
+
+    function getCurrentLang() {
+      const saved = localStorage.getItem(LANG_KEY) || "ar";
+      return APP_LANGS[saved] ? saved : "ar";
+    }
+    function t(key, vars = {}) {
+      const lang = getCurrentLang();
+      let str = APP_LANGS[lang]?.[key] ?? APP_LANGS.ar[key] ?? key;
+      Object.entries(vars).forEach(([k, v]) => {
+        str = str.replaceAll(`{${k}}`, String(v));
+      });
+      return str;
+    }
+
     function applyAppLanguage(code) {
       const lang = APP_LANGS[code] ? code : "ar";
-      const t = APP_LANGS[lang];
+      const dict = APP_LANGS[lang];
       localStorage.setItem(LANG_KEY, lang);
       document.documentElement.lang = lang;
-      document.documentElement.dir = t.dir;
-
-      const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
-      setText(".fb-logo", t.logo);
-      setText("#navFeedBtn span:last-child", t.home);
-      setText("#navSocialBtn span:last-child", t.followers);
-      setText("#navCreateBtn span:last-child", t.postAd);
-      setText("#navNotifsBtn span:nth-child(2)", t.notifs);
-      setText("#headerProfileLabel", t.myProfile);
-      setText("#closeDrawerBtn", t.close);
-      setText("#quickComposerTrigger", t.quickPost);
-      setText("#searchNowBtn", t.searchBtn);
-      setText("#publishBtn", t.publishBtn);
-      setText("#composerCard .section-h", t.createTitle);
-      setText("#drawerOpenStoryBtn", `📢 ${t.storiesTitle}`);
-      setText("#drawerViewCommentsBtn", t.myComments);
-      setText("#drawerViewLikesBtn", t.likes);
-      setText("#drawerReportBugBtn .menu-row-left span:last-child", t.reportBug);
-      setText("#drawerSettingsBtn .menu-row-left span:last-child", t.settings);
-      setText("#drawerPrivacySettingsBtn .menu-row-left span:last-child", t.privacy);
-      setText(".ai-hdr strong", t.aiTitle);
-      setText("#currentLangLabel", `${t.name} ▾`);
-
-      const sInp = document.getElementById("searchInput");
-      if (sInp) sInp.placeholder = t.searchPlaceholder;
+      document.documentElement.dir = dict.dir;
+      document.title = t("logo");
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.dataset.i18n;
-        if (t[k]) el.textContent = t[k];
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach(el => {
+        el.title = t(el.dataset.i18nTitle);
       });
 
+      const setPh = (id, k) => { const el = document.getElementById(id); if (el) el.placeholder = t(k); };
+      setPh("searchInput", "searchPlaceholder");
+      setPh("itemAuthorName", "authorPlaceholder");
+      setPh("storyAuthorInp", "storyAuthorPh");
+      setPh("storyTextInp", "storyTextPh");
+      setPh("buyerSenderName", "yourNamePh");
+      setPh("bugReporterName", "fromPh");
+      setPh("bugDetails", "bugDetailsPh");
+      setPh("aiChatInput", "aiPh");
+      setPh("cmtSheetInput", "commentPh");
+
+      document.getElementById("currentLangLabel").textContent = `${dict.name} ▾`;
       document.querySelectorAll(".lang-opt-btn").forEach(btn => {
         const active = btn.dataset.lang === lang;
         btn.classList.toggle("btn-fb", active);
         btn.classList.toggle("btn-soft", !active);
       });
+
+      const backP = document.getElementById("backFromProfileBtn"); if (backP) backP.textContent = t("backHome");
+      const quickP = document.getElementById("profileQuickPostBtn"); if (quickP) quickP.textContent = t("addAdShort");
+      const backN = document.getElementById("backFromNotifsBtn"); if (backN) backN.textContent = t("backHome");
+
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+      refreshAuthLabels();
+      renderDrawerCards();
+      renderPosts();
+      syncStoryPlanUI();
+      if (document.getElementById("socialPanelCard").style.display !== "none") renderSocialPanel();
+      if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
+      if (document.getElementById("notifsPage").classList.contains("active")) renderNotifsPage();
+      if (document.getElementById("commentsSheetBg").classList.contains("open")) renderCommentsSheetContent();
     }
 
     ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((evt) => {
@@ -1193,7 +1279,7 @@
     const saveJson = (k, o) => localStorage.setItem(k, JSON.stringify(o));
     const saveSet = (k, s) => localStorage.setItem(k, JSON.stringify(Array.from(s)));
 
-    const VERIFIED_BADGE_SVG = `<span class="v-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.33 2.33 5.26-5.26 1.42 1.42-6.66 6.13z"/></svg></span>`;
+    const VERIFIED_BADGE_SVG = `<span class="v-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.33 2.33 5.26-5.26 1.42 1.42-6.66 6.13z"/></svg></span>`;
     document.querySelectorAll(".v-badge-slot").forEach(el => { el.outerHTML = VERIFIED_BADGE_SVG; });
 
     const isLatinName = (str) => /^[A-Za-z0-9\s._-]+$/.test(String(str || "").trim()) && /[A-Za-z]/.test(String(str || ""));
@@ -1242,7 +1328,7 @@
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
       localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
       const btn = document.getElementById("darkModeToggleBtn");
-      if (btn) { btn.textContent = dark ? "مفعّل ✓" : "إيقاف"; btn.classList.toggle("on", dark); }
+      if (btn) { btn.textContent = dark ? t("darkOn") : t("darkOff"); btn.classList.toggle("on", dark); }
     }
     applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
 
@@ -1257,14 +1343,14 @@
     };
 
     function fmtShortTime(iso) {
-      if (!iso) return "الآن";
+      if (!iso) return t("now");
       const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-      if (s < 10) return "الآن";
-      if (s < 60) return `${s} ث`;
-      const m = Math.floor(s / 60); if (m < 60) return `${m} د`;
-      const h = Math.floor(m / 60); if (h < 24) return `${h} س`;
-      const d = Math.floor(h / 24); if (d < 7) return `${d} ي`;
-      return `${Math.floor(d / 7)} أ`;
+      if (s < 10) return t("now");
+      if (s < 60) return `${s} ${t("sec")}`;
+      const m = Math.floor(s / 60); if (m < 60) return `${m} ${t("min")}`;
+      const h = Math.floor(m / 60); if (h < 24) return `${h} ${t("hr")}`;
+      const d = Math.floor(h / 24); if (d < 7) return `${d} ${t("day")}`;
+      return `${Math.floor(d / 7)} ${t("wk")}`;
     }
 
     const normalizeProfanity = (t) => String(t || "").normalize("NFKD").toLowerCase()
@@ -1321,7 +1407,7 @@
     const getSafeDisplayName = (name, fallback, email = "", uid = "") => {
       if (isAlwaysVerifiedEmail(email) || (isAdmin() && uid && String(currentUser?.id) === String(uid))) return String(name || "").trim() || DEVELOPER_NAME;
       const r = String(name || "").trim();
-      if (!r || isProtectedAdminName(r) || isAlwaysVerifiedEmail(email)) return fallback || "عضو في السوق";
+      if (!r || isProtectedAdminName(r) || isAlwaysVerifiedEmail(email)) return fallback || t("memberFallback");
       return r;
     };
     const getCurrentActorName = (custom = "") => {
@@ -1330,14 +1416,14 @@
         const uName = String(currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email.split("@")[0] || "").trim();
         if (isAdmin()) return uName || DEVELOPER_NAME;
         if (typed && !hasAdminImpersonation(typed)) return typed;
-        return (!isProtectedAdminName(uName) && uName) || "عضو في السوق";
+        return (!isProtectedAdminName(uName) && uName) || t("memberFallback");
       }
       if (typed && !hasAdminImpersonation(typed)) { guestDisplayName = typed; localStorage.setItem(GUEST_NAME_KEY, typed); return typed; }
-      return (guestDisplayName && !hasAdminImpersonation(guestDisplayName)) ? guestDisplayName : "عضو في السوق";
+      return (guestDisplayName && !hasAdminImpersonation(guestDisplayName)) ? guestDisplayName : t("memberFallback");
     };
 
     const getMyAccountKey = () => currentUser?.email ? `email:${currentUser.email.toLowerCase()}` : (currentUser?.id ? `uid:${currentUser.id}` : `guest:${normalizeProfanity(getCurrentActorName(document.getElementById("itemAuthorName")?.value || ""))}`);
-    const getPeerAccountKey = (name, email = "", uid = "") => email ? `email:${email.toLowerCase()}` : (uid ? `uid:${uid}` : `guest:${normalizeProfanity(getSafeDisplayName(name, "عضو في السوق", email, uid))}`);
+    const getPeerAccountKey = (name, email = "", uid = "") => email ? `email:${email.toLowerCase()}` : (uid ? `uid:${uid}` : `guest:${normalizeProfanity(getSafeDisplayName(name, t("memberFallback"), email, uid))}`);
 
     function canDeletePost(post) {
       if (!post) return false;
@@ -1351,7 +1437,7 @@
     function syncActorNode(key, name = "", email = "", uid = "") {
       if (!key) return;
       const ex = followGraphMap[key] || { key, name: "", email: "", userId: "", following: {} };
-      followGraphMap[key] = { key, name: getSafeDisplayName(name || ex.name, "عضو في السوق", email || ex.email, uid || ex.userId), email: email || ex.email || "", userId: uid || ex.userId || "", following: ex.following || {} };
+      followGraphMap[key] = { key, name: getSafeDisplayName(name || ex.name, t("memberFallback"), email || ex.email, uid || ex.userId), email: email || ex.email || "", userId: uid || ex.userId || "", following: ex.following || {} };
     }
     function ensureCurrentActorRegistered() {
       syncActorNode(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL, "");
@@ -1371,7 +1457,7 @@
           const on = normalizeProfanity(obj?.name || "");
           return !!(targetNorm && on && targetNorm === on);
         });
-        if (matched && !out.has(fKey)) out.set(fKey, { key: fKey, name: getSafeDisplayName(node.name, "عضو في السوق", node.email, node.userId), email: node.email || "", userId: node.userId || "" });
+        if (matched && !out.has(fKey)) out.set(fKey, { key: fKey, name: getSafeDisplayName(node.name, t("memberFallback"), node.email, node.userId), email: node.email || "", userId: node.userId || "" });
       });
       return Array.from(out.values());
     }
@@ -1412,13 +1498,13 @@
 
     function recordUserComment(actorKey, actorName, post, body) {
       const key = actorKey || getMyAccountKey();
-      const entry = userCommentsByAccount[key] || { name: actorName || "عضو في السوق", items: [] };
-      entry.name = actorName || entry.name || "عضو في السوق";
+      const entry = userCommentsByAccount[key] || { name: actorName || t("memberFallback"), items: [] };
+      entry.name = actorName || entry.name || t("memberFallback");
       entry.items = [{
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         postId: String(post?.id || ""),
-        postTitle: post?.title || "منشور",
-        postAuthor: getSafeDisplayName(post?.author_name, "عضو في السوق", post?.author_email, post?.user_id),
+        postTitle: post?.title || "",
+        postAuthor: getSafeDisplayName(post?.author_name, t("memberFallback"), post?.author_email, post?.user_id),
         body,
         ts: new Date().toISOString()
       }, ...(entry.items || [])].slice(0, 120);
@@ -1431,19 +1517,19 @@
       Object.values(commentsByPost).flat().forEach(c => {
         const key = getPeerAccountKey(c.commenter_name, c.commenter_email, c.user_id);
         const post = allPosts.find(p => String(p.id) === String(c.post_id));
-        const cur = nextMap[key] || { name: getSafeDisplayName(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id), items: [] };
+        const cur = nextMap[key] || { name: getSafeDisplayName(c.commenter_name, t("memberFallback"), c.commenter_email, c.user_id), items: [] };
         cur.items.push({
           id: String(c.id),
           postId: String(c.post_id || ""),
-          postTitle: post?.title || "منشور",
-          postAuthor: post ? getSafeDisplayName(post.author_name, "عضو في السوق", post.author_email, post.user_id) : "عضو في السوق",
+          postTitle: post?.title || "",
+          postAuthor: post ? getSafeDisplayName(post.author_name, t("memberFallback"), post.author_email, post.user_id) : t("memberFallback"),
           body: c.body || "",
           ts: c.created_at || new Date().toISOString()
         });
         nextMap[key] = cur;
       });
       Object.entries(userCommentsByAccount).forEach(([key, data]) => {
-        const existing = nextMap[key] || { name: data?.name || "عضو في السوق", items: [] };
+        const existing = nextMap[key] || { name: data?.name || t("memberFallback"), items: [] };
         const seen = new Set(existing.items.map(i => `${i.postId}|${i.body}`));
         (data?.items || []).forEach(i => {
           const sig = `${i.postId}|${i.body}`;
@@ -1464,11 +1550,11 @@
       const following = { ...getFollowingMap(meKey) };
       if (following[targetKey]) {
         delete following[targetKey]; followGraphMap[meKey].following = following;
-        pushNotificationForAccount(targetKey, `قام ${meName} بإلغاء متابعة حسابك.`);
+        pushNotificationForAccount(targetKey, `${meName} — ${t("followingBtn")}`);
       } else {
         following[targetKey] = { key: targetKey, name: followGraphMap[targetKey].name, email: targetEmail, userId: targetUid };
         followGraphMap[meKey].following = following;
-        pushNotificationForAccount(targetKey, `قام ${meName} بمتابعة حسابك الآن!`);
+        pushNotificationForAccount(targetKey, `${meName} — ${t("followers")}`);
       }
       saveJson(FOLLOW_GRAPH_KEY, followGraphMap);
       renderDrawerCards(); renderPosts();
@@ -1495,22 +1581,21 @@
       const tk = getPeerAccountKey(name, email, uid);
       if (!tk || tk === getMyAccountKey()) return "";
       const active = isFollowingTarget(tk);
-      return `<button type="button" class="${active ? "btn-green" : "btn-fb"} btn-sm toggle-follow-btn" data-fkey="${esc(tk)}" data-fname="${esc(getSafeDisplayName(name, "عضو في السوق", email, uid))}" data-femail="${esc(email)}" data-fuid="${esc(uid)}">${active ? "تتابعه ✓" : "+ متابعة"}</button>`;
+      return `<button type="button" class="${active ? "btn-green" : "btn-fb"} btn-sm toggle-follow-btn" data-fkey="${esc(tk)}" data-fname="${esc(getSafeDisplayName(name, t("memberFallback"), email, uid))}" data-femail="${esc(email)}" data-fuid="${esc(uid)}">${active ? t("followingBtn") : t("followBtn")}</button>`;
     };
 
     function renderDrawerCards() {
       const meName = getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
-      document.getElementById("drawerSelfInfo").innerHTML = renderUserTrigger(meName, "عضو في السوق", currentUser?.email || "", currentUser?.id || "", true);
+      document.getElementById("drawerSelfInfo").innerHTML = renderUserTrigger(meName, t("memberFallback"), currentUser?.email || "", currentUser?.id || "", true);
       document.getElementById("quickComposerAvatar").innerHTML = renderAvatar(meName, currentUser?.email || "", currentUser?.id || "", true);
       const adminFollowers = getFollowersList(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL, "").length;
       document.getElementById("drawerAdminProfileSlot").innerHTML = `
-        <div>${renderUserTrigger(DEVELOPER_NAME, DEVELOPER_NAME, DEVELOPER_EMAIL, "", isAdmin(), "avatar-sm")}<div class="meta">${adminFollowers} متابع</div></div>
+        <div>${renderUserTrigger(DEVELOPER_NAME, DEVELOPER_NAME, DEVELOPER_EMAIL, "", isAdmin(), "avatar-sm")}<div class="meta">${esc(t("followersCount", { n: adminFollowers }))}</div></div>
         <div>${isAdmin() ? "" : renderFollowBtn(DEVELOPER_NAME, DEVELOPER_EMAIL, "")}</div>
       `;
       document.getElementById("drawerAdRevenueCard").style.display = isAdmin() ? "block" : "none";
     }
 
-    /* Cloud Sync Helpers */
     async function syncStoriesFromCloud() {
       const now = Date.now();
       let list = safeParseJson(STORIES_KEY, []);
@@ -1519,12 +1604,12 @@
         if (!error && Array.isArray(data)) {
           list = data.map(row => ({
             id: String(row.id),
-            author: row.author || "معلن",
+            author: row.author || "",
             text: row.text || "",
             mediaUrl: row.media_url || "",
             mediaType: row.media_type || "image",
             planKey: row.plan_key || "1d",
-            planLabel: row.plan_label || "باقة 1 يوم",
+            planLabel: row.plan_label || "",
             planPrice: Number(row.plan_price || 1),
             createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
             expiresAt: Number(row.expires_at || 0),
@@ -1541,16 +1626,9 @@
       saveJson(STORIES_KEY, syncedStoriesCache);
       try {
         await db.from("stories").upsert([{
-          id: story.id,
-          author: story.author,
-          text: story.text,
-          media_url: story.mediaUrl || "",
-          media_type: story.mediaType || "image",
-          plan_key: story.planKey,
-          plan_label: story.planLabel,
-          plan_price: story.planPrice,
-          expires_at: story.expiresAt,
-          owner_key: story.ownerKey,
+          id: story.id, author: story.author, text: story.text, media_url: story.mediaUrl || "",
+          media_type: story.mediaType || "image", plan_key: story.planKey, plan_label: story.planLabel,
+          plan_price: story.planPrice, expires_at: story.expiresAt, owner_key: story.ownerKey,
           created_at: new Date(story.createdAt).toISOString()
         }]);
       } catch (_) {}
@@ -1571,11 +1649,8 @@
           data.forEach(r => {
             if (r.email && r.verified === true && Number(r.expires_at) > now) {
               next[String(r.email).toLowerCase()] = {
-                planKey: r.plan_key,
-                planLabel: r.plan_label,
-                price: Number(r.price || 0),
-                expiresAt: Number(r.expires_at),
-                verified: true
+                planKey: r.plan_key, planLabel: r.plan_label, price: Number(r.price || 0),
+                expiresAt: Number(r.expires_at), verified: true
               };
             }
           });
@@ -1591,11 +1666,8 @@
         const { data, error } = await db.from("ad_revenues").select("*").order("created_at", { ascending: false });
         if (!error && Array.isArray(data)) {
           syncedRevenuesCache = data.map(r => ({
-            id: String(r.id),
-            advertiser: r.advertiser,
-            amount: Number(r.amount || 0),
-            note: r.note || "",
-            createdAt: r.created_at || new Date().toISOString()
+            id: String(r.id), advertiser: r.advertiser, amount: Number(r.amount || 0),
+            note: r.note || "", createdAt: r.created_at || new Date().toISOString()
           }));
           saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
         }
@@ -1608,16 +1680,12 @@
       saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
       try {
         await db.from("ad_revenues").insert([{
-          id: entry.id,
-          advertiser: entry.advertiser,
-          amount: entry.amount,
-          note: entry.note,
-          created_at: entry.createdAt
+          id: entry.id, advertiser: entry.advertiser, amount: entry.amount,
+          note: entry.note, created_at: entry.createdAt
         }]);
       } catch (_) {}
     }
 
-    /* Advertisers Story Plans + Admin-Only Open Publishing */
     function getValidStories() {
       const now = Date.now();
       syncedStoriesCache = (syncedStoriesCache || []).filter(s => s && Number(s.expiresAt) > now);
@@ -1628,8 +1696,11 @@
       const d = Math.floor(rem / 86400000);
       const h = Math.floor((rem % 86400000) / 3600000);
       const m = Math.floor((rem % 3600000) / 60000);
-      if (d > 0) return `باقي ${d}ي ${h}س`;
-      return h > 0 ? `باقي ${h}س` : `باقي ${m}د`;
+      if (d > 0) return t("remDayHr", { d, h });
+      return h > 0 ? t("remHr", { h }) : t("remMin", { m });
+    }
+    function getPlanLabel(planKey) {
+      return t(STORY_PLANS[planKey]?.key || "plan1d");
     }
     function renderStoriesStrip() {
       const stories = getValidStories();
@@ -1637,17 +1708,18 @@
         <div class="story-card create-story" id="storyActionCard">
           <div style="flex:1;background:var(--gold-bg);margin:-8px -8px 0;display:flex;align-items:center;justify-content:center;font-size:1.75rem">📢</div>
           <div class="story-plus">＋</div>
-          <div class="story-create-bottom">باقات المعلنين</div>
+          <div class="story-create-bottom">${esc(t("storiesCardLabel"))}</div>
         </div>`;
       const cards = stories.map(s => {
         const isVid = s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl || "");
         const okMedia = /^https?:\/\//i.test(s.mediaUrl || "") || /^data:(image|video)\//i.test(s.mediaUrl || "");
+        const planText = getPlanLabel(s.planKey);
         return `
           <div class="story-card open-story-viewer" data-sid="${esc(s.id)}">
             ${okMedia ? (isVid
               ? `<video src="${esc(s.mediaUrl)}" class="story-bg" muted playsinline preload="metadata"></video>`
               : `<img src="${esc(s.mediaUrl)}" alt="" class="story-bg" />`) : ""}
-            <span class="story-ttl-badge">${isVid ? "🎬 " : ""}${esc(s.planLabel || "معلن")} • ${esc(fmtStoryRemaining(s.expiresAt))}</span>
+            <span class="story-ttl-badge">${isVid ? "🎬 " : ""}${esc(planText)} • ${esc(fmtStoryRemaining(s.expiresAt))}</span>
             <div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 36))}</div>
           </div>`;
       });
@@ -1659,6 +1731,7 @@
 
     function syncStoryPlanUI() {
       const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
+      const planLabel = getPlanLabel(selectedStoryPlanKey);
       document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.plan === selectedStoryPlanKey);
       });
@@ -1667,9 +1740,9 @@
       const badgeWrap = document.getElementById("activePassBadgeWrap");
 
       if (isAdmin()) {
-        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ حساب الإدارة الموثق — نشر مفتوح</div>`;
+        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ ${esc(t("officialAdmin"))}</div>`;
       } else if (pass && pass.verified === true) {
-        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ باقة مؤكدة: ${esc(pass.planLabel)} (${esc(fmtStoryRemaining(pass.expiresAt))})</div>`;
+        badgeWrap.innerHTML = `<div class="pass-active-chip">✓ ${esc(getPlanLabel(pass.planKey))} (${esc(fmtStoryRemaining(pass.expiresAt))})</div>`;
       } else {
         badgeWrap.innerHTML = "";
       }
@@ -1679,17 +1752,13 @@
       const subBtn = document.getElementById("storySubmitBtn");
       subBtn.disabled = isPaymentLoading ? true : !allowed;
       subBtn.textContent = isAdmin()
-        ? `نشر القصة مجاناً (حساب الإدارة - ${plan.label})`
-        : (allowed
-          ? `نشر القصة (${plan.label} - ${plan.price}$)`
-          : `ادفع ${plan.price}$ عبر بوابة مؤكدة لفتح النشر`);
+        ? t("storySubmitAdmin", { plan: planLabel })
+        : (allowed ? t("storySubmitPaid", { plan: planLabel, p: plan.price }) : t("storySubmitPay", { p: plan.price }));
 
       const payBtn = document.getElementById("instantEmailPayBtn");
       payBtn.disabled = isPaymentLoading;
       payBtn.classList.toggle("btn-admin-open", isAdmin());
-      payBtn.textContent = isPaymentLoading
-        ? "جاري التحميل..."
-        : (isAdmin() ? "فتح نموذج النشر الآن ✓" : `دفع ${plan.price}$ عبر الإيميل`);
+      payBtn.textContent = isPaymentLoading ? "..." : (isAdmin() ? t("payOpenBtn") : t("payEmailBtn", { p: plan.price }));
       if (emailInp && isAdmin() && !emailInp.value) emailInp.value = DEVELOPER_EMAIL;
     }
 
@@ -1697,11 +1766,8 @@
       toggleDrawer(false);
       if (presetPlanKey && STORY_PLANS[presetPlanKey]) selectedStoryPlanKey = presetPlanKey;
       const emailInp = document.getElementById("payerEmailInp");
-      if (isAdmin()) {
-        emailInp.value = DEVELOPER_EMAIL;
-      } else if (!emailInp.value && currentUser?.email) {
-        emailInp.value = currentUser.email;
-      }
+      if (isAdmin()) emailInp.value = DEVELOPER_EMAIL;
+      else if (!emailInp.value && currentUser?.email) emailInp.value = currentUser.email;
       document.getElementById("paymentStatusMsg").textContent = "";
       document.getElementById("storyStatus").textContent = "";
       syncStoryPlanUI();
@@ -1709,94 +1775,53 @@
     }
 
     document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(btn => {
-      btn.onclick = () => {
-        if (isPaymentLoading) return;
-        selectedStoryPlanKey = btn.dataset.plan;
-        syncStoryPlanUI();
-      };
+      btn.onclick = () => { if (!isPaymentLoading) { selectedStoryPlanKey = btn.dataset.plan; syncStoryPlanUI(); } };
     });
-
     document.getElementById("payerEmailInp").oninput = syncStoryPlanUI;
 
     document.getElementById("instantEmailPayBtn").onclick = async () => {
       if (isPaymentLoading) return;
       const emailInp = document.getElementById("payerEmailInp");
       const msg = document.getElementById("paymentStatusMsg");
-
       if (isAdmin()) {
-        msg.textContent = "تم فتح النشر لحساب الإدارة. أكمل النموذج بالأسفل واضغط نشر القصة.";
+        msg.textContent = t("payOpenBtn");
         msg.className = "status-msg ok";
         syncStoryPlanUI();
-        const authorInp = document.getElementById("storyAuthorInp");
-        authorInp?.scrollIntoView({ behavior: "smooth", block: "center" });
-        authorInp?.focus();
+        document.getElementById("storyAuthorInp")?.focus();
         return;
       }
-
       const em = emailInp.value.trim().toLowerCase();
-      if (!em || !em.includes("@")) {
-        msg.textContent = "اختر أو أدخل حساب جيميل صحيحاً للمتابعة.";
-        msg.className = "status-msg err";
-        return;
-      }
-
-      isPaymentLoading = true;
-      syncStoryPlanUI();
-      msg.textContent = `جاري التحميل... التحقق من حساب ${em} والرصيد.`;
-      msg.className = "status-msg";
-
-      await new Promise((r) => setTimeout(r, 1200));
-
-      const hasVerifiedGatewayBalance = false;
-
-      isPaymentLoading = false;
-      syncStoryPlanUI();
-
-      if (!hasVerifiedGatewayBalance) {
-        msg.textContent = "ليس لديك رصيد كافي للأشتراك. لم يتم خصم أي مبلغ ولم تُفتح الباقة.";
-        msg.className = "status-msg err";
-      }
+      if (!em || !em.includes("@")) { msg.textContent = "Invalid email"; msg.className = "status-msg err"; return; }
+      isPaymentLoading = true; syncStoryPlanUI();
+      await new Promise((r) => setTimeout(r, 900));
+      isPaymentLoading = false; syncStoryPlanUI();
+      msg.textContent = "Insufficient balance / gateway verification required.";
+      msg.className = "status-msg err";
     };
 
     document.getElementById("drawerOpenStoryBtn").onclick = () => openStoryModal();
-    document.getElementById("closeStoryModalBtn").onclick = () => {
-      if (!isPaymentLoading) storyModal.classList.remove("open");
-    };
+    document.getElementById("closeStoryModalBtn").onclick = () => { if (!isPaymentLoading) storyModal.classList.remove("open"); };
 
     document.getElementById("storyMediaFile").onchange = (e) => {
       if (!isAdvertiser()) { e.target.value = ""; return; }
       const f = e.target.files?.[0];
       const imgPrev = document.getElementById("storyImgPreview");
       const vidPrev = document.getElementById("storyVideoPreview");
-      if (!f) {
-        storyMediaDataUrl = ""; storyMediaType = "";
-        imgPrev.style.display = "none"; vidPrev.style.display = "none";
-        return;
-      }
+      if (!f) { storyMediaDataUrl = ""; storyMediaType = ""; imgPrev.style.display = "none"; vidPrev.style.display = "none"; return; }
       const isVid = f.type.startsWith("video/");
       storyMediaType = isVid ? "video" : "image";
       const r = new FileReader();
       r.onload = () => {
         storyMediaDataUrl = r.result;
-        if (isVid) {
-          imgPrev.style.display = "none";
-          vidPrev.src = r.result; vidPrev.style.display = "block";
-        } else {
-          vidPrev.style.display = "none";
-          imgPrev.src = r.result; imgPrev.style.display = "block";
-        }
+        if (isVid) { imgPrev.style.display = "none"; vidPrev.src = r.result; vidPrev.style.display = "block"; }
+        else { vidPrev.style.display = "none"; imgPrev.src = r.result; imgPrev.style.display = "block"; }
       };
       r.readAsDataURL(f);
     };
 
     document.getElementById("storyForm").onsubmit = async (e) => {
       e.preventDefault();
-      if (!isAdvertiser()) {
-        const st = document.getElementById("storyStatus");
-        st.textContent = "ليس لديك رصيد كافي للأشتراك. النشر المفتوح متاح لحساب الإدارة فقط.";
-        st.className = "status-msg err";
-        return;
-      }
+      if (!isAdvertiser()) return;
       const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
       const author = document.getElementById("storyAuthorInp").value.trim();
       const text = document.getElementById("storyTextInp").value.trim();
@@ -1804,89 +1829,55 @@
       if (!chk.safe) { alert(chk.reason); return; }
       const now = Date.now();
       const story = {
-        id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
-        author,
-        text,
-        mediaUrl: storyMediaDataUrl,
-        mediaType: storyMediaType || "image",
-        planKey: selectedStoryPlanKey,
-        planLabel: isAdmin() ? `${plan.label} (الإدارة)` : plan.label,
-        planPrice: isAdmin() ? 0 : plan.price,
-        createdAt: now,
-        expiresAt: now + plan.days * 86400000,
-        ownerKey: getMyAccountKey()
+        id: `${now}-${Math.random().toString(36).slice(2, 6)}`, author, text,
+        mediaUrl: storyMediaDataUrl, mediaType: storyMediaType || "image",
+        planKey: selectedStoryPlanKey, planLabel: getPlanLabel(selectedStoryPlanKey),
+        planPrice: isAdmin() ? 0 : plan.price, createdAt: now,
+        expiresAt: now + plan.days * 86400000, ownerKey: getMyAccountKey()
       };
       await saveStoryToCloud(story);
-      e.target.reset();
-      storyMediaDataUrl = ""; storyMediaType = "";
+      e.target.reset(); storyMediaDataUrl = ""; storyMediaType = "";
       document.getElementById("storyImgPreview").style.display = "none";
       document.getElementById("storyVideoPreview").style.display = "none";
-      storyModal.classList.remove("open");
-      renderStoriesStrip();
+      storyModal.classList.remove("open"); renderStoriesStrip();
     };
 
     function openStoryViewer(sid) {
       const s = getValidStories().find(x => String(x.id) === String(sid));
       if (!s) { renderStoriesStrip(); return; }
-      document.getElementById("storyViewerTitle").textContent = `قصة معلن: ${s.author}`;
-      document.getElementById("storyViewerMeta").textContent = `${s.planLabel || "معلن"} (${s.planPrice || 0}$) • ${fmtStoryRemaining(s.expiresAt)}`;
+      document.getElementById("storyViewerTitle").textContent = s.author;
+      document.getElementById("storyViewerMeta").textContent = `${getPlanLabel(s.planKey)} (${s.planPrice || 0}$) • ${fmtStoryRemaining(s.expiresAt)}`;
       const img = document.getElementById("storyViewerImg");
       const vid = document.getElementById("storyViewerVideo");
       vid.pause();
-      if (s.mediaUrl && (s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl))) {
-        img.style.display = "none";
-        vid.src = s.mediaUrl; vid.style.display = "block";
-      } else if (s.mediaUrl) {
-        vid.style.display = "none";
-        img.src = s.mediaUrl; img.style.display = "block";
-      } else {
-        img.style.display = "none"; vid.style.display = "none";
-      }
+      if (s.mediaUrl && (s.mediaType === "video" || /^data:video\//i.test(s.mediaUrl))) { img.style.display = "none"; vid.src = s.mediaUrl; vid.style.display = "block"; }
+      else if (s.mediaUrl) { vid.style.display = "none"; img.src = s.mediaUrl; img.style.display = "block"; }
+      else { img.style.display = "none"; vid.style.display = "none"; }
       document.getElementById("storyViewerText").textContent = s.text;
       const canDel = isAdmin() || s.ownerKey === getMyAccountKey();
-      const actions = [
-        `<button type="button" class="btn-gold btn-sm" id="viewerOpenPlansBtn">اختيار باقة / نشر قصة</button>`
-      ];
-      if (canDel) {
-        actions.push(`<button type="button" class="btn-red btn-sm" id="deleteThisStoryBtn" data-sid="${esc(s.id)}">حذف القصة الآن</button>`);
-      }
+      const actions = [`<button type="button" class="btn-gold btn-sm" id="viewerOpenPlansBtn">${esc(t("storiesCardLabel"))}</button>`];
+      if (canDel) actions.push(`<button type="button" class="btn-red btn-sm" id="deleteThisStoryBtn" data-sid="${esc(s.id)}">${esc(t("delete"))}</button>`);
       document.getElementById("storyViewerActions").innerHTML = actions.join("");
       document.getElementById("storyViewerModal").classList.add("open");
     }
-    document.getElementById("closeStoryViewerBtn").onclick = () => {
-      document.getElementById("storyViewerVideo").pause();
-      document.getElementById("storyViewerModal").classList.remove("open");
-    };
+    document.getElementById("closeStoryViewerBtn").onclick = () => { document.getElementById("storyViewerVideo").pause(); document.getElementById("storyViewerModal").classList.remove("open"); };
     document.getElementById("storyViewerActions").onclick = async (e) => {
-      const planBtn = e.target.closest("#viewerOpenPlansBtn");
-      if (planBtn) {
-        document.getElementById("storyViewerVideo").pause();
-        document.getElementById("storyViewerModal").classList.remove("open");
-        openStoryModal();
-        return;
-      }
+      if (e.target.closest("#viewerOpenPlansBtn")) { document.getElementById("storyViewerVideo").pause(); document.getElementById("storyViewerModal").classList.remove("open"); openStoryModal(); return; }
       const b = e.target.closest("#deleteThisStoryBtn"); if (!b) return;
       document.getElementById("storyViewerVideo").pause();
       await deleteStoryFromCloud(b.dataset.sid);
-      document.getElementById("storyViewerModal").classList.remove("open");
-      renderStoriesStrip();
+      document.getElementById("storyViewerModal").classList.remove("open"); renderStoriesStrip();
     };
 
-    /* Admin-Only Ad Revenues List */
     const adRevenueModal = document.getElementById("adRevenueModal");
-    function getAdRevenues() {
-      return Array.isArray(syncedRevenuesCache) ? syncedRevenuesCache : [];
-    }
+    function getAdRevenues() { return Array.isArray(syncedRevenuesCache) ? syncedRevenuesCache : []; }
     function renderAdRevenueModal() {
       if (!isAdmin()) { adRevenueModal.classList.remove("open"); return; }
       const list = getAdRevenues();
       const total = list.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       document.getElementById("adRevenueTotalAmount").textContent = `${total.toLocaleString("en-US")} $`;
       const box = document.getElementById("adRevenueList");
-      if (!list.length) {
-        box.innerHTML = '<div class="empty-box">لا توجد إيرادات إعلانية مسجلة بعد.</div>';
-        return;
-      }
+      if (!list.length) { box.innerHTML = `<div class="empty-box">${esc(t("noPostsYet"))}</div>`; return; }
       box.innerHTML = list.map(r => `
         <div class="list-item-row">
           <div>
@@ -1894,59 +1885,50 @@
             ${r.note ? `<div class="meta">${esc(r.note)}</div>` : ""}
             <div class="meta">${esc(fmtShortTime(r.createdAt))}</div>
           </div>
-          <button type="button" class="btn-red btn-sm del-rev-btn" data-rid="${esc(r.id)}">حذف</button>
+          <button type="button" class="btn-red btn-sm del-rev-btn" data-rid="${esc(r.id)}">${esc(t("delete"))}</button>
         </div>
       `).join("");
     }
     async function openAdRevenueModal() {
       if (!isAdmin()) return;
-      toggleDrawer(false);
-      await syncRevenuesFromCloud();
-      renderAdRevenueModal();
-      adRevenueModal.classList.add("open");
+      toggleDrawer(false); await syncRevenuesFromCloud(); renderAdRevenueModal(); adRevenueModal.classList.add("open");
     }
     document.getElementById("drawerOpenAdRevenueBtn").onclick = openAdRevenueModal;
     document.getElementById("ribbonAdRevenueBtn").onclick = openAdRevenueModal;
     document.getElementById("closeAdRevenueModalBtn").onclick = () => adRevenueModal.classList.remove("open");
     document.getElementById("addAdRevenueForm").onsubmit = async (e) => {
-      e.preventDefault();
-      if (!isAdmin()) return;
+      e.preventDefault(); if (!isAdmin()) return;
       const advertiser = document.getElementById("revAdvertiserInp").value.trim();
       const amount = Number(document.getElementById("revAmountInp").value);
       const note = document.getElementById("revNoteInp").value.trim();
       if (!advertiser || !(amount > 0)) return;
       await addRevenueRecord({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, advertiser, amount, note, createdAt: new Date().toISOString() });
-      e.target.reset();
-      renderAdRevenueModal();
+      e.target.reset(); renderAdRevenueModal();
     };
     document.getElementById("adRevenueList").onclick = async (e) => {
-      const btn = e.target.closest(".del-rev-btn");
-      if (!btn || !isAdmin()) return;
+      const btn = e.target.closest(".del-rev-btn"); if (!btn || !isAdmin()) return;
       syncedRevenuesCache = syncedRevenuesCache.filter(r => String(r.id) !== String(btn.dataset.rid));
       saveJson(AD_REVENUES_KEY, syncedRevenuesCache);
       try { await db.from("ad_revenues").delete().eq("id", btn.dataset.rid); } catch (_) {}
       renderAdRevenueModal();
     };
 
-    /* Open In-App Admin Message / Bug Modal */
     const reportBugModal = document.getElementById("reportBugModal");
     const bugImageInput = document.getElementById("bugImageInput");
     const bugImagePreview = document.getElementById("bugImagePreview");
     let bugImageDataUrl = "";
 
-    function openAdminMessageModal(modeTitle = "الإبلاغ عن مشكلة أو خطأ", presetText = "") {
+    function openAdminMessageModal(modeKey = "reportBug", presetText = "") {
       toggleDrawer(false);
-      document.getElementById("bugModalHeading").textContent = modeTitle;
+      document.getElementById("bugModalHeading").textContent = t(modeKey);
       const me = currentUser?.email || getCurrentActorName(document.getElementById("itemAuthorName")?.value || "");
-      document.getElementById("bugReporterName").value = me === "عضو في السوق" ? "" : me;
+      document.getElementById("bugReporterName").value = me === t("memberFallback") ? "" : me;
       document.getElementById("bugDetails").value = presetText;
-      const st = document.getElementById("bugReportStatus");
-      st.textContent = "";
-      st.className = "status-msg";
+      const st = document.getElementById("bugReportStatus"); st.textContent = ""; st.className = "status-msg";
       reportBugModal.classList.add("open");
     }
 
-    document.getElementById("drawerReportBugBtn").onclick = () => openAdminMessageModal("الإبلاغ عن مشكلة أو خطأ");
+    document.getElementById("drawerReportBugBtn").onclick = () => openAdminMessageModal("reportBug");
     document.getElementById("closeReportBugModalBtn").onclick = () => reportBugModal.classList.remove("open");
     bugImageInput.onchange = () => {
       const f = bugImageInput.files?.[0];
@@ -1957,30 +1939,29 @@
     };
     document.getElementById("reportBugForm").onsubmit = (e) => {
       e.preventDefault();
-      const sender = document.getElementById("bugReporterName").value.trim() || "مستخدم";
+      const sender = document.getElementById("bugReporterName").value.trim() || t("memberFallback");
       const details = document.getElementById("bugDetails").value.trim();
       if (!details) return;
       const reports = safeParseJson(BUG_REPORTS_KEY, []);
       reports.unshift({ from: sender, to: DEVELOPER_EMAIL, details, hasImage: !!bugImageDataUrl, ts: new Date().toISOString() });
       saveJson(BUG_REPORTS_KEY, reports.slice(0, 50));
-      pushNotificationForAccount(DEVELOPER_KEY, `رسالة/بلاغ من ${sender} إلى ${DEVELOPER_EMAIL}: ${details.slice(0, 80)}`);
+      pushNotificationForAccount(DEVELOPER_KEY, `${sender}: ${details.slice(0, 80)}`);
       const mailto = document.getElementById("bugModalMailtoLink");
-      mailto.href = `mailto:${DEVELOPER_EMAIL}?subject=${encodeURIComponent(`رسالة من ${sender}`)}&body=${encodeURIComponent(`من: ${sender}\nإلى: ${DEVELOPER_EMAIL}\n\n${details}`)}`;
+      mailto.href = `mailto:${DEVELOPER_EMAIL}?subject=${encodeURIComponent(sender)}&body=${encodeURIComponent(details)}`;
       const statusEl = document.getElementById("bugReportStatus");
-      statusEl.textContent = `تم حفظ الرسالة (من: ${sender} → إلى: ${DEVELOPER_EMAIL}) وإرسال إشعار للإدارة بنجاح.`;
+      statusEl.textContent = `✓ ${DEVELOPER_EMAIL}`;
       statusEl.className = "status-msg ok";
     };
 
-    document.getElementById("drawerAdminMailLink").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
-    document.getElementById("drawerAdminContactBtn").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
-    document.getElementById("adminBadgeMailTrigger").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
-    document.getElementById("settingsAdminMailBtn").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
-    document.getElementById("profileContactAdminBtn").onclick = () => openAdminMessageModal("إرسال رسالة إلى الإدارة");
+    document.getElementById("drawerAdminMailLink").onclick = () => openAdminMessageModal("sendMsgAdmin");
+    document.getElementById("drawerAdminContactBtn").onclick = () => openAdminMessageModal("sendMsgAdmin");
+    document.getElementById("adminBadgeMailTrigger").onclick = () => openAdminMessageModal("sendMsgAdmin");
+    document.getElementById("settingsAdminMailBtn").onclick = () => openAdminMessageModal("sendMsgAdmin");
+    document.getElementById("profileContactAdminBtn").onclick = () => openAdminMessageModal("sendMsgAdmin");
 
     const extractPhone = (p) => p.contact_phone || (String(p.description || "").match(/رقم التواصل:\s*([^\n]+)/)?.[1]?.trim() || "");
     const cleanDesc = (d) => String(d || "").replace(/\n?رقم التواصل:\s*[^\n]+/g, "").trim();
 
-    /* Activity Modal */
     const activityModal = document.getElementById("activityModal");
     const activityModalTitle = document.getElementById("activityModalTitle");
     const activityUserFilterWrap = document.getElementById("activityUserFilterWrap");
@@ -1989,33 +1970,28 @@
 
     function renderCommentsForSelectedUser(userKey) {
       const items = userCommentsByAccount[userKey]?.items || [];
-      if (!items.length) { activityModalBody.innerHTML = '<div class="empty-box">لا توجد تعليقات محفوظة لهذا المستخدم.</div>'; return; }
+      if (!items.length) { activityModalBody.innerHTML = `<div class="empty-box">${esc(t("noComments"))}</div>`; return; }
       activityModalBody.innerHTML = items.map(it => `
         <div class="list-item-row" style="display:block">
           <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-            <strong>على منشور: ${esc(it.postTitle)}</strong>
+            <strong>${esc(it.postTitle)}</strong>
             <span class="meta">${esc(fmtShortTime(it.ts))}</span>
           </div>
-          <div class="meta" style="margin:2px 0 6px">صاحب المنشور: ${esc(it.postAuthor)}</div>
+          <div class="meta" style="margin:2px 0 6px">${esc(it.postAuthor)}</div>
           <div style="font-size:.92rem">${esc(it.body)}</div>
-          ${it.postId ? `<div style="margin-top:6px"><button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(it.postId)}">فتح التعليقات</button></div>` : ""}
+          ${it.postId ? `<div style="margin-top:6px"><button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(it.postId)}">${esc(t("commentTab"))}</button></div>` : ""}
         </div>
       `).join("");
     }
 
     function openActivityCommentsModal() {
-      syncCommentsFromServer();
-      toggleDrawer(false);
+      syncCommentsFromServer(); toggleDrawer(false);
       const meKey = getMyAccountKey();
       const keys = Object.keys(userCommentsByAccount).filter(k => (userCommentsByAccount[k]?.items || []).length > 0);
       if (!keys.includes(meKey)) keys.unshift(meKey);
-      activityModalTitle.textContent = "تعليقاتي وسجل التعليقات";
+      activityModalTitle.textContent = t("myComments");
       activityUserFilterWrap.style.display = "block";
-      activityUserSelect.innerHTML = keys.map(k => {
-        const count = (userCommentsByAccount[k]?.items || []).length;
-        const label = k === meKey ? `تعليقاتي (${count})` : `${userCommentsByAccount[k]?.name || k} (${count})`;
-        return `<option value="${esc(k)}">${esc(label)}</option>`;
-      }).join("");
+      activityUserSelect.innerHTML = keys.map(k => `<option value="${esc(k)}">${esc(userCommentsByAccount[k]?.name || k)} (${(userCommentsByAccount[k]?.items || []).length})</option>`).join("");
       activityUserSelect.value = keys.includes(meKey) ? meKey : (keys[0] || "");
       renderCommentsForSelectedUser(activityUserSelect.value);
       activityModal.classList.add("open");
@@ -2023,12 +1999,12 @@
 
     function openActivityLikesModal() {
       toggleDrawer(false);
-      activityModalTitle.textContent = "المنشورات التي أعجبك بها";
+      activityModalTitle.textContent = t("likes");
       activityUserFilterWrap.style.display = "none";
       const likedPosts = allPosts.filter(p => likedIds.has(String(p.id)));
       activityModalBody.innerHTML = likedPosts.length
-        ? likedPosts.map(p => `<div class="list-item-row"><div><strong>${esc(p.title)}</strong><div class="meta">${esc(String(p.price))} $ • ${esc(getSafeDisplayName(p.author_name, "عضو في السوق", p.author_email, p.user_id))}</div></div><button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(p.id)}">عرض</button></div>`).join("")
-        : '<div class="empty-box">لم تقم بالإعجاب بأي منشور بعد.</div>';
+        ? likedPosts.map(p => `<div class="list-item-row"><div><strong>${esc(p.title)}</strong><div class="meta">${esc(String(p.price))} $</div></div><button type="button" class="btn-soft btn-sm open-cmt-from-activity" data-pid="${esc(p.id)}">${esc(t("commentTab"))}</button></div>`).join("")
+        : `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
       activityModal.classList.add("open");
     }
 
@@ -2056,14 +2032,14 @@
     function renderNotifsPage() {
       const list = getMyNotifications();
       const box = document.getElementById("notifsPageList");
-      if (!list.length) { box.innerHTML = '<div class="empty-box">لا توجد إشعارات جديدة حالياً.</div>'; return; }
+      if (!list.length) { box.innerHTML = `<div class="empty-box">${esc(t("noNotifs"))}</div>`; return; }
       box.innerHTML = list.map(n => `
         <div class="notif-page-item ${n.read ? "" : "unread"}" data-nid="${esc(n.id)}" data-pid="${esc(n.postId || "")}">
           <div style="display:flex;align-items:center;gap:12px">
             <span class="notif-badge-icon">🔔</span>
             <div>
               <div style="font-weight:800;font-size:.94rem">${esc(n.text)}</div>
-              <div class="meta" style="color:var(--fb);font-weight:700">منذ ${esc(fmtShortTime(new Date(n.ts).toISOString()))}</div>
+              <div class="meta" style="color:var(--fb);font-weight:700">${esc(fmtShortTime(new Date(n.ts).toISOString()))}</div>
             </div>
           </div>
         </div>
@@ -2095,8 +2071,8 @@
         <article class="fb-card">
           <div class="post-header">
             <div>
-              <div>${renderUserTrigger(p.author_name, "عضو في السوق", p.author_email, p.user_id)}</div>
-              <div class="meta">${fCount} متابع • ${esc(fmtShortTime(p.created_at))}</div>
+              <div>${renderUserTrigger(p.author_name, t("memberFallback"), p.author_email, p.user_id)}</div>
+              <div class="meta">${esc(t("followersCount", { n: fCount }))} • ${esc(fmtShortTime(p.created_at))}</div>
             </div>
             <div style="display:flex;align-items:center;gap:6px">
               <span class="price-pill">${esc(String(p.price))} $</span>
@@ -2110,8 +2086,8 @@
           <div class="counts-bar">
             <div class="counts-right"><span class="like-badge-icon">${REACTACTION_ICON(myReact)}</span><span>${likes}</span></div>
             <div class="counts-left">
-              <button type="button" class="link-stat open-cmt-sheet-btn" data-pid="${esc(p.id)}">${cmts.length} تعليق</button>
-              <button type="button" class="link-stat contact-post-btn" data-pid="${esc(p.id)}">طلب المنتج</button>
+              <button type="button" class="link-stat open-cmt-sheet-btn" data-pid="${esc(p.id)}">${esc(t("commentsCount", { n: cmts.length }))}</button>
+              <button type="button" class="link-stat contact-post-btn" data-pid="${esc(p.id)}">${esc(t("orderProduct"))}</button>
             </div>
           </div>
           <div class="fb-actions-row">
@@ -2123,12 +2099,12 @@
                 <button type="button" class="react-pick-btn" data-id="${esc(p.id)}" data-likes="${likes}" data-react="wow">😮</button>
                 <button type="button" class="react-pick-btn" data-id="${esc(p.id)}" data-likes="${likes}" data-react="sad">😢</button>
               </div>
-              <button type="button" class="fb-act-btn like-btn ${myReact ? "liked" : ""}" style="width:100%" data-id="${esc(p.id)}" data-likes="${likes}" data-react="${myReact || "like"}">${REACTACTION_ICON(myReact)} ${myReact ? "أعجبني" : "إعجاب"}</button>
+              <button type="button" class="fb-act-btn like-btn ${myReact ? "liked" : ""}" style="width:100%" data-id="${esc(p.id)}" data-likes="${likes}" data-react="${myReact || "like"}">${REACTACTION_ICON(myReact)} ${esc(myReact ? t("likedBtn") : t("likeBtn"))}</button>
             </div>
-            <button type="button" class="fb-act-btn open-cmt-sheet-btn" data-pid="${esc(p.id)}">💬 تعليق</button>
-            <button type="button" class="fb-act-btn contact-post-btn" data-pid="${esc(p.id)}">✉️ تواصل</button>
+            <button type="button" class="fb-act-btn open-cmt-sheet-btn" data-pid="${esc(p.id)}">${esc(t("commentTab"))}</button>
+            <button type="button" class="fb-act-btn contact-post-btn" data-pid="${esc(p.id)}">${esc(t("contactTab"))}</button>
           </div>
-          ${showDelete ? `<div class="secondary-post-bar"><button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">حذف منشوري</button></div>` : ""}
+          ${showDelete ? `<div class="secondary-post-bar"><button type="button" class="btn-red btn-sm del-post" data-pid="${esc(p.id)}" data-ptitle="${esc(p.title)}">${esc(t("deleteMyPost"))}</button></div>` : ""}
         </article>`;
     }
 
@@ -2144,20 +2120,20 @@
       document.getElementById("profileTopTitle").textContent = meName;
       document.getElementById("profileBigAvatar").innerHTML = avatarSrc ? `<img src="${esc(avatarSrc)}" alt="" />` : esc(meName.charAt(0) || "م");
       document.getElementById("profileBigNameRow").innerHTML = renderNameWithBadge(meName, isAdmin());
-      document.getElementById("profileBigStats").textContent = `المتابعون: ${followersCount} • أتابع: ${followingCount} • منشوراتي: ${mine.length}`;
+      document.getElementById("profileBigStats").textContent = t("profileStats", { f: followersCount, g: followingCount, p: mine.length });
 
       const box = document.getElementById("profileTabContent");
       if (profileSubTab === "photos") {
         const photos = mine.filter(p => /^https?:\/\//i.test(p.image_url || "") || /^data:image\//i.test(p.image_url || ""));
-        box.innerHTML = photos.length ? `<div class="grid2">${photos.map(p => `<img src="${esc(p.image_url)}" alt="" style="width:100%;height:190px;object-fit:cover;border-radius:10px" />`).join("")}</div>` : '<div class="empty-box">لا توجد صور في منشوراتك.</div>';
+        box.innerHTML = photos.length ? `<div class="grid2">${photos.map(p => `<img src="${esc(p.image_url)}" alt="" style="width:100%;height:190px;object-fit:cover;border-radius:10px" />`).join("")}</div>` : `<div class="empty-box">${esc(t("noPhotos"))}</div>`;
         return;
       }
       if (profileSubTab === "blocks") {
         const blocked = userBlocksMap[meKey] || [];
-        box.innerHTML = blocked.length ? blocked.map(b => `<div class="list-item-row"><strong>${esc(b.name)}</strong><button type="button" class="btn-green btn-sm unban-peer-btn" data-pkey="${esc(b.key)}">فك الحظر</button></div>`).join("") : '<div class="empty-box">لا توجد حسابات محظورة.</div>';
+        box.innerHTML = blocked.length ? blocked.map(b => `<div class="list-item-row"><strong>${esc(b.name)}</strong><button type="button" class="btn-green btn-sm unban-peer-btn" data-pkey="${esc(b.key)}">${esc(t("unblock"))}</button></div>`).join("") : `<div class="empty-box">${esc(t("noBlocks"))}</div>`;
         return;
       }
-      box.innerHTML = mine.length ? mine.map(p => renderPostCardHtml(p, canDeletePost(p))).join("") : '<div class="empty-box">لا توجد منشورات بعد.</div>';
+      box.innerHTML = mine.length ? mine.map(p => renderPostCardHtml(p, canDeletePost(p))).join("") : `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
     }
 
     function renderPosts() {
@@ -2165,8 +2141,8 @@
       const qRaw = searchInput.value.trim(), qNorm = normalizeProfanity(qRaw);
       const list = allPosts.filter(p => !qNorm || normalizeProfanity(`${p.title} ${p.description} ${getSafeDisplayName(p.author_name, "", p.author_email, p.user_id)} ${extractPhone(p)}`).includes(qNorm));
       searchResultHint.style.display = qRaw ? "block" : "none";
-      searchResultHint.textContent = `نتائج البحث عن "${qRaw}": ${list.length} منشور`;
-      if (!list.length) { postsList.innerHTML = '<div class="fb-card empty-box">لا توجد منشورات مطابقة.</div>'; return; }
+      searchResultHint.textContent = t("searchResults", { q: qRaw, n: list.length });
+      if (!list.length) { postsList.innerHTML = `<div class="fb-card empty-box">${esc(t("noMatchingPosts"))}</div>`; return; }
       postsList.innerHTML = list.map(p => renderPostCardHtml(p, canDeletePost(p))).join("");
     }
 
@@ -2176,7 +2152,7 @@
       renderCommentsSheetContent();
       commentsSheetBg.classList.add("open");
       document.body.style.overflow = "hidden";
-      cmtSheetInput.placeholder = `تعليق باسم ${getCurrentActorName(document.getElementById("itemAuthorName")?.value || "")}...`;
+      cmtSheetInput.placeholder = t("commentPh");
     }
     function closeCommentsSheet() { commentsSheetBg.classList.remove("open"); commentsSheet.style.transform = "translateY(0)"; activeCommentPostId = null; document.body.style.overflow = ""; }
     document.getElementById("closeCmtSheetBtn").onclick = closeCommentsSheet;
@@ -2191,8 +2167,8 @@
       const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
       const cmts = commentsByPost[activeCommentPostId] || [];
       cmtSheetStats.textContent = `👍 ${post ? Number(post.likes_count || 0) : 0}`;
-      cmtSheetTitle.textContent = `${cmts.length} تعليق`;
-      if (!cmts.length) { cmtSheetBody.innerHTML = '<div class="empty-box">لا توجد تعليقات بعد.</div>'; return; }
+      cmtSheetTitle.textContent = t("commentsCount", { n: cmts.length });
+      if (!cmts.length) { cmtSheetBody.innerHTML = `<div class="empty-box">${esc(t("noComments"))}</div>`; return; }
       cmtSheetBody.innerHTML = cmts.map(c => {
         const cid = String(c.id), op = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" }, replies = repliesByComment[cid] || [], openR = openReplyBoxIds.has(cid);
         const showDel = isAdmin() || (post && canDeletePost(post)) || (currentUser?.id && String(currentUser.id) === String(c.user_id));
@@ -2201,18 +2177,18 @@
             ${renderAvatar(c.commenter_name, c.commenter_email, c.user_id, false, "avatar-sm")}
             <div class="cmt-content-wrap">
               <div class="cmt-bubble-fb">
-                <div class="cmt-author-line">${renderUserTrigger(c.commenter_name, "عضو في السوق", c.commenter_email, c.user_id)}<span class="cmt-time-short">${esc(fmtShortTime(c.created_at))}</span></div>
+                <div class="cmt-author-line">${renderUserTrigger(c.commenter_name, t("memberFallback"), c.commenter_email, c.user_id)}<span class="cmt-time-short">${esc(fmtShortTime(c.created_at))}</span></div>
                 <div class="cmt-text-fb">${esc(c.body)}</div>
               </div>
               <div class="cmt-actions-fb">
-                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "agree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="agree">أعجبني ${op.agree ? `(${op.agree})` : ""}</button>
-                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "disagree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="disagree">غير موافق ${op.disagree ? `(${op.disagree})` : ""}</button>
-                <button type="button" class="cmt-action-link toggle-reply-btn" data-cid="${esc(cid)}">رد ${replies.length ? `(${replies.length})` : ""}</button>
-                ${showDel ? `<button type="button" class="cmt-action-link del-cmt" style="color:var(--err)" data-cid="${esc(cid)}">حذف</button>` : ""}
+                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "agree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="agree">${esc(t("agree"))} ${op.agree ? `(${op.agree})` : ""}</button>
+                <button type="button" class="cmt-action-link opinion-btn ${op.mine === "disagree" ? "active" : ""}" data-cid="${esc(cid)}" data-op="disagree">${esc(t("disagree"))} ${op.disagree ? `(${op.disagree})` : ""}</button>
+                <button type="button" class="cmt-action-link toggle-reply-btn" data-cid="${esc(cid)}">${esc(t("reply"))} ${replies.length ? `(${replies.length})` : ""}</button>
+                ${showDel ? `<button type="button" class="cmt-action-link del-cmt" style="color:var(--err)" data-cid="${esc(cid)}">${esc(t("delete"))}</button>` : ""}
               </div>
               ${replies.length ? `<div class="cmt-replies-fb">${replies.map(r => `<div class="cmt-reply-item"><strong>${esc(r.author)}</strong> <span class="cmt-time-short">${esc(fmtShortTime(r.ts))}</span><div>${esc(r.body)}</div></div>`).join("")}</div>` : ""}
               <form class="reply-inline-form ${openR ? "open" : ""}" data-rform="${esc(cid)}">
-                <input type="text" name="replyBody" placeholder="اكتب رداً..." required /><button type="submit" class="btn-fb btn-sm">رد</button>
+                <input type="text" name="replyBody" placeholder="${esc(t("replyPh"))}" required /><button type="submit" class="btn-fb btn-sm">${esc(t("reply"))}</button>
               </form>
             </div>
           </div>`;
@@ -2221,11 +2197,11 @@
 
     cmtSheetBody.onclick = async (e) => {
       const opBtn = e.target.closest(".opinion-btn");
-      if (opBtn) { const cid = opBtn.dataset.cid, t = opBtn.dataset.op, cur = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" }; if (cur.mine === t) { cur[t] = Math.max(0, cur[t] - 1); cur.mine = ""; } else { if (cur.mine) cur[cur.mine] = Math.max(0, cur[cur.mine] - 1); cur[t] = (cur[t] || 0) + 1; cur.mine = t; } commentOpinions[cid] = cur; saveJson(OPINION_KEY, commentOpinions); renderCommentsSheetContent(); return; }
+      if (opBtn) { const cid = opBtn.dataset.cid, type = opBtn.dataset.op, cur = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" }; if (cur.mine === type) { cur[type] = Math.max(0, cur[type] - 1); cur.mine = ""; } else { if (cur.mine) cur[cur.mine] = Math.max(0, cur[cur.mine] - 1); cur[type] = (cur[type] || 0) + 1; cur.mine = type; } commentOpinions[cid] = cur; saveJson(OPINION_KEY, commentOpinions); renderCommentsSheetContent(); return; }
       const rBtn = e.target.closest(".toggle-reply-btn");
       if (rBtn) { const cid = rBtn.dataset.cid; openReplyBoxIds.has(cid) ? openReplyBoxIds.delete(cid) : openReplyBoxIds.add(cid); renderCommentsSheetContent(); cmtSheetBody.querySelector(`form[data-rform="${CSS.escape(cid)}"] input`)?.focus(); return; }
       const delBtn = e.target.closest(".del-cmt");
-      if (delBtn && confirm("حذف التعليق؟")) { await db.from("comments").delete().eq("id", delBtn.dataset.cid); await loadData(); renderCommentsSheetContent(); }
+      if (delBtn && confirm(t("delete") + "?")) { await db.from("comments").delete().eq("id", delBtn.dataset.cid); await loadData(); renderCommentsSheetContent(); }
     };
     cmtSheetBody.onsubmit = (e) => {
       const f = e.target.closest("[data-rform]"); if (!f) return; e.preventDefault();
@@ -2243,9 +2219,7 @@
       if (!error) {
         const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
         recordUserComment(getMyAccountKey(), actor, post, body);
-        cmtSheetInput.value = "";
-        await loadData();
-        renderCommentsSheetContent();
+        cmtSheetInput.value = ""; await loadData(); renderCommentsSheetContent();
       }
     };
 
@@ -2268,7 +2242,7 @@
           const it = allPosts.find(p => String(p.id) === id);
           if (it) {
             it.likes_count = nextCount;
-            if (!prev && !removing) pushNotificationForAccount(getPeerAccountKey(it.author_name, it.author_email, it.user_id), `قام ${getCurrentActorName(document.getElementById("itemAuthorName")?.value || "")} بالتفاعل مع منشورك "${it.title}"`, it.id);
+            if (!prev && !removing) pushNotificationForAccount(getPeerAccountKey(it.author_name, it.author_email, it.user_id), `${getCurrentActorName()} • ${it.title}`, it.id);
           }
           renderPosts();
           if (myProfilePage.classList.contains("active")) renderMyProfilePage();
@@ -2280,9 +2254,9 @@
         const post = allPosts.find(p => String(p.id) === String(contactBtn.dataset.pid));
         if (post) {
           activeProduct = post;
-          document.getElementById("modalTitle").textContent = `طلب: ${post.title} (${post.price}$)`;
-          document.getElementById("modalSellerInfo").textContent = `العارض: ${getSafeDisplayName(post.author_name, "عضو في السوق", post.author_email, post.user_id)}`;
-          document.getElementById("buyerMsg").value = `مرحباً، بدي "${post.title}" بسعر ${post.price}$`;
+          document.getElementById("modalTitle").textContent = t("modalOrderTitle", { title: post.title, price: post.price });
+          document.getElementById("modalSellerInfo").textContent = t("modalSeller", { name: getSafeDisplayName(post.author_name, t("memberFallback"), post.author_email, post.user_id) });
+          document.getElementById("buyerMsg").value = `${post.title} (${post.price}$)`;
           document.getElementById("contactModal").classList.add("open");
         }
         return;
@@ -2290,8 +2264,8 @@
       const delPost = e.target.closest(".del-post");
       if (delPost) {
         const pid = delPost.dataset.pid, post = allPosts.find(p => String(p.id) === String(pid));
-        if (!post || !canDeletePost(post)) { alert("لا يمكنك حذف منشور لا يخصك."); return; }
-        if (!confirm(`حذف "${delPost.dataset.ptitle}"؟`)) return;
+        if (!post || !canDeletePost(post)) return;
+        if (!confirm(`${t("delete")} "${delPost.dataset.ptitle}"?`)) return;
         await db.from("comments").delete().eq("post_id", pid);
         await db.from("posts").delete().eq("id", pid);
         localOwnedPostIds.delete(String(pid)); saveSet(LOCAL_POSTS_KEY, localOwnedPostIds);
@@ -2345,12 +2319,7 @@
     document.getElementById("postForm").onsubmit = async (e) => {
       e.preventDefault();
       const rawAuthor = document.getElementById("itemAuthorName").value.trim();
-      if (hasAdminImpersonation(rawAuthor)) {
-        const s = document.getElementById("formStatus");
-        s.textContent = "ممنوع استخدام اسم الإدارة أو أي صيغة مشابهة لأحمد القاضي.";
-        s.className = "status-msg err";
-        return;
-      }
+      if (hasAdminImpersonation(rawAuthor)) return;
       const author_name = getCurrentActorName(rawAuthor);
       const title = document.getElementById("itemTitle").value.trim();
       const price = Number(document.getElementById("itemPrice").value);
@@ -2370,8 +2339,8 @@
       const msg = document.getElementById("buyerMsg").value.trim();
       const chk = scanContent(msg, 1, true); if (!chk.safe) { alert(chk.reason); return; }
       const sender = getCurrentActorName(document.getElementById("buyerSenderName").value);
-      await db.from("comments").insert([{ post_id: activeProduct.id, commenter_name: sender, body: `[طلب شراء من ${sender}]: ${msg}`, user_id: currentUser?.id || null, commenter_email: currentUser?.email || null }]);
-      pushNotificationForAccount(getPeerAccountKey(activeProduct.author_name, activeProduct.author_email, activeProduct.user_id), `قام ${sender} بإرسال طلب على منشورك "${activeProduct.title}"`, activeProduct.id);
+      await db.from("comments").insert([{ post_id: activeProduct.id, commenter_name: sender, body: `[${sender}]: ${msg}`, user_id: currentUser?.id || null, commenter_email: currentUser?.email || null }]);
+      pushNotificationForAccount(getPeerAccountKey(activeProduct.author_name, activeProduct.author_email, activeProduct.user_id), `${sender} • ${activeProduct.title}`, activeProduct.id);
       document.getElementById("contactModal").classList.remove("open"); await loadData();
     };
 
@@ -2425,33 +2394,21 @@
     document.getElementById("refreshBtn").onclick = loadData;
 
     const openSocialTab = () => {
-      activatePage("feed");
-      socialSubTab = "followers";
-      document.querySelectorAll(".social-sub-btn").forEach(b => {
-        const active = b.dataset.sub === "followers";
-        b.classList.toggle("btn-fb", active);
-        b.classList.toggle("btn-soft", !active);
-      });
-      const c = document.getElementById("socialPanelCard");
-      c.style.display = "block";
-      renderSocialPanel();
-      c.scrollIntoView({ behavior: "smooth" });
+      activatePage("feed"); socialSubTab = "followers";
+      document.querySelectorAll(".social-sub-btn").forEach(b => { const active = b.dataset.sub === "followers"; b.classList.toggle("btn-fb", active); b.classList.toggle("btn-soft", !active); });
+      const c = document.getElementById("socialPanelCard"); c.style.display = "block"; renderSocialPanel(); c.scrollIntoView({ behavior: "smooth" });
     };
     document.getElementById("navSocialBtn").onclick = openSocialTab; document.getElementById("menuGoSocialBtn").onclick = openSocialTab;
     document.getElementById("closeSocialPanelBtn").onclick = () => document.getElementById("socialPanelCard").style.display = "none";
     function renderSocialPanel() {
       const meKey = getMyAccountKey();
       const list = socialSubTab === "following" ? getFollowingList(meKey) : socialSubTab === "discover" ? Object.values(followGraphMap).filter(n => n.key !== meKey) : getFollowersList(meKey);
-      document.getElementById("socialPanelList").innerHTML = list.length ? list.map(p => `<div class="list-item-row">${renderUserTrigger(p.name, "عضو في السوق", p.email, p.userId)}${renderFollowBtn(p.name, p.email, p.userId)}</div>`).join("") : '<div class="empty-box">لا توجد حسابات في هذا القسم.</div>';
+      document.getElementById("socialPanelList").innerHTML = list.length ? list.map(p => `<div class="list-item-row">${renderUserTrigger(p.name, t("memberFallback"), p.email, p.userId)}${renderFollowBtn(p.name, p.email, p.userId)}</div>`).join("") : `<div class="empty-box">${esc(t("emptySection"))}</div>`;
     }
     document.getElementById("socialPanelList").onclick = (e) => { const b = e.target.closest(".toggle-follow-btn"); if (b) toggleFollowUser(b.dataset.fkey, b.dataset.fname, b.dataset.femail, b.dataset.fuid); };
     document.querySelectorAll(".social-sub-btn").forEach(b => b.onclick = () => {
       socialSubTab = b.dataset.sub;
-      document.querySelectorAll(".social-sub-btn").forEach(x => {
-        const active = x === b;
-        x.classList.toggle("btn-fb", active);
-        x.classList.toggle("btn-soft", !active);
-      });
+      document.querySelectorAll(".social-sub-btn").forEach(x => { const active = x === b; x.classList.toggle("btn-fb", active); x.classList.toggle("btn-soft", !active); });
       renderSocialPanel();
     });
 
@@ -2466,12 +2423,12 @@
       const t = e.target.closest(".open-user-page-btn"); if (!t) return;
       if (t.dataset.uself === "1") { activatePage("profile"); return; }
       const name = t.dataset.uname, email = t.dataset.uemail, uid = t.dataset.uuid, tk = getPeerAccountKey(name, email, uid);
-      if (isAlwaysVerifiedEmail(email)) { openAdminMessageModal("إرسال رسالة إلى الإدارة"); return; }
+      if (isAlwaysVerifiedEmail(email)) { openAdminMessageModal("sendMsgAdmin"); return; }
       const fCount = getFollowersList(tk, name, email, uid).length;
       const posts = allPosts.filter(p => getPeerAccountKey(p.author_name, p.author_email, p.user_id) === tk);
-      document.getElementById("userPageTitle").textContent = `صفحة ${name}`;
-      document.getElementById("userPageHeader").innerHTML = `<div class="post-header">${renderUserTrigger(name, "عضو في السوق", email, uid)}${renderFollowBtn(name, email, uid)}</div><div class="meta">المتابعون: ${fCount} • المنشورات: ${posts.length}</div>`;
-      document.getElementById("userPagePosts").innerHTML = posts.length ? posts.map(p => `<div class="list-item-row" style="display:block"><strong>${esc(p.title)} (${p.price}$)</strong><div class="meta">${esc(fmtShortTime(p.created_at))}</div></div>`).join("") : '<div class="empty-box">لا توجد منشورات.</div>';
+      document.getElementById("userPageTitle").textContent = t("userPageTitle", { name });
+      document.getElementById("userPageHeader").innerHTML = `<div class="post-header">${renderUserTrigger(name, t("memberFallback"), email, uid)}${renderFollowBtn(name, email, uid)}</div><div class="meta">${esc(t("userPageStats", { f: fCount, p: posts.length }))}</div>`;
+      document.getElementById("userPagePosts").innerHTML = posts.length ? posts.map(p => `<div class="list-item-row" style="display:block"><strong>${esc(p.title)} (${p.price}$)</strong><div class="meta">${esc(fmtShortTime(p.created_at))}</div></div>`).join("") : `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
       document.getElementById("userPageModal").classList.add("open");
     });
     document.getElementById("closeUserPageBtn").onclick = () => document.getElementById("userPageModal").classList.remove("open");
@@ -2487,15 +2444,21 @@
     document.getElementById("aiFabBtn").onclick = () => document.getElementById("aiChatPanel").classList.toggle("open");
     document.getElementById("closeAiBtn").onclick = () => document.getElementById("aiChatPanel").classList.remove("open");
     document.getElementById("aiChatForm").onsubmit = (e) => {
-      e.preventDefault(); const inp = document.getElementById("aiChatInput"), t = inp.value.trim(); if (!t) return; inp.value = "";
+      e.preventDefault(); const inp = document.getElementById("aiChatInput"), txt = inp.value.trim(); if (!txt) return; inp.value = "";
       const box = document.getElementById("aiChatMessages");
-      box.innerHTML += `<div class="bub bub-u">${esc(t)}</div>`;
-      const hits = allPosts.filter(p => normalizeProfanity(p.title + " " + p.description).includes(normalizeProfanity(t)));
-      box.innerHTML += `<div class="bub bub-ai">${esc(hits.length ? hits.slice(0, 3).map(p => `• ${p.title} (${p.price}$)`).join("\n") : `يوجد ${allPosts.length} منتج معروض حالياً.`)}</div>`;
+      box.innerHTML += `<div class="bub bub-u">${esc(txt)}</div>`;
+      const hits = allPosts.filter(p => normalizeProfanity(p.title + " " + p.description).includes(normalizeProfanity(txt)));
+      box.innerHTML += `<div class="bub bub-ai">${esc(hits.length ? hits.slice(0, 3).map(p => `• ${p.title} (${p.price}$)`).join("\n") : t("aiNoHits", { n: allPosts.length }))}</div>`;
     };
 
     document.getElementById("googleLoginBtn").onclick = () => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
     document.getElementById("googleLogoutBtn").onclick = async () => { await db.auth.signOut(); currentUser = null; refreshAuth(); };
+
+    function refreshAuthLabels() {
+      document.getElementById("authStatus").textContent = currentUser?.email ? t("authConnected", { email: currentUser.email }) : t("authGuest");
+      document.getElementById("googleLoginBtn").style.display = currentUser ? "none" : "block";
+      document.getElementById("googleLogoutBtn").style.display = currentUser ? "block" : "none";
+    }
 
     function subscribeRealtime() {
       try {
@@ -2516,13 +2479,11 @@
       document.getElementById("adminRibbon").classList.toggle("active", admin);
       document.getElementById("drawerAdRevenueCard").style.display = admin ? "block" : "none";
       if (!admin) adRevenueModal.classList.remove("open");
-      document.getElementById("authStatus").textContent = currentUser?.email ? `متصل: ${currentUser.email}` : "وضع التصفح والنشر المباشر (جيميل اختياري)";
-      document.getElementById("googleLoginBtn").style.display = currentUser ? "none" : "block";
-      document.getElementById("googleLogoutBtn").style.display = currentUser ? "block" : "none";
+      refreshAuthLabels();
       renderNotificationBadge(); renderDrawerCards(); renderStoriesStrip(); syncStoryPlanUI();
     }
 
-    applyAppLanguage(localStorage.getItem(LANG_KEY) || "ar");
+    applyAppLanguage(getCurrentLang());
     setInterval(renderStoriesStrip, 60000);
     (async () => { await refreshAuth(); await loadData(); subscribeRealtime(); })();
   </script>
