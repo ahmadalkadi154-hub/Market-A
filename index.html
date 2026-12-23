@@ -30,7 +30,6 @@
     }
     input,textarea,select{-webkit-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important}
 
-    /* Pull to Refresh Indicator */
     .ptr-indicator{
       position:fixed;top:0;left:50%;transform:translate(-50%,-64px);z-index:65;
       background:var(--surface);color:var(--text);border:1px solid var(--border);
@@ -43,7 +42,6 @@
     .ptr-indicator.refreshing .ptr-spinner{animation:ptrSpin .8s linear infinite}
     @keyframes ptrSpin{to{transform:rotate(360deg)}}
 
-    /* Top Header & 6 Tabs */
     .fb-top-wrap{position:sticky;top:0;z-index:40;background:var(--surface);box-shadow:0 2px 4px rgba(0,0,0,.12)}
     .fb-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;max-width:760px;margin:0 auto}
     .fb-logo{margin:0;font-size:1.45rem;font-weight:900;color:var(--fb);letter-spacing:-.4px}
@@ -56,11 +54,9 @@
     .badge-dot{position:absolute;top:2px;inset-inline-end:calc(50% - 17px);background:#e41e3f;color:#fff;font-size:.62rem;font-weight:900;min-width:16px;height:16px;padding:0 4px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
     .badge-dot.zero{display:none}
 
-    /* Main Feed */
     .feed-container{max-width:680px;margin:0 auto;padding:8px 0 84px}
     @media(min-width:720px){.feed-container{padding:12px 12px 84px}}
 
-    /* Stories Strip */
     .stories-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px;scrollbar-width:none}
     .stories-strip::-webkit-scrollbar{display:none}
     .story-card{position:relative;flex:0 0 112px;height:186px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#1d4ed8,#0f172a);color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between;padding:8px}
@@ -73,20 +69,17 @@
     .story-create-bottom{position:relative;z-index:2;background:var(--surface);margin:-8px;padding:22px 6px 10px;text-align:center;font-weight:900;font-size:.76rem}
     .story-plus{position:relative;z-index:3;width:36px;height:36px;border-radius:999px;background:var(--fb);color:#fff;border:3px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:auto auto -18px}
 
-    /* Quick Composer */
     .quick-post-row{display:flex;align-items:center;gap:10px}
     .quick-post-trigger{flex:1;text-align:start;background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:10px 14px;font-size:.92rem;font-weight:700}
     .quick-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
     .quick-tool-btn{background:transparent;color:var(--muted);padding:7px;border-radius:8px;font-size:.86rem;font-weight:800}
     .quick-tool-btn:hover{background:var(--surface2);color:var(--text)}
 
-    /* Full-Page Views */
     .fb-page-view{display:none;min-height:calc(100vh - 108px);background:var(--bg);padding-bottom:84px}
     .fb-page-view.active{display:block}
     .fb-page-shell{max-width:760px;margin:0 auto;background:var(--surface);min-height:100%}
     .fb-page-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:100px;z-index:20}
 
-    /* Profile View */
     .fb-cover-box{position:relative;height:190px;background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 60%,#0f172a 100%);overflow:hidden}
     .fb-profile-head{position:relative;z-index:5;padding:0 16px 14px;border-bottom:1px solid var(--border);background:var(--surface)}
     .fb-avatar-stack{position:relative;z-index:10;width:146px;height:146px;margin:-76px auto 10px}
@@ -104,13 +97,11 @@
     .friend-mini-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;cursor:pointer}
     .friend-mini-card img,.friend-mini-avatar{width:100%;height:78px;object-fit:cover;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#dbeafe;color:#1d4ed8;font-weight:900;font-size:1.5rem;margin-bottom:6px}
 
-    /* Notifications Page */
     .notif-group-title{padding:10px 14px 6px;font-size:.95rem;font-weight:900;background:var(--surface);color:var(--text)}
     .notif-page-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
     .notif-page-item.unread{background:var(--fb-soft)}
     .notif-badge-icon{width:44px;height:44px;border-radius:999px;background:var(--fb);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
 
-    /* Cards & Controls */
     .fb-card{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:10px;padding:12px 14px}
     @media(min-width:720px){.fb-card{border:1px solid var(--border);border-radius:10px}}
     .admin-ribbon{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--fb-soft);border:1px solid var(--border);padding:10px 14px;margin-bottom:10px}
@@ -162,14 +153,12 @@
     .search-row{display:flex;gap:8px;align-items:center}
     .search-row input{border-radius:999px;padding:10px 16px}
 
-    /* Bottom Bar */
     .fb-bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:4px 6px}
     @media(min-width:720px){.fb-bottom-bar{display:none}}
     .fb-btm-btn{background:transparent;color:var(--muted);padding:5px 2px;font-size:.68rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:1px}
     .fb-btm-btn.active{color:var(--fb)}
     .fb-btm-plus{width:38px;height:30px;border-radius:10px;background:var(--fb);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem}
 
-    /* Comments Sheet */
     .cmt-sheet-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:90;align-items:flex-end;justify-content:center}
     .cmt-sheet-bg.open{display:flex}
     .cmt-sheet{width:min(640px,100%);height:88vh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease;touch-action:pan-y}
@@ -201,7 +190,6 @@
     .cmt-sheet-footer{padding:8px 12px 12px;border-top:1px solid var(--border);display:flex;gap:8px}
     .cmt-sheet-footer input{border-radius:999px;padding:10px 14px;background:var(--bubble);border:none}
 
-    /* Drawer & Modals */
     .backdrop,.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:70}
     .backdrop.open,.modal-bg.open{display:flex;align-items:center;justify-content:center;padding:14px}
     .fb-drawer{position:fixed;top:0;inset-inline-end:-360px;width:340px;max-width:92vw;height:100%;background:var(--bg);z-index:85;padding:12px;transition:inset-inline-end .22s ease;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
@@ -745,7 +733,8 @@
       aiBlocked: "تم رفض الصورة لأنها قد تحتوي على محتوى غير لائق.",
       profanityBlocked: "تم منع الإرسال لاحتواء النص على ألفاظ غير لائقة.",
       postSuccess: "تم نشر إعلانك بنجاح ✓",
-      noLikesYet: "لم تقم بالإعجاب بأي منشور بعد."
+      noLikesYet: "لم تقم بالإعجاب بأي منشور بعد.",
+      dbActionDenied: "تم التحديث محلياً، لكن قاعدة البيانات رفضت العملية (تحقق من صلاحيات RLS في Supabase): {err}"
     };
 
     const APP_LANGS = {
@@ -797,58 +786,13 @@
         pullToRefresh: "Pull to refresh", releaseToRefresh: "Release to refresh", refreshing: "Refreshing...",
         aiChecking: "Scanning image with AI...", aiBlocked: "Image rejected due to potentially inappropriate content.",
         profanityBlocked: "Blocked because the text contains inappropriate language.",
-        postSuccess: "Ad published successfully ✓", noLikesYet: "You haven't liked any posts yet."
-      },
-      zh: {
-        ...BASE_AR, name: "中文", dir: "ltr", logo: "综合市场", home: "首页", reels: "快拍", friends: "好友",
-        marketTab: "集市", postAd: "发布", postShort: "发布", notifs: "通知", myProfile: "我的",
-        myProfileFull: "个人主页", menu: "菜单", close: "关闭 ✕", closeModal: "关闭", refresh: "刷新",
-        shortcuts: "快捷方式", searchProduct: "搜索商品", languages: "语言", chooseLanguage: "选择语言（官方：阿拉伯语）",
-        quickPost: "想卖什么？发布商品...", photoTool: "🖼️ 图片", searchTool: "🔍 搜索",
-        searchPlaceholder: "🔍 搜索商品、电话、卖家...", searchBtn: "搜索", searchResults: "“{q}”结果：{n}",
-        noMatchingPosts: "无匹配内容。", loadingPosts: "加载中...", publishBtn: "立即发布",
-        createTitle: "发布新广告", authorOpt: "卖家（可选）", itemTitleLabel: "商品 / 手机",
-        priceLabel: "价格 ($)", phoneLabel: "电话", postImageOpt: "图片（可选）", descLabel: "描述",
-        aiScanNote: "发布前经过 AI 审核。", developedBy: "开发者", settings: "设置", accountSettings: "账号设置",
-        privacy: "隐私设置", darkMode: "深色模式", darkModeDesc: "切换深色主题", darkOn: "已开启 ✓", darkOff: "已关闭",
-        reportBug: "报告问题", storiesTitle: "广告故事套餐", storiesBtn: "📢 故事套餐",
-        storiesPricingHint: "1天 $1 • 5天 $4 • 30天 $20", storiesCardLabel: "创建故事",
-        plan1d: "1天套餐", plan5d: "5天套餐", plan30d: "包月套餐", planAfterPay: "支付后生效",
-        payerEmailLabel: "支付邮箱", payEmailBtn: "支付 ${p}", payOpenBtn: "打开发布 ✓",
-        gatewayNote: "管理员：ahmadalkadi154@gmail.com", storyAuthor: "广告主", storyText: "文案",
-        storyMedia: "图片或视频", storySubmitPay: "支付 ${p}", storySubmitPaid: "发布（{plan}）",
-        storySubmitAdmin: "免费发布（{plan}）", activityLog: "动态记录", myComments: "💬 我的评论",
-        likes: "👍 点赞", officialAdmin: "官方管理员", contactAdminHint: "联系管理员", contact: "联系",
-        adminRevenueHint: "仅管理员：广告收入", adminRevenueBtn: "💰 广告收入", adminRevenueTitle: "💰 广告收入",
-        totalRevenue: "总收入", advertiserName: "广告主", revenueAmount: "金额 ($)", noteOptional: "备注",
-        addRevenue: "+ 添加收入", revenuesShort: "💰 收入", adminProfile: "管理员主页",
-        adminSessionActive: "管理员已登录：ahmadalkadi154@gmail.com", authGuest: "直接浏览模式",
-        authConnected: "已登录：{email}", googleLogin: "Google 登录", logout: "退出",
-        aiTitle: "市场助手", aiWelcome: "请问有什么可以帮您？", aiPh: "提问...", send: "发送",
-        followersCount: "{n} 关注", followBtn: "+ 关注", followingBtn: "已关注 ✓", commentsCount: "{n} 评论",
-        orderProduct: "订购", likeBtn: "点赞", likedBtn: "已赞", commentTab: "💬 评论", contactTab: "✉️ 联系",
-        deleteMyPost: "删除", commentPh: "写评论...", replyPh: "写回复...", agree: "赞同", disagree: "反对",
-        reply: "回复", delete: "删除", editComment: "编辑评论", deleteComment: "删除评论", saveEdit: "保存", cancelEdit: "取消",
-        noComments: "暂无评论。", noNotifs: "暂无通知。", markAllRead: "全部已读",
-        backHome: "← 首页", addAdShort: "＋ 发布", addToStory: "＋ 添加到故事", editProfile: "✎ 编辑资料",
-        changeAvatar: "更换头像", removeAvatar: "移除头像", contactAdmin: "联系管理员", allMyPosts: "全部",
-        photosTab: "图片", blockedTab: "已屏蔽", noPostsYet: "暂无内容。", noPhotos: "无图片。", noBlocks: "无屏蔽。",
-        unblock: "取消屏蔽", friendRequests: "好友申请", followingTab: "好友", suggestions: "推荐",
-        backToPosts: "返回", emptySection: "为空。", userPageTitle: "{name} 的主页", userPosts: "帖子",
-        profileStats: "好友：{f} • 关注：{g} • 帖子：{p}", userPageStats: "好友：{f} • 帖子：{p}",
-        modalOrderTitle: "订购：{title} (${price})", modalSeller: "卖家：{name}", yourNameOpt: "姓名",
-        orderMsgLabel: "留言", sendOrder: "发送订单", adminLabel: "管理员", directMessage: "私信",
-        fromLabel: "发件人", bugDetailsLabel: "详情", attachImage: "附件", sendToAdmin: "发送给管理员",
-        openMailApp: "打开邮件", selectUserComments: "选择用户", memberFallback: "成员",
-        now: "刚刚", sec: "秒", min: "分", hr: "时", day: "天", wk: "周", remDayHr: "{d}天{h}时", remHr: "{h}时", remMin: "{m}分",
-        aiNoHits: "共 {n} 件商品。", sendMsgAdmin: "联系管理员", notifNew: "新通知", notifToday: "今天", notifOlder: "更早",
-        pullToRefresh: "下拉刷新", releaseToRefresh: "松开刷新", refreshing: "刷新中...",
-        aiChecking: "AI正在检查图片...", aiBlocked: "图片可能包含不当内容，已被拒绝。",
-        profanityBlocked: "文本包含不当用语，已阻止发送。",
-        postSuccess: "发布成功 ✓", noLikesYet: "暂无点赞。"
+        postSuccess: "Ad published successfully ✓", noLikesYet: "You haven't liked any posts yet.",
+        dbActionDenied: "Updated locally, but database rejected it (check RLS): {err}"
       }
     };
-    ["ru","fr","es","es-AR","tr","de","pt"].forEach(code => { APP_LANGS[code] = { ...APP_LANGS.en }; });
+    ["ru","fr","es","es-AR","tr","zh","de","pt"].forEach(code => {
+      if (!APP_LANGS[code]) APP_LANGS[code] = { ...APP_LANGS.en };
+    });
     const LANG_NAMES = { ar:"العربية", en:"English", ru:"Русский", fr:"Français", es:"Español", "es-AR":"Español (AR)", tr:"Türkçe", zh:"中文", de:"Deutsch", pt:"Português" };
     Object.keys(LANG_NAMES).forEach(k => { APP_LANGS[k].name = LANG_NAMES[k]; });
 
@@ -878,6 +822,9 @@
     let reactionsMap = safeParseJson("market_post_reactions_v1", {});
     let localOwnedPostIds = new Set(safeParseJson("market_local_posts_v1", []).map(String));
     let localOwnedCommentIds = new Set(safeParseJson("market_local_comments_v1", []).map(String));
+    let localDeletedPostIds = new Set(safeParseJson("market_deleted_posts_v1", []).map(String));
+    let localDeletedCommentIds = new Set(safeParseJson("market_deleted_comments_v1", []).map(String));
+    let localCommentEditsMap = safeParseJson("market_edited_comments_v1", {});
     let guestDisplayName = localStorage.getItem("market_guest_name_v1") || "";
     let followGraphMap = safeParseJson("market_follow_graph_v1", {});
     let avatarsMap = safeParseJson("market_avatars_v1", {});
@@ -902,26 +849,17 @@
 
     function deepNormalizeText(input) {
       return String(input || "")
-        .normalize("NFKD")
-        .toLowerCase()
+        .normalize("NFKD").toLowerCase()
         .replace(/[\u064B-\u065F\u0670ـ]/g, "")
-        .replace(/[أإآٱ]/g, "ا")
-        .replace(/[ىئ]/g, "ي")
-        .replace(/ؤ/g, "و")
-        .replace(/ة/g, "ه")
+        .replace(/[أإآٱ]/g, "ا").replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه")
         .replace(/([a-z\u0621-\u064a])\1{2,}/g, "$1$1")
-        .replace(/[^a-z0-9\u0621-\u064a\s]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+        .replace(/[^a-z0-9\u0621-\u064a\s]+/g, " ").replace(/\s+/g, " ").trim();
     }
 
     function hasProfanity(text) {
-      const norm = deepNormalizeText(text);
-      const compact = norm.replace(/\s+/g, "");
-      const tokens = norm.split(" ").filter(Boolean);
+      const norm = deepNormalizeText(text), compact = norm.replace(/\s+/g, ""), tokens = norm.split(" ").filter(Boolean);
       return PROFANITY_TERMS.some(term => {
-        const tNorm = deepNormalizeText(term);
-        const tCompact = tNorm.replace(/\s+/g, "");
+        const tNorm = deepNormalizeText(term), tCompact = tNorm.replace(/\s+/g, "");
         if (!tCompact) return false;
         if (tNorm.includes(" ")) return norm.includes(tNorm) || compact.includes(tCompact);
         return tokens.includes(tCompact) || compact.includes(tCompact);
@@ -956,15 +894,11 @@
       if (!window.nsfwjs || !dataUrl) return true;
       try {
         if (!nsfwModel) nsfwModel = await window.nsfwjs.load();
-        const img = new Image();
-        img.src = dataUrl;
+        const img = new Image(); img.src = dataUrl;
         await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
         const preds = await nsfwModel.classify(img);
-        const bad = preds.find(p => (p.className === "Porn" || p.className === "Hentai" || p.className === "Sexy") && p.probability > 0.72);
-        return !bad;
-      } catch (_) {
-        return true;
-      }
+        return !preds.find(p => (p.className === "Porn" || p.className === "Hentai" || p.className === "Sexy") && p.probability > 0.72);
+      } catch (_) { return true; }
     }
 
     function syncActorNode(key, name = "", email = "", uid = "") {
@@ -1043,42 +977,22 @@
       const list = getMyNotifications();
       const box = document.getElementById("notifsPageList");
       if (!list.length) { box.innerHTML = `<div class="empty-box">${esc(t("noNotifs"))}</div>`; return; }
-      const now = Date.now();
-      const groups = { new: [], today: [], older: [] };
-      list.forEach(n => {
-        const diff = now - Number(n.ts || 0);
-        if (!n.read && diff < 86400000) groups.new.push(n);
-        else if (diff < 86400000) groups.today.push(n);
-        else groups.older.push(n);
-      });
-      const renderGrp = (title, items) => items.length ? `<div class="notif-group-title">${esc(title)}</div>` + items.map(n => `
-        <div class="notif-page-item ${n.read ? "" : "unread"}" data-nid="${esc(n.id)}" data-pid="${esc(n.postId || "")}">
-          <div style="display:flex;align-items:center;gap:12px"><span class="notif-badge-icon">🔔</span><div><div style="font-weight:800;font-size:.94rem">${esc(n.text)}</div><div class="meta" style="color:var(--fb);font-weight:700">${esc(fmtShortTime(new Date(n.ts).toISOString()))}</div></div></div>
-        </div>`).join("") : "";
+      const now = Date.now(), groups = { new: [], today: [], older: [] };
+      list.forEach(n => { const diff = now - Number(n.ts || 0); if (!n.read && diff < 86400000) groups.new.push(n); else if (diff < 86400000) groups.today.push(n); else groups.older.push(n); });
+      const renderGrp = (title, items) => items.length ? `<div class="notif-group-title">${esc(title)}</div>` + items.map(n => `<div class="notif-page-item ${n.read ? "" : "unread"}" data-nid="${esc(n.id)}" data-pid="${esc(n.postId || "")}"><div style="display:flex;align-items:center;gap:12px"><span class="notif-badge-icon">🔔</span><div><div style="font-weight:800;font-size:.94rem">${esc(n.text)}</div><div class="meta" style="color:var(--fb);font-weight:700">${esc(fmtShortTime(new Date(n.ts).toISOString()))}</div></div></div></div>`).join("") : "";
       box.innerHTML = renderGrp(t("notifNew"), groups.new) + renderGrp(t("notifToday"), groups.today) + renderGrp(t("notifOlder"), groups.older);
     }
 
-    function getActivePass() {
-      const em = String(currentUser?.email || "").trim().toLowerCase();
-      const p = advertiserPasses[em];
-      return (p && p.verified && Number(p.expiresAt) > Date.now()) ? p : null;
-    }
+    function getActivePass() { const em = String(currentUser?.email || "").trim().toLowerCase(); const p = advertiserPasses[em]; return (p && p.verified && Number(p.expiresAt) > Date.now()) ? p : null; }
     const isAdvertiser = () => isAdmin() || !!getActivePass();
     const getPlanLabel = (k) => t(STORY_PLANS[k]?.key || "plan1d");
-    function fmtStoryRemaining(exp) {
-      const rem = Math.max(0, Number(exp) - Date.now());
-      const d = Math.floor(rem / 86400000), h = Math.floor((rem % 86400000) / 3600000), m = Math.floor((rem % 3600000) / 60000);
-      return d > 0 ? t("remDayHr", { d, h }) : (h > 0 ? t("remHr", { h }) : t("remMin", { m }));
-    }
+    function fmtStoryRemaining(exp) { const rem = Math.max(0, Number(exp) - Date.now()); const d = Math.floor(rem / 86400000), h = Math.floor((rem % 86400000) / 3600000), m = Math.floor((rem % 3600000) / 60000); return d > 0 ? t("remDayHr", { d, h }) : (h > 0 ? t("remHr", { h }) : t("remMin", { m })); }
 
     function renderStoriesStrip() {
       const now = Date.now();
       syncedStoriesCache = (syncedStoriesCache || []).filter(s => s && Number(s.expiresAt) > now);
       const createCard = `<div class="story-card create-story" id="storyActionCard"><div style="flex:1;background:var(--fb-soft);margin:-8px -8px 0;display:flex;align-items:center;justify-content:center;font-size:1.75rem">📢</div><div class="story-plus">＋</div><div class="story-create-bottom">${esc(t("storiesCardLabel"))}</div></div>`;
-      const cards = syncedStoriesCache.map(s => {
-        const isVid = s.mediaType === "video";
-        return `<div class="story-card open-story-viewer" data-sid="${esc(s.id)}">${s.mediaUrl ? (isVid ? `<video src="${esc(s.mediaUrl)}" class="story-bg" muted playsinline></video>` : `<img src="${esc(s.mediaUrl)}" alt="" class="story-bg" />`) : ""}<span class="story-ttl-badge">${esc(getPlanLabel(s.planKey))} • ${esc(fmtStoryRemaining(s.expiresAt))}</span><div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 34))}</div></div>`;
-      });
+      const cards = syncedStoriesCache.map(s => `<div class="story-card open-story-viewer" data-sid="${esc(s.id)}">${s.mediaUrl ? (s.mediaType === "video" ? `<video src="${esc(s.mediaUrl)}" class="story-bg" muted playsinline></video>` : `<img src="${esc(s.mediaUrl)}" alt="" class="story-bg" />`) : ""}<span class="story-ttl-badge">${esc(getPlanLabel(s.planKey))} • ${esc(fmtStoryRemaining(s.expiresAt))}</span><div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 34))}</div></div>`);
       document.getElementById("storiesStrip").innerHTML = createCard + cards.join("");
     }
 
@@ -1139,17 +1053,14 @@
     function renderSocialPanel() {
       const meKey = getMyAccountKey();
       const list = socialSubTab === "following" ? getFollowingList(meKey) : socialSubTab === "discover" ? Object.values(followGraphMap).filter(n => n.key !== meKey) : getFollowersList(meKey);
-      document.getElementById("socialPanelList").innerHTML = list.length
-        ? list.map(p => `<div class="list-item-row">${renderUserTrigger(p.name, t("memberFallback"), p.email, p.userId)}${renderFollowBtn(p.name, p.email, p.userId)}</div>`).join("")
-        : `<div class="empty-box">${esc(t("emptySection"))}</div>`;
+      document.getElementById("socialPanelList").innerHTML = list.length ? list.map(p => `<div class="list-item-row">${renderUserTrigger(p.name, t("memberFallback"), p.email, p.userId)}${renderFollowBtn(p.name, p.email, p.userId)}</div>`).join("") : `<div class="empty-box">${esc(t("emptySection"))}</div>`;
     }
 
     function renderMyProfilePage() {
       ensureCurrentActorRegistered();
       const meKey = getMyAccountKey(), meName = getCurrentActorName();
       const mine = allPosts.filter(p => canDeletePost(p));
-      const friends = getFollowingList(meKey);
-      const followers = getFollowersList(meKey);
+      const friends = getFollowingList(meKey), followers = getFollowersList(meKey);
       const src = getAvatarSrc(meName, currentUser?.email || "", currentUser?.id || "", true);
       document.getElementById("profileTopTitle").textContent = meName;
       document.getElementById("profileBigAvatar").innerHTML = src ? `<img src="${esc(src)}" alt="" />` : esc(meName.charAt(0) || "م");
@@ -1186,55 +1097,32 @@
     function renderAdRevenueModal() {
       const total = syncedRevenuesCache.reduce((s, r) => s + Number(r.amount || 0), 0);
       document.getElementById("adRevenueTotalAmount").textContent = `${total} $`;
-      document.getElementById("adRevenueList").innerHTML = syncedRevenuesCache.length
-        ? syncedRevenuesCache.map(r => `<div class="list-item-row"><div><strong>${esc(r.advertiser)}</strong>${r.note ? `<div class="meta">${esc(r.note)}</div>` : ""}</div><span class="price-pill">${esc(String(r.amount))} $</span></div>`).join("")
-        : `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
+      document.getElementById("adRevenueList").innerHTML = syncedRevenuesCache.length ? syncedRevenuesCache.map(r => `<div class="list-item-row"><div><strong>${esc(r.advertiser)}</strong>${r.note ? `<div class="meta">${esc(r.note)}</div>` : ""}</div><span class="price-pill">${esc(String(r.amount))} $</span></div>`).join("") : `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
     }
 
     function openActivityModal(mode) {
-      const modal = document.getElementById("activityModal");
-      const title = document.getElementById("activityModalTitle");
-      const filterWrap = document.getElementById("activityUserFilterWrap");
-      const body = document.getElementById("activityModalBody");
-      const meKey = getMyAccountKey();
-
+      const modal = document.getElementById("activityModal"), title = document.getElementById("activityModalTitle"), filterWrap = document.getElementById("activityUserFilterWrap"), body = document.getElementById("activityModalBody"), meKey = getMyAccountKey();
       if (mode === "likes") {
-        filterWrap.style.display = "none";
-        title.textContent = t("likes");
+        filterWrap.style.display = "none"; title.textContent = t("likes");
         const likedPosts = allPosts.filter(p => reactionsMap[String(p.id)] || likedIds.has(String(p.id)));
-        body.innerHTML = likedPosts.length
-          ? likedPosts.map(p => `<div class="list-item-row"><div><strong>${esc(p.title)}</strong><div class="meta">${esc(p.author_name)} • ${esc(String(p.price))} $</div></div><button type="button" class="btn-fb btn-sm open-cmt-sheet-btn" data-pid="${esc(p.id)}">${esc(t("commentTab"))}</button></div>`).join("")
-          : `<div class="empty-box">${esc(t("noLikesYet"))}</div>`;
+        body.innerHTML = likedPosts.length ? likedPosts.map(p => `<div class="list-item-row"><div><strong>${esc(p.title)}</strong><div class="meta">${esc(p.author_name)} • ${esc(String(p.price))} $</div></div><button type="button" class="btn-fb btn-sm open-cmt-sheet-btn" data-pid="${esc(p.id)}">${esc(t("commentTab"))}</button></div>`).join("") : `<div class="empty-box">${esc(t("noLikesYet"))}</div>`;
       } else {
         title.textContent = t("myComments");
         const sel = document.getElementById("activityUserSelect");
+        const renderSelected = (k) => { const list = userCommentsByAccount[k] || []; body.innerHTML = list.length ? list.map(c => `<div class="list-item-row" style="display:block"><strong>${esc(c.postTitle || "")}</strong><div style="margin-top:4px">${esc(c.body)}</div><div class="meta">${esc(fmtShortTime(c.created_at))}</div></div>`).join("") : `<div class="empty-box">${esc(t("noComments"))}</div>`; };
         if (isAdmin()) {
           filterWrap.style.display = "block";
           const keys = Array.from(new Set([meKey, ...Object.keys(userCommentsByAccount)]));
           sel.innerHTML = keys.map(k => `<option value="${esc(k)}">${esc(followGraphMap[k]?.name || k)}</option>`).join("");
-          sel.value = meKey;
-          const renderSelected = (k) => {
-            const list = userCommentsByAccount[k] || [];
-            body.innerHTML = list.length
-              ? list.map(c => `<div class="list-item-row" style="display:block"><strong>${esc(c.postTitle || "")}</strong><div style="margin-top:4px">${esc(c.body)}</div><div class="meta">${esc(fmtShortTime(c.created_at))}</div></div>`).join("")
-              : `<div class="empty-box">${esc(t("noComments"))}</div>`;
-          };
-          sel.onchange = () => renderSelected(sel.value);
-          renderSelected(meKey);
-        } else {
-          filterWrap.style.display = "none";
-          const list = userCommentsByAccount[meKey] || [];
-          body.innerHTML = list.length
-            ? list.map(c => `<div class="list-item-row" style="display:block"><strong>${esc(c.postTitle || "")}</strong><div style="margin-top:4px">${esc(c.body)}</div><div class="meta">${esc(fmtShortTime(c.created_at))}</div></div>`).join("")
-            : `<div class="empty-box">${esc(t("noComments"))}</div>`;
-        }
+          sel.value = meKey; sel.onchange = () => renderSelected(sel.value);
+        } else { filterWrap.style.display = "none"; }
+        renderSelected(meKey);
       }
       modal.classList.add("open");
     }
 
     function syncStoryPlanUI() {
-      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
-      const planLabel = getPlanLabel(selectedStoryPlanKey);
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"], planLabel = getPlanLabel(selectedStoryPlanKey);
       document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(b => b.classList.toggle("active", b.dataset.plan === selectedStoryPlanKey));
       const allowed = isAdvertiser();
       document.getElementById("storyMediaFile").disabled = isPaymentLoading || !allowed;
@@ -1242,8 +1130,7 @@
       subBtn.disabled = isPaymentLoading || !allowed;
       subBtn.textContent = isAdmin() ? t("storySubmitAdmin", { plan: planLabel }) : (allowed ? t("storySubmitPaid", { plan: planLabel, p: plan.price }) : t("storySubmitPay", { p: plan.price }));
       const payBtn = document.getElementById("instantEmailPayBtn");
-      payBtn.disabled = isPaymentLoading;
-      payBtn.classList.toggle("btn-admin-open", isAdmin());
+      payBtn.disabled = isPaymentLoading; payBtn.classList.toggle("btn-admin-open", isAdmin());
       payBtn.textContent = isPaymentLoading ? "..." : (isAdmin() ? t("payOpenBtn") : t("payEmailBtn", { p: plan.price }));
       const pass = getActivePass();
       document.getElementById("activePassBadgeWrap").innerHTML = isAdmin() ? `<div class="pass-active-chip">✓ ${esc(t("officialAdmin"))}</div>` : (pass ? `<div class="pass-active-chip">✓ ${esc(getPlanLabel(pass.planKey))}</div>` : "");
@@ -1252,8 +1139,7 @@
     function applyAppLanguage(code) {
       const lang = APP_LANGS[code] ? code : "ar";
       localStorage.setItem(LANG_KEY, lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = APP_LANGS[lang].dir;
+      document.documentElement.lang = lang; document.documentElement.dir = APP_LANGS[lang].dir;
       document.title = t("logo");
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
@@ -1273,8 +1159,7 @@
     }
 
     function activatePage(page) {
-      document.getElementById("drawer").classList.remove("open");
-      document.getElementById("backdrop").classList.remove("open");
+      document.getElementById("drawer").classList.remove("open"); document.getElementById("backdrop").classList.remove("open");
       activeNavTab = page;
       const isMain = page === "feed" || page === "reels" || page === "market";
       document.getElementById("mainFeedContainer").style.display = isMain ? "block" : "none";
@@ -1292,66 +1177,24 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* Pull-to-Refresh Gesture */
     let ptrStartY = 0, ptrPulling = false, ptrReady = false;
     const ptrEl = document.getElementById("ptrIndicator"), ptrLabel = document.getElementById("ptrLabel"), ptrSpinner = document.getElementById("ptrSpinner");
-    document.addEventListener("touchstart", (e) => {
-      if (window.scrollY <= 2 && !document.getElementById("commentsSheetBg").classList.contains("open")) {
-        ptrStartY = e.touches[0].clientY; ptrPulling = true; ptrReady = false;
-      }
-    }, { passive: true });
-    document.addEventListener("touchmove", (e) => {
-      if (!ptrPulling) return;
-      const dy = e.touches[0].clientY - ptrStartY;
-      if (dy > 24 && window.scrollY <= 2) {
-        ptrReady = dy > 95;
-        ptrEl.classList.add("visible");
-        ptrSpinner.textContent = ptrReady ? "↻" : "↓";
-        ptrLabel.textContent = ptrReady ? t("releaseToRefresh") : t("pullToRefresh");
-      }
-    }, { passive: true });
-    document.addEventListener("touchend", async () => {
-      if (!ptrPulling) return; ptrPulling = false;
-      if (ptrReady) {
-        ptrEl.classList.add("refreshing"); ptrSpinner.textContent = "↻"; ptrLabel.textContent = t("refreshing");
-        await loadData();
-        setTimeout(() => { ptrEl.classList.remove("visible", "refreshing"); ptrSpinner.textContent = "↓"; }, 450);
-      } else {
-        ptrEl.classList.remove("visible");
-      }
-    });
+    document.addEventListener("touchstart", (e) => { if (window.scrollY <= 2 && !document.getElementById("commentsSheetBg").classList.contains("open")) { ptrStartY = e.touches[0].clientY; ptrPulling = true; ptrReady = false; } }, { passive: true });
+    document.addEventListener("touchmove", (e) => { if (!ptrPulling) return; const dy = e.touches[0].clientY - ptrStartY; if (dy > 24 && window.scrollY <= 2) { ptrReady = dy > 95; ptrEl.classList.add("visible"); ptrSpinner.textContent = ptrReady ? "↻" : "↓"; ptrLabel.textContent = ptrReady ? t("releaseToRefresh") : t("pullToRefresh"); } }, { passive: true });
+    document.addEventListener("touchend", async () => { if (!ptrPulling) return; ptrPulling = false; if (ptrReady) { ptrEl.classList.add("refreshing"); ptrSpinner.textContent = "↻"; ptrLabel.textContent = t("refreshing"); await loadData(); setTimeout(() => { ptrEl.classList.remove("visible", "refreshing"); ptrSpinner.textContent = "↓"; }, 450); } else ptrEl.classList.remove("visible"); });
 
-    /* Comments Sheet */
-    function openCommentsSheet(postId) {
-      activeCommentPostId = String(postId);
-      openCommentMenuIds.clear();
-      editingCommentId = null;
-      renderCommentsSheetContent();
-      document.getElementById("commentsSheetBg").classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-    function closeCommentsSheet() {
-      const sheet = document.getElementById("commentsSheet");
-      sheet.style.transform = "";
-      document.getElementById("commentsSheetBg").classList.remove("open");
-      activeCommentPostId = null;
-      openCommentMenuIds.clear();
-      editingCommentId = null;
-      document.body.style.overflow = "";
-    }
+    function openCommentsSheet(postId) { activeCommentPostId = String(postId); openCommentMenuIds.clear(); editingCommentId = null; renderCommentsSheetContent(); document.getElementById("commentsSheetBg").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeCommentsSheet() { document.getElementById("commentsSheet").style.transform = ""; document.getElementById("commentsSheetBg").classList.remove("open"); activeCommentPostId = null; openCommentMenuIds.clear(); editingCommentId = null; document.body.style.overflow = ""; }
+
     function renderCommentsSheetContent() {
       const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
       const cmts = commentsByPost[activeCommentPostId] || [];
       document.getElementById("cmtSheetStats").textContent = `👍 ${post ? Number(post.likes_count || 0) : 0}`;
       document.getElementById("cmtSheetTitle").textContent = t("commentsCount", { n: cmts.length });
       document.getElementById("cmtSheetBody").innerHTML = cmts.length ? cmts.map(c => {
-        const cid = String(c.id);
-        const op = commentOpinions[cid] || { agree:0, disagree:0, mine:"" };
-        const replies = repliesByComment[cid] || [];
-        const openR = openReplyBoxIds.has(cid);
-        const canManage = canManageComment(c);
-        const menuOpen = canManage && openCommentMenuIds.has(cid);
-        const isEditing = canManage && editingCommentId === cid;
+        const cid = String(c.id), op = commentOpinions[cid] || { agree:0, disagree:0, mine:"" }, replies = repliesByComment[cid] || [];
+        const openR = openReplyBoxIds.has(cid), canManage = canManageComment(c);
+        const menuOpen = canManage && openCommentMenuIds.has(cid), isEditing = canManage && editingCommentId === cid;
         return `
           <div class="cmt-item">
             ${renderAvatar(c.commenter_name,c.commenter_email,c.user_id,false,"avatar-sm")}
@@ -1386,25 +1229,45 @@
     let cmtDragStartY = 0, cmtDragging = false;
     const cmtDragArea = document.getElementById("cmtDragArea"), cmtSheet = document.getElementById("commentsSheet");
     cmtDragArea.addEventListener("touchstart", (e) => { cmtDragStartY = e.touches[0].clientY; cmtDragging = true; }, { passive: true });
-    cmtDragArea.addEventListener("touchmove", (e) => {
-      if (!cmtDragging) return;
-      const dy = Math.max(0, e.touches[0].clientY - cmtDragStartY);
-      cmtSheet.style.transform = `translateY(${dy}px)`;
-    }, { passive: true });
-    cmtDragArea.addEventListener("touchend", (e) => {
-      if (!cmtDragging) return; cmtDragging = false;
-      const dy = (e.changedTouches[0]?.clientY || 0) - cmtDragStartY;
-      if (dy > 110) closeCommentsSheet();
-      else cmtSheet.style.transform = "";
-    });
+    cmtDragArea.addEventListener("touchmove", (e) => { if (!cmtDragging) return; cmtSheet.style.transform = `translateY(${Math.max(0, e.touches[0].clientY - cmtDragStartY)}px)`; }, { passive: true });
+    cmtDragArea.addEventListener("touchend", (e) => { if (!cmtDragging) return; cmtDragging = false; if ((e.changedTouches[0]?.clientY || 0) - cmtDragStartY > 110) closeCommentsSheet(); else cmtSheet.style.transform = ""; });
+
+    function applyLocalCommentDelete(cid) {
+      const pid = activeCommentPostId;
+      localDeletedCommentIds.add(String(cid));
+      saveSet("market_deleted_comments_v1", localDeletedCommentIds);
+      localOwnedCommentIds.delete(String(cid));
+      saveSet("market_local_comments_v1", localOwnedCommentIds);
+      delete localCommentEditsMap[String(cid)];
+      saveJson("market_edited_comments_v1", localCommentEditsMap);
+      delete repliesByComment[String(cid)];
+      delete commentOpinions[String(cid)];
+      saveJson("market_comment_replies_v1", repliesByComment);
+      saveJson("market_comment_opinions_v1", commentOpinions);
+      if (pid && commentsByPost[pid]) {
+        commentsByPost[pid] = commentsByPost[pid].filter(x => String(x.id) !== String(cid));
+      }
+      Object.keys(userCommentsByAccount).forEach(k => {
+        userCommentsByAccount[k] = (userCommentsByAccount[k] || []).filter(item => String(item.commentId || "") !== String(cid));
+      });
+      saveJson("market_user_comments_by_account_v1", userCommentsByAccount);
+    }
+
+    function applyLocalCommentEdit(cid, nextBody) {
+      localCommentEditsMap[String(cid)] = nextBody;
+      saveJson("market_edited_comments_v1", localCommentEditsMap);
+      if (activeCommentPostId && commentsByPost[activeCommentPostId]) {
+        commentsByPost[activeCommentPostId] = commentsByPost[activeCommentPostId].map(x => String(x.id) === String(cid) ? { ...x, body: nextBody } : x);
+      }
+      Object.keys(userCommentsByAccount).forEach(k => {
+        userCommentsByAccount[k] = (userCommentsByAccount[k] || []).map(item => String(item.commentId || "") === String(cid) ? { ...item, body: nextBody } : item);
+      });
+      saveJson("market_user_comments_by_account_v1", userCommentsByAccount);
+    }
 
     const cmtSheetBody = document.getElementById("cmtSheetBody");
     cmtSheetBody.addEventListener("click", async (e) => {
-      if (e.target.closest(".cancel-edit-cmt-btn")) {
-        editingCommentId = null;
-        renderCommentsSheetContent();
-        return;
-      }
+      if (e.target.closest(".cancel-edit-cmt-btn")) { editingCommentId = null; renderCommentsSheetContent(); return; }
 
       const editTrigger = e.target.closest(".edit-cmt-trigger");
       if (editTrigger) {
@@ -1422,23 +1285,14 @@
         const commentObj = (commentsByPost[activeCommentPostId] || []).find(x => String(x.id) === cid);
         if (!canManageComment(commentObj)) return;
 
-        await db.from("comments").delete().eq("id", cid);
+        delBtn.disabled = true;
+        const { error } = await db.from("comments").delete().eq("id", cid);
         openCommentMenuIds.delete(cid);
         if (editingCommentId === cid) editingCommentId = null;
-        localOwnedCommentIds.delete(cid);
-        saveSet("market_local_comments_v1", localOwnedCommentIds);
-        delete repliesByComment[cid];
-        delete commentOpinions[cid];
-        saveJson("market_comment_replies_v1", repliesByComment);
-        saveJson("market_comment_opinions_v1", commentOpinions);
-
-        Object.keys(userCommentsByAccount).forEach(k => {
-          userCommentsByAccount[k] = (userCommentsByAccount[k] || []).filter(item => String(item.commentId || "") !== cid);
-        });
-        saveJson("market_user_comments_by_account_v1", userCommentsByAccount);
-
-        await loadData();
+        applyLocalCommentDelete(cid);
         renderCommentsSheetContent();
+        renderPosts();
+        if (error) alert(t("dbActionDenied", { err: error.message || "delete failed" }));
         return;
       }
 
@@ -1446,36 +1300,21 @@
       if (opBtn) {
         const cid = opBtn.dataset.cid, opType = opBtn.dataset.op;
         const cur = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" };
-        if (cur.mine === opType) {
-          cur[opType] = Math.max(0, cur[opType] - 1);
-          cur.mine = "";
-        } else {
-          if (cur.mine) cur[cur.mine] = Math.max(0, cur[cur.mine] - 1);
-          cur[opType] = (cur[opType] || 0) + 1;
-          cur.mine = opType;
-        }
-        commentOpinions[cid] = cur;
-        saveJson("market_comment_opinions_v1", commentOpinions);
+        if (cur.mine === opType) { cur[opType] = Math.max(0, cur[opType] - 1); cur.mine = ""; }
+        else { if (cur.mine) cur[cur.mine] = Math.max(0, cur[cur.mine] - 1); cur[opType] = (cur[opType] || 0) + 1; cur.mine = opType; }
+        commentOpinions[cid] = cur; saveJson("market_comment_opinions_v1", commentOpinions);
         renderCommentsSheetContent();
         return;
       }
 
       const rBtn = e.target.closest(".toggle-reply-btn");
-      if (rBtn) {
-        const cid = rBtn.dataset.cid;
-        if (openReplyBoxIds.has(cid)) openReplyBoxIds.delete(cid);
-        else openReplyBoxIds.add(cid);
-        renderCommentsSheetContent();
-        return;
-      }
+      if (rBtn) { const cid = rBtn.dataset.cid; if (openReplyBoxIds.has(cid)) openReplyBoxIds.delete(cid); else openReplyBoxIds.add(cid); renderCommentsSheetContent(); return; }
 
       const bubble = e.target.closest(".cmt-bubble-fb");
       if (bubble && !e.target.closest("button, a")) {
-        const item = bubble.closest(".cmt-item");
-        const cid = item?.querySelector(".edit-cmt-trigger")?.dataset.cid;
+        const cid = bubble.closest(".cmt-item")?.querySelector(".edit-cmt-trigger")?.dataset.cid;
         if (!cid) return;
-        if (openCommentMenuIds.has(cid)) openCommentMenuIds.delete(cid);
-        else { openCommentMenuIds.clear(); openCommentMenuIds.add(cid); }
+        if (openCommentMenuIds.has(cid)) openCommentMenuIds.delete(cid); else { openCommentMenuIds.clear(); openCommentMenuIds.add(cid); }
         editingCommentId = null;
         renderCommentsSheetContent();
       }
@@ -1484,8 +1323,7 @@
     cmtSheetBody.addEventListener("submit", async (e) => {
       const editForm = e.target.closest(".cmt-edit-form");
       if (editForm) {
-        e.preventDefault();
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         const cid = String(editForm.dataset.eform);
         const commentObj = (commentsByPost[activeCommentPostId] || []).find(x => String(x.id) === cid);
         if (!canManageComment(commentObj)) return;
@@ -1493,24 +1331,20 @@
         if (!nextBody) return;
         if (hasProfanity(nextBody)) { alert(t("profanityBlocked")); return; }
 
-        await db.from("comments").update({ body: nextBody }).eq("id", cid);
-        Object.keys(userCommentsByAccount).forEach(k => {
-          userCommentsByAccount[k] = (userCommentsByAccount[k] || []).map(item =>
-            String(item.commentId || "") === cid ? { ...item, body: nextBody } : item
-          );
-        });
-        saveJson("market_user_comments_by_account_v1", userCommentsByAccount);
+        const saveBtn = editForm.querySelector('button[type="submit"]');
+        if (saveBtn) saveBtn.disabled = true;
+        const { error } = await db.from("comments").update({ body: nextBody }).eq("id", cid);
         editingCommentId = null;
-        await loadData();
+        applyLocalCommentEdit(cid, nextBody);
         renderCommentsSheetContent();
+        if (error) alert(t("dbActionDenied", { err: error.message || "update failed" }));
         return;
       }
 
       const form = e.target.closest(".reply-inline-form");
       if (!form) return;
       e.preventDefault();
-      const cid = form.dataset.rform;
-      const body = form.querySelector('input[name="replyBody"]').value.trim();
+      const cid = form.dataset.rform, body = form.querySelector('input[name="replyBody"]').value.trim();
       if (!body) return;
       if (hasProfanity(body)) { alert(t("profanityBlocked")); return; }
       repliesByComment[cid] = [...(repliesByComment[cid] || []), { author: getCurrentActorName(), body, ts: Date.now() }];
@@ -1521,16 +1355,27 @@
     async function loadData() {
       const { data: posts } = await db.from("posts").select("*").order("created_at", { ascending: false });
       const { data: comments } = await db.from("comments").select("*").order("created_at", { ascending: true });
-      commentsByPost = {}; (comments || []).forEach(c => (commentsByPost[c.post_id] ||= []).push(c));
-      allPosts = posts || [];
+      commentsByPost = {};
+      (comments || []).forEach(c => {
+        const cid = String(c.id);
+        if (localDeletedCommentIds.has(cid)) return;
+        const item = Object.prototype.hasOwnProperty.call(localCommentEditsMap, cid) ? { ...c, body: localCommentEditsMap[cid] } : c;
+        (commentsByPost[c.post_id] ||= []).push(item);
+      });
+      allPosts = (posts || []).filter(p => !localDeletedPostIds.has(String(p.id)));
       allPosts.forEach(p => syncActorNode(getPeerAccountKey(p.author_name, p.author_email, p.user_id), p.author_name, p.author_email, p.user_id));
       saveJson("market_follow_graph_v1", followGraphMap);
-      try { const { data: st } = await db.from("stories").select("*").order("created_at", { ascending: false }); if (Array.isArray(st)) { syncedStoriesCache = st.map(r => ({ id:String(r.id), author:r.author, text:r.text, mediaUrl:r.media_url, mediaType:r.media_type, planKey:r.plan_key, expiresAt:Number(r.expires_at||0), ownerKey:r.owner_key })); saveJson("market_stories_advertisers_v1", syncedStoriesCache); } } catch (_) {}
+      try {
+        const { data: st } = await db.from("stories").select("*").order("created_at", { ascending: false });
+        if (Array.isArray(st)) {
+          syncedStoriesCache = st.map(r => ({ id:String(r.id), author:r.author, text:r.text, mediaUrl:r.media_url, mediaType:r.media_type, planKey:r.plan_key, expiresAt:Number(r.expires_at||0), ownerKey:r.owner_key }));
+          saveJson("market_stories_advertisers_v1", syncedStoriesCache);
+        }
+      } catch (_) {}
       renderPosts();
       if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
     }
 
-    /* Events */
     document.querySelectorAll(".fb-tab-btn").forEach(b => b.onclick = () => activatePage(b.dataset.nav));
     document.querySelectorAll(".fb-btm-btn").forEach(b => b.onclick = () => activatePage(b.dataset.btm));
     document.getElementById("openDrawerBtn").onclick = () => { renderDrawerCards(); document.getElementById("drawer").classList.add("open"); document.getElementById("backdrop").classList.add("open"); };
@@ -1558,35 +1403,21 @@
     document.getElementById("drawerViewCommentsBtn").onclick = () => openActivityModal("comments");
     document.getElementById("drawerViewLikesBtn").onclick = () => openActivityModal("likes");
     document.getElementById("closeActivityModalBtn").onclick = () => document.getElementById("activityModal").classList.remove("open");
-    document.getElementById("activityModalBody").onclick = (e) => {
-      const cBtn = e.target.closest(".open-cmt-sheet-btn");
-      if (cBtn) { document.getElementById("activityModal").classList.remove("open"); openCommentsSheet(cBtn.dataset.pid); }
-    };
+    document.getElementById("activityModalBody").onclick = (e) => { const cBtn = e.target.closest(".open-cmt-sheet-btn"); if (cBtn) { document.getElementById("activityModal").classList.remove("open"); openCommentsSheet(cBtn.dataset.pid); } };
 
     document.getElementById("profileTabContent").addEventListener("click", (e) => {
-      const ub = e.target.closest(".unban-peer-btn");
-      if (!ub) return;
+      const ub = e.target.closest(".unban-peer-btn"); if (!ub) return;
       const meKey = getMyAccountKey();
       userBlocksMap[meKey] = (userBlocksMap[meKey] || []).filter(b => b.key !== ub.dataset.pkey);
-      saveJson("market_user_blocks_v1", userBlocksMap);
-      renderMyProfilePage();
+      saveJson("market_user_blocks_v1", userBlocksMap); renderMyProfilePage();
     });
 
-    document.getElementById("itemImageFile").onchange = (e) => {
-      const f = e.target.files?.[0], prev = document.getElementById("imagePreview");
-      if (!f) { prev.style.display = "none"; return; }
-      const r = new FileReader(); r.onload = () => { prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f);
-    };
-    document.getElementById("bugImageInput").onchange = (e) => {
-      const f = e.target.files?.[0], prev = document.getElementById("bugImagePreview");
-      if (!f) { prev.style.display = "none"; bugImageDataUrl = ""; return; }
-      const r = new FileReader(); r.onload = () => { bugImageDataUrl = r.result; prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f);
-    };
+    document.getElementById("itemImageFile").onchange = (e) => { const f = e.target.files?.[0], prev = document.getElementById("imagePreview"); if (!f) { prev.style.display = "none"; return; } const r = new FileReader(); r.onload = () => { prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f); };
+    document.getElementById("bugImageInput").onchange = (e) => { const f = e.target.files?.[0], prev = document.getElementById("bugImagePreview"); if (!f) { prev.style.display = "none"; bugImageDataUrl = ""; return; } const r = new FileReader(); r.onload = () => { bugImageDataUrl = r.result; prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f); };
 
     document.getElementById("storiesStrip").onclick = (e) => {
       if (e.target.closest("#storyActionCard")) { syncStoryPlanUI(); document.getElementById("storyModal").classList.add("open"); return; }
-      const card = e.target.closest(".open-story-viewer");
-      if (!card) return;
+      const card = e.target.closest(".open-story-viewer"); if (!card) return;
       const s = syncedStoriesCache.find(x => String(x.id) === String(card.dataset.sid)); if (!s) return;
       document.getElementById("storyViewerTitle").textContent = s.author;
       document.getElementById("storyViewerMeta").textContent = `${getPlanLabel(s.planKey)} • ${fmtStoryRemaining(s.expiresAt)}`;
@@ -1606,28 +1437,17 @@
       document.getElementById("paymentStatusMsg").textContent = "Gateway verification required."; document.getElementById("paymentStatusMsg").className = "status-msg err";
     };
     document.getElementById("storyMediaFile").onchange = (e) => {
-      const f = e.target.files?.[0];
-      const imgP = document.getElementById("storyImgPreview"), vidP = document.getElementById("storyVideoPreview");
+      const f = e.target.files?.[0], imgP = document.getElementById("storyImgPreview"), vidP = document.getElementById("storyVideoPreview");
       if (!f) { imgP.style.display = "none"; vidP.style.display = "none"; storyMediaDataUrl = ""; return; }
       storyMediaType = f.type.startsWith("video/") ? "video" : "image";
       const r = new FileReader();
-      r.onload = () => {
-        storyMediaDataUrl = r.result;
-        if (storyMediaType === "video") { imgP.style.display = "none"; vidP.src = r.result; vidP.style.display = "block"; }
-        else { vidP.style.display = "none"; imgP.src = r.result; imgP.style.display = "block"; }
-      };
+      r.onload = () => { storyMediaDataUrl = r.result; if (storyMediaType === "video") { imgP.style.display = "none"; vidP.src = r.result; vidP.style.display = "block"; } else { vidP.style.display = "none"; imgP.src = r.result; imgP.style.display = "block"; } };
       r.readAsDataURL(f);
     };
     document.getElementById("storyForm").onsubmit = async (e) => {
       e.preventDefault(); if (!isAdvertiser()) return;
-      const author = document.getElementById("storyAuthorInp").value.trim();
-      const text = document.getElementById("storyTextInp").value.trim();
-      const stEl = document.getElementById("storyStatus");
-      if (hasProfanity(author) || hasProfanity(text)) {
-        stEl.textContent = t("profanityBlocked");
-        stEl.className = "status-msg err";
-        return;
-      }
+      const author = document.getElementById("storyAuthorInp").value.trim(), text = document.getElementById("storyTextInp").value.trim(), stEl = document.getElementById("storyStatus");
+      if (hasProfanity(author) || hasProfanity(text)) { stEl.textContent = t("profanityBlocked"); stEl.className = "status-msg err"; return; }
       const plan = STORY_PLANS[selectedStoryPlanKey];
       const story = { id:`${Date.now()}`, author, text, mediaUrl:storyMediaDataUrl, mediaType:storyMediaType||"image", planKey:selectedStoryPlanKey, expiresAt:Date.now()+plan.days*86400000, ownerKey:getMyAccountKey() };
       syncedStoriesCache.unshift(story); saveJson("market_stories_advertisers_v1", syncedStoriesCache);
@@ -1653,7 +1473,22 @@
       const kBtn = e.target.closest(".contact-post-btn");
       if (kBtn) { const p = allPosts.find(x => String(x.id) === String(kBtn.dataset.pid)); if (!p) return; activeProduct = p; document.getElementById("modalTitle").textContent = t("modalOrderTitle",{title:p.title,price:p.price}); document.getElementById("modalSellerInfo").textContent = t("modalSeller",{name:p.author_name}); document.getElementById("contactModal").classList.add("open"); return; }
       const dBtn = e.target.closest(".del-post");
-      if (dBtn) { const pid = dBtn.dataset.pid; await db.from("comments").delete().eq("post_id", pid); await db.from("posts").delete().eq("id", pid); localOwnedPostIds.delete(String(pid)); saveSet("market_local_posts_v1", localOwnedPostIds); await loadData(); }
+      if (dBtn) {
+        const pid = String(dBtn.dataset.pid);
+        dBtn.disabled = true;
+        await db.from("comments").delete().eq("post_id", pid);
+        const { error } = await db.from("posts").delete().eq("id", pid);
+        localDeletedPostIds.add(pid);
+        saveSet("market_deleted_posts_v1", localDeletedPostIds);
+        localOwnedPostIds.delete(pid);
+        saveSet("market_local_posts_v1", localOwnedPostIds);
+        allPosts = allPosts.filter(p => String(p.id) !== pid);
+        delete commentsByPost[pid];
+        if (activeCommentPostId === pid) closeCommentsSheet();
+        renderPosts();
+        if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
+        if (error) alert(t("dbActionDenied", { err: error.message || "delete failed" }));
+      }
     };
     document.getElementById("postsList").onclick = onPostClick;
     document.getElementById("profileTabContent").onclick = onPostClick;
@@ -1675,6 +1510,7 @@
     document.getElementById("closeModalBtn").onclick = () => document.getElementById("contactModal").classList.remove("open");
     document.getElementById("closeCmtSheetBtn").onclick = closeCommentsSheet;
     document.getElementById("cmtEmojiBar").onclick = (e) => { const b = e.target.closest(".emoji-btn"); if (b) document.getElementById("cmtSheetInput").value += b.dataset.em; };
+
     document.getElementById("cmtSheetForm").onsubmit = async (e) => {
       e.preventDefault();
       const body = document.getElementById("cmtSheetInput").value.trim();
@@ -1687,11 +1523,9 @@
         user_id: currentUser?.id || null,
         commenter_email: currentUser?.email || null
       }]).select();
-      const newCid = inserted?.[0]?.id != null ? String(inserted[0].id) : "";
-      if (newCid) {
-        localOwnedCommentIds.add(newCid);
-        saveSet("market_local_comments_v1", localOwnedCommentIds);
-      }
+      const newCid = inserted?.[0]?.id != null ? String(inserted[0].id) : `local-${Date.now()}`;
+      localOwnedCommentIds.add(newCid);
+      saveSet("market_local_comments_v1", localOwnedCommentIds);
       const p = allPosts.find(x => String(x.id) === String(activeCommentPostId));
       const meKey = getMyAccountKey();
       userCommentsByAccount[meKey] = [{ commentId: newCid, postId: activeCommentPostId, postTitle: p?.title || "", body, created_at: new Date().toISOString() }, ...(userCommentsByAccount[meKey] || [])].slice(0, 60);
@@ -1703,55 +1537,32 @@
 
     document.getElementById("postForm").onsubmit = async (e) => {
       e.preventDefault();
-      const statusEl = document.getElementById("formStatus");
-      const btn = document.getElementById("publishBtn");
-      const author_name = getCurrentActorName(document.getElementById("itemAuthorName").value);
-      const title = document.getElementById("itemTitle").value.trim();
-      const price = Number(document.getElementById("itemPrice").value);
-      const phone = document.getElementById("itemPhone").value.trim();
-      const description = document.getElementById("itemDesc").value.trim();
-      if (hasProfanity(author_name) || hasProfanity(title) || hasProfanity(description)) {
-        statusEl.textContent = t("profanityBlocked");
-        statusEl.className = "status-msg err";
-        return;
-      }
+      const statusEl = document.getElementById("formStatus"), btn = document.getElementById("publishBtn");
+      const author_name = getCurrentActorName(document.getElementById("itemAuthorName").value), title = document.getElementById("itemTitle").value.trim(), price = Number(document.getElementById("itemPrice").value), phone = document.getElementById("itemPhone").value.trim(), description = document.getElementById("itemDesc").value.trim();
+      if (hasProfanity(author_name) || hasProfanity(title) || hasProfanity(description)) { statusEl.textContent = t("profanityBlocked"); statusEl.className = "status-msg err"; return; }
       const f = document.getElementById("itemImageFile").files?.[0];
       let image_url = "";
       btn.disabled = true;
       try {
         if (f) {
-          statusEl.textContent = t("aiChecking");
-          statusEl.className = "status-msg";
-          const r = new FileReader();
-          image_url = await new Promise(res => { r.onload = () => res(r.result); r.readAsDataURL(f); });
-          const safe = await checkImageSafety(image_url);
-          if (!safe) {
-            statusEl.textContent = t("aiBlocked");
-            statusEl.className = "status-msg err";
-            btn.disabled = false;
-            return;
-          }
+          statusEl.textContent = t("aiChecking"); statusEl.className = "status-msg";
+          const r = new FileReader(); image_url = await new Promise(res => { r.onload = () => res(r.result); r.readAsDataURL(f); });
+          if (!(await checkImageSafety(image_url))) { statusEl.textContent = t("aiBlocked"); statusEl.className = "status-msg err"; btn.disabled = false; return; }
         }
         const { data: ins } = await db.from("posts").insert([{ author_name, title, price, description:phone?`${description}\nرقم التواصل: ${phone}`:description, image_url, likes_count:0, user_id:currentUser?.id||null, author_email:currentUser?.email||null }]).select();
         if (ins?.[0]?.id != null) { localOwnedPostIds.add(String(ins[0].id)); saveSet("market_local_posts_v1", localOwnedPostIds); }
-        e.target.reset();
-        document.getElementById("imagePreview").style.display = "none";
-        statusEl.textContent = t("postSuccess");
-        statusEl.className = "status-msg ok";
+        e.target.reset(); document.getElementById("imagePreview").style.display = "none";
+        statusEl.textContent = t("postSuccess"); statusEl.className = "status-msg ok";
         await loadData();
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     };
 
     document.getElementById("buyerInquiryForm").onsubmit = async (e) => {
       e.preventDefault(); if (!activeProduct) return;
-      const sender = getCurrentActorName(document.getElementById("buyerSenderName").value);
-      const msg = document.getElementById("buyerMsg").value.trim();
+      const sender = getCurrentActorName(document.getElementById("buyerSenderName").value), msg = document.getElementById("buyerMsg").value.trim();
       if (hasProfanity(sender) || hasProfanity(msg)) { alert(t("profanityBlocked")); return; }
       await db.from("comments").insert([{ post_id:activeProduct.id, commenter_name:sender, body:msg }]);
-      document.getElementById("contactModal").classList.remove("open");
-      await loadData();
+      document.getElementById("contactModal").classList.remove("open"); await loadData();
     };
     const openBugModal = (heading) => { document.getElementById("bugModalHeading").textContent = heading; document.getElementById("reportBugModal").classList.add("open"); };
     document.getElementById("drawerReportBugBtn").onclick = () => openBugModal(t("reportBug"));
@@ -1759,20 +1570,10 @@
     document.getElementById("closeReportBugModalBtn").onclick = () => document.getElementById("reportBugModal").classList.remove("open");
     document.getElementById("reportBugForm").onsubmit = (e) => {
       e.preventDefault();
-      const reporter = document.getElementById("bugReporterName").value.trim();
-      const details = document.getElementById("bugDetails").value.trim();
-      const stEl = document.getElementById("bugReportStatus");
-      if (hasProfanity(reporter) || hasProfanity(details)) {
-        stEl.textContent = t("profanityBlocked");
-        stEl.className = "status-msg err";
-        return;
-      }
-      pushNotification(DEVELOPER_KEY, details.slice(0,80));
-      stEl.textContent = `✓ ${DEVELOPER_EMAIL}`;
-      stEl.className = "status-msg ok";
-      e.target.reset();
-      document.getElementById("bugImagePreview").style.display = "none";
-      bugImageDataUrl = "";
+      const reporter = document.getElementById("bugReporterName").value.trim(), details = document.getElementById("bugDetails").value.trim(), stEl = document.getElementById("bugReportStatus");
+      if (hasProfanity(reporter) || hasProfanity(details)) { stEl.textContent = t("profanityBlocked"); stEl.className = "status-msg err"; return; }
+      pushNotification(DEVELOPER_KEY, details.slice(0,80)); stEl.textContent = `✓ ${DEVELOPER_EMAIL}`; stEl.className = "status-msg ok";
+      e.target.reset(); document.getElementById("bugImagePreview").style.display = "none"; bugImageDataUrl = "";
     };
     document.getElementById("drawerOpenAdRevenueBtn").onclick = document.getElementById("ribbonAdRevenueBtn").onclick = () => { if (!isAdmin()) return; renderAdRevenueModal(); document.getElementById("adRevenueModal").classList.add("open"); };
     document.getElementById("closeAdRevenueModalBtn").onclick = () => document.getElementById("adRevenueModal").classList.remove("open");
