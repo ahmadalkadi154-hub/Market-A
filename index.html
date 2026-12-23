@@ -43,7 +43,7 @@
     .ptr-indicator.refreshing .ptr-spinner{animation:ptrSpin .8s linear infinite}
     @keyframes ptrSpin{to{transform:rotate(360deg)}}
 
-    /* Top Header & 6 Tabs (matching video layout) */
+    /* Top Header & 6 Tabs */
     .fb-top-wrap{position:sticky;top:0;z-index:40;background:var(--surface);box-shadow:0 2px 4px rgba(0,0,0,.12)}
     .fb-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;max-width:760px;margin:0 auto}
     .fb-logo{margin:0;font-size:1.45rem;font-weight:900;color:var(--fb);letter-spacing:-.4px}
@@ -86,7 +86,7 @@
     .fb-page-shell{max-width:760px;margin:0 auto;background:var(--surface);min-height:100%}
     .fb-page-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:100px;z-index:20}
 
-    /* Profile View (matching video) */
+    /* Profile View */
     .fb-cover-box{position:relative;height:190px;background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 60%,#0f172a 100%);overflow:hidden}
     .fb-profile-head{position:relative;z-index:5;padding:0 16px 14px;border-bottom:1px solid var(--border);background:var(--surface)}
     .fb-avatar-stack{position:relative;z-index:10;width:146px;height:146px;margin:-76px auto 10px}
@@ -104,7 +104,7 @@
     .friend-mini-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;cursor:pointer}
     .friend-mini-card img,.friend-mini-avatar{width:100%;height:78px;object-fit:cover;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#dbeafe;color:#1d4ed8;font-weight:900;font-size:1.5rem;margin-bottom:6px}
 
-    /* Notifications Page (grouped like video) */
+    /* Notifications Page */
     .notif-group-title{padding:10px 14px 6px;font-size:.95rem;font-weight:900;background:var(--surface);color:var(--text)}
     .notif-page-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
     .notif-page-item.unread{background:var(--fb-soft)}
@@ -173,7 +173,7 @@
     .cmt-sheet-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:90;align-items:flex-end;justify-content:center}
     .cmt-sheet-bg.open{display:flex}
     .cmt-sheet{width:min(640px,100%);height:88vh;background:var(--surface);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease;touch-action:pan-y}
-    .cmt-sheet-drag-area{padding:8px 14px 10px;border-bottom:1px solid var(--border);touch-action:none}
+    .cmt-sheet-drag-area{padding:8px 14px 10px;border-bottom:1px solid var(--border);touch-action:none;cursor:grab}
     .cmt-grab-bar{width:44px;height:5px;border-radius:999px;background:var(--border);margin:0 auto 10px}
     .cmt-sheet-head{display:flex;align-items:center;justify-content:space-between;font-size:.92rem;font-weight:800}
     .cmt-sheet-body{flex:1;overflow-y:auto;padding:12px 14px}
@@ -411,7 +411,7 @@
     </div>
   </aside>
 
-  <!-- Main Feed (Home / Stories / Market) -->
+  <!-- Main Feed -->
   <main class="feed-container" id="mainFeedContainer">
     <section class="admin-ribbon" id="adminRibbon">
       <div>
@@ -472,7 +472,7 @@
     <footer class="fb-footer"><span data-i18n="developedBy"></span> <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span> — <span data-i18n="logo"></span></footer>
   </main>
 
-  <!-- Friends Page (matching video) -->
+  <!-- Friends Page -->
   <section class="fb-page-view" id="friendsPage">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
@@ -488,7 +488,7 @@
     </div>
   </section>
 
-  <!-- Profile Page (matching video) -->
+  <!-- Profile Page -->
   <section class="fb-page-view" id="myProfilePage">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
@@ -527,7 +527,7 @@
     </div>
   </section>
 
-  <!-- Notifications Page (matching video) -->
+  <!-- Notifications Page -->
   <section class="fb-page-view" id="notifsPage">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
@@ -742,7 +742,11 @@
       remDayHr: "باقي {d}ي {h}س", remHr: "باقي {h}س", remMin: "باقي {m}د",
       aiNoHits: "يوجد {n} منتج معروض حالياً.", sendMsgAdmin: "إرسال رسالة إلى الإدارة",
       notifNew: "جديدة", notifToday: "اليوم", notifOlder: "الأقدم",
-      pullToRefresh: "اسحب للتحديث", releaseToRefresh: "أفلت للتحديث", refreshing: "جاري التحديث..."
+      pullToRefresh: "اسحب للتحديث", releaseToRefresh: "أفلت للتحديث", refreshing: "جاري التحديث...",
+      aiChecking: "جاري فحص الصورة بالذكاء الاصطناعي...",
+      aiBlocked: "تم رفض الصورة لأنها قد تحتوي على محتوى غير لائق.",
+      postSuccess: "تم نشر إعلانك بنجاح ✓",
+      noLikesYet: "لم تقم بالإعجاب بأي منشور بعد."
     };
 
     const APP_LANGS = {
@@ -790,7 +794,9 @@
         openMailApp: "Open Mail (ahmadalkadi154@gmail.com)", selectUserComments: "Select user", memberFallback: "Member",
         now: "now", sec: "s", min: "m", hr: "h", day: "d", wk: "w", remDayHr: "{d}d {h}h", remHr: "{h}h", remMin: "{m}m",
         aiNoHits: "{n} products available.", sendMsgAdmin: "Message Admin", notifNew: "New", notifToday: "Today", notifOlder: "Earlier",
-        pullToRefresh: "Pull to refresh", releaseToRefresh: "Release to refresh", refreshing: "Refreshing..."
+        pullToRefresh: "Pull to refresh", releaseToRefresh: "Release to refresh", refreshing: "Refreshing...",
+        aiChecking: "Scanning image with AI...", aiBlocked: "Image rejected due to potentially inappropriate content.",
+        postSuccess: "Ad published successfully ✓", noLikesYet: "You haven't liked any posts yet."
       },
       zh: {
         ...BASE_AR, name: "中文", dir: "ltr", logo: "综合市场", home: "首页", reels: "快拍", friends: "好友",
@@ -834,7 +840,9 @@
         openMailApp: "打开邮件", selectUserComments: "选择用户", memberFallback: "成员",
         now: "刚刚", sec: "秒", min: "分", hr: "时", day: "天", wk: "周", remDayHr: "{d}天{h}时", remHr: "{h}时", remMin: "{m}分",
         aiNoHits: "共 {n} 件商品。", sendMsgAdmin: "联系管理员", notifNew: "新通知", notifToday: "今天", notifOlder: "更早",
-        pullToRefresh: "下拉刷新", releaseToRefresh: "松开刷新", refreshing: "刷新中..."
+        pullToRefresh: "下拉刷新", releaseToRefresh: "松开刷新", refreshing: "刷新中...",
+        aiChecking: "AI正在检查图片...", aiBlocked: "图片可能包含不当内容，已被拒绝。",
+        postSuccess: "发布成功 ✓", noLikesYet: "暂无点赞。"
       }
     };
     ["ru","fr","es","es-AR","tr","de","pt"].forEach(code => { APP_LANGS[code] = { ...APP_LANGS.en }; });
@@ -860,6 +868,7 @@
     let currentUser = null, allPosts = [], commentsByPost = {}, activeCommentPostId = null, activeProduct = null;
     let openReplyBoxIds = new Set(), socialSubTab = "followers", profileSubTab = "posts", activeNavTab = "feed";
     let selectedStoryPlanKey = "1d", isPaymentLoading = false, storyMediaDataUrl = "", storyMediaType = "", bugImageDataUrl = "";
+    let nsfwModel = null;
 
     let likedIds = new Set(safeParseJson("market_liked_posts_v1", []).map(String));
     let reactionsMap = safeParseJson("market_post_reactions_v1", {});
@@ -895,6 +904,21 @@
       const h = Math.floor(m / 60); if (h < 24) return `${h} ${t("hr")}`;
       const d = Math.floor(h / 24); if (d < 7) return `${d} ${t("day")}`;
       return `${Math.floor(d / 7)} ${t("wk")}`;
+    }
+
+    async function checkImageSafety(dataUrl) {
+      if (!window.nsfwjs || !dataUrl) return true;
+      try {
+        if (!nsfwModel) nsfwModel = await window.nsfwjs.load();
+        const img = new Image();
+        img.src = dataUrl;
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+        const preds = await nsfwModel.classify(img);
+        const bad = preds.find(p => (p.className === "Porn" || p.className === "Hentai" || p.className === "Sexy") && p.probability > 0.72);
+        return !bad;
+      } catch (_) {
+        return true;
+      }
     }
 
     function syncActorNode(key, name = "", email = "", uid = "") {
@@ -1109,6 +1133,57 @@
       document.getElementById("quickComposerAvatar").innerHTML = renderAvatar(meName, currentUser?.email || "", currentUser?.id || "", true);
       document.getElementById("drawerAdminProfileSlot").innerHTML = `<div>${renderUserTrigger(DEVELOPER_NAME, DEVELOPER_NAME, DEVELOPER_EMAIL, "", isAdmin(), "avatar-sm")}<div class="meta">${esc(t("followersCount", { n: getFollowersList(DEVELOPER_KEY, DEVELOPER_NAME, DEVELOPER_EMAIL).length }))}</div></div><div>${isAdmin() ? "" : renderFollowBtn(DEVELOPER_NAME, DEVELOPER_EMAIL)}</div>`;
       document.getElementById("drawerAdRevenueCard").style.display = isAdmin() ? "block" : "none";
+      document.getElementById("googleLogoutBtn").style.display = currentUser ? "block" : "none";
+      document.getElementById("googleLoginBtn").style.display = currentUser ? "none" : "block";
+    }
+
+    function renderAdRevenueModal() {
+      const total = syncedRevenuesCache.reduce((s, r) => s + Number(r.amount || 0), 0);
+      document.getElementById("adRevenueTotalAmount").textContent = `${total} $`;
+      document.getElementById("adRevenueList").innerHTML = syncedRevenuesCache.length
+        ? syncedRevenuesCache.map(r => `<div class="list-item-row"><div><strong>${esc(r.advertiser)}</strong>${r.note ? `<div class="meta">${esc(r.note)}</div>` : ""}</div><span class="price-pill">${esc(String(r.amount))} $</span></div>`).join("")
+        : `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
+    }
+
+    function openActivityModal(mode) {
+      const modal = document.getElementById("activityModal");
+      const title = document.getElementById("activityModalTitle");
+      const filterWrap = document.getElementById("activityUserFilterWrap");
+      const body = document.getElementById("activityModalBody");
+      const meKey = getMyAccountKey();
+
+      if (mode === "likes") {
+        filterWrap.style.display = "none";
+        title.textContent = t("likes");
+        const likedPosts = allPosts.filter(p => reactionsMap[String(p.id)] || likedIds.has(String(p.id)));
+        body.innerHTML = likedPosts.length
+          ? likedPosts.map(p => `<div class="list-item-row"><div><strong>${esc(p.title)}</strong><div class="meta">${esc(p.author_name)} • ${esc(String(p.price))} $</div></div><button type="button" class="btn-fb btn-sm open-cmt-sheet-btn" data-pid="${esc(p.id)}">${esc(t("commentTab"))}</button></div>`).join("")
+          : `<div class="empty-box">${esc(t("noLikesYet"))}</div>`;
+      } else {
+        title.textContent = t("myComments");
+        const sel = document.getElementById("activityUserSelect");
+        if (isAdmin()) {
+          filterWrap.style.display = "block";
+          const keys = Array.from(new Set([meKey, ...Object.keys(userCommentsByAccount)]));
+          sel.innerHTML = keys.map(k => `<option value="${esc(k)}">${esc(followGraphMap[k]?.name || k)}</option>`).join("");
+          sel.value = meKey;
+          const renderSelected = (k) => {
+            const list = userCommentsByAccount[k] || [];
+            body.innerHTML = list.length
+              ? list.map(c => `<div class="list-item-row" style="display:block"><strong>${esc(c.postTitle || "")}</strong><div style="margin-top:4px">${esc(c.body)}</div><div class="meta">${esc(fmtShortTime(c.created_at))}</div></div>`).join("")
+              : `<div class="empty-box">${esc(t("noComments"))}</div>`;
+          };
+          sel.onchange = () => renderSelected(sel.value);
+          renderSelected(meKey);
+        } else {
+          filterWrap.style.display = "none";
+          const list = userCommentsByAccount[meKey] || [];
+          body.innerHTML = list.length
+            ? list.map(c => `<div class="list-item-row" style="display:block"><strong>${esc(c.postTitle || "")}</strong><div style="margin-top:4px">${esc(c.body)}</div><div class="meta">${esc(fmtShortTime(c.created_at))}</div></div>`).join("")
+            : `<div class="empty-box">${esc(t("noComments"))}</div>`;
+        }
+      }
+      modal.classList.add("open");
     }
 
     function syncStoryPlanUI() {
@@ -1207,7 +1282,13 @@
       document.getElementById("commentsSheetBg").classList.add("open");
       document.body.style.overflow = "hidden";
     }
-    function closeCommentsSheet() { document.getElementById("commentsSheetBg").classList.remove("open"); activeCommentPostId = null; document.body.style.overflow = ""; }
+    function closeCommentsSheet() {
+      const sheet = document.getElementById("commentsSheet");
+      sheet.style.transform = "";
+      document.getElementById("commentsSheetBg").classList.remove("open");
+      activeCommentPostId = null;
+      document.body.style.overflow = "";
+    }
     function renderCommentsSheetContent() {
       const post = allPosts.find(p => String(p.id) === String(activeCommentPostId));
       const cmts = commentsByPost[activeCommentPostId] || [];
@@ -1218,6 +1299,61 @@
         return `<div class="cmt-item">${renderAvatar(c.commenter_name,c.commenter_email,c.user_id,false,"avatar-sm")}<div class="cmt-content-wrap"><div class="cmt-bubble-fb"><div class="cmt-author-line">${renderUserTrigger(c.commenter_name,t("memberFallback"),c.commenter_email,c.user_id)}<span class="cmt-time-short">${esc(fmtShortTime(c.created_at))}</span></div><div class="cmt-text-fb">${esc(c.body)}</div></div><div class="cmt-actions-fb"><button type="button" class="cmt-action-link opinion-btn ${op.mine==="agree"?"active":""}" data-cid="${esc(cid)}" data-op="agree">${esc(t("agree"))} ${op.agree?`(${op.agree})`:""}</button><button type="button" class="cmt-action-link opinion-btn ${op.mine==="disagree"?"active":""}" data-cid="${esc(cid)}" data-op="disagree">${esc(t("disagree"))} ${op.disagree?`(${op.disagree})`:""}</button><button type="button" class="cmt-action-link toggle-reply-btn" data-cid="${esc(cid)}">${esc(t("reply"))} ${replies.length?`(${replies.length})`:""}</button></div>${replies.length?`<div class="cmt-replies-fb">${replies.map(r=>`<div class="cmt-reply-item"><strong>${esc(r.author)}</strong> <div>${esc(r.body)}</div></div>`).join("")}</div>`:""}<form class="reply-inline-form ${openR?"open":""}" data-rform="${esc(cid)}"><input type="text" name="replyBody" placeholder="${esc(t("replyPh"))}" required /><button type="submit" class="btn-fb btn-sm">${esc(t("reply"))}</button></form></div></div>`;
       }).join("") : `<div class="empty-box">${esc(t("noComments"))}</div>`;
     }
+
+    // Drag to close comments sheet
+    let cmtDragStartY = 0, cmtDragging = false;
+    const cmtDragArea = document.getElementById("cmtDragArea"), cmtSheet = document.getElementById("commentsSheet");
+    cmtDragArea.addEventListener("touchstart", (e) => { cmtDragStartY = e.touches[0].clientY; cmtDragging = true; }, { passive: true });
+    cmtDragArea.addEventListener("touchmove", (e) => {
+      if (!cmtDragging) return;
+      const dy = Math.max(0, e.touches[0].clientY - cmtDragStartY);
+      cmtSheet.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    cmtDragArea.addEventListener("touchend", (e) => {
+      if (!cmtDragging) return; cmtDragging = false;
+      const dy = (e.changedTouches[0]?.clientY || 0) - cmtDragStartY;
+      if (dy > 110) closeCommentsSheet();
+      else cmtSheet.style.transform = "";
+    });
+
+    // Interactions inside comments sheet (opinions & replies)
+    document.getElementById("cmtSheetBody").onclick = (e) => {
+      const opBtn = e.target.closest(".opinion-btn");
+      if (opBtn) {
+        const cid = opBtn.dataset.cid, opType = opBtn.dataset.op;
+        const cur = commentOpinions[cid] || { agree: 0, disagree: 0, mine: "" };
+        if (cur.mine === opType) {
+          cur[opType] = Math.max(0, cur[opType] - 1);
+          cur.mine = "";
+        } else {
+          if (cur.mine) cur[cur.mine] = Math.max(0, cur[cur.mine] - 1);
+          cur[opType] = (cur[opType] || 0) + 1;
+          cur.mine = opType;
+        }
+        commentOpinions[cid] = cur;
+        saveJson("market_comment_opinions_v1", commentOpinions);
+        renderCommentsSheetContent();
+        return;
+      }
+      const rBtn = e.target.closest(".toggle-reply-btn");
+      if (rBtn) {
+        const cid = rBtn.dataset.cid;
+        if (openReplyBoxIds.has(cid)) openReplyBoxIds.delete(cid);
+        else openReplyBoxIds.add(cid);
+        renderCommentsSheetContent();
+      }
+    };
+    document.getElementById("cmtSheetBody").onsubmit = (e) => {
+      const form = e.target.closest(".reply-inline-form");
+      if (!form) return;
+      e.preventDefault();
+      const cid = form.dataset.rform;
+      const body = form.querySelector('input[name="replyBody"]').value.trim();
+      if (!body) return;
+      repliesByComment[cid] = [...(repliesByComment[cid] || []), { author: getCurrentActorName(), body, ts: Date.now() }];
+      saveJson("market_comment_replies_v1", repliesByComment);
+      renderCommentsSheetContent();
+    };
 
     async function loadData() {
       const { data: posts } = await db.from("posts").select("*").order("created_at", { ascending: false });
@@ -1240,6 +1376,7 @@
     document.getElementById("menuGoFriendsBtn").onclick = () => activatePage("friends");
     document.getElementById("closeFriendsPageBtn").onclick = () => activatePage("feed");
     document.getElementById("menuGoCreateBtn").onclick = document.getElementById("topQuickPostBtn").onclick = document.getElementById("quickComposerTrigger").onclick = () => { activatePage("feed"); document.getElementById("composerCard").scrollIntoView({ behavior: "smooth" }); };
+    document.getElementById("quickPhotoBtn").onclick = () => { activatePage("feed"); document.getElementById("composerCard").scrollIntoView({ behavior: "smooth" }); document.getElementById("itemImageFile").click(); };
     document.getElementById("menuGoSearchBtn").onclick = document.getElementById("topSearchToggleBtn").onclick = document.getElementById("quickSearchBtn").onclick = () => { activatePage("feed"); document.getElementById("searchInput").focus(); };
     document.getElementById("openNotifDrawerBtn").onclick = () => activatePage("notifs");
     document.getElementById("menuGoProfileBtn").onclick = document.getElementById("openProfileDrawerBtn").onclick = document.getElementById("openVerifiedProfileBtn").onclick = () => activatePage("profile");
@@ -1254,6 +1391,37 @@
     document.getElementById("langButtonsGrid").onclick = (e) => { const b = e.target.closest(".lang-opt-btn"); if (b) applyAppLanguage(b.dataset.lang); };
     document.getElementById("darkModeToggleBtn").onclick = () => { const d = document.documentElement.getAttribute("data-theme") !== "dark"; document.documentElement.setAttribute("data-theme", d ? "dark" : "light"); applyAppLanguage(getCurrentLang()); };
     document.getElementById("searchInput").oninput = document.getElementById("searchNowBtn").onclick = renderPosts;
+
+    // Activity Modal Buttons
+    document.getElementById("drawerViewCommentsBtn").onclick = () => openActivityModal("comments");
+    document.getElementById("drawerViewLikesBtn").onclick = () => openActivityModal("likes");
+    document.getElementById("closeActivityModalBtn").onclick = () => document.getElementById("activityModal").classList.remove("open");
+    document.getElementById("activityModalBody").onclick = (e) => {
+      const cBtn = e.target.closest(".open-cmt-sheet-btn");
+      if (cBtn) { document.getElementById("activityModal").classList.remove("open"); openCommentsSheet(cBtn.dataset.pid); }
+    };
+
+    // Unblock user handler
+    document.getElementById("profileTabContent").addEventListener("click", (e) => {
+      const ub = e.target.closest(".unban-peer-btn");
+      if (!ub) return;
+      const meKey = getMyAccountKey();
+      userBlocksMap[meKey] = (userBlocksMap[meKey] || []).filter(b => b.key !== ub.dataset.pkey);
+      saveJson("market_user_blocks_v1", userBlocksMap);
+      renderMyProfilePage();
+    });
+
+    // Image previews
+    document.getElementById("itemImageFile").onchange = (e) => {
+      const f = e.target.files?.[0], prev = document.getElementById("imagePreview");
+      if (!f) { prev.style.display = "none"; return; }
+      const r = new FileReader(); r.onload = () => { prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f);
+    };
+    document.getElementById("bugImageInput").onchange = (e) => {
+      const f = e.target.files?.[0], prev = document.getElementById("bugImagePreview");
+      if (!f) { prev.style.display = "none"; bugImageDataUrl = ""; return; }
+      const r = new FileReader(); r.onload = () => { bugImageDataUrl = r.result; prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f);
+    };
 
     document.getElementById("storiesStrip").onclick = (e) => {
       if (e.target.closest("#storyActionCard")) { syncStoryPlanUI(); document.getElementById("storyModal").classList.add("open"); return; }
@@ -1277,14 +1445,26 @@
       if (isAdmin()) { document.getElementById("paymentStatusMsg").textContent = t("payOpenBtn"); document.getElementById("paymentStatusMsg").className = "status-msg ok"; return; }
       document.getElementById("paymentStatusMsg").textContent = "Gateway verification required."; document.getElementById("paymentStatusMsg").className = "status-msg err";
     };
-    document.getElementById("storyMediaFile").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; storyMediaType = f.type.startsWith("video/") ? "video" : "image"; const r = new FileReader(); r.onload = () => { storyMediaDataUrl = r.result; }; r.readAsDataURL(f); };
+    document.getElementById("storyMediaFile").onchange = (e) => {
+      const f = e.target.files?.[0];
+      const imgP = document.getElementById("storyImgPreview"), vidP = document.getElementById("storyVideoPreview");
+      if (!f) { imgP.style.display = "none"; vidP.style.display = "none"; storyMediaDataUrl = ""; return; }
+      storyMediaType = f.type.startsWith("video/") ? "video" : "image";
+      const r = new FileReader();
+      r.onload = () => {
+        storyMediaDataUrl = r.result;
+        if (storyMediaType === "video") { imgP.style.display = "none"; vidP.src = r.result; vidP.style.display = "block"; }
+        else { vidP.style.display = "none"; imgP.src = r.result; imgP.style.display = "block"; }
+      };
+      r.readAsDataURL(f);
+    };
     document.getElementById("storyForm").onsubmit = async (e) => {
       e.preventDefault(); if (!isAdvertiser()) return;
       const plan = STORY_PLANS[selectedStoryPlanKey];
       const story = { id:`${Date.now()}`, author:document.getElementById("storyAuthorInp").value.trim(), text:document.getElementById("storyTextInp").value.trim(), mediaUrl:storyMediaDataUrl, mediaType:storyMediaType||"image", planKey:selectedStoryPlanKey, expiresAt:Date.now()+plan.days*86400000, ownerKey:getMyAccountKey() };
       syncedStoriesCache.unshift(story); saveJson("market_stories_advertisers_v1", syncedStoriesCache);
       try { await db.from("stories").upsert([{ id:story.id, author:story.author, text:story.text, media_url:story.mediaUrl, media_type:story.mediaType, plan_key:story.planKey, plan_label:getPlanLabel(story.planKey), plan_price:isAdmin()?0:plan.price, expires_at:story.expiresAt, owner_key:story.ownerKey }]); } catch (_) {}
-      e.target.reset(); storyMediaDataUrl=""; document.getElementById("storyModal").classList.remove("open"); renderStoriesStrip();
+      e.target.reset(); storyMediaDataUrl=""; document.getElementById("storyImgPreview").style.display="none"; document.getElementById("storyVideoPreview").style.display="none"; document.getElementById("storyModal").classList.remove("open"); renderStoriesStrip();
     };
 
     const onPostClick = async (e) => {
@@ -1296,8 +1476,8 @@
         const removing = !rBtn.classList.contains("react-pick-btn") && !!prev;
         const nextCount = removing ? Math.max(0, cur-1) : (prev ? cur : cur+1);
         await db.from("posts").update({ likes_count: nextCount }).eq("id", id);
-        if (removing) delete reactionsMap[id]; else reactionsMap[id] = chosen;
-        saveJson("market_post_reactions_v1", reactionsMap);
+        if (removing) { delete reactionsMap[id]; likedIds.delete(id); } else { reactionsMap[id] = chosen; likedIds.add(id); }
+        saveJson("market_post_reactions_v1", reactionsMap); saveSet("market_liked_posts_v1", likedIds);
         const it = allPosts.find(p => String(p.id) === id); if (it) it.likes_count = nextCount;
         renderPosts(); if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
         return;
@@ -1327,42 +1507,76 @@
     document.getElementById("closeModalBtn").onclick = () => document.getElementById("contactModal").classList.remove("open");
     document.getElementById("closeCmtSheetBtn").onclick = closeCommentsSheet;
     document.getElementById("cmtEmojiBar").onclick = (e) => { const b = e.target.closest(".emoji-btn"); if (b) document.getElementById("cmtSheetInput").value += b.dataset.em; };
-    document.getElementById("cmtSheetForm").onsubmit = async (e) => { e.preventDefault(); const body = document.getElementById("cmtSheetInput").value.trim(); if (!body || !activeCommentPostId) return; await db.from("comments").insert([{ post_id:activeCommentPostId, commenter_name:getCurrentActorName(), body, user_id:currentUser?.id||null, commenter_email:currentUser?.email||null }]); document.getElementById("cmtSheetInput").value=""; await loadData(); renderCommentsSheetContent(); };
+    document.getElementById("cmtSheetForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const body = document.getElementById("cmtSheetInput").value.trim();
+      if (!body || !activeCommentPostId) return;
+      await db.from("comments").insert([{ post_id:activeCommentPostId, commenter_name:getCurrentActorName(), body, user_id:currentUser?.id||null, commenter_email:currentUser?.email||null }]);
+      const p = allPosts.find(x => String(x.id) === String(activeCommentPostId));
+      const meKey = getMyAccountKey();
+      userCommentsByAccount[meKey] = [{ postId: activeCommentPostId, postTitle: p?.title || "", body, created_at: new Date().toISOString() }, ...(userCommentsByAccount[meKey] || [])].slice(0, 60);
+      saveJson("market_user_comments_by_account_v1", userCommentsByAccount);
+      document.getElementById("cmtSheetInput").value="";
+      await loadData();
+      renderCommentsSheetContent();
+    };
+
     document.getElementById("postForm").onsubmit = async (e) => {
       e.preventDefault();
+      const statusEl = document.getElementById("formStatus");
+      const btn = document.getElementById("publishBtn");
       const author_name = getCurrentActorName(document.getElementById("itemAuthorName").value);
       const title = document.getElementById("itemTitle").value.trim();
       const price = Number(document.getElementById("itemPrice").value);
       const phone = document.getElementById("itemPhone").value.trim();
       const description = document.getElementById("itemDesc").value.trim();
       const f = document.getElementById("itemImageFile").files?.[0];
-      let image_url = ""; if (f) { const r = new FileReader(); image_url = await new Promise(res => { r.onload = () => res(r.result); r.readAsDataURL(f); }); }
-      const { data: ins } = await db.from("posts").insert([{ author_name, title, price, description:phone?`${description}\nرقم التواصل: ${phone}`:description, image_url, likes_count:0, user_id:currentUser?.id||null, author_email:currentUser?.email||null }]).select();
-      if (ins?.[0]?.id != null) { localOwnedPostIds.add(String(ins[0].id)); saveSet("market_local_posts_v1", localOwnedPostIds); }
-      e.target.reset(); await loadData();
+      let image_url = "";
+      btn.disabled = true;
+      try {
+        if (f) {
+          statusEl.textContent = t("aiChecking");
+          statusEl.className = "status-msg";
+          const r = new FileReader();
+          image_url = await new Promise(res => { r.onload = () => res(r.result); r.readAsDataURL(f); });
+          const safe = await checkImageSafety(image_url);
+          if (!safe) {
+            statusEl.textContent = t("aiBlocked");
+            statusEl.className = "status-msg err";
+            btn.disabled = false;
+            return;
+          }
+        }
+        const { data: ins } = await db.from("posts").insert([{ author_name, title, price, description:phone?`${description}\nرقم التواصل: ${phone}`:description, image_url, likes_count:0, user_id:currentUser?.id||null, author_email:currentUser?.email||null }]).select();
+        if (ins?.[0]?.id != null) { localOwnedPostIds.add(String(ins[0].id)); saveSet("market_local_posts_v1", localOwnedPostIds); }
+        e.target.reset();
+        document.getElementById("imagePreview").style.display = "none";
+        statusEl.textContent = t("postSuccess");
+        statusEl.className = "status-msg ok";
+        await loadData();
+      } finally {
+        btn.disabled = false;
+      }
     };
+
     document.getElementById("buyerInquiryForm").onsubmit = async (e) => { e.preventDefault(); if (!activeProduct) return; await db.from("comments").insert([{ post_id:activeProduct.id, commenter_name:getCurrentActorName(document.getElementById("buyerSenderName").value), body:document.getElementById("buyerMsg").value.trim() }]); document.getElementById("contactModal").classList.remove("open"); await loadData(); };
-    document.getElementById("drawerReportBugBtn").onclick = () => { document.getElementById("bugModalHeading").textContent = t("reportBug"); document.getElementById("reportBugModal").classList.add("open"); };
+    const openBugModal = (heading) => { document.getElementById("bugModalHeading").textContent = heading; document.getElementById("reportBugModal").classList.add("open"); };
+    document.getElementById("drawerReportBugBtn").onclick = () => openBugModal(t("reportBug"));
+    document.getElementById("drawerAdminContactBtn").onclick = document.getElementById("drawerAdminMailLink").onclick = document.getElementById("adminBadgeMailTrigger").onclick = document.getElementById("settingsAdminMailBtn").onclick = document.getElementById("profileContactAdminBtn").onclick = () => openBugModal(t("sendMsgAdmin"));
     document.getElementById("closeReportBugModalBtn").onclick = () => document.getElementById("reportBugModal").classList.remove("open");
-    document.getElementById("reportBugForm").onsubmit = (e) => { e.preventDefault(); pushNotification(DEVELOPER_KEY, document.getElementById("bugDetails").value.trim().slice(0,80)); document.getElementById("bugReportStatus").textContent = `✓ ${DEVELOPER_EMAIL}`; document.getElementById("bugReportStatus").className = "status-msg ok"; };
-    document.getElementById("drawerOpenAdRevenueBtn").onclick = document.getElementById("ribbonAdRevenueBtn").onclick = () => {
-      if (!isAdmin()) return;
-      const total = syncedRevenuesCache.reduce((s, r) => s + Number(r.amount || 0), 0);
-      document.getElementById("adRevenueTotalAmount").textContent = `${total} $`;
-      document.getElementById("adRevenueList").innerHTML = syncedRevenuesCache.map(r => `<div class="list-item-row"><strong>${esc(r.advertiser)}</strong><span>${esc(String(r.amount))} $</span></div>`).join("");
-      document.getElementById("adRevenueModal").classList.add("open");
-    };
+    document.getElementById("reportBugForm").onsubmit = (e) => { e.preventDefault(); pushNotification(DEVELOPER_KEY, document.getElementById("bugDetails").value.trim().slice(0,80)); document.getElementById("bugReportStatus").textContent = `✓ ${DEVELOPER_EMAIL}`; document.getElementById("bugReportStatus").className = "status-msg ok"; e.target.reset(); document.getElementById("bugImagePreview").style.display = "none"; bugImageDataUrl = ""; };
+    document.getElementById("drawerOpenAdRevenueBtn").onclick = document.getElementById("ribbonAdRevenueBtn").onclick = () => { if (!isAdmin()) return; renderAdRevenueModal(); document.getElementById("adRevenueModal").classList.add("open"); };
     document.getElementById("closeAdRevenueModalBtn").onclick = () => document.getElementById("adRevenueModal").classList.remove("open");
-    document.getElementById("addAdRevenueForm").onsubmit = async (e) => { e.preventDefault(); if (!isAdmin()) return; const rec = { id:`${Date.now()}`, advertiser:document.getElementById("revAdvertiserInp").value.trim(), amount:Number(document.getElementById("revAmountInp").value), note:document.getElementById("revNoteInp").value.trim() }; syncedRevenuesCache.unshift(rec); saveJson("market_ad_revenues_admin_only_v1", syncedRevenuesCache); e.target.reset(); };
+    document.getElementById("addAdRevenueForm").onsubmit = async (e) => { e.preventDefault(); if (!isAdmin()) return; const rec = { id:`${Date.now()}`, advertiser:document.getElementById("revAdvertiserInp").value.trim(), amount:Number(document.getElementById("revAmountInp").value), note:document.getElementById("revNoteInp").value.trim() }; syncedRevenuesCache.unshift(rec); saveJson("market_ad_revenues_admin_only_v1", syncedRevenuesCache); e.target.reset(); renderAdRevenueModal(); };
     document.getElementById("profilePhotoInput").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { avatarsMap[getMyAccountKey()] = r.result; saveJson("market_avatars_v1", avatarsMap); renderDrawerCards(); renderPosts(); renderMyProfilePage(); }; r.readAsDataURL(f); };
     document.getElementById("removeProfilePhotoBtn").onclick = () => { delete avatarsMap[getMyAccountKey()]; saveJson("market_avatars_v1", avatarsMap); renderDrawerCards(); renderPosts(); renderMyProfilePage(); };
     document.getElementById("toggleEditProfileBtn").onclick = () => { const b = document.getElementById("profileEditDrawerBox"); b.style.display = b.style.display === "none" ? "block" : "none"; };
     document.getElementById("camAvatarTriggerBtn").onclick = () => { document.getElementById("profileEditDrawerBox").style.display = "block"; document.getElementById("profilePhotoInput").click(); };
     document.getElementById("aiFabBtn").onclick = () => document.getElementById("aiChatPanel").classList.toggle("open");
     document.getElementById("closeAiBtn").onclick = () => document.getElementById("aiChatPanel").classList.remove("open");
-    document.getElementById("aiChatForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("aiChatInput"), txt = inp.value.trim(); if (!txt) return; inp.value=""; const box = document.getElementById("aiChatMessages"); box.innerHTML += `<div class="bub bub-u">${esc(txt)}</div>`; const hits = allPosts.filter(p => normalizeProfanity(p.title+" "+p.description).includes(normalizeProfanity(txt))); box.innerHTML += `<div class="bub bub-ai">${esc(hits.length ? hits.slice(0,3).map(p=>`• ${p.title} (${p.price}$)`).join("\n") : t("aiNoHits",{n:allPosts.length}))}</div>`; };
+    document.getElementById("aiChatForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("aiChatInput"), txt = inp.value.trim(); if (!txt) return; inp.value=""; const box = document.getElementById("aiChatMessages"); box.innerHTML += `<div class="bub bub-u">${esc(txt)}</div>`; const hits = allPosts.filter(p => normalizeProfanity(p.title+" "+p.description).includes(normalizeProfanity(txt))); box.innerHTML += `<div class="bub bub-ai">${esc(hits.length ? hits.slice(0,3).map(p=>`• ${p.title} (${p.price}$)`).join("\n") : t("aiNoHits",{n:allPosts.length}))}</div>`; box.scrollTop = box.scrollHeight; };
     document.getElementById("googleLoginBtn").onclick = () => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
-    document.getElementById("googleLogoutBtn").onclick = async () => { await db.auth.signOut(); currentUser = null; applyAppLanguage(getCurrentLang()); };
+    document.getElementById("googleLogoutBtn").onclick = async () => { await db.auth.signOut(); currentUser = null; document.getElementById("adminRibbon").classList.remove("active"); applyAppLanguage(getCurrentLang()); };
 
     (async () => {
       const { data } = await db.auth.getUser();
