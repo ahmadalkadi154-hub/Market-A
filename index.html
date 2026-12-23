@@ -254,13 +254,11 @@
   </style>
 </head>
 <body>
-  <!-- Pull-to-refresh floating pill -->
   <div class="ptr-indicator" id="ptrIndicator" aria-live="polite">
     <span class="ptr-spinner" id="ptrSpinner">↓</span>
     <span id="ptrLabel">اسحب للتحديث</span>
   </div>
 
-  <!-- Top Header & 6 Tabs -->
   <div class="fb-top-wrap">
     <div class="fb-brand-bar">
       <h1 class="fb-logo" data-i18n="logo">السوق العام</h1>
@@ -294,7 +292,6 @@
     </nav>
   </div>
 
-  <!-- Side Menu Drawer -->
   <div class="backdrop" id="backdrop"></div>
   <aside class="fb-drawer" id="drawer">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -411,7 +408,6 @@
     </div>
   </aside>
 
-  <!-- Main Feed -->
   <main class="feed-container" id="mainFeedContainer">
     <section class="admin-ribbon" id="adminRibbon">
       <div>
@@ -472,7 +468,6 @@
     <footer class="fb-footer"><span data-i18n="developedBy"></span> <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span> — <span data-i18n="logo"></span></footer>
   </main>
 
-  <!-- Friends Page -->
   <section class="fb-page-view" id="friendsPage">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
@@ -488,7 +483,6 @@
     </div>
   </section>
 
-  <!-- Profile Page -->
   <section class="fb-page-view" id="myProfilePage">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
@@ -527,7 +521,6 @@
     </div>
   </section>
 
-  <!-- Notifications Page -->
   <section class="fb-page-view" id="notifsPage">
     <div class="fb-page-shell">
       <div class="fb-page-topbar">
@@ -539,7 +532,6 @@
     </div>
   </section>
 
-  <!-- Modals & Bottom Sheet -->
   <div class="modal-bg" id="storyModal">
     <div class="modal-box">
       <div class="modal-head"><strong data-i18n="storiesTitle"></strong><button type="button" class="btn-soft btn-sm" id="closeStoryModalBtn" data-i18n="closeModal"></button></div>
@@ -745,6 +737,7 @@
       pullToRefresh: "اسحب للتحديث", releaseToRefresh: "أفلت للتحديث", refreshing: "جاري التحديث...",
       aiChecking: "جاري فحص الصورة بالذكاء الاصطناعي...",
       aiBlocked: "تم رفض الصورة لأنها قد تحتوي على محتوى غير لائق.",
+      profanityBlocked: "تم منع الإرسال لاحتواء النص على ألفاظ غير لائقة.",
       postSuccess: "تم نشر إعلانك بنجاح ✓",
       noLikesYet: "لم تقم بالإعجاب بأي منشور بعد."
     };
@@ -796,6 +789,7 @@
         aiNoHits: "{n} products available.", sendMsgAdmin: "Message Admin", notifNew: "New", notifToday: "Today", notifOlder: "Earlier",
         pullToRefresh: "Pull to refresh", releaseToRefresh: "Release to refresh", refreshing: "Refreshing...",
         aiChecking: "Scanning image with AI...", aiBlocked: "Image rejected due to potentially inappropriate content.",
+        profanityBlocked: "Blocked because the text contains inappropriate language.",
         postSuccess: "Ad published successfully ✓", noLikesYet: "You haven't liked any posts yet."
       },
       zh: {
@@ -842,6 +836,7 @@
         aiNoHits: "共 {n} 件商品。", sendMsgAdmin: "联系管理员", notifNew: "新通知", notifToday: "今天", notifOlder: "更早",
         pullToRefresh: "下拉刷新", releaseToRefresh: "松开刷新", refreshing: "刷新中...",
         aiChecking: "AI正在检查图片...", aiBlocked: "图片可能包含不当内容，已被拒绝。",
+        profanityBlocked: "文本包含不当用语，已阻止发送。",
         postSuccess: "发布成功 ✓", noLikesYet: "暂无点赞。"
       }
     };
@@ -888,6 +883,41 @@
     const isAlwaysVerifiedEmail = (e) => ALWAYS_VERIFIED_EMAILS.includes(String(e || "").trim().toLowerCase());
     const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
     const normalizeProfanity = (s) => String(s || "").normalize("NFKD").toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g, "").replace(/[أإآٱءآ]/g, "ا").replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه");
+
+    const PROFANITY_TERMS = [
+      "غبي","اغبياء","حمار","حمير","جحش","كلب","كلاب","تافه","حقير","سافل","منحط","وسخ","زبالة",
+      "قذر","عاهر","شرموط","قواد","معرص","خول","متناك","نيك","ينيك","كسم","كس","طيز","زب","عرص",
+      "يلعن","لعنة","ابن الكلب","ابن الحرام","يا حيوان","بغل","خنزير","مخنث","زبي","طيزي"
+    ];
+
+    function deepNormalizeText(input) {
+      return String(input || "")
+        .normalize("NFKD")
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670ـ]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/[ىئ]/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ة/g, "ه")
+        .replace(/([a-z\u0621-\u064a])\1{2,}/g, "$1$1")
+        .replace(/[^a-z0-9\u0621-\u064a\s]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function hasProfanity(text) {
+      const norm = deepNormalizeText(text);
+      const compact = norm.replace(/\s+/g, "");
+      const tokens = norm.split(" ").filter(Boolean);
+      return PROFANITY_TERMS.some(term => {
+        const tNorm = deepNormalizeText(term);
+        const tCompact = tNorm.replace(/\s+/g, "");
+        if (!tCompact) return false;
+        if (tNorm.includes(" ")) return norm.includes(tNorm) || compact.includes(tCompact);
+        return tokens.includes(tCompact) || compact.includes(tCompact);
+      });
+    }
+
     const isProtectedAdminName = (v) => { const c = normalizeProfanity(v).replace(/[^a-z0-9\u0621-\u064a]+/g, ""); return PROTECTED_ADMIN_NAMES.some(n => { const cn = normalizeProfanity(n).replace(/[^a-z0-9\u0621-\u064a]+/g, ""); return cn && (c === cn || c.includes(cn)); }); };
     const hasAdminImpersonation = (s) => !isAdmin() && (String(s || "").toLowerCase().includes(DEVELOPER_EMAIL) || isProtectedAdminName(s));
     const getSafeDisplayName = (name, fb, email = "", uid = "") => { if (isAlwaysVerifiedEmail(email) || (isAdmin() && uid && String(currentUser?.id) === String(uid))) return String(name || "").trim() || DEVELOPER_NAME; const r = String(name || "").trim(); return (!r || isProtectedAdminName(r) || isAlwaysVerifiedEmail(email)) ? (fb || t("memberFallback")) : r; };
@@ -1300,7 +1330,6 @@
       }).join("") : `<div class="empty-box">${esc(t("noComments"))}</div>`;
     }
 
-    // Drag to close comments sheet
     let cmtDragStartY = 0, cmtDragging = false;
     const cmtDragArea = document.getElementById("cmtDragArea"), cmtSheet = document.getElementById("commentsSheet");
     cmtDragArea.addEventListener("touchstart", (e) => { cmtDragStartY = e.touches[0].clientY; cmtDragging = true; }, { passive: true });
@@ -1316,7 +1345,6 @@
       else cmtSheet.style.transform = "";
     });
 
-    // Interactions inside comments sheet (opinions & replies)
     document.getElementById("cmtSheetBody").onclick = (e) => {
       const opBtn = e.target.closest(".opinion-btn");
       if (opBtn) {
@@ -1350,6 +1378,7 @@
       const cid = form.dataset.rform;
       const body = form.querySelector('input[name="replyBody"]').value.trim();
       if (!body) return;
+      if (hasProfanity(body)) { alert(t("profanityBlocked")); return; }
       repliesByComment[cid] = [...(repliesByComment[cid] || []), { author: getCurrentActorName(), body, ts: Date.now() }];
       saveJson("market_comment_replies_v1", repliesByComment);
       renderCommentsSheetContent();
@@ -1392,7 +1421,6 @@
     document.getElementById("darkModeToggleBtn").onclick = () => { const d = document.documentElement.getAttribute("data-theme") !== "dark"; document.documentElement.setAttribute("data-theme", d ? "dark" : "light"); applyAppLanguage(getCurrentLang()); };
     document.getElementById("searchInput").oninput = document.getElementById("searchNowBtn").onclick = renderPosts;
 
-    // Activity Modal Buttons
     document.getElementById("drawerViewCommentsBtn").onclick = () => openActivityModal("comments");
     document.getElementById("drawerViewLikesBtn").onclick = () => openActivityModal("likes");
     document.getElementById("closeActivityModalBtn").onclick = () => document.getElementById("activityModal").classList.remove("open");
@@ -1401,7 +1429,6 @@
       if (cBtn) { document.getElementById("activityModal").classList.remove("open"); openCommentsSheet(cBtn.dataset.pid); }
     };
 
-    // Unblock user handler
     document.getElementById("profileTabContent").addEventListener("click", (e) => {
       const ub = e.target.closest(".unban-peer-btn");
       if (!ub) return;
@@ -1411,7 +1438,6 @@
       renderMyProfilePage();
     });
 
-    // Image previews
     document.getElementById("itemImageFile").onchange = (e) => {
       const f = e.target.files?.[0], prev = document.getElementById("imagePreview");
       if (!f) { prev.style.display = "none"; return; }
@@ -1460,11 +1486,19 @@
     };
     document.getElementById("storyForm").onsubmit = async (e) => {
       e.preventDefault(); if (!isAdvertiser()) return;
+      const author = document.getElementById("storyAuthorInp").value.trim();
+      const text = document.getElementById("storyTextInp").value.trim();
+      const stEl = document.getElementById("storyStatus");
+      if (hasProfanity(author) || hasProfanity(text)) {
+        stEl.textContent = t("profanityBlocked");
+        stEl.className = "status-msg err";
+        return;
+      }
       const plan = STORY_PLANS[selectedStoryPlanKey];
-      const story = { id:`${Date.now()}`, author:document.getElementById("storyAuthorInp").value.trim(), text:document.getElementById("storyTextInp").value.trim(), mediaUrl:storyMediaDataUrl, mediaType:storyMediaType||"image", planKey:selectedStoryPlanKey, expiresAt:Date.now()+plan.days*86400000, ownerKey:getMyAccountKey() };
+      const story = { id:`${Date.now()}`, author, text, mediaUrl:storyMediaDataUrl, mediaType:storyMediaType||"image", planKey:selectedStoryPlanKey, expiresAt:Date.now()+plan.days*86400000, ownerKey:getMyAccountKey() };
       syncedStoriesCache.unshift(story); saveJson("market_stories_advertisers_v1", syncedStoriesCache);
       try { await db.from("stories").upsert([{ id:story.id, author:story.author, text:story.text, media_url:story.mediaUrl, media_type:story.mediaType, plan_key:story.planKey, plan_label:getPlanLabel(story.planKey), plan_price:isAdmin()?0:plan.price, expires_at:story.expiresAt, owner_key:story.ownerKey }]); } catch (_) {}
-      e.target.reset(); storyMediaDataUrl=""; document.getElementById("storyImgPreview").style.display="none"; document.getElementById("storyVideoPreview").style.display="none"; document.getElementById("storyModal").classList.remove("open"); renderStoriesStrip();
+      e.target.reset(); stEl.textContent = ""; storyMediaDataUrl=""; document.getElementById("storyImgPreview").style.display="none"; document.getElementById("storyVideoPreview").style.display="none"; document.getElementById("storyModal").classList.remove("open"); renderStoriesStrip();
     };
 
     const onPostClick = async (e) => {
@@ -1511,6 +1545,7 @@
       e.preventDefault();
       const body = document.getElementById("cmtSheetInput").value.trim();
       if (!body || !activeCommentPostId) return;
+      if (hasProfanity(body)) { alert(t("profanityBlocked")); return; }
       await db.from("comments").insert([{ post_id:activeCommentPostId, commenter_name:getCurrentActorName(), body, user_id:currentUser?.id||null, commenter_email:currentUser?.email||null }]);
       const p = allPosts.find(x => String(x.id) === String(activeCommentPostId));
       const meKey = getMyAccountKey();
@@ -1530,6 +1565,11 @@
       const price = Number(document.getElementById("itemPrice").value);
       const phone = document.getElementById("itemPhone").value.trim();
       const description = document.getElementById("itemDesc").value.trim();
+      if (hasProfanity(author_name) || hasProfanity(title) || hasProfanity(description)) {
+        statusEl.textContent = t("profanityBlocked");
+        statusEl.className = "status-msg err";
+        return;
+      }
       const f = document.getElementById("itemImageFile").files?.[0];
       let image_url = "";
       btn.disabled = true;
@@ -1559,12 +1599,36 @@
       }
     };
 
-    document.getElementById("buyerInquiryForm").onsubmit = async (e) => { e.preventDefault(); if (!activeProduct) return; await db.from("comments").insert([{ post_id:activeProduct.id, commenter_name:getCurrentActorName(document.getElementById("buyerSenderName").value), body:document.getElementById("buyerMsg").value.trim() }]); document.getElementById("contactModal").classList.remove("open"); await loadData(); };
+    document.getElementById("buyerInquiryForm").onsubmit = async (e) => {
+      e.preventDefault(); if (!activeProduct) return;
+      const sender = getCurrentActorName(document.getElementById("buyerSenderName").value);
+      const msg = document.getElementById("buyerMsg").value.trim();
+      if (hasProfanity(sender) || hasProfanity(msg)) { alert(t("profanityBlocked")); return; }
+      await db.from("comments").insert([{ post_id:activeProduct.id, commenter_name:sender, body:msg }]);
+      document.getElementById("contactModal").classList.remove("open");
+      await loadData();
+    };
     const openBugModal = (heading) => { document.getElementById("bugModalHeading").textContent = heading; document.getElementById("reportBugModal").classList.add("open"); };
     document.getElementById("drawerReportBugBtn").onclick = () => openBugModal(t("reportBug"));
     document.getElementById("drawerAdminContactBtn").onclick = document.getElementById("drawerAdminMailLink").onclick = document.getElementById("adminBadgeMailTrigger").onclick = document.getElementById("settingsAdminMailBtn").onclick = document.getElementById("profileContactAdminBtn").onclick = () => openBugModal(t("sendMsgAdmin"));
     document.getElementById("closeReportBugModalBtn").onclick = () => document.getElementById("reportBugModal").classList.remove("open");
-    document.getElementById("reportBugForm").onsubmit = (e) => { e.preventDefault(); pushNotification(DEVELOPER_KEY, document.getElementById("bugDetails").value.trim().slice(0,80)); document.getElementById("bugReportStatus").textContent = `✓ ${DEVELOPER_EMAIL}`; document.getElementById("bugReportStatus").className = "status-msg ok"; e.target.reset(); document.getElementById("bugImagePreview").style.display = "none"; bugImageDataUrl = ""; };
+    document.getElementById("reportBugForm").onsubmit = (e) => {
+      e.preventDefault();
+      const reporter = document.getElementById("bugReporterName").value.trim();
+      const details = document.getElementById("bugDetails").value.trim();
+      const stEl = document.getElementById("bugReportStatus");
+      if (hasProfanity(reporter) || hasProfanity(details)) {
+        stEl.textContent = t("profanityBlocked");
+        stEl.className = "status-msg err";
+        return;
+      }
+      pushNotification(DEVELOPER_KEY, details.slice(0,80));
+      stEl.textContent = `✓ ${DEVELOPER_EMAIL}`;
+      stEl.className = "status-msg ok";
+      e.target.reset();
+      document.getElementById("bugImagePreview").style.display = "none";
+      bugImageDataUrl = "";
+    };
     document.getElementById("drawerOpenAdRevenueBtn").onclick = document.getElementById("ribbonAdRevenueBtn").onclick = () => { if (!isAdmin()) return; renderAdRevenueModal(); document.getElementById("adRevenueModal").classList.add("open"); };
     document.getElementById("closeAdRevenueModalBtn").onclick = () => document.getElementById("adRevenueModal").classList.remove("open");
     document.getElementById("addAdRevenueForm").onsubmit = async (e) => { e.preventDefault(); if (!isAdmin()) return; const rec = { id:`${Date.now()}`, advertiser:document.getElementById("revAdvertiserInp").value.trim(), amount:Number(document.getElementById("revAmountInp").value), note:document.getElementById("revNoteInp").value.trim() }; syncedRevenuesCache.unshift(rec); saveJson("market_ad_revenues_admin_only_v1", syncedRevenuesCache); e.target.reset(); renderAdRevenueModal(); };
