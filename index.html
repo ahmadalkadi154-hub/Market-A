@@ -69,6 +69,13 @@
     .story-create-bottom{position:relative;z-index:2;background:var(--surface);margin:-8px;padding:22px 6px 10px;text-align:center;font-weight:900;font-size:.76rem}
     .story-plus{position:relative;z-index:3;width:36px;height:36px;border-radius:999px;background:var(--fb);color:#fff;border:3px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:auto auto -18px}
 
+    .story-reactions-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0;padding:8px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)}
+    .story-react-btn{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:.95rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:var(--text);font-weight:800}
+    .story-react-btn.active{background:var(--fb-soft);border-color:var(--fb);color:var(--fb)}
+    .story-viewers-box{margin-top:10px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;max-height:160px;overflow-y:auto}
+    .story-viewer-item{font-size:.82rem;padding:4px 0;border-bottom:1px dashed var(--border);color:var(--text);font-weight:700}
+    .story-viewer-item:last-child{border-bottom:none}
+
     .quick-post-row{display:flex;align-items:center;gap:10px}
     .quick-post-trigger{flex:1;text-align:start;background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:10px 14px;font-size:.92rem;font-weight:700}
     .quick-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
@@ -172,6 +179,10 @@
     .cmt-author-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.86rem;font-weight:800}
     .cmt-time-short{font-size:.76rem;color:var(--muted);font-weight:700}
     .cmt-text-fb{margin-top:2px;font-size:.93rem;white-space:pre-line;word-break:break-word}
+    .cmt-state-tag{font-size:.72rem;font-weight:800;margin-inline-start:6px}
+    .cmt-state-tag.pending{color:var(--gold)}
+    .cmt-state-tag.ok{color:var(--ok)}
+    .cmt-state-tag.err{color:var(--err)}
     .cmt-actions-fb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px;padding-inline-start:8px;font-size:.78rem;color:var(--muted);font-weight:800}
     .cmt-action-link{background:transparent;padding:1px 0;font-size:.78rem;font-weight:800;color:var(--muted)}
     .cmt-action-link.active{color:var(--fb)}
@@ -192,8 +203,18 @@
 
     .backdrop,.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:70}
     .backdrop.open,.modal-bg.open{display:flex;align-items:center;justify-content:center;padding:14px}
-    .fb-drawer{position:fixed;top:0;inset-inline-end:-360px;width:340px;max-width:92vw;height:100%;background:var(--bg);z-index:85;padding:12px;transition:inset-inline-end .22s ease;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
-    .fb-drawer.open{inset-inline-end:0}
+
+    /* إصلاح اتجاه القائمة الجانبية: في العربية تفتح من اليمين، وفي الأجنبية من اليسار */
+    .fb-drawer{
+      position:fixed;top:0;width:340px;max-width:92vw;height:100%;background:var(--bg);
+      z-index:85;padding:12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;
+      transition:transform .24s ease;
+    }
+    html[dir="rtl"] .fb-drawer{right:0;left:auto;transform:translateX(100%)}
+    html[dir="rtl"] .fb-drawer.open{transform:translateX(0)}
+    html[dir="ltr"] .fb-drawer{left:0;right:auto;transform:translateX(-100%)}
+    html[dir="ltr"] .fb-drawer.open{transform:translateX(0)}
+
     .menu-profile-card,.menu-admin-card{background:var(--surface);border-radius:14px;padding:12px;border:1px solid var(--border)}
     .menu-profile-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .admin-official-badge{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:900;color:var(--fb);background:var(--fb-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px;cursor:pointer}
@@ -223,7 +244,6 @@
     .plan-option-btn{border:2px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:3px}
     .plan-option-btn.active{border-color:#f59e0b;background:var(--gold-bg);color:var(--gold)}
     .plan-price{font-size:1.05rem;font-weight:900}.plan-sub{font-size:.76rem;color:var(--muted);font-weight:700}
-    .email-pay-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
     .pass-active-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.15);color:var(--ok);border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:900;margin-bottom:8px}
     .revenue-summary-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:var(--gold-bg);color:var(--gold);border:1px solid rgba(245,158,11,.35);font-weight:900;margin-bottom:12px}
     .bug-card-title{text-align:center;font-size:1.35rem;font-weight:900;margin:2px 0 14px}
@@ -301,7 +321,7 @@
         <div class="meta" style="font-weight:800;color:var(--text)" data-i18n="contactAdminHint">للتواصل مع الإدارة عبر هذا الحساب</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
           <button type="button" class="bug-mail-link" id="drawerAdminMailLink">ahmadalkadi154@gmail.com</button>
-          <button type="button" class="btn-fb btn-sm" id="drawerAdminContactBtn" data-i18n="contact">تواصل</button>
+          <a class="btn-fb btn-sm" id="drawerAdminContactBtn" href="mailto:ahmadalkadi154@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85" style="text-decoration:none" data-i18n="contact">تواصل عبر Gmail</a>
         </div>
       </div>
     </div>
@@ -312,8 +332,8 @@
     </div>
 
     <div class="menu-admin-card">
-      <div class="meta" style="font-weight:800;color:var(--text);margin-bottom:6px" data-i18n="storiesPricingHint">قصص المعلنين (يوم 1$ • 5 أيام 4$ • شهر 20$)</div>
-      <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%" data-i18n="storiesBtn">📢 باقات ودفع قصة المعلنين</button>
+      <div class="meta" style="font-weight:800;color:var(--ok);margin-bottom:6px" data-i18n="storiesPricingHint">النشر والقصص مجانية تماماً للجميع حالياً 🎉</div>
+      <button type="button" class="btn-gold btn-sm" id="drawerOpenStoryBtn" style="width:100%" data-i18n="storiesBtn">📢 نشر قصة جديدة مجاناً</button>
     </div>
 
     <div class="menu-admin-card" id="drawerAdRevenueCard" style="display:none">
@@ -416,7 +436,7 @@
     <section class="fb-card" id="quickComposerBar">
       <div class="quick-post-row">
         <span id="quickComposerAvatar"></span>
-        <button type="button" class="quick-post-trigger" id="quickComposerTrigger" data-i18n="quickPost">بماذا تفكر؟ اعرض منتجك أو إعلانك...</button>
+        <button type="button" class="quick-post-trigger" id="quickComposerTrigger" data-i18n="quickPost">بماذا تفكر؟ اعرض منتجك أو إعلانك مجاناً...</button>
       </div>
       <div class="quick-tools">
         <button type="button" class="quick-tool-btn" id="quickPhotoBtn" data-i18n="photoTool">🖼️ صورة</button>
@@ -435,7 +455,7 @@
     </section>
 
     <section class="fb-card" id="composerCard">
-      <h2 class="section-h" data-i18n="createTitle">إنشاء منشور / إعلان جديد</h2>
+      <h2 class="section-h" data-i18n="createTitle">إنشاء منشور / إعلان جديد (مجاني)</h2>
       <form id="postForm">
         <div class="grid2">
           <div class="fld"><label for="itemAuthorName" data-i18n="authorOpt"></label><input type="text" id="itemAuthorName" /></div>
@@ -528,26 +548,17 @@
   <div class="modal-bg" id="storyModal">
     <div class="modal-box">
       <div class="modal-head"><strong data-i18n="storiesTitle"></strong><button type="button" class="btn-soft btn-sm" id="closeStoryModalBtn" data-i18n="closeModal"></button></div>
+      <div class="pass-active-chip">✓ النشر مجاني تماماً حالياً للجميع ويظهر لكل المستخدمين</div>
       <div class="plan-grid" id="storyPlanOptions">
-        <button type="button" class="plan-option-btn active" data-plan="1d" data-days="1" data-price="1"><span class="plan-price">1 $</span><strong data-i18n="plan1d"></strong><span class="plan-sub" data-i18n="planAfterPay"></span></button>
-        <button type="button" class="plan-option-btn" data-plan="5d" data-days="5" data-price="4"><span class="plan-price">4 $</span><strong data-i18n="plan5d"></strong><span class="plan-sub" data-i18n="planAfterPay"></span></button>
-        <button type="button" class="plan-option-btn" data-plan="30d" data-days="30" data-price="20"><span class="plan-price">20 $</span><strong data-i18n="plan30d"></strong><span class="plan-sub" data-i18n="planAfterPay"></span></button>
-      </div>
-      <div class="email-pay-box">
-        <div id="activePassBadgeWrap"></div>
-        <label for="payerEmailInp" data-i18n="payerEmailLabel"></label>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <input type="email" id="payerEmailInp" placeholder="name@gmail.com" style="flex:1;min-width:190px" required />
-          <button type="button" class="btn-fb" id="instantEmailPayBtn"></button>
-        </div>
-        <div class="meta" style="margin-top:6px" data-i18n="gatewayNote"></div>
-        <div id="paymentStatusMsg" class="status-msg"></div>
+        <button type="button" class="plan-option-btn active" data-plan="1d" data-days="1"><span class="plan-price">مجاناً</span><strong data-i18n="plan1d"></strong><span class="plan-sub">تبقى 24 ساعة</span></button>
+        <button type="button" class="plan-option-btn" data-plan="5d" data-days="5"><span class="plan-price">مجاناً</span><strong data-i18n="plan5d"></strong><span class="plan-sub">تبقى 5 أيام</span></button>
+        <button type="button" class="plan-option-btn" data-plan="30d" data-days="30"><span class="plan-price">مجاناً</span><strong data-i18n="plan30d"></strong><span class="plan-sub">تبقى 30 يوماً</span></button>
       </div>
       <form id="storyForm">
         <div class="fld"><label for="storyAuthorInp" data-i18n="storyAuthor"></label><input type="text" id="storyAuthorInp" required /></div>
         <div class="fld"><label for="storyTextInp" data-i18n="storyText"></label><textarea id="storyTextInp" required></textarea></div>
-        <div class="fld"><label for="storyMediaFile" data-i18n="storyMedia"></label><input type="file" id="storyMediaFile" accept="image/*,video/*" disabled /><img id="storyImgPreview" alt="" class="prev-img" /><video id="storyVideoPreview" controls class="prev-img" style="display:none"></video></div>
-        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%" disabled></button>
+        <div class="fld"><label for="storyMediaFile" data-i18n="storyMedia"></label><input type="file" id="storyMediaFile" accept="image/*,video/*" /><img id="storyImgPreview" alt="" class="prev-img" /><video id="storyVideoPreview" controls class="prev-img" style="display:none"></video></div>
+        <button type="submit" class="btn-gold" id="storySubmitBtn" style="width:100%">نشر القصة مجاناً للجميع</button>
         <div id="storyStatus" class="status-msg"></div>
       </form>
     </div>
@@ -560,7 +571,8 @@
       <img id="storyViewerImg" alt="" class="post-photo" style="display:none;margin:0 0 10px;width:100%;border-radius:10px" />
       <video id="storyViewerVideo" controls playsinline class="post-photo" style="display:none;margin:0 0 10px;width:100%;border-radius:10px"></video>
       <p id="storyViewerText" class="post-desc"></p>
-      <div id="storyViewerActions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div class="story-reactions-bar" id="storyReactionsBar"></div>
+      <div class="story-viewers-box" id="storyViewersBox"></div>
     </div>
   </div>
 
@@ -640,7 +652,7 @@
         <button type="button" class="emoji-btn" data-em="👏">👏</button><button type="button" class="emoji-btn" data-em="🔥">🔥</button>
         <button type="button" class="emoji-btn" data-em="🙏">🙏</button><button type="button" class="emoji-btn" data-em="❤️">❤️</button>
       </div>
-      <form class="cmt-sheet-footer" id="cmtSheetForm"><input type="text" id="cmtSheetInput" required /><button type="submit" class="btn-fb btn-sm" data-i18n="send"></button></form>
+      <form class="cmt-sheet-footer" id="cmtSheetForm"><input type="text" id="cmtSheetInput" required /><button type="submit" id="cmtSheetSubmitBtn" class="btn-fb btn-sm" data-i18n="send"></button></form>
     </div>
   </div>
 
@@ -670,33 +682,29 @@
     const PROTECTED_ADMIN_NAMES = ["أحمد القاضي","احمد القاضي","ahmadalkadi154","ahmad alkadi","الادارة","الإدارة","المطور"];
 
     const LANG_KEY = "market_app_lang_v1";
-    const STORY_PLANS = { "1d": { days: 1, price: 1, key: "plan1d" }, "5d": { days: 5, price: 4, key: "plan5d" }, "30d": { days: 30, price: 20, key: "plan30d" } };
+    const STORY_PLANS = { "1d": { days: 1, price: 0, key: "plan1d" }, "5d": { days: 5, price: 0, key: "plan5d" }, "30d": { days: 30, price: 0, key: "plan30d" } };
 
     const BASE_AR = {
       name: "العربية", dir: "rtl", logo: "السوق العام", home: "الرئيسية", reels: "القصص", friends: "الأصدقاء",
       marketTab: "السوق", postAd: "نشر إعلان", postShort: "نشر", notifs: "الإشعارات", myProfile: "ملفي",
       myProfileFull: "ملفي الشخصي", menu: "القائمة", close: "إغلاق ✕", closeModal: "إغلاق", refresh: "تحديث",
       shortcuts: "اختصاراتك", searchProduct: "بحث عن منتج", languages: "اللغات", chooseLanguage: "اختر لغة التطبيق (الرسمية: العربية)",
-      quickPost: "بماذا تفكر؟ اعرض منتجك أو إعلانك...", photoTool: "🖼️ صورة", searchTool: "🔍 بحث",
+      quickPost: "بماذا تفكر؟ اعرض منتجك أو إعلانك مجاناً...", photoTool: "🖼️ صورة", searchTool: "🔍 بحث",
       searchPlaceholder: "🔍 ابحث عن منتج، جوال، وصف، رقم، أو اسم العارض...", searchBtn: "بحث",
       searchResults: "نتائج البحث عن \"{q}\": {n} منشور", noMatchingPosts: "لا توجد منشورات مطابقة.",
-      loadingPosts: "جاري تحميل المنشورات...", publishBtn: "نشر الآن", createTitle: "إنشاء منشور / إعلان جديد",
+      loadingPosts: "جاري تحميل المنشورات...", publishBtn: "نشر الآن (مجاني)", createTitle: "إنشاء منشور / إعلان جديد (مجاني)",
       authorOpt: "اسم العارض (اختياري)", authorPlaceholder: "اكتب اسمك أو يُترك تلقائياً...",
       itemTitleLabel: "اسم الغرض / الجوال", priceLabel: "السعر ($)", phoneLabel: "رقم الهاتف للتواصل",
       postImageOpt: "صورة المنشور (اختياري)", descLabel: "الوصف والتفاصيل", aiScanNote: "أي منشور أو صورة تمر بفحص الذكاء الاصطناعي قبل اعتمادها.",
       developedBy: "تطوير", settings: "الإعدادات", accountSettings: "إعدادات الحساب والتطبيق", privacy: "الإعدادات والخصوصية",
       darkMode: "الوضع الداكن", darkModeDesc: "تحويل لون التطبيق إلى داكن بضغطة زر", darkOn: "مفعّل ✓", darkOff: "إيقاف",
-      reportBug: "الإبلاغ عن مشكلة أو خطأ", storiesTitle: "باقات ودفع قصص المعلنين", storiesBtn: "📢 باقات ودفع قصة المعلنين",
-      storiesPricingHint: "قصص المعلنين (يوم 1$ • 5 أيام 4$ • شهر 20$)", storiesCardLabel: "إنشاء قصة",
-      plan1d: "باقة 1 يوم", plan5d: "باقة 5 أيام", plan30d: "باقة شهر كامل", planAfterPay: "تفعيل بعد الدفع المؤكد",
-      payerEmailLabel: "إيميل الدفع (يُفعّل عليه الباقة فقط بعد تأكيد بوابة الدفع — أو نشر مفتوح للإدارة)",
-      payEmailBtn: "دفع {p}$ عبر الإيميل", payOpenBtn: "فتح نموذج النشر الآن ✓",
-      gatewayNote: "التحويل إلى حساب الإدارة الموثق: ahmadalkadi154@gmail.com",
-      storyAuthor: "اسم المعلن / المتجر", storyAuthorPh: "اسم محلك أو إعلانك...", storyText: "نص القصة الإعلانية",
-      storyTextPh: "اكتب عرضك الإعلاني...", storyMedia: "صورة أو فيديو القصة",
-      storySubmitPay: "ادفع {p}$ عبر بوابة مؤكدة لفتح النشر", storySubmitPaid: "نشر القصة ({plan} - {p}$)", storySubmitAdmin: "نشر القصة مجاناً (حساب الإدارة - {plan})",
+      reportBug: "الإبلاغ عن مشكلة أو خطأ", storiesTitle: "نشر قصة جديدة مجاناً", storiesBtn: "📢 نشر قصة جديدة مجاناً",
+      storiesPricingHint: "النشر والقصص مجانية تماماً للجميع حالياً 🎉", storiesCardLabel: "إنشاء قصة",
+      plan1d: "يوم واحد", plan5d: "5 أيام", plan30d: "شهر كامل",
+      storyAuthor: "اسمك / اسم المتجر", storyAuthorPh: "اكتب اسمك أو اسم متجرك...", storyText: "نص القصة",
+      storyTextPh: "اكتب قصتك أو عرضك...", storyMedia: "صورة أو فيديو القصة",
       activityLog: "سجل التعليقات والإعجابات", myComments: "💬 تعليقاتي", likes: "👍 الإعجابات",
-      officialAdmin: "حساب الإدارة الرسمي", contactAdminHint: "للتواصل مع الإدارة عبر هذا الحساب", contact: "تواصل",
+      officialAdmin: "حساب الإدارة الرسمي", contactAdminHint: "للتواصل مع الإدارة عبر Gmail", contact: "تواصل عبر Gmail",
       adminRevenueHint: "الإدارة فقط: قائمة الإيرادات من الإعلانات", adminRevenueBtn: "💰 قائمة الإيرادات من الإعلانات",
       adminRevenueTitle: "💰 قائمة الإيرادات من الإعلانات", totalRevenue: "إجمالي الإيرادات من الإعلانات",
       advertiserName: "اسم المعلن / الحملة", revenueAmount: "قيمة الإيراد ($)", noteOptional: "ملاحظة (اختياري)",
@@ -732,7 +740,7 @@
       aiChecking: "جاري فحص الصورة بالذكاء الاصطناعي...",
       aiBlocked: "تم رفض الصورة لأنها قد تحتوي على محتوى غير لائق.",
       profanityBlocked: "تم منع الإرسال لاحتواء النص على ألفاظ غير لائقة.",
-      postSuccess: "تم نشر إعلانك بنجاح ✓",
+      postSuccess: "تم نشر إعلانك مجاناً بنجاح ✓",
       noLikesYet: "لم تقم بالإعجاب بأي منشور بعد.",
       dbActionDenied: "تم التحديث محلياً، لكن قاعدة البيانات رفضت العملية (تحقق من صلاحيات RLS في Supabase): {err}"
     };
@@ -740,26 +748,24 @@
     const APP_LANGS = {
       ar: BASE_AR,
       en: {
-        ...BASE_AR, name: "English", dir: "ltr", logo: "General Market", home: "Home", reels: "Reels", friends: "Friends",
+        ...BASE_AR, name: "English", dir: "ltr", logo: "General Market", home: "Home", reels: "Stories", friends: "Friends",
         marketTab: "Marketplace", postAd: "Post Ad", postShort: "Post", notifs: "Notifications", myProfile: "Profile",
         myProfileFull: "My Profile", menu: "Menu", close: "Close ✕", closeModal: "Close", refresh: "Refresh",
         shortcuts: "Shortcuts", searchProduct: "Search product", languages: "Languages", chooseLanguage: "Choose language (Official: Arabic)",
-        quickPost: "What's on your mind? List a product...", photoTool: "🖼️ Photo", searchTool: "🔍 Search",
+        quickPost: "What's on your mind? List a product for free...", photoTool: "🖼️ Photo", searchTool: "🔍 Search",
         searchPlaceholder: "🔍 Search product, phone, seller...", searchBtn: "Search", searchResults: "Results for \"{q}\": {n}",
-        noMatchingPosts: "No matching posts.", loadingPosts: "Loading posts...", publishBtn: "Publish Now",
-        createTitle: "Create New Post / Ad", authorOpt: "Seller name (optional)", itemTitleLabel: "Item / Phone",
+        noMatchingPosts: "No matching posts.", loadingPosts: "Loading posts...", publishBtn: "Publish Now (Free)",
+        createTitle: "Create New Post / Ad (Free)", authorOpt: "Seller name (optional)", itemTitleLabel: "Item / Phone",
         priceLabel: "Price ($)", phoneLabel: "Phone", postImageOpt: "Photo (optional)", descLabel: "Description",
         aiScanNote: "Posts and photos pass AI inspection before approval.", developedBy: "Developed by",
         settings: "Settings", accountSettings: "Account & app settings", privacy: "Settings & Privacy",
         darkMode: "Dark Mode", darkModeDesc: "Toggle dark theme", darkOn: "On ✓", darkOff: "Off",
-        reportBug: "Report a problem", storiesTitle: "Advertiser Story Plans", storiesBtn: "📢 Story Plans & Payment",
-        storiesPricingHint: "Stories (1d $1 • 5d $4 • 30d $20)", storiesCardLabel: "Create Story",
-        plan1d: "1-Day Plan", plan5d: "5-Day Plan", plan30d: "1-Month Plan", planAfterPay: "Active after payment",
-        payerEmailLabel: "Payment email (Admin can publish freely)", payEmailBtn: "Pay ${p}", payOpenBtn: "Open Form ✓",
-        gatewayNote: "Verified admin: ahmadalkadi154@gmail.com", storyAuthor: "Advertiser", storyText: "Story text",
-        storyMedia: "Image or video", storySubmitPay: "Pay ${p} to unlock", storySubmitPaid: "Publish ({plan} - ${p})",
-        storySubmitAdmin: "Publish Free (Admin - {plan})", activityLog: "Activity Log", myComments: "💬 My Comments",
-        likes: "👍 Likes", officialAdmin: "Official Admin", contactAdminHint: "Contact admin", contact: "Contact",
+        reportBug: "Report a problem", storiesTitle: "Publish a Free Story", storiesBtn: "📢 Publish Free Story",
+        storiesPricingHint: "Posting & Stories are completely free for everyone 🎉", storiesCardLabel: "Create Story",
+        plan1d: "1 Day", plan5d: "5 Days", plan30d: "30 Days",
+        storyAuthor: "Name / Store", storyText: "Story text", storyMedia: "Image or video",
+        activityLog: "Activity Log", myComments: "💬 My Comments", likes: "👍 Likes",
+        officialAdmin: "Official Admin", contactAdminHint: "Contact admin via Gmail", contact: "Contact Gmail",
         adminRevenueHint: "Admin only: Ad revenues", adminRevenueBtn: "💰 Ad Revenues", adminRevenueTitle: "💰 Ad Revenues",
         totalRevenue: "Total Revenue", advertiserName: "Advertiser", revenueAmount: "Amount ($)", noteOptional: "Note",
         addRevenue: "+ Add Revenue", revenuesShort: "💰 Revenues", adminProfile: "Admin Profile",
@@ -786,7 +792,7 @@
         pullToRefresh: "Pull to refresh", releaseToRefresh: "Release to refresh", refreshing: "Refreshing...",
         aiChecking: "Scanning image with AI...", aiBlocked: "Image rejected due to potentially inappropriate content.",
         profanityBlocked: "Blocked because the text contains inappropriate language.",
-        postSuccess: "Ad published successfully ✓", noLikesYet: "You haven't liked any posts yet.",
+        postSuccess: "Ad published for free ✓", noLikesYet: "You haven't liked any posts yet.",
         dbActionDenied: "Updated locally, but database rejected it (check RLS): {err}"
       }
     };
@@ -813,9 +819,10 @@
     document.querySelectorAll(".v-badge-slot").forEach(el => { el.outerHTML = VERIFIED_BADGE_SVG; });
 
     let currentUser = null, allPosts = [], commentsByPost = {}, activeCommentPostId = null, activeProduct = null;
+    let activeStoryId = null, isSubmittingComment = false;
     let openReplyBoxIds = new Set(), openCommentMenuIds = new Set(), editingCommentId = null;
     let socialSubTab = "followers", profileSubTab = "posts", activeNavTab = "feed";
-    let selectedStoryPlanKey = "1d", isPaymentLoading = false, storyMediaDataUrl = "", storyMediaType = "", bugImageDataUrl = "";
+    let selectedStoryPlanKey = "1d", storyMediaDataUrl = "", storyMediaType = "", bugImageDataUrl = "";
     let nsfwModel = null;
 
     let likedIds = new Set(safeParseJson("market_liked_posts_v1", []).map(String));
@@ -833,9 +840,9 @@
     let repliesByComment = safeParseJson("market_comment_replies_v1", {});
     let commentOpinions = safeParseJson("market_comment_opinions_v1", {});
     let userBlocksMap = safeParseJson("market_user_blocks_v1", {});
-    let advertiserPasses = safeParseJson("market_advertiser_passes_v1", {});
     let syncedStoriesCache = safeParseJson("market_stories_advertisers_v1", []);
     let syncedRevenuesCache = safeParseJson("market_ad_revenues_admin_only_v1", []);
+    let storyMyReactions = safeParseJson("market_story_my_reactions_v1", {});
 
     const isAlwaysVerifiedEmail = (e) => ALWAYS_VERIFIED_EMAILS.includes(String(e || "").trim().toLowerCase());
     const isAdmin = () => !!(currentUser?.email && isAlwaysVerifiedEmail(currentUser.email));
@@ -983,8 +990,6 @@
       box.innerHTML = renderGrp(t("notifNew"), groups.new) + renderGrp(t("notifToday"), groups.today) + renderGrp(t("notifOlder"), groups.older);
     }
 
-    function getActivePass() { const em = String(currentUser?.email || "").trim().toLowerCase(); const p = advertiserPasses[em]; return (p && p.verified && Number(p.expiresAt) > Date.now()) ? p : null; }
-    const isAdvertiser = () => isAdmin() || !!getActivePass();
     const getPlanLabel = (k) => t(STORY_PLANS[k]?.key || "plan1d");
     function fmtStoryRemaining(exp) { const rem = Math.max(0, Number(exp) - Date.now()); const d = Math.floor(rem / 86400000), h = Math.floor((rem % 86400000) / 3600000), m = Math.floor((rem % 3600000) / 60000); return d > 0 ? t("remDayHr", { d, h }) : (h > 0 ? t("remHr", { h }) : t("remMin", { m })); }
 
@@ -992,8 +997,39 @@
       const now = Date.now();
       syncedStoriesCache = (syncedStoriesCache || []).filter(s => s && Number(s.expiresAt) > now);
       const createCard = `<div class="story-card create-story" id="storyActionCard"><div style="flex:1;background:var(--fb-soft);margin:-8px -8px 0;display:flex;align-items:center;justify-content:center;font-size:1.75rem">📢</div><div class="story-plus">＋</div><div class="story-create-bottom">${esc(t("storiesCardLabel"))}</div></div>`;
-      const cards = syncedStoriesCache.map(s => `<div class="story-card open-story-viewer" data-sid="${esc(s.id)}">${s.mediaUrl ? (s.mediaType === "video" ? `<video src="${esc(s.mediaUrl)}" class="story-bg" muted playsinline></video>` : `<img src="${esc(s.mediaUrl)}" alt="" class="story-bg" />`) : ""}<span class="story-ttl-badge">${esc(getPlanLabel(s.planKey))} • ${esc(fmtStoryRemaining(s.expiresAt))}</span><div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 34))}</div></div>`);
+      const cards = syncedStoriesCache.map(s => {
+        const okMedia = s.mediaUrl && (/^https?:\/\//i.test(s.mediaUrl) || /^data:(image|video)\//i.test(s.mediaUrl));
+        return `<div class="story-card open-story-viewer" data-sid="${esc(s.id)}">${okMedia ? (s.mediaType === "video" ? `<video src="${esc(s.mediaUrl)}" class="story-bg" muted playsinline></video>` : `<img src="${esc(s.mediaUrl)}" alt="" class="story-bg" />`) : ""}<span class="story-ttl-badge">${esc(fmtStoryRemaining(s.expiresAt))}</span><div class="story-label"><strong>${esc(s.author)}</strong><br>${esc(String(s.text || "").slice(0, 34))}</div></div>`;
+      });
       document.getElementById("storiesStrip").innerHTML = createCard + cards.join("");
+    }
+
+    function renderStoryViewerDetails(s) {
+      const reactBar = document.getElementById("storyReactionsBar");
+      const viewersBox = document.getElementById("storyViewersBox");
+      const emojis = [
+        { k: "like", e: "👍" },
+        { k: "love", e: "❤️" },
+        { k: "haha", e: "😂" },
+        { k: "wow", e: "😮" },
+        { k: "sad", e: "😢" }
+      ];
+      const counts = s.reactions || { like: 0, love: 0, haha: 0, wow: 0, sad: 0 };
+      const myR = storyMyReactions[String(s.id)] || "";
+      reactBar.innerHTML = emojis.map(item =>
+        `<button type="button" class="story-react-btn ${myR === item.k ? "active" : ""}" data-sreact="${item.k}">${item.e} <span>${Number(counts[item.k] || 0)}</span></button>`
+      ).join("");
+
+      const viewers = Array.isArray(s.viewers) ? s.viewers : [];
+      const isOwner = s.ownerKey === getMyAccountKey() || isAdmin();
+      if (isOwner) {
+        viewersBox.style.display = "block";
+        viewersBox.innerHTML = `<div style="font-weight:900;font-size:.86rem;margin-bottom:6px">👁 المشاهدات (${viewers.length}):</div>` +
+          (viewers.length ? viewers.map(v => `<div class="story-viewer-item">قام <strong>${esc(v.name || "عضو")}</strong> بمشاهدة قصتك • <span class="meta">${esc(fmtShortTime(v.ts))}</span></div>`).join("") : `<div class="meta">لا توجد مشاهدات بعد.</div>`);
+      } else {
+        viewersBox.style.display = "block";
+        viewersBox.innerHTML = `<div class="meta" style="font-weight:800">👁 شاهد القصة: ${viewers.length} شخص</div>`;
+      }
     }
 
     const extractPhone = (p) => p.contact_phone || (String(p.description || "").match(/رقم التواصل:\s*([^\n]+)/)?.[1]?.trim() || "");
@@ -1121,21 +1157,6 @@
       modal.classList.add("open");
     }
 
-    function syncStoryPlanUI() {
-      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"], planLabel = getPlanLabel(selectedStoryPlanKey);
-      document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(b => b.classList.toggle("active", b.dataset.plan === selectedStoryPlanKey));
-      const allowed = isAdvertiser();
-      document.getElementById("storyMediaFile").disabled = isPaymentLoading || !allowed;
-      const subBtn = document.getElementById("storySubmitBtn");
-      subBtn.disabled = isPaymentLoading || !allowed;
-      subBtn.textContent = isAdmin() ? t("storySubmitAdmin", { plan: planLabel }) : (allowed ? t("storySubmitPaid", { plan: planLabel, p: plan.price }) : t("storySubmitPay", { p: plan.price }));
-      const payBtn = document.getElementById("instantEmailPayBtn");
-      payBtn.disabled = isPaymentLoading; payBtn.classList.toggle("btn-admin-open", isAdmin());
-      payBtn.textContent = isPaymentLoading ? "..." : (isAdmin() ? t("payOpenBtn") : t("payEmailBtn", { p: plan.price }));
-      const pass = getActivePass();
-      document.getElementById("activePassBadgeWrap").innerHTML = isAdmin() ? `<div class="pass-active-chip">✓ ${esc(t("officialAdmin"))}</div>` : (pass ? `<div class="pass-active-chip">✓ ${esc(getPlanLabel(pass.planKey))}</div>` : "");
-    }
-
     function applyAppLanguage(code) {
       const lang = APP_LANGS[code] ? code : "ar";
       localStorage.setItem(LANG_KEY, lang);
@@ -1153,7 +1174,7 @@
       const dBtn = document.getElementById("darkModeToggleBtn");
       dBtn.textContent = isDark ? t("darkOn") : t("darkOff"); dBtn.classList.toggle("on", isDark);
       document.getElementById("authStatus").textContent = currentUser?.email ? t("authConnected", { email: currentUser.email }) : t("authGuest");
-      renderDrawerCards(); renderPosts(); renderSocialPanel(); syncStoryPlanUI();
+      renderDrawerCards(); renderPosts(); renderSocialPanel();
       if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
       if (document.getElementById("notifsPage").classList.contains("active")) renderNotifsPage();
     }
@@ -1195,12 +1216,19 @@
         const cid = String(c.id), op = commentOpinions[cid] || { agree:0, disagree:0, mine:"" }, replies = repliesByComment[cid] || [];
         const openR = openReplyBoxIds.has(cid), canManage = canManageComment(c);
         const menuOpen = canManage && openCommentMenuIds.has(cid), isEditing = canManage && editingCommentId === cid;
+        const statusTag = c._state === "pending"
+          ? `<span class="cmt-state-tag pending">⏳ جاري إضافة التعليق...</span>`
+          : c._state === "ok"
+          ? `<span class="cmt-state-tag ok">✓ تمت إضافة التعليق</span>`
+          : c._state === "err"
+          ? `<span class="cmt-state-tag err">⚠ فشل الإرسال</span>`
+          : "";
         return `
           <div class="cmt-item">
             ${renderAvatar(c.commenter_name,c.commenter_email,c.user_id,false,"avatar-sm")}
             <div class="cmt-content-wrap">
               <div class="cmt-bubble-fb">
-                <div class="cmt-author-line">${renderUserTrigger(c.commenter_name,t("memberFallback"),c.commenter_email,c.user_id)}<span class="cmt-time-short">${esc(fmtShortTime(c.created_at))}</span></div>
+                <div class="cmt-author-line">${renderUserTrigger(c.commenter_name,t("memberFallback"),c.commenter_email,c.user_id)}<span class="cmt-time-short">${esc(fmtShortTime(c.created_at))}</span>${statusTag}</div>
                 <div class="cmt-text-fb">${esc(c.body)}</div>
               </div>
               <div class="cmt-actions-fb">
@@ -1224,6 +1252,8 @@
             </div>
           </div>`;
       }).join("") : `<div class="empty-box">${esc(t("noComments"))}</div>`;
+      const bodyEl = document.getElementById("cmtSheetBody");
+      bodyEl.scrollTop = bodyEl.scrollHeight;
     }
 
     let cmtDragStartY = 0, cmtDragging = false;
@@ -1368,7 +1398,18 @@
       try {
         const { data: st } = await db.from("stories").select("*").order("created_at", { ascending: false });
         if (Array.isArray(st)) {
-          syncedStoriesCache = st.map(r => ({ id:String(r.id), author:r.author, text:r.text, mediaUrl:r.media_url, mediaType:r.media_type, planKey:r.plan_key, expiresAt:Number(r.expires_at||0), ownerKey:r.owner_key }));
+          syncedStoriesCache = st.map(r => ({
+            id: String(r.id),
+            author: r.author,
+            text: r.text,
+            mediaUrl: r.media_url,
+            mediaType: r.media_type,
+            planKey: r.plan_key,
+            expiresAt: Number(r.expires_at || 0),
+            ownerKey: r.owner_key,
+            viewers: Array.isArray(r.viewers) ? r.viewers : [],
+            reactions: (r.reactions && typeof r.reactions === "object") ? r.reactions : { like: 0, love: 0, haha: 0, wow: 0, sad: 0 }
+          }));
           saveJson("market_stories_advertisers_v1", syncedStoriesCache);
         }
       } catch (_) {}
@@ -1415,10 +1456,21 @@
     document.getElementById("itemImageFile").onchange = (e) => { const f = e.target.files?.[0], prev = document.getElementById("imagePreview"); if (!f) { prev.style.display = "none"; return; } const r = new FileReader(); r.onload = () => { prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f); };
     document.getElementById("bugImageInput").onchange = (e) => { const f = e.target.files?.[0], prev = document.getElementById("bugImagePreview"); if (!f) { prev.style.display = "none"; bugImageDataUrl = ""; return; } const r = new FileReader(); r.onload = () => { bugImageDataUrl = r.result; prev.src = r.result; prev.style.display = "block"; }; r.readAsDataURL(f); };
 
-    document.getElementById("storiesStrip").onclick = (e) => {
-      if (e.target.closest("#storyActionCard")) { syncStoryPlanUI(); document.getElementById("storyModal").classList.add("open"); return; }
+    document.getElementById("storiesStrip").onclick = async (e) => {
+      if (e.target.closest("#storyActionCard")) { document.getElementById("storyModal").classList.add("open"); return; }
       const card = e.target.closest(".open-story-viewer"); if (!card) return;
       const s = syncedStoriesCache.find(x => String(x.id) === String(card.dataset.sid)); if (!s) return;
+      activeStoryId = String(s.id);
+
+      // تسجيل المشاهدة عند فتح القصة
+      const meKey = getMyAccountKey(), meName = getCurrentActorName();
+      if (!Array.isArray(s.viewers)) s.viewers = [];
+      if (s.ownerKey !== meKey && !s.viewers.some(v => v.key === meKey)) {
+        s.viewers.unshift({ key: meKey, name: meName, ts: new Date().toISOString() });
+        saveJson("market_stories_advertisers_v1", syncedStoriesCache);
+        try { await db.from("stories").update({ viewers: s.viewers }).eq("id", s.id); } catch (_) {}
+      }
+
       document.getElementById("storyViewerTitle").textContent = s.author;
       document.getElementById("storyViewerMeta").textContent = `${getPlanLabel(s.planKey)} • ${fmtStoryRemaining(s.expiresAt)}`;
       document.getElementById("storyViewerText").textContent = s.text;
@@ -1426,16 +1478,39 @@
       if (s.mediaUrl && s.mediaType === "video") { img.style.display="none"; vid.src=s.mediaUrl; vid.style.display="block"; }
       else if (s.mediaUrl) { vid.style.display="none"; img.src=s.mediaUrl; img.style.display="block"; }
       else { img.style.display="none"; vid.style.display="none"; }
+      renderStoryViewerDetails(s);
       document.getElementById("storyViewerModal").classList.add("open");
     };
-    document.getElementById("drawerOpenStoryBtn").onclick = document.getElementById("profileAddPostBtn").onclick = () => { syncStoryPlanUI(); document.getElementById("storyModal").classList.add("open"); };
-    document.getElementById("closeStoryModalBtn").onclick = () => document.getElementById("storyModal").classList.remove("open");
-    document.getElementById("closeStoryViewerBtn").onclick = () => { document.getElementById("storyViewerVideo").pause(); document.getElementById("storyViewerModal").classList.remove("open"); };
-    document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(b => b.onclick = () => { selectedStoryPlanKey = b.dataset.plan; syncStoryPlanUI(); });
-    document.getElementById("instantEmailPayBtn").onclick = () => {
-      if (isAdmin()) { document.getElementById("paymentStatusMsg").textContent = t("payOpenBtn"); document.getElementById("paymentStatusMsg").className = "status-msg ok"; return; }
-      document.getElementById("paymentStatusMsg").textContent = "Gateway verification required."; document.getElementById("paymentStatusMsg").className = "status-msg err";
+
+    document.getElementById("storyReactionsBar").onclick = async (e) => {
+      const btn = e.target.closest(".story-react-btn");
+      if (!btn || !activeStoryId) return;
+      const s = syncedStoriesCache.find(x => String(x.id) === String(activeStoryId));
+      if (!s) return;
+      const chosen = btn.dataset.sreact;
+      if (!s.reactions || typeof s.reactions !== "object") s.reactions = { like: 0, love: 0, haha: 0, wow: 0, sad: 0 };
+      const prev = storyMyReactions[String(s.id)] || "";
+      if (prev === chosen) {
+        s.reactions[chosen] = Math.max(0, Number(s.reactions[chosen] || 0) - 1);
+        delete storyMyReactions[String(s.id)];
+      } else {
+        if (prev) s.reactions[prev] = Math.max(0, Number(s.reactions[prev] || 0) - 1);
+        s.reactions[chosen] = Number(s.reactions[chosen] || 0) + 1;
+        storyMyReactions[String(s.id)] = chosen;
+      }
+      saveJson("market_story_my_reactions_v1", storyMyReactions);
+      saveJson("market_stories_advertisers_v1", syncedStoriesCache);
+      renderStoryViewerDetails(s);
+      try { await db.from("stories").update({ reactions: s.reactions }).eq("id", s.id); } catch (_) {}
     };
+
+    document.getElementById("drawerOpenStoryBtn").onclick = document.getElementById("profileAddPostBtn").onclick = () => { document.getElementById("storyModal").classList.add("open"); };
+    document.getElementById("closeStoryModalBtn").onclick = () => document.getElementById("storyModal").classList.remove("open");
+    document.getElementById("closeStoryViewerBtn").onclick = () => { document.getElementById("storyViewerVideo").pause(); document.getElementById("storyViewerModal").classList.remove("open"); activeStoryId = null; };
+    document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(b => b.onclick = () => {
+      selectedStoryPlanKey = b.dataset.plan;
+      document.querySelectorAll("#storyPlanOptions .plan-option-btn").forEach(x => x.classList.toggle("active", x === b));
+    });
     document.getElementById("storyMediaFile").onchange = (e) => {
       const f = e.target.files?.[0], imgP = document.getElementById("storyImgPreview"), vidP = document.getElementById("storyVideoPreview");
       if (!f) { imgP.style.display = "none"; vidP.style.display = "none"; storyMediaDataUrl = ""; return; }
@@ -1445,14 +1520,48 @@
       r.readAsDataURL(f);
     };
     document.getElementById("storyForm").onsubmit = async (e) => {
-      e.preventDefault(); if (!isAdvertiser()) return;
+      e.preventDefault();
+      const btn = document.getElementById("storySubmitBtn");
       const author = document.getElementById("storyAuthorInp").value.trim(), text = document.getElementById("storyTextInp").value.trim(), stEl = document.getElementById("storyStatus");
       if (hasProfanity(author) || hasProfanity(text)) { stEl.textContent = t("profanityBlocked"); stEl.className = "status-msg err"; return; }
-      const plan = STORY_PLANS[selectedStoryPlanKey];
-      const story = { id:`${Date.now()}`, author, text, mediaUrl:storyMediaDataUrl, mediaType:storyMediaType||"image", planKey:selectedStoryPlanKey, expiresAt:Date.now()+plan.days*86400000, ownerKey:getMyAccountKey() };
-      syncedStoriesCache.unshift(story); saveJson("market_stories_advertisers_v1", syncedStoriesCache);
-      try { await db.from("stories").upsert([{ id:story.id, author:story.author, text:story.text, media_url:story.mediaUrl, media_type:story.mediaType, plan_key:story.planKey, plan_label:getPlanLabel(story.planKey), plan_price:isAdmin()?0:plan.price, expires_at:story.expiresAt, owner_key:story.ownerKey }]); } catch (_) {}
-      e.target.reset(); stEl.textContent = ""; storyMediaDataUrl=""; document.getElementById("storyImgPreview").style.display="none"; document.getElementById("storyVideoPreview").style.display="none"; document.getElementById("storyModal").classList.remove("open"); renderStoriesStrip();
+      btn.disabled = true;
+      const plan = STORY_PLANS[selectedStoryPlanKey] || STORY_PLANS["1d"];
+      const story = {
+        id: `${Date.now()}`,
+        author,
+        text,
+        mediaUrl: storyMediaDataUrl,
+        mediaType: storyMediaType || "image",
+        planKey: selectedStoryPlanKey,
+        expiresAt: Date.now() + plan.days * 86400000,
+        ownerKey: getMyAccountKey(),
+        viewers: [],
+        reactions: { like: 0, love: 0, haha: 0, wow: 0, sad: 0 }
+      };
+      syncedStoriesCache.unshift(story);
+      saveJson("market_stories_advertisers_v1", syncedStoriesCache);
+      renderStoriesStrip();
+      try {
+        await db.from("stories").upsert([{
+          id: story.id,
+          author: story.author,
+          text: story.text,
+          media_url: story.mediaUrl,
+          media_type: story.mediaType,
+          plan_key: story.planKey,
+          plan_label: getPlanLabel(story.planKey),
+          plan_price: 0,
+          expires_at: story.expiresAt,
+          owner_key: story.ownerKey,
+          viewers: [],
+          reactions: story.reactions
+        }]);
+      } catch (_) {}
+      btn.disabled = false;
+      e.target.reset(); stEl.textContent = ""; storyMediaDataUrl="";
+      document.getElementById("storyImgPreview").style.display="none";
+      document.getElementById("storyVideoPreview").style.display="none";
+      document.getElementById("storyModal").classList.remove("open");
     };
 
     const onPostClick = async (e) => {
@@ -1511,28 +1620,71 @@
     document.getElementById("closeCmtSheetBtn").onclick = closeCommentsSheet;
     document.getElementById("cmtEmojiBar").onclick = (e) => { const b = e.target.closest(".emoji-btn"); if (b) document.getElementById("cmtSheetInput").value += b.dataset.em; };
 
+    /* إصلاح التعليقات: تفريغ الخانة فوراً + منع النقر المتكرر + إظهار فوري مع جاري الإضافة ثم تمت الإضافة */
     document.getElementById("cmtSheetForm").onsubmit = async (e) => {
       e.preventDefault();
-      const body = document.getElementById("cmtSheetInput").value.trim();
+      if (isSubmittingComment) return;
+      const inp = document.getElementById("cmtSheetInput");
+      const btn = document.getElementById("cmtSheetSubmitBtn");
+      const body = inp.value.trim();
       if (!body || !activeCommentPostId) return;
       if (hasProfanity(body)) { alert(t("profanityBlocked")); return; }
-      const { data: inserted } = await db.from("comments").insert([{
-        post_id: activeCommentPostId,
+
+      isSubmittingComment = true;
+      btn.disabled = true;
+      inp.value = ""; // تفريغ فوري
+
+      const targetPid = activeCommentPostId;
+      const tempId = `temp-${Date.now()}`;
+      const tempComment = {
+        id: tempId,
+        post_id: targetPid,
         commenter_name: getCurrentActorName(),
         body,
         user_id: currentUser?.id || null,
-        commenter_email: currentUser?.email || null
-      }]).select();
-      const newCid = inserted?.[0]?.id != null ? String(inserted[0].id) : `local-${Date.now()}`;
-      localOwnedCommentIds.add(newCid);
-      saveSet("market_local_comments_v1", localOwnedCommentIds);
-      const p = allPosts.find(x => String(x.id) === String(activeCommentPostId));
-      const meKey = getMyAccountKey();
-      userCommentsByAccount[meKey] = [{ commentId: newCid, postId: activeCommentPostId, postTitle: p?.title || "", body, created_at: new Date().toISOString() }, ...(userCommentsByAccount[meKey] || [])].slice(0, 60);
-      saveJson("market_user_comments_by_account_v1", userCommentsByAccount);
-      document.getElementById("cmtSheetInput").value = "";
-      await loadData();
+        commenter_email: currentUser?.email || null,
+        created_at: new Date().toISOString(),
+        _state: "pending"
+      };
+
+      (commentsByPost[targetPid] ||= []).push(tempComment);
       renderCommentsSheetContent();
+
+      try {
+        const { data: inserted, error } = await db.from("comments").insert([{
+          post_id: targetPid,
+          commenter_name: tempComment.commenter_name,
+          body,
+          user_id: tempComment.user_id,
+          commenter_email: tempComment.commenter_email
+        }]).select();
+
+        if (error) throw error;
+
+        const newCid = inserted?.[0]?.id != null ? String(inserted[0].id) : tempId;
+        localOwnedCommentIds.add(newCid);
+        saveSet("market_local_comments_v1", localOwnedCommentIds);
+
+        const idx = (commentsByPost[targetPid] || []).findIndex(x => String(x.id) === tempId);
+        if (idx !== -1) {
+          commentsByPost[targetPid][idx] = { ...tempComment, id: newCid, _state: "ok" };
+        }
+        const p = allPosts.find(x => String(x.id) === String(targetPid));
+        const meKey = getMyAccountKey();
+        userCommentsByAccount[meKey] = [{ commentId: newCid, postId: targetPid, postTitle: p?.title || "", body, created_at: tempComment.created_at }, ...(userCommentsByAccount[meKey] || [])].slice(0, 60);
+        saveJson("market_user_comments_by_account_v1", userCommentsByAccount);
+        renderCommentsSheetContent();
+        renderPosts();
+      } catch (_) {
+        const idx = (commentsByPost[targetPid] || []).findIndex(x => String(x.id) === tempId);
+        if (idx !== -1) {
+          commentsByPost[targetPid][idx]._state = "err";
+        }
+        renderCommentsSheetContent();
+      } finally {
+        isSubmittingComment = false;
+        btn.disabled = false;
+      }
     };
 
     document.getElementById("postForm").onsubmit = async (e) => {
@@ -1566,7 +1718,7 @@
     };
     const openBugModal = (heading) => { document.getElementById("bugModalHeading").textContent = heading; document.getElementById("reportBugModal").classList.add("open"); };
     document.getElementById("drawerReportBugBtn").onclick = () => openBugModal(t("reportBug"));
-    document.getElementById("drawerAdminContactBtn").onclick = document.getElementById("drawerAdminMailLink").onclick = document.getElementById("adminBadgeMailTrigger").onclick = document.getElementById("settingsAdminMailBtn").onclick = document.getElementById("profileContactAdminBtn").onclick = () => openBugModal(t("sendMsgAdmin"));
+    document.getElementById("drawerAdminMailLink").onclick = document.getElementById("adminBadgeMailTrigger").onclick = document.getElementById("settingsAdminMailBtn").onclick = document.getElementById("profileContactAdminBtn").onclick = () => openBugModal(t("sendMsgAdmin"));
     document.getElementById("closeReportBugModalBtn").onclick = () => document.getElementById("reportBugModal").classList.remove("open");
     document.getElementById("reportBugForm").onsubmit = (e) => {
       e.preventDefault();
