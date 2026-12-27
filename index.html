@@ -779,7 +779,7 @@
     let openReplyBoxIds = new Set(), openCommentMenuIds = new Set(), editingCommentId = null;
     let socialSubTab = "followers", profileSubTab = "posts", activeNavTab = "feed";
     let selectedStoryPlanKey = "1d", isPaymentLoading = false, storyMediaDataUrl = "", storyMediaType = "", bugImageDataUrl = "";
-    let nsfwModel = null;
+    let nsfwModel = null, realtimeChannel = null;
 
     let likedIds = new Set(safeParseJson("market_liked_posts_v1", []).map(String));
     let reactionsMap = safeParseJson("market_post_reactions_v1", {});
@@ -847,8 +847,17 @@
     const hasAdminImpersonation = (s) => !isAdmin() && (String(s || "").toLowerCase().includes(DEVELOPER_EMAIL) || isProtectedAdminName(s));
     const getSafeDisplayName = (name, fb, email = "", uid = "") => { if (isAlwaysVerifiedEmail(email) || (isAdmin() && uid && String(currentUser?.id) === String(uid))) return String(name || "").trim() || DEVELOPER_NAME; const r = String(name || "").trim(); return (!r || isProtectedAdminName(r) || isAlwaysVerifiedEmail(email)) ? (fb || t("memberFallback")) : r; };
     const getCurrentActorName = (custom = "") => { const typed = String(custom || "").trim(); if (currentUser) { const uName = String(currentUser.user_metadata?.full_name || currentUser.email.split("@")[0] || "").trim(); return isAdmin() ? (uName || DEVELOPER_NAME) : ((typed && !hasAdminImpersonation(typed)) ? typed : ((!isProtectedAdminName(uName) && uName) || t("memberFallback"))); } if (typed && !hasAdminImpersonation(typed)) { guestDisplayName = typed; localStorage.setItem("market_guest_name_v1", typed); return typed; } return (guestDisplayName && !hasAdminImpersonation(guestDisplayName)) ? guestDisplayName : t("memberFallback"); };
-    const getMyAccountKey = () => currentUser?.email ? `email:${currentUser.email.toLowerCase()}` : (currentUser?.id ? `uid:${currentUser.id}` : `guest:${normalizeProfanity(getCurrentActorName())}`);
-    const getPeerAccountKey = (name, email = "", uid = "") => email ? `email:${email.toLowerCase()}` : (uid ? `uid:${uid}` : `guest:${normalizeProfanity(getSafeDisplayName(name, t("memberFallback"), email, uid))}`);
+
+    function canonicalAccountKey(name, email = "", uid = "") {
+      const em = String(email || "").trim().toLowerCase();
+      if (em) return `email:${em}`;
+      if (uid) return `uid:${String(uid).trim()}`;
+      const cleanName = normalizeProfanity(getSafeDisplayName(name, t("memberFallback"), email, uid));
+      return `guest:${cleanName || "member"}`;
+    }
+
+    const getMyAccountKey = () => canonicalAccountKey(getCurrentActorName(), currentUser?.email || "", currentUser?.id || "");
+    const getPeerAccountKey = (name, email = "", uid = "") => isAlwaysVerifiedEmail(email) ? DEVELOPER_KEY : canonicalAccountKey(name, email, uid);
     const canDeletePost = (p) => !!(p && (isAdmin() || localOwnedPostIds.has(String(p.id)) || (currentUser?.id && String(currentUser.id) === String(p.user_id)) || (currentUser?.email && String(currentUser.email).toLowerCase() === String(p.author_email || "").toLowerCase())));
     const canManageComment = (c) => !!(c && (isAdmin() || localOwnedCommentIds.has(String(c.id)) || (currentUser?.id && String(currentUser.id) === String(c.user_id)) || (currentUser?.email && String(currentUser.email).toLowerCase() === String(c.commenter_email || "").toLowerCase())));
 
@@ -898,41 +907,6 @@
     }
     const isFollowingTarget = (tk, fk = getMyAccountKey()) => !!getFollowingMap(fk)[tk];
 
-    function toggleFollowUser(targetKey, targetName, targetEmail = "", targetUid = "") {
-      ensureCurrentActorRegistered();
-      const meKey = getMyAccountKey();
-      if (!targetKey || targetKey === meKey) return;
-      syncActorNode(targetKey, targetName, targetEmail, targetUid);
-      const following = { ...getFollowingMap(meKey) };
-      if (following[targetKey]) delete following[targetKey];
-      else following[targetKey] = { key: targetKey, name: followGraphMap[targetKey].name, email: targetEmail, userId: targetUid };
-      followGraphMap[meKey].following = following;
-      saveJson("market_follow_graph_v1", followGraphMap);
-      renderDrawerCards(); renderPosts(); renderSocialPanel();
-      if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
-    }
-
-    const getAvatarSrc = (name, email = "", uid = "", isSelf = false) => {
-      if (isSelf && avatarsMap[getMyAccountKey()]) return avatarsMap[getMyAccountKey()];
-      for (const k of [email ? `email:${email.toLowerCase()}` : "", uid ? `uid:${uid}` : "", name ? `guest:${normalizeProfanity(name)}` : ""].filter(Boolean)) if (avatarsMap[k]) return avatarsMap[k];
-      return "";
-    };
-    const renderAvatar = (name, email = "", uid = "", isSelf = false, cls = "") => {
-      const src = getAvatarSrc(name, email, uid, isSelf);
-      const ch = esc((getSafeDisplayName(name, "م", email, uid) || "م").charAt(0));
-      return src ? `<img src="${esc(src)}" alt="" class="avatar ${cls}" />` : `<span class="avatar ${cls}">${ch}</span>`;
-    };
-    const renderUserTrigger = (name, fb, email = "", uid = "", isSelf = false, cls = "") => {
-      const safe = getSafeDisplayName(name, fb, email, uid);
-      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span class="name-badge-group ${/^[A-Za-z0-9\s._-]+$/.test(safe) ? "ltr" : "rtl"}"><span>${esc(safe)}</span>${isAlwaysVerifiedEmail(email) ? VERIFIED_BADGE_SVG : ""}</span></button>`;
-    };
-    const renderFollowBtn = (name, email = "", uid = "") => {
-      const tk = getPeerAccountKey(name, email, uid);
-      if (!tk || tk === getMyAccountKey()) return "";
-      const active = isFollowingTarget(tk);
-      return `<button type="button" class="${active ? "btn-green" : "btn-fb"} btn-sm toggle-follow-btn" data-fkey="${esc(tk)}" data-fname="${esc(getSafeDisplayName(name, t("memberFallback"), email, uid))}" data-femail="${esc(email)}" data-fuid="${esc(uid)}">${active ? t("followingBtn") : t("followBtn")}</button>`;
-    };
-
     const getMyNotifications = () => notificationsByAccount[getMyAccountKey()] || [];
     function pushNotification(targetKey, text, postId = "") {
       const arr = Array.isArray(notificationsByAccount[targetKey]) ? notificationsByAccount[targetKey] : [];
@@ -944,6 +918,154 @@
       const unread = getMyNotifications().filter(n => !n.read).length;
       const b = document.getElementById("notifBadge");
       b.textContent = String(unread); b.classList.toggle("zero", unread === 0);
+    }
+
+    async function loadFollowsAndNotifications() {
+      ensureCurrentActorRegistered();
+      const meKey = getMyAccountKey();
+
+      try {
+        const { data: rows } = await db.from("follows").select("*");
+        if (Array.isArray(rows)) {
+          const nextGraph = {};
+          Object.entries(followGraphMap).forEach(([k, v]) => {
+            nextGraph[k] = { ...v, following: {} };
+          });
+          rows.forEach((r) => {
+            const fKey = r.follower_key;
+            const tKey = r.following_key;
+            syncActorNode(fKey, r.follower_name, r.follower_email, "");
+            syncActorNode(tKey, r.following_name, r.following_email, "");
+            nextGraph[fKey] = nextGraph[fKey] || { key: fKey, name: r.follower_name, email: r.follower_email || "", userId: "", following: {} };
+            nextGraph[fKey].following[tKey] = { key: tKey, name: r.following_name, email: r.following_email || "", userId: "" };
+          });
+          followGraphMap = { ...followGraphMap, ...nextGraph };
+          saveJson("market_follow_graph_v1", followGraphMap);
+        }
+      } catch (_) {}
+
+      try {
+        const { data: nRows } = await db
+          .from("notifications")
+          .select("*")
+          .eq("recipient_key", meKey)
+          .order("created_at", { ascending: false })
+          .limit(80);
+        if (Array.isArray(nRows)) {
+          notificationsByAccount[meKey] = nRows.map((n) => ({
+            id: String(n.id),
+            ts: new Date(n.created_at).getTime(),
+            text: n.message,
+            postId: String(n.post_id || ""),
+            read: !!n.is_read
+          }));
+          saveJson("market_notifications_by_account_v1", notificationsByAccount);
+          renderNotificationBadge();
+          if (document.getElementById("notifsPage").classList.contains("active")) renderNotifsPage();
+        }
+      } catch (_) {}
+    }
+
+    async function toggleFollowUser(targetKey, targetName, targetEmail = "", targetUid = "") {
+      ensureCurrentActorRegistered();
+      const meName = getCurrentActorName();
+      const meEmail = currentUser?.email || "";
+      const meKey = getMyAccountKey();
+      const tKey = isAlwaysVerifiedEmail(targetEmail)
+        ? DEVELOPER_KEY
+        : canonicalAccountKey(targetName, targetEmail, targetUid);
+
+      if (!tKey || tKey === meKey) return;
+
+      const tName = isAlwaysVerifiedEmail(targetEmail)
+        ? DEVELOPER_NAME
+        : getSafeDisplayName(targetName, t("memberFallback"), targetEmail, targetUid);
+
+      syncActorNode(tKey, tName, targetEmail, targetUid);
+      const following = { ...getFollowingMap(meKey) };
+      const alreadyFollowing = !!following[tKey];
+
+      if (alreadyFollowing) {
+        delete following[tKey];
+        followGraphMap[meKey].following = following;
+        saveJson("market_follow_graph_v1", followGraphMap);
+        try {
+          await db.from("follows").delete().eq("follower_key", meKey).eq("following_key", tKey);
+        } catch (_) {}
+      } else {
+        following[tKey] = { key: tKey, name: tName, email: targetEmail || "", userId: targetUid || "" };
+        followGraphMap[meKey].following = following;
+        saveJson("market_follow_graph_v1", followGraphMap);
+
+        const msg = `قام ${meName} بمتابعتك`;
+        pushNotification(tKey, msg, "");
+        try {
+          await db.from("follows").upsert([{
+            follower_key: meKey,
+            follower_name: meName,
+            follower_email: meEmail,
+            following_key: tKey,
+            following_name: tName,
+            following_email: targetEmail || (tKey === DEVELOPER_KEY ? DEVELOPER_EMAIL : "")
+          }], { onConflict: "follower_key,following_key" });
+
+          await db.from("notifications").insert([{
+            recipient_key: tKey,
+            actor_key: meKey,
+            actor_name: meName,
+            type: "follow",
+            message: msg,
+            is_read: false
+          }]);
+        } catch (_) {}
+      }
+
+      renderDrawerCards();
+      renderPosts();
+      renderSocialPanel();
+      if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
+    }
+
+    function subscribeRealtimeFollowsAndNotifs() {
+      if (realtimeChannel) {
+        db.removeChannel(realtimeChannel);
+        realtimeChannel = null;
+      }
+      const meKey = getMyAccountKey();
+
+      realtimeChannel = db
+        .channel("market-realtime-social")
+        .on("postgres_changes", { event: "*", schema: "public", table: "follows" }, async () => {
+          await loadFollowsAndNotifications();
+          renderDrawerCards();
+          renderPosts();
+          renderSocialPanel();
+          if (document.getElementById("myProfilePage").classList.contains("active")) renderMyProfilePage();
+        })
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "notifications",
+          filter: `recipient_key=eq.${meKey}`
+        }, (payload) => {
+          const row = payload.new;
+          if (!row) return;
+          const arr = Array.isArray(notificationsByAccount[meKey]) ? notificationsByAccount[meKey] : [];
+          if (arr.some((x) => String(x.id) === String(row.id))) return;
+
+          const item = {
+            id: String(row.id),
+            ts: new Date(row.created_at || Date.now()).getTime(),
+            text: row.message,
+            postId: String(row.post_id || ""),
+            read: false
+          };
+          notificationsByAccount[meKey] = [item, ...arr].slice(0, 80);
+          saveJson("market_notifications_by_account_v1", notificationsByAccount);
+          renderNotificationBadge();
+          if (document.getElementById("notifsPage").classList.contains("active")) renderNotifsPage();
+        })
+        .subscribe();
     }
 
     function renderNotifsPage() {
@@ -971,6 +1093,27 @@
 
     const extractPhone = (p) => p.contact_phone || (String(p.description || "").match(/رقم التواصل:\s*([^\n]+)/)?.[1]?.trim() || "");
     const cleanDesc = (d) => String(d || "").replace(/\n?رقم التواصل:\s*[^\n]+/g, "").trim();
+
+    const getAvatarSrc = (name, email = "", uid = "", isSelf = false) => {
+      if (isSelf && avatarsMap[getMyAccountKey()]) return avatarsMap[getMyAccountKey()];
+      for (const k of [email ? `email:${email.toLowerCase()}` : "", uid ? `uid:${uid}` : "", name ? `guest:${normalizeProfanity(name)}` : ""].filter(Boolean)) if (avatarsMap[k]) return avatarsMap[k];
+      return "";
+    };
+    const renderAvatar = (name, email = "", uid = "", isSelf = false, cls = "") => {
+      const src = getAvatarSrc(name, email, uid, isSelf);
+      const ch = esc((getSafeDisplayName(name, "م", email, uid) || "م").charAt(0));
+      return src ? `<img src="${esc(src)}" alt="" class="avatar ${cls}" />` : `<span class="avatar ${cls}">${ch}</span>`;
+    };
+    const renderUserTrigger = (name, fb, email = "", uid = "", isSelf = false, cls = "") => {
+      const safe = getSafeDisplayName(name, fb, email, uid);
+      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span class="name-badge-group ${/^[A-Za-z0-9\s._-]+$/.test(safe) ? "ltr" : "rtl"}"><span>${esc(safe)}</span>${isAlwaysVerifiedEmail(email) ? VERIFIED_BADGE_SVG : ""}</span></button>`;
+    };
+    const renderFollowBtn = (name, email = "", uid = "") => {
+      const tk = getPeerAccountKey(name, email, uid);
+      if (!tk || tk === getMyAccountKey()) return "";
+      const active = isFollowingTarget(tk);
+      return `<button type="button" class="${active ? "btn-green" : "btn-fb"} btn-sm toggle-follow-btn" data-fkey="${esc(tk)}" data-fname="${esc(getSafeDisplayName(name, t("memberFallback"), email, uid))}" data-femail="${esc(email)}" data-fuid="${esc(uid)}">${active ? t("followingBtn") : t("followBtn")}</button>`;
+    };
 
     function renderPostCardHtml(p, showDelete) {
       const cmts = commentsByPost[p.id] || [];
@@ -1231,7 +1374,7 @@
     const ptrEl = document.getElementById("ptrIndicator"), ptrLabel = document.getElementById("ptrLabel"), ptrSpinner = document.getElementById("ptrSpinner");
     document.addEventListener("touchstart", (e) => { if (window.scrollY <= 2 && !document.getElementById("commentsSheetBg").classList.contains("open")) { ptrStartY = e.touches[0].clientY; ptrPulling = true; ptrReady = false; } }, { passive: true });
     document.addEventListener("touchmove", (e) => { if (!ptrPulling) return; const dy = e.touches[0].clientY - ptrStartY; if (dy > 24 && window.scrollY <= 2) { ptrReady = dy > 95; ptrEl.classList.add("visible"); ptrSpinner.textContent = ptrReady ? "↻" : "↓"; ptrLabel.textContent = ptrReady ? t("releaseToRefresh") : t("pullToRefresh"); } }, { passive: true });
-    document.addEventListener("touchend", async () => { if (!ptrPulling) return; ptrPulling = false; if (ptrReady) { ptrEl.classList.add("refreshing"); ptrSpinner.textContent = "↻"; ptrLabel.textContent = t("refreshing"); await loadData(); setTimeout(() => { ptrEl.classList.remove("visible", "refreshing"); ptrSpinner.textContent = "↓"; }, 450); } else ptrEl.classList.remove("visible"); });
+    document.addEventListener("touchend", async () => { if (!ptrPulling) return; ptrPulling = false; if (ptrReady) { ptrEl.classList.add("refreshing"); ptrSpinner.textContent = "↻"; ptrLabel.textContent = t("refreshing"); await loadData(); await loadFollowsAndNotifications(); setTimeout(() => { ptrEl.classList.remove("visible", "refreshing"); ptrSpinner.textContent = "↓"; }, 450); } else ptrEl.classList.remove("visible"); });
 
     function openCommentsSheet(postId) { activeCommentPostId = String(postId); openCommentMenuIds.clear(); editingCommentId = null; renderCommentsSheetContent(); document.getElementById("commentsSheetBg").classList.add("open"); document.body.style.overflow = "hidden"; }
     function closeCommentsSheet() { document.getElementById("commentsSheet").style.transform = ""; document.getElementById("commentsSheetBg").classList.remove("open"); activeCommentPostId = null; openCommentMenuIds.clear(); editingCommentId = null; document.body.style.overflow = ""; }
@@ -1391,7 +1534,7 @@
       if (!currentUser || !currentUser.email) {
         const ok = confirm("يرجى تسجيل الدخول بحساب Google / Gmail أولاً لتتمكن من مراسلة الإدارة.\n\nهل تريد تسجيل الدخول الآن؟");
         if (ok) {
-          db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
+          db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href, queryParams: { prompt: "select_account" } } });
         }
         return false;
       }
@@ -1416,7 +1559,13 @@
     document.getElementById("menuGoProfileBtn").onclick = document.getElementById("openProfileDrawerBtn").onclick = document.getElementById("openVerifiedProfileBtn").onclick = () => activatePage("profile");
     document.getElementById("backFromProfileBtn").onclick = document.getElementById("backFromNotifsBtn").onclick = () => activatePage("feed");
     document.getElementById("profileQuickPostBtn").onclick = () => { activatePage("feed"); document.getElementById("composerCard").scrollIntoView({ behavior: "smooth" }); };
-    document.getElementById("markAllReadBtn").onclick = () => { const k = getMyAccountKey(); notificationsByAccount[k] = (notificationsByAccount[k] || []).map(n => ({ ...n, read: true })); saveJson("market_notifications_by_account_v1", notificationsByAccount); renderNotificationBadge(); renderNotifsPage(); };
+    document.getElementById("markAllReadBtn").onclick = async () => {
+      const k = getMyAccountKey();
+      notificationsByAccount[k] = (notificationsByAccount[k] || []).map(n => ({ ...n, read: true }));
+      saveJson("market_notifications_by_account_v1", notificationsByAccount);
+      try { await db.from("notifications").update({ is_read: true }).eq("recipient_key", k); } catch (_) {}
+      renderNotificationBadge(); renderNotifsPage();
+    };
     document.querySelectorAll(".social-sub-btn").forEach(b => b.onclick = () => { socialSubTab = b.dataset.sub; document.querySelectorAll(".social-sub-btn").forEach(x => { x.classList.toggle("btn-fb", x === b); x.classList.toggle("btn-soft", x !== b); }); renderSocialPanel(); });
     document.querySelectorAll(".fb-subtab-pill").forEach(b => b.onclick = () => { profileSubTab = b.dataset.ptab; document.querySelectorAll(".fb-subtab-pill").forEach(x => x.classList.toggle("active", x === b)); renderMyProfilePage(); });
     document.getElementById("drawerLanguagesBtn").onclick = () => document.getElementById("languagesPanel").classList.toggle("open");
@@ -1508,7 +1657,7 @@
     };
 
     const onPostClick = async (e) => {
-      const fBtn = e.target.closest(".toggle-follow-btn"); if (fBtn) { toggleFollowUser(fBtn.dataset.fkey, fBtn.dataset.fname, fBtn.dataset.femail, fBtn.dataset.fuid); return; }
+      const fBtn = e.target.closest(".toggle-follow-btn"); if (fBtn) { await toggleFollowUser(fBtn.dataset.fkey, fBtn.dataset.fname, fBtn.dataset.femail, fBtn.dataset.fuid); return; }
       const cBtn = e.target.closest(".open-cmt-sheet-btn"); if (cBtn) { openCommentsSheet(cBtn.dataset.pid); return; }
       const rBtn = e.target.closest(".react-pick-btn, .like-btn");
       if (rBtn) {
@@ -1539,7 +1688,7 @@
     };
     document.getElementById("postsList").onclick = onPostClick;
     document.getElementById("profileTabContent").onclick = onPostClick;
-    document.getElementById("socialPanelList").onclick = (e) => { const b = e.target.closest(".toggle-follow-btn"); if (b) toggleFollowUser(b.dataset.fkey, b.dataset.fname, b.dataset.femail, b.dataset.fuid); };
+    document.getElementById("socialPanelList").onclick = async (e) => { const b = e.target.closest(".toggle-follow-btn"); if (b) await toggleFollowUser(b.dataset.fkey, b.dataset.fname, b.dataset.femail, b.dataset.fuid); };
 
     document.addEventListener("click", (e) => {
       const u = e.target.closest(".open-user-page-btn"); if (!u) return;
@@ -1605,11 +1754,14 @@
     document.getElementById("drawerAdminContactBtn").onclick = requireLoginForAdminContact;
     document.getElementById("bugModalMailtoLink").onclick = requireLoginForAdminContact;
     document.getElementById("closeReportBugModalBtn").onclick = () => document.getElementById("reportBugModal").classList.remove("open");
-    document.getElementById("reportBugForm").onsubmit = (e) => {
+    document.getElementById("reportBugForm").onsubmit = async (e) => {
       e.preventDefault();
       const reporter = document.getElementById("bugReporterName").value.trim(), details = document.getElementById("bugDetails").value.trim(), stEl = document.getElementById("bugReportStatus");
       if (hasProfanity(reporter) || hasProfanity(details)) { stEl.textContent = t("profanityBlocked"); stEl.className = "status-msg err"; return; }
-      pushNotification(DEVELOPER_KEY, details.slice(0,80)); stEl.textContent = `✓ ${DEVELOPER_EMAIL}`; stEl.className = "status-msg ok";
+      const msg = details.slice(0, 140);
+      pushNotification(DEVELOPER_KEY, msg);
+      try { await db.from("notifications").insert([{ recipient_key: DEVELOPER_KEY, actor_key: getMyAccountKey(), actor_name: reporter, type: "bug", message: msg, is_read: false }]); } catch (_) {}
+      stEl.textContent = `✓ ${DEVELOPER_EMAIL}`; stEl.className = "status-msg ok";
       e.target.reset(); document.getElementById("bugImagePreview").style.display = "none"; bugImageDataUrl = "";
     };
     document.getElementById("drawerOpenAdRevenueBtn").onclick = document.getElementById("ribbonAdRevenueBtn").onclick = () => { if (!isAdmin()) return; renderAdRevenueModal(); document.getElementById("adRevenueModal").classList.add("open"); };
@@ -1622,8 +1774,33 @@
     document.getElementById("aiFabBtn").onclick = () => document.getElementById("aiChatPanel").classList.toggle("open");
     document.getElementById("closeAiBtn").onclick = () => document.getElementById("aiChatPanel").classList.remove("open");
     document.getElementById("aiChatForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("aiChatInput"), txt = inp.value.trim(); if (!txt) return; inp.value=""; const box = document.getElementById("aiChatMessages"); box.innerHTML += `<div class="bub bub-u">${esc(txt)}</div>`; const hits = allPosts.filter(p => normalizeProfanity(p.title+" "+p.description).includes(normalizeProfanity(txt))); box.innerHTML += `<div class="bub bub-ai">${esc(hits.length ? hits.slice(0,3).map(p=>`• ${p.title} (${p.price}$)`).join("\n") : t("aiNoHits",{n:allPosts.length}))}</div>`; box.scrollTop = box.scrollHeight; };
-    document.getElementById("googleLoginBtn").onclick = () => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
-    document.getElementById("googleLogoutBtn").onclick = async () => { await db.auth.signOut(); currentUser = null; document.getElementById("adminRibbon").classList.remove("active"); applyAppLanguage(getCurrentLang()); };
+
+    document.getElementById("googleLoginBtn").onclick = async () => {
+      const btn = document.getElementById("googleLoginBtn");
+      const statusEl = document.getElementById("authStatus");
+      btn.disabled = true;
+      statusEl.textContent = "جاري التحميل...";
+      const { error } = await db.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: location.href,
+          queryParams: { prompt: "select_account" }
+        }
+      });
+      if (error) {
+        btn.disabled = false;
+        statusEl.textContent = "تعذر فتح قائمة الحسابات، حاول مرة أخرى.";
+      }
+    };
+
+    document.getElementById("googleLogoutBtn").onclick = async () => {
+      await db.auth.signOut();
+      currentUser = null;
+      document.getElementById("adminRibbon").classList.remove("active");
+      applyAppLanguage(getCurrentLang());
+      await loadFollowsAndNotifications();
+      subscribeRealtimeFollowsAndNotifs();
+    };
 
     (async () => {
       const { data } = await db.auth.getUser();
@@ -1633,6 +1810,8 @@
       renderNotificationBadge();
       applyAppLanguage(getCurrentLang());
       await loadData();
+      await loadFollowsAndNotifications();
+      subscribeRealtimeFollowsAndNotifs();
     })();
   </script>
 </body>
