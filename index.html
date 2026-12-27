@@ -87,7 +87,7 @@
     .fb-profile-avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}
     .fb-avatar-cam-btn{position:absolute;bottom:4px;inset-inline-end:4px;z-index:15;width:38px;height:38px;border-radius:999px;background:var(--hover);color:var(--text);border:3px solid var(--surface);display:inline-flex;align-items:center;justify-content:center}
     .fb-profile-name-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1.45rem;font-weight:900}
-    .id-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:800;direction:ltr}
+    .id-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:800;direction:ltr}
     .fb-profile-stats{text-align:center;color:var(--muted);font-size:.9rem;font-weight:700;margin-top:4px}
     .fb-profile-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
     .fb-profile-subtabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
@@ -153,6 +153,7 @@
     .secondary-post-bar{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
     .search-row{display:flex;gap:8px;align-items:center}
     .search-row input{border-radius:999px;padding:10px 16px}
+    .search-mode-bar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
 
     .fb-bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:4px 6px}
     @media(min-width:720px){.fb-bottom-bar{display:none}}
@@ -296,7 +297,6 @@
     <div class="menu-admin-card" id="drawerAdminCard">
       <div class="admin-official-badge" id="adminBadgeMailTrigger">
         <span data-i18n="officialAdmin">حساب الإدارة الرسمي</span><span class="v-badge-slot"></span>
-        <span class="id-chip">ID: 99999999999</span>
       </div>
       <div id="drawerAdminProfileSlot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"></div>
       <div class="admin-contact-row">
@@ -406,7 +406,7 @@
   <main class="feed-container" id="mainFeedContainer">
     <section class="admin-ribbon" id="adminRibbon">
       <div>
-        <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span><span class="id-chip">ID: 99999999999</span></span>
+        <span class="name-badge-group rtl"><strong>أحمد القاضي</strong><span class="v-badge-slot"></span></span>
         <div class="meta" data-i18n="adminSessionActive">جلسة الإدارة مفعّلة لحساب ahmadalkadi154@gmail.com</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -429,11 +429,20 @@
     <div class="stories-strip" id="storiesStrip"></div>
 
     <section class="fb-card" id="searchCard">
-      <div class="search-row">
+      <div class="search-mode-bar">
+        <button type="button" class="btn-fb btn-sm" id="searchModeProductBtn">🛒 بحث عن منتج</button>
+        <button type="button" class="btn-soft btn-sm" id="searchModeIdBtn">🪪 بحث عن ID</button>
+      </div>
+      <div class="search-row" id="productSearchRow">
         <input type="search" id="searchInput" />
         <button type="button" class="btn-fb btn-sm" id="searchNowBtn" data-i18n="searchBtn">بحث</button>
       </div>
+      <div class="search-row" id="idSearchRow" style="display:none">
+        <input type="search" id="idSearchInput" inputmode="numeric" placeholder="أدخل رقم الـ ID (11 خانة)..." />
+        <button type="button" class="btn-fb btn-sm" id="idSearchNowBtn">بحث ID</button>
+      </div>
       <div id="searchResultHint" class="meta" style="margin-top:6px;display:none"></div>
+      <div id="idSearchResults" style="margin-top:8px"></div>
     </section>
 
     <section class="fb-card" id="composerCard">
@@ -587,7 +596,7 @@
     <div class="modal-box">
       <div class="modal-head"><span class="name-badge-group rtl"><strong data-i18n="adminLabel"></strong><span class="v-badge-slot"></span></span><button type="button" class="btn-soft btn-sm" id="closeReportBugModalBtn" data-i18n="closeModal"></button></div>
       <h2 class="bug-card-title" id="bugModalHeading"></h2>
-      <div class="bug-admin-line"><span class="name-badge-group rtl"><span>ahmadalkadi154@gmail.com • ID: 99999999999</span><span class="v-badge-slot"></span></span><span class="meta" data-i18n="directMessage"></span></div>
+      <div class="bug-admin-line"><span class="name-badge-group rtl"><span>ahmadalkadi154@gmail.com</span><span class="v-badge-slot"></span></span><span class="meta" data-i18n="directMessage"></span></div>
       <form id="reportBugForm">
         <div class="fld"><label for="bugReporterName" data-i18n="fromLabel"></label><input type="text" id="bugReporterName" required /></div>
         <div class="fld"><label for="bugDetails" data-i18n="bugDetailsLabel"></label><textarea id="bugDetails" required></textarea></div>
@@ -625,6 +634,10 @@
     <div class="modal-box">
       <div class="modal-head"><strong id="userPageTitle"></strong><button type="button" class="btn-soft btn-sm" id="closeUserPageBtn" data-i18n="closeModal"></button></div>
       <div id="userPageHeader" class="list-item-row" style="display:block"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="id-chip" id="userPageIdChip">ID: 00000000000</span>
+        <button type="button" class="btn-fb btn-sm" id="copyUserPageIdBtn">نسخ الـ ID</button>
+      </div>
       <h3 class="section-h" style="font-size:.92rem" data-i18n="userPosts"></h3>
       <div id="userPagePosts"></div>
     </div>
@@ -762,7 +775,7 @@
     const VERIFIED_BADGE_SVG = `<span class="v-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.33 2.33 5.26-5.26 1.42 1.42-6.66 6.13z"/></svg></span>`;
     document.querySelectorAll(".v-badge-slot").forEach(el => { el.outerHTML = VERIFIED_BADGE_SVG; });
 
-    let currentUser = null, allPosts = [], commentsByPost = {}, activeCommentPostId = null, activeProduct = null;
+    let currentUser = null, allPosts = [], commentsByPost = {}, activeCommentPostId = null, activeProduct = null, activeUserPageId = ADMIN_ACCOUNT_ID;
     let openReplyBoxIds = new Set(), openCommentMenuIds = new Set(), editingCommentId = null;
     let socialSubTab = "followers", profileSubTab = "posts", activeNavTab = "feed";
     let selectedStoryPlanKey = "1d", isPaymentLoading = false, storyMediaDataUrl = "", storyMediaType = "", bugImageDataUrl = "";
@@ -794,7 +807,7 @@
     function generateRandom11DigitId(usedSet) {
       let id = "";
       do {
-        const first = String(Math.floor(Math.random() * 8) + 1); // 1..8 (لا يبدأ بـ 0 ولا 99999999999)
+        const first = String(Math.floor(Math.random() * 8) + 1);
         let rest = "";
         for (let i = 0; i < 10; i++) rest += String(Math.floor(Math.random() * 10));
         id = first + rest;
@@ -911,9 +924,7 @@
     };
     const renderUserTrigger = (name, fb, email = "", uid = "", isSelf = false, cls = "") => {
       const safe = getSafeDisplayName(name, fb, email, uid);
-      const peerKey = isSelf ? getMyAccountKey() : getPeerAccountKey(name, email, uid);
-      const accId = getAccountId11(peerKey, email);
-      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span class="name-badge-group ${/^[A-Za-z0-9\s._-]+$/.test(safe) ? "ltr" : "rtl"}"><span>${esc(safe)}</span>${isAlwaysVerifiedEmail(email) ? VERIFIED_BADGE_SVG : ""}<span class="id-chip">#${esc(accId)}</span></span></button>`;
+      return `<button type="button" class="user-trigger open-user-page-btn" data-uname="${esc(safe)}" data-uemail="${esc(email)}" data-uuid="${esc(uid)}" data-uself="${isSelf ? "1" : "0"}">${renderAvatar(name, email, uid, isSelf, cls)}<span class="name-badge-group ${/^[A-Za-z0-9\s._-]+$/.test(safe) ? "ltr" : "rtl"}"><span>${esc(safe)}</span>${isAlwaysVerifiedEmail(email) ? VERIFIED_BADGE_SVG : ""}</span></button>`;
     };
     const renderFollowBtn = (name, email = "", uid = "") => {
       const tk = getPeerAccountKey(name, email, uid);
@@ -1007,9 +1018,84 @@
       const qRaw = document.getElementById("searchInput").value.trim(), qNorm = normalizeProfanity(qRaw);
       const list = allPosts.filter(p => !qNorm || normalizeProfanity(`${p.title} ${p.description} ${p.author_name} ${extractPhone(p)}`).includes(qNorm));
       const hint = document.getElementById("searchResultHint");
-      hint.style.display = qRaw ? "block" : "none";
-      hint.textContent = t("searchResults", { q: qRaw, n: list.length });
+      if (document.getElementById("productSearchRow").style.display !== "none") {
+        hint.style.display = qRaw ? "block" : "none";
+        hint.textContent = t("searchResults", { q: qRaw, n: list.length });
+      }
       document.getElementById("postsList").innerHTML = list.length ? list.map(p => renderPostCardHtml(p, canDeletePost(p))).join("") : `<div class="fb-card empty-box">${esc(t("noMatchingPosts"))}</div>`;
+    }
+
+    function searchByAccountId() {
+      const raw = String(document.getElementById("idSearchInput").value || "").replace(/\D/g, "").trim();
+      const hint = document.getElementById("searchResultHint");
+      const box = document.getElementById("idSearchResults");
+      if (!raw) { hint.style.display = "none"; box.innerHTML = ""; return; }
+      ensureCurrentActorRegistered();
+      const matches = [];
+      if (ADMIN_ACCOUNT_ID.includes(raw)) {
+        matches.push({ key: DEVELOPER_KEY, name: DEVELOPER_NAME, email: DEVELOPER_EMAIL, userId: "", id: ADMIN_ACCOUNT_ID });
+      }
+      Object.entries(accountIdsMap).forEach(([key, accId]) => {
+        if (String(accId).includes(raw) && String(accId) !== ADMIN_ACCOUNT_ID) {
+          const node = followGraphMap[key] || {};
+          matches.push({ key, name: getSafeDisplayName(node.name, t("memberFallback"), node.email, node.userId), email: node.email || "", userId: node.userId || "", id: String(accId) });
+        }
+      });
+      hint.style.display = "block";
+      hint.textContent = `نتائج البحث عن ID "${raw}": ${matches.length}`;
+      if (!matches.length) {
+        box.innerHTML = `<div class="empty-box">لم يتم العثور على حساب بهذا الـ ID.</div>`;
+        return;
+      }
+      box.innerHTML = matches.map(m => `
+        <div class="list-item-row">
+          <div>
+            ${renderUserTrigger(m.name, t("memberFallback"), m.email, m.userId)}
+            <div class="meta" style="margin-top:4px">ID: ${esc(m.id)}</div>
+          </div>
+          <button type="button" class="btn-fb btn-sm open-user-page-btn" data-uname="${esc(m.name)}" data-uemail="${esc(m.email)}" data-uuid="${esc(m.userId)}">فتح الصفحة</button>
+        </div>
+      `).join("");
+    }
+
+    function openUserPageModal(name, email = "", uid = "") {
+      const tk = getPeerAccountKey(name, email, uid);
+      if (isAlwaysVerifiedEmail(email)) {
+        activeUserPageId = ADMIN_ACCOUNT_ID;
+        document.getElementById("userPageTitle").textContent = DEVELOPER_NAME;
+        document.getElementById("userPageHeader").innerHTML = `<div class="post-header">${renderUserTrigger(DEVELOPER_NAME, DEVELOPER_NAME, DEVELOPER_EMAIL, "")}${renderFollowBtn(DEVELOPER_NAME, DEVELOPER_EMAIL)}</div><div class="meta">${esc(t("userPageStats",{f:getFollowersList(DEVELOPER_KEY,DEVELOPER_NAME,DEVELOPER_EMAIL).length,p:allPosts.filter(p=>isAlwaysVerifiedEmail(p.author_email)).length}))}</div>`;
+        document.getElementById("userPageIdChip").textContent = `ID: ${ADMIN_ACCOUNT_ID}`;
+        document.getElementById("copyUserPageIdBtn").textContent = "نسخ الـ ID";
+        document.getElementById("userPagePosts").innerHTML = `<button type="button" class="btn-fb btn-sm" id="modalOpenAdminMailBtn">مراسلة الإدارة</button>`;
+        document.getElementById("modalOpenAdminMailBtn").onclick = () => { document.getElementById("userPageModal").classList.remove("open"); document.getElementById("bugModalHeading").textContent = t("sendMsgAdmin"); document.getElementById("reportBugModal").classList.add("open"); };
+        document.getElementById("userPageModal").classList.add("open");
+        return;
+      }
+      const accId = getAccountId11(tk, email);
+      activeUserPageId = accId;
+      const posts = allPosts.filter(p => getPeerAccountKey(p.author_name, p.author_email, p.user_id) === tk);
+      document.getElementById("userPageTitle").textContent = t("userPageTitle", { name });
+      document.getElementById("userPageHeader").innerHTML = `<div class="post-header">${renderUserTrigger(name,t("memberFallback"),email,uid)}${renderFollowBtn(name,email,uid)}</div><div class="meta">${esc(t("userPageStats",{f:getFollowersList(tk,name,email).length,p:posts.length}))}</div>`;
+      document.getElementById("userPageIdChip").textContent = `ID: ${accId}`;
+      document.getElementById("copyUserPageIdBtn").textContent = "نسخ الـ ID";
+      document.getElementById("userPagePosts").innerHTML = posts.map(p => `<div class="list-item-row" style="display:block"><strong>${esc(p.title)} (${p.price}$)</strong></div>`).join("") || `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
+      document.getElementById("userPageModal").classList.add("open");
+    }
+
+    async function copyTextAuto(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
     }
 
     function renderSocialPanel() {
@@ -1338,7 +1424,33 @@
     document.getElementById("drawerPrivacySettingsBtn").onclick = () => document.getElementById("privacySettingsPanel").classList.toggle("open");
     document.getElementById("langButtonsGrid").onclick = (e) => { const b = e.target.closest(".lang-opt-btn"); if (b) applyAppLanguage(b.dataset.lang); };
     document.getElementById("darkModeToggleBtn").onclick = () => { const d = document.documentElement.getAttribute("data-theme") !== "dark"; document.documentElement.setAttribute("data-theme", d ? "dark" : "light"); applyAppLanguage(getCurrentLang()); };
+
+    document.getElementById("searchModeProductBtn").onclick = () => {
+      document.getElementById("searchModeProductBtn").className = "btn-fb btn-sm";
+      document.getElementById("searchModeIdBtn").className = "btn-soft btn-sm";
+      document.getElementById("productSearchRow").style.display = "flex";
+      document.getElementById("idSearchRow").style.display = "none";
+      document.getElementById("idSearchResults").innerHTML = "";
+      renderPosts();
+    };
+    document.getElementById("searchModeIdBtn").onclick = () => {
+      document.getElementById("searchModeIdBtn").className = "btn-fb btn-sm";
+      document.getElementById("searchModeProductBtn").className = "btn-soft btn-sm";
+      document.getElementById("idSearchRow").style.display = "flex";
+      document.getElementById("productSearchRow").style.display = "none";
+      document.getElementById("searchInput").value = "";
+      renderPosts();
+      searchByAccountId();
+    };
     document.getElementById("searchInput").oninput = document.getElementById("searchNowBtn").onclick = renderPosts;
+    document.getElementById("idSearchInput").oninput = document.getElementById("idSearchNowBtn").onclick = searchByAccountId;
+
+    document.getElementById("copyUserPageIdBtn").onclick = async () => {
+      const ok = await copyTextAuto(activeUserPageId);
+      const btn = document.getElementById("copyUserPageIdBtn");
+      btn.textContent = ok ? "تم النسخ ✓" : "تعذر النسخ";
+      setTimeout(() => { btn.textContent = "نسخ الـ ID"; }, 1800);
+    };
 
     document.getElementById("drawerViewCommentsBtn").onclick = () => openActivityModal("comments");
     document.getElementById("drawerViewLikesBtn").onclick = () => openActivityModal("likes");
@@ -1432,13 +1544,9 @@
     document.addEventListener("click", (e) => {
       const u = e.target.closest(".open-user-page-btn"); if (!u) return;
       if (u.dataset.uself === "1") { activatePage("profile"); return; }
-      const name = u.dataset.uname, email = u.dataset.uemail, uid = u.dataset.uuid, tk = getPeerAccountKey(name, email, uid);
-      if (isAlwaysVerifiedEmail(email)) { document.getElementById("bugModalHeading").textContent = t("sendMsgAdmin"); document.getElementById("reportBugModal").classList.add("open"); return; }
-      const posts = allPosts.filter(p => getPeerAccountKey(p.author_name, p.author_email, p.user_id) === tk);
-      document.getElementById("userPageTitle").textContent = t("userPageTitle", { name });
-      document.getElementById("userPageHeader").innerHTML = `<div class="post-header">${renderUserTrigger(name,t("memberFallback"),email,uid)}${renderFollowBtn(name,email,uid)}</div><div class="meta">${esc(t("userPageStats",{f:getFollowersList(tk,name,email).length,p:posts.length}))}</div>`;
-      document.getElementById("userPagePosts").innerHTML = posts.map(p => `<div class="list-item-row" style="display:block"><strong>${esc(p.title)} (${p.price}$)</strong></div>`).join("") || `<div class="empty-box">${esc(t("noPostsYet"))}</div>`;
-      document.getElementById("userPageModal").classList.add("open");
+      document.getElementById("drawer").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("open");
+      openUserPageModal(u.dataset.uname, u.dataset.uemail, u.dataset.uuid);
     });
 
     document.getElementById("closeUserPageBtn").onclick = () => document.getElementById("userPageModal").classList.remove("open");
